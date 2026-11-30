@@ -115,7 +115,7 @@ The release accepts `live` only if it has no commits since the last release, or 
 ### Repository settings
 
 - Variables: `LIVE_RELEASES` set to `on` lets a push to `main` release to `live`; until then, run the release workflow by hand for `live-pilot`. `LIVE_REVIEWER_EMAILS` lists the addresses whose signed review tags are accepted, comma-separated. `STOREFRONT_URL` is the address the release checks.
-- A ruleset on `live` blocks deletion and allows updates only from Shopify's GitHub app and GitHub Actions.
+- A ruleset on `live` blocks its deletion, with the admin role as its only bypass. It doesn't restrict updates: GitHub doesn't accept GitHub Actions as a bypass on a personal-account repository, and the release guard and the review tags already keep admin changes from being lost.
 - If a ruleset on `main` requires pull requests, give the maintainer a bypass, so the local merge can be pushed.
 
 ## Updating Horizon
