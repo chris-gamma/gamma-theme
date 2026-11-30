@@ -16,11 +16,11 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
+            "text": "<h1>Reliable performance. Professional results.<br/>Anywhere you work.</h1>",
+            "width": "100%",
             "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
+            "alignment": "center",
+            "type_preset": "h1",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "line_height": "normal",
@@ -38,33 +38,41 @@
           },
           "blocks": {}
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "gamma_search_entry_Vk8T2p": {
+          "type": "gamma-search-entry",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
+            "placeholder": "",
+            "width": "custom",
+            "custom_width": 60,
+            "border_radius": 14,
+            "border_width": 1,
+            "background_color": "#000000",
+            "background_opacity": 60,
+            "text_color": "#ffffff",
+            "border_color": "#ffffff",
+            "input_type_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         }
       },
       "block_order": [
         "text_YLPk4p",
-        "button_H9gpTf"
+        "gamma_search_entry_Vk8T2p"
       ],
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
+        "image_1": "shopify://shop_images/stihl-hs82-action.jpg",
         "media_type_2": "image",
+        "image_2": "shopify://shop_images/stihl-tsa300-action.jpg",
+        "stack_media_on_mobile": true,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
         "content_direction": "column",
@@ -79,13 +87,27 @@
         "section_height": "medium",
         "section_height_custom": 50,
         "toggle_overlay": true,
-        "overlay_color": "#12121266",
+        "overlay_color": "#12121299",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 100,
-        "padding-block-end": 72
+        "padding-block-end": 72,
+        "background_color": "{{ settings.color_palette.color1 }}"
+      }
+    },
+    "gamma_promotions": {
+      "type": "gamma-promotion-home",
+      "settings": {
+        "limit": 4,
+        "link": "shopify://pages/promotions",
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 56,
+        "padding-block-end": 56
       }
     },
     "product_list_fa6P9H": {
@@ -123,49 +145,18 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
+            "gamma_section_heading_Hm3k8Q": {
+              "type": "gamma-section-heading",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "heading": "",
+                "show_count": true,
+                "show_link": true
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
+            "gamma_section_heading_Hm3k8Q"
           ]
         },
         "static-product-card": {
@@ -231,7 +222,7 @@
                 "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
-                "type_preset": "h6",
+                "type_preset": "h5",
                 "width": "100%",
                 "alignment": "left",
                 "font": "var(--font-body--family)",
@@ -245,12 +236,24 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "swatches": {
+              "type": "swatches",
+              "name": "t:names.swatches",
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_padding_top": 4,
+                "product_swatches_padding_bottom": 0,
+                "product_swatches_padding_left": 0,
+                "product_swatches_padding_right": 0
+              }
             }
           },
           "block_order": [
             "product_card_gallery_677WP3",
             "product_title_YXxMTj",
-            "price_JQzVV4"
+            "price_JQzVV4",
+            "swatches"
           ]
         }
       },
@@ -270,13 +273,80 @@
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "gamma_intro": {
+      "type": "section",
+      "blocks": {
+        "panel_about": {
+          "type": "gamma-editorial-panel",
+          "settings": {
+            "image": "shopify://shop_images/stihl-hs82-action.jpg",
+            "label": "About us",
+            "heading": "Who we are",
+            "text": "<p>Founded in 1983 in Notre-Dame-de-Grâce, Gamma Equipment Rental is a family-run business. Homeowners, contractors, work crews and property managers have trusted us with their jobs for more than forty years.</p>",
+            "button_label": "Our story",
+            "rental_site": false,
+            "link": "shopify://pages/a-propos",
+            "open_in_new_tab": false
+          },
+          "blocks": {}
+        },
+        "panel_rental": {
+          "type": "gamma-editorial-panel",
+          "settings": {
+            "image": "shopify://shop_images/stihl-tsa300-action.jpg",
+            "label": "Rental",
+            "heading": "Rent the equipment you need",
+            "text": "<p>From hand tools to site equipment, see everything we rent in our rental catalogue.</p>",
+            "button_label": "Rental catalogue",
+            "rental_site": true,
+            "link": "",
+            "open_in_new_tab": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "panel_about",
+        "panel_rental"
+      ],
+      "name": "t:gamma_editorial.name",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "flex-start",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 56,
+        "padding-block-end": 56
       }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "gamma_promotions",
+    "product_list_fa6P9H",
+    "gamma_intro"
   ]
 }

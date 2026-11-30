@@ -1,0 +1,48 @@
+{%- doc -%}
+  Renders the cart's backorder/special-order notice in the shared notice shell, or no output. A cart
+  that also has an in-stock line shows the ship-together notice instead. Line statuses use all cart
+  units of each variant, matching `gamma-availability-line`.
+{%- enddoc -%}
+
+{%- liquid
+  assign has_in_stock = false
+  assign has_delayed = false
+
+  if settings.gamma_cart_availability_notice
+    for item in cart.items
+      if item.variant == blank
+        continue
+      endif
+
+      assign units = cart | item_count_for_variant: item.variant.id | at_least: item.quantity
+      capture status
+        render 'gamma-availability-status', product: item.product, variant: item.variant, quantity: units
+      endcapture
+      assign status = status | strip
+
+      case status
+        when 'in_stock'
+          assign has_in_stock = true
+        when 'backorder', 'partial_backorder', 'special_order'
+          assign has_delayed = true
+      endcase
+
+      if has_in_stock and has_delayed
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if has_delayed -%}
+  {%- liquid
+    if has_in_stock == false
+      assign message = 'gamma_availability.cart_notice.delay' | t
+    elsif settings.show_cart_note
+      assign note_label = 'content.seller_note' | t
+      assign message = 'gamma_availability.cart_notice.ship_together_with_note' | t: note_label: note_label
+    else
+      assign message = 'gamma_availability.cart_notice.ship_together_without_note' | t
+    endif
+    render 'gamma-notice', variant: 'compact', icon: 'icon-info.svg', message: message
+  -%}
+{%- endif -%}

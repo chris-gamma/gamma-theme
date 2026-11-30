@@ -434,6 +434,8 @@ class ProductFormComponent extends Component {
       }
       formData.append('sections', cartItemComponentsSectionIds.join(','));
     });
+    // Gamma: render sections for the current page; otherwise Shopify may use the default language.
+    formData.append('sections_url', window.location.pathname);
 
     const itemCount = Number(formData.get('quantity')) || Number(this.dataset.quantityDefault);
     const deferredEventPromise = CartLinesUpdateEvent.createPromise();
@@ -620,6 +622,7 @@ class ProductFormComponent extends Component {
         quantity: item.quantity,
       })),
       sections: cartItemComponentsSectionIds.join(','),
+      sections_url: window.location.pathname,
     };
 
     fetch(Theme.routes.cart_add_url, {
@@ -827,8 +830,15 @@ class ProductFormComponent extends Component {
         }
       }
 
-      // Set the data attribute for the product variant media if it exists
-      if (resource) {
+      // Gamma: prefer the server-rendered image, which applies the storefront language's media rules.
+      const renderedVariantMedia = html
+        .querySelector('product-form-component [ref="addToCartButtonContainer"]')
+        ?.getAttribute('data-product-variant-media');
+
+      if (renderedVariantMedia) {
+        this.refs.addToCartButtonContainer?.setAttribute('data-product-variant-media', renderedVariantMedia);
+      } else if (resource) {
+        // Set the data attribute for the product variant media if it exists
         const productVariantMedia = resource.featured_media?.preview_image?.src;
         if (productVariantMedia) {
           this.refs.addToCartButtonContainer?.setAttribute(
@@ -923,6 +933,10 @@ class ProductFormComponent extends Component {
 
       // Fetch and update cart quantity for the new variant
       this.#refreshCart().then((cart) => this.#updateCartQuantity(cart));
+    } catch (error) {
+      if (error?.name !== 'AbortError' && error?.name !== 'ProductSelectionError') {
+        console.warn('[product-form] Product selection failed:', error);
+      }
     } finally {
       // Only clear the flag if no newer variant selection has started
       if (generation === this.#variantChangeGeneration) {
@@ -988,9 +1002,10 @@ class ProductFormComponent extends Component {
 
     if (item.pendingVariantChange) {
       try {
-        const result = /** @type {{detail?: {resource?: any, html?: Document | Element}}} */ (
+        const result = /** @type {{detail?: {resource?: any, html?: Document | Element, selectionRestored?: boolean}}} */ (
           await item.pendingVariantChange
         );
+        if (result?.detail?.selectionRestored) return { variantId: null, quantityConstraints: null };
         const resource = result?.detail?.resource;
         quantityConstraints = this.#getQuantityConstraintsFromHtml(result?.detail?.html);
         if (resource === null) {
@@ -999,7 +1014,10 @@ class ProductFormComponent extends Component {
           resolvedVariantId = resource.id != null ? String(resource.id) : null;
           available = resource.available !== false;
         }
-      } catch {
+      } catch (error) {
+        if (error?.name === 'ProductSelectionError') {
+          return { variantId: null, quantityConstraints: null };
+        }
         const resolvedVariant = await this.#resolveVariantFromUrl(item.variantResolutionUrl).catch(() => ({
           variantId: null,
           available: false,

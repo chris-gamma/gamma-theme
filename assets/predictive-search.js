@@ -126,7 +126,11 @@ class PredictiveSearchComponent extends Component {
   #loadEmptyState() {
     if (this.#emptyStateLoaded) return;
     this.#emptyStateLoaded = true;
-    this.resetSearch(false);
+
+    // Gamma: loading the empty state clears the input, so skip it once a query has been typed.
+    // A query's results replace the empty state; the next reset loads it.
+    if (this.refs.searchInput.value) return;
+    this.#resetSearch();
   }
 
   get #allResultsItems() {
@@ -234,6 +238,13 @@ class PredictiveSearchComponent extends Component {
         break;
 
       case 'Enter': {
+        // Gamma: a highlighted result takes precedence over the single-result shortcut.
+        if (this.#currentIndex >= 0) {
+          event.preventDefault();
+          this.#currentItem?.querySelector('a')?.click();
+          break;
+        }
+
         const singleResultContainer = this.refs.predictiveSearchResults.querySelector('[data-single-result-url]');
         if (singleResultContainer instanceof HTMLElement && singleResultContainer.dataset.singleResultUrl) {
           event.preventDefault();
@@ -241,14 +252,9 @@ class PredictiveSearchComponent extends Component {
           return;
         }
 
-        if (this.#currentIndex >= 0) {
-          event.preventDefault();
-          this.#currentItem?.querySelector('a')?.click();
-        } else {
-          const searchUrl = new URL(Theme.routes.search_url, location.origin);
-          searchUrl.searchParams.set('q', this.refs.searchInput.value);
-          window.location.href = searchUrl.toString();
-        }
+        const searchUrl = new URL(Theme.routes.search_url, location.origin);
+        searchUrl.searchParams.set('q', this.refs.searchInput.value);
+        window.location.href = searchUrl.toString();
         break;
       }
     }

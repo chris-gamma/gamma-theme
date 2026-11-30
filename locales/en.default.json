@@ -8,6 +8,342 @@
  * ------------------------------------------------------------
  */
 {
+  "gamma_policy": {
+    "editor_empty": "Select a published policy entry. Customers don’t see this block until one is selected."
+  },
+  "gamma_warranty_policies": {
+    "editor_empty": "There are no published warranty policy entries. Customers don’t see this block until one is published."
+  },
+  "gamma_faq": {
+    "editor_empty": "There are no published FAQ item entries. Customers don’t see this block until one is published.",
+    "topics": {
+      "rentals": "Rentals",
+      "in_store": "In-store purchases",
+      "online": "Online orders"
+    }
+  },
+  "gamma_blower_chart": {
+    "editor_empty": "Choose a Leaf-blower chart entry. Customers don’t see this section until one is chosen.",
+    "good_to_know": "Good to know",
+    "as_of_html": "Current as of {{ date }}.",
+    "recheck": "Bylaws change often, especially in spring and fall. Check with your borough or municipality before using a blower.",
+    "not_legal_advice": "This table summarizes municipal bylaws for information only; it is not legal advice.",
+    "power_tools_note": "* Power tools: the bylaw sets hours for noisy tools in general without naming blowers; we apply them to blowers.",
+    "jump_to": "Jump to",
+    "groups": {
+      "montreal_borough": "Montréal boroughs",
+      "island_municipality": "Other cities on the island of Montréal",
+      "off_island": "Off the island"
+    },
+    "group_count": "{{ count }} places",
+    "columns": {
+      "municipality": "Municipality",
+      "gas": "Gas",
+      "season": "Allowed season",
+      "weekdays": "Mon to Fri",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "holidays": "Holidays",
+      "rule": "Rule",
+      "bylaw": "Bylaw"
+    },
+    "status": {
+      "allowed": "Allowed",
+      "two_stroke_banned": "2-stroke banned",
+      "seasonal": "Allowed in season",
+      "gas_banned_in_summer": "Banned in summer",
+      "gas_limited": "Apr, Oct and Nov",
+      "all_gas_banned": "Gas banned"
+    },
+    "all_year": "All year",
+    "hours": {
+      "none": "Not allowed",
+      "not_addressed": "Not specified",
+      "no_rule": "No rule",
+      "no_set_hours": "No set hours",
+      "unconfirmed": "To be confirmed",
+      "range": "{{ start }}–{{ end }}",
+      "am": "a.m.",
+      "pm": "p.m.",
+      "noon": "noon",
+      "labelled": "{{ label }}: {{ hours }}",
+      "prefix": {
+        "gas": "Gas",
+        "electric": "Electric",
+        "mon_thu": "Mon to Thu",
+        "fri": "Fri"
+      }
+    },
+    "rule": {
+      "blower": "Blowers",
+      "tool": "Power tools",
+      "blower_tool": "Blowers and power tools",
+      "noise": "Noise only",
+      "none": "No rule"
+    },
+    "fine": {
+      "label_html": "Fine: {{ amount }}",
+      "range": "{{ min }} to {{ max }}",
+      "from": "from {{ min }}"
+    },
+    "confirm": "To be confirmed with the municipality",
+    "new_tab": "(opens in a new tab)"
+  },
+  "gamma_availability": {
+    "backorder": {
+      "badge": "Backorder",
+      "label": "Backorder",
+      "message": "This item is out of stock, but you can still order it."
+    },
+    "partial_backorder": {
+      "label": "Partial backorder",
+      "message": "Not all of this quantity is in stock, but you can still order it."
+    },
+    "special_order": {
+      "label": "Special order",
+      "message": "This item is ordered specially for you."
+    },
+    "pickup": {
+      "backorder_html": "Backordered: not yet ready for pickup at <b>{{ location }}</b>",
+      "special_order_html": "Special order: not yet ready for pickup at <b>{{ location }}</b>",
+      "timing": "Pickup timing depends on supplier availability.",
+      "backorder_row": "Backordered: pickup timing depends on supplier availability",
+      "special_order_row": "Special order: pickup timing depends on supplier availability"
+    },
+    "varies": "Varies",
+    "cart_notice": {
+      "delay": "Shipping time for backordered and special-order items depends on supplier availability.",
+      "ship_together_with_note": "Backordered and special-order items depend on supplier availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, tell us in {{ note_label }}; extra shipping charges apply.",
+      "ship_together_without_note": "Backordered and special-order items depend on supplier availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, contact us; extra shipping charges apply."
+    }
+  },
+  "gamma_battery": {
+    "types": {
+      "interchangeable": "Interchangeable battery",
+      "integrated": "Integrated battery"
+    },
+    "view_range": "View the range",
+    "empty": "This product has no published battery system."
+  },
+  "gamma_information": {
+    "headings": {
+      "included_in_the_set": "Included in the set",
+      "technical_specifications": "Technical specifications",
+      "gamma_s_advice": "Gamma’s advice",
+      "spare_parts_accessories": "Spare parts & accessories",
+      "manuals_documentation": "Manuals & documentation",
+      "frequently_asked_questions": "Frequently asked questions",
+      "warranty_policy": "Warranty",
+      "return_exchange_policy": "Returns & exchanges"
+    },
+    "loading": "Updating product information…",
+    "restored": "Couldn’t select that option. Your previous selection has been restored.",
+    "error": "Product information could not be updated.",
+    "reload": "Reload product details",
+    "empty": "Add product content or a variant override for this information row."
+  },
+  "gamma_rental": {
+    "heading": "Equipment for rent",
+    "card_label": "{{ title }}, rental details",
+    "loading": "Searching…",
+    "view_all": "See all rental results",
+    "see_results": "See rental results",
+    "browse": "Browse rental equipment",
+    "search_terms": "Search rental equipment for “{{ terms }}”",
+    "error": "Rental equipment can’t be shown right now.",
+    "results_count": {
+      "one": "1 rental result for “{{ terms }}”",
+      "other": "{{ count }} rental results for “{{ terms }}”"
+    },
+    "editor_disabled": "Rental search is off, or the rental site address for this language is missing or invalid. Set it up in Theme settings > Search."
+  },
+  "gamma_search": {
+    "instruction": "Search suggestions may open as you type."
+  },
+  "gamma_hours": {
+    "caption": "Store hours",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "changed": "(changed hours)",
+    "fallback": "Our hours aren’t available right now. Please contact us before visiting.",
+    "editor": {
+      "showing": "Showing “{{ name }}” ({{ source }}). This note appears only in the theme editor.",
+      "showing_none": "Customers see the contact message instead of hours. This note appears only in the theme editor.",
+      "sources": {
+        "override": "override",
+        "exception": "dated exception",
+        "regular": "regular hours"
+      },
+      "override_unused": "The override entry isn’t shown: it’s a draft, its Force off is on or a day is empty.",
+      "regular_missing": "Select regular hours in Theme settings > Store hours.",
+      "regular_unusable": "The regular hours entry isn’t shown: it’s a draft, its Force off is on or a day is empty.",
+      "invalid_window": "An entry has a Display end without a Display start, or ends before it starts, so it’s ignored.",
+      "invalid_entry": "A dated exception in effect has an empty day, so it’s ignored.",
+      "overlap": "More than one dated exception is in effect; the shortest is shown.",
+      "no_notice": "The dated exception in effect has no holiday notice, so customers see the contact message. Turn on its notice and state the affected dates.",
+      "notice_dates": "The holiday notice shown doesn’t include a date. State the affected dates so customers know when these hours apply.",
+      "too_many": "There are 50 or more published Store hours entries, so dated exceptions can’t all be checked and customers see the contact message. Set past exceptions to Draft in Content > Metaobjects.",
+      "near_limit": "Almost 50 Store hours entries are published. Set past exceptions to Draft in Content > Metaobjects."
+    }
+  },
+  "gamma_map": {
+    "show": "Show interactive map",
+    "hide": "Turn off interactive map",
+    "retry": "Try again",
+    "loading": "Loading the interactive map…",
+    "loaded": "Interactive map loaded.",
+    "off": "Interactive map turned off.",
+    "failed": "The interactive map couldn’t load. The address and directions are still available.",
+    "image_alt": "Map showing {{ address }}",
+    "image_alt_generic": "Map of our location",
+    "frame_title": "Interactive map: {{ address }}",
+    "frame_title_generic": "Interactive map",
+    "directions_link": "Get directions in {{ service }}.",
+    "editor": {
+      "missing_map_id": "Add a uMap map ID to offer the interactive map. This note appears only in the theme editor.",
+      "invalid_map_id": "The uMap map ID isn’t valid, so the interactive map isn’t offered. Use the end of the map’s address, such as my-map_123456.",
+      "no_automatic": "Interactive maps don’t load automatically in the theme editor. Click the static map, or Show interactive map when there’s no image, to preview one. This note appears only in the theme editor.",
+      "missing_address": "Add the address to show it and the directions links.",
+      "missing_image": "Select a static map image. Without one, the map shows only once a customer turns on the interactive map."
+    }
+  },
+  "gamma_promotion": {
+    "dates": {
+      "from_through": "From {{ start }} to {{ end }} inclusive",
+      "through": "Until {{ end }} inclusive",
+      "from": "Starting {{ start }}",
+      "on": "On {{ date }} only",
+      "first_day": "1"
+    },
+    "ended": "This promotion has ended.",
+    "unavailable_heading": "This promotion isn’t available",
+    "unavailable": "This promotion hasn’t started, is paused or has ended. See our current promotions.",
+    "index_link": "See current promotions",
+    "all_link": "See all promotions",
+    "back": "All promotions",
+    "see_offers": "See the offers",
+    "offer_count": {
+      "one": "{{ count }} offer",
+      "other": "{{ count }} offers"
+    },
+    "source": "Official manufacturer details",
+    "new_tab": "(opens in a new tab)",
+    "editor_diagnostics": "Shown only in the theme editor. State: {{ state }}. Codes: {{ codes }}",
+    "offers_nav": "In this promotion",
+    "offer_terms": "Offer terms",
+    "terms": "Promotion terms",
+    "card_limit": "Shown only in the theme editor: this page reached its 60-card limit, so further eligible items are listed as links.",
+    "redemption": {
+      "price_shown": "Promotional prices are shown on the eligible products.",
+      "automatic": "Applied automatically at checkout.",
+      "discount_code_html": "Use code <code>{{ code }}</code> at checkout.",
+      "manufacturer": "How to claim",
+      "claim_by": "Submit your claim by {{ date }}.",
+      "claim_link": "Claim form",
+      "in_store_lead": "Available in store.",
+      "in_store": "Visit our counter to get this offer.",
+      "contact_lead": "Contact us.",
+      "contact_us": "Call or write to us to get this offer.",
+      "current_prices_in_store": "Prices shown don’t include the offer, which applies in store.",
+      "current_prices_code": "Prices shown don’t include the discount; enter the code at checkout.",
+      "contact": "Contact us and store hours"
+    },
+    "gift": {
+      "heading": "How you receive your gift",
+      "how": "No need to add the gift to your cart; it comes with your order. If it’s backordered, your order may be delayed and we’ll contact you.",
+      "backordered": "This gift is backordered, so your order may be delayed. We’ll contact you.",
+      "limited": {
+        "one": "Limited to the first qualifying order.",
+        "other": "Limited to the first {{ count }} qualifying orders."
+      },
+      "label": "Gift: {{ gift }}",
+      "varies": "The gift model depends on your purchase; Location Gamma confirms it."
+    },
+    "facts": {
+      "period": "Offer period",
+      "availability": "Availability",
+      "quantity": "Quantity",
+      "purchase": "Required purchase",
+      "gift_model": "Gift model",
+      "confirmation": "To be confirmed"
+    },
+    "conditions": {
+      "quantity": "Buy {{ count }} eligible items for each gift.",
+      "quantity_offer": "Buy {{ count }} eligible items to get this offer.",
+      "companion": "Buy it with {{ companion }}.",
+      "staff": "Some conditions are confirmed by our team after you order."
+    },
+    "cards": {
+      "also": "Also:",
+      "see_all": {
+        "one": "See the eligible product",
+        "other": "See all {{ count }} eligible products"
+      },
+      "more": "More eligible items:",
+      "product_count": {
+        "one": "{{ count }} eligible product",
+        "other": "{{ count }} eligible products"
+      },
+      "rental_count": {
+        "one": "{{ count }} rental item",
+        "other": "{{ count }} rental items"
+      },
+      "rental_link": "View in the rental catalogue"
+    },
+    "notice": {
+      "gift_label": "Free item:",
+      "gift_label_staff": "Free item, to be confirmed:",
+      "gift_with_companion_html": "{{ gift }}, with {{ companion }}",
+      "gift_with_quantity_html": "{{ gift }}, with {{ count }} eligible items",
+      "gift_with_both_html": "{{ gift }}, with {{ count }} eligible items and {{ companion }}",
+      "gift_backordered": "(backordered)",
+      "counts_toward_html": "Counts toward the gift offer: {{ gift }}.",
+      "offer_lead_html": "{{ offer }}:",
+      "manufacturer": "Claimed from the manufacturer after your purchase.",
+      "conditions_link": "Offer conditions",
+      "conditions_link_short": "Conditions"
+    },
+    "post_sale": {
+      "heading": "Claims for eligible past purchases",
+      "between": "For eligible purchases made between {{ start }} and {{ end }}.",
+      "on": "For eligible purchases made on {{ date }}.",
+      "before": "For eligible purchases made on or before {{ end }}."
+    },
+    "home": {
+      "heading": "Current promotions"
+    },
+    "index": {
+      "empty": "There are no promotions right now. Come back soon.",
+      "cta": "See the promotion",
+      "until": "Until {{ date }}",
+      "count": {
+        "one": "{{ count }} promotion",
+        "other": "{{ count }} promotions"
+      },
+      "groups": {
+        "sales": "Equipment sales",
+        "rental": "Equipment rental",
+        "coming": "Coming soon",
+        "ended": "Recently ended"
+      },
+      "pages": "{{ group }}: pages",
+      "page": "Page {{ number }}",
+      "previous": "Previous page",
+      "next": "Next page",
+      "too_many": "Shown only in the theme editor: more than 250 promotions are published, so later pages are sorted separately. Archive ended promotions."
+    },
+    "callout": {
+      "heading": "Current promotions",
+      "over_limit": "Shown only in the theme editor: this collection links more than 5 promotions, so none are shown."
+    }
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

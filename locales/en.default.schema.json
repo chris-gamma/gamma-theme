@@ -8,6 +8,176 @@
  * ------------------------------------------------------------
  */
 {
+  "gamma_policy": {
+    "name": "Policy",
+    "entry_info": "Select one entry. Its text appears exactly as on product pages. If both are selected, the warranty is shown. Edit entries in Content > Metaobjects.",
+    "heading": "Heading",
+    "heading_info": "Leave blank to use the entry’s name.",
+    "show_heading": "Show heading",
+    "collapsible": "Show as collapsible row",
+    "collapsible_info": "Policies shown one after another as collapsible rows form a single list. The entry’s name, or the heading above, labels the row."
+  },
+  "gamma_warranty_policies": {
+    "name": "Warranty policies",
+    "block_info": "Lists every published warranty policy entry as collapsible rows, grouped by the first brand on each entry and sorted by name. Entries without a brand come first. Edit entries in Content > Metaobjects."
+  },
+  "gamma_faq": {
+    "name": "FAQ",
+    "block_info": "Lists every published FAQ item entry as collapsible rows, grouped by topic, then by position and question. Edit entries in Content > Metaobjects."
+  },
+  "gamma_blower_chart": {
+    "name": "Leaf-blower chart",
+    "chart": "Chart",
+    "info": "Shows a Leaf-blower chart entry: its as-of date, the fine print and its municipalities in three groups. Edit entries in Content > Metaobjects."
+  },
+  "gamma_collection_header": {
+    "name": "Collection header",
+    "block_info": "Shows the collection’s title, its number of products and its description.",
+    "show_count": "Show product count",
+    "show_description": "Show description"
+  },
+  "gamma_filters": {
+    "fixed_attributes": "Fixed collection attributes",
+    "fixed_attributes_info": "Hides filters shared by every product in collections using this template. A hidden filter reappears while a link applies it, so customers can remove it.",
+    "hide_vendor": "Hide brand (vendor) filter",
+    "hide_product_type": "Hide product type filter",
+    "hide_power_source": "Hide power source filter"
+  },
+  "gamma_availability": {
+    "badges": "Show backorder and special-order badges",
+    "badges_info": "Product cards check up to 250 variants. Mixed or incomplete options show a neutral badge.",
+    "cart_notice": "Show backorder and special-order notice",
+    "cart_notice_info": "Explains supplier-dependent shipping in the cart summary, and how orders mixing in-stock items ship together."
+  },
+  "gamma_battery": {
+    "name": "Battery system",
+    "info": "Shows the product’s battery system (custom.battery_system). Edit systems in Content > Metaobjects.",
+    "icon_height": "Icon height",
+    "text_style": "Text style"
+  },
+  "gamma_cart": {
+    "empty_menu": "Empty cart links",
+    "empty_menu_info": "Menu shown when the cart is empty, instead of the continue shopping button."
+  },
+  "gamma_information": {
+    "name": "Product information",
+    "row": "Product information row",
+    "family": "Information family",
+    "options": {
+      "included_in_the_set": "Included in the set",
+      "technical_specifications": "Technical specifications",
+      "gamma_s_advice": "Gamma’s advice",
+      "spare_parts_accessories": "Spare parts & accessories",
+      "manuals_documentation": "Manuals & documentation",
+      "frequently_asked_questions": "Frequently asked questions",
+      "warranty_policy": "Warranty",
+      "return_exchange_policy": "Returns & exchanges"
+    }
+  },
+  "gamma_search": {
+    "name": "Search field",
+    "placeholder": "Placeholder",
+    "placeholder_info": "Leave blank to use “Search”. Keep it short so it fits on small screens.",
+    "width_info": "Mobile always uses the full width.",
+    "background_opacity": "Background opacity",
+    "colors_info": "Applies to the field and its instruction. A more transparent background or other colors can make them hard to read over an image, so check the contrast with your image."
+  },
+  "gamma_rental": {
+    "header": "Rental search",
+    "enable": "Show rental equipment in search",
+    "enable_info": "Adds matching equipment from the rental site to search suggestions and a rental search link to the search page. Needs the rental site address for each language.",
+    "site_fr": "French rental site address",
+    "site_fr_info": "Address of the rental site’s French pages. Must start with https:// and end with /.",
+    "site_en": "English rental site address",
+    "site_en_info": "Address of the rental site’s English pages. Must start with https:// and end with /.",
+    "name": "Rental search link",
+    "link_info": "Links to the rental site’s search results for the customer’s terms. Set up rental search in Theme settings > Search."
+  },
+  "gamma": {
+    "menu_en": "English menu override",
+    "menu_fr": "French menu override",
+    "menu_override_info": "Optional. An unset or empty override uses the default menu above. Edit links and destinations in Content > Menus.",
+    "logo_offset": "Logo optical offset",
+    "logo_offset_info": "Moves the header logo sideways by this share of its width wherever the logo is centred, so that a chosen point of the artwork, rather than its box, sits on the page's centre line, for example where two side-by-side hero images meet. Negative values move it left; 0 adds nothing."
+  },
+  "gamma_hours": {
+    "name": "Store hours",
+    "layout": "Layout",
+    "layout_full": "Full",
+    "layout_compact": "Compact",
+    "show_caption": "Show title",
+    "block_info": "Every Store hours block shows the same schedule, chosen in Theme settings > Store hours.",
+    "settings": {
+      "name": "Store hours",
+      "info": "Hours come from Content > Metaobjects > Store hours and appear wherever a Store hours block is placed. Store hours blocks show the override if one is set, otherwise the dated exception in effect, otherwise the regular hours. Without usable hours, customers see a message asking them to contact the store.",
+      "regular": "Regular hours",
+      "regular_info": "Shown when no override or dated exception applies.",
+      "override": "Override",
+      "override_info": "Optional. Shown everywhere, whatever its dates, until you clear it here or turn on the entry’s Force off.",
+      "exceptions_info": "Dated exceptions: an entry with a Display start is shown from that time until its Display end, or for 7 days without one. Turn on its holiday notice and state the affected dates in it; an exception without a notice shows the contact message instead. If exceptions overlap, the shortest is shown. Force off or Draft status hides an entry. Up to 49 published entries can be checked, so set past exceptions to Draft."
+    }
+  },
+  "gamma_map": {
+    "name": "Map",
+    "block_info": "Shows a static map, the address and Google Maps and Apple Maps directions. The interactive uMap map loads only after a customer clicks the map, or when Shopify’s customer privacy settings allow preferences and the customer hasn’t turned maps off. Turning maps on or off applies to every map and is remembered on the customer’s device.",
+    "map_id": "uMap map ID",
+    "map_id_info": "The end of the map’s address on umap.openstreetmap.fr, such as my-map_123456. Leave blank for a static map only.",
+    "address": "Address",
+    "address_info": "Used for the directions links and to describe the map, such as 123 Main Street, City, QC A1A 1A1.",
+    "show_address": "Show address",
+    "show_directions": "Show directions links",
+    "static_map": "Static map",
+    "image": "Image",
+    "image_info": "Shown until the interactive map loads. Use a map image without map controls; an OpenStreetMap credit is shown on it.",
+    "image_mobile": "Mobile image",
+    "image_mobile_info": "Optional. Shown on screens narrower than 750 px.",
+    "aspect_ratio": "Desktop aspect ratio",
+    "aspect_ratio_mobile": "Mobile aspect ratio",
+    "ratio_image": "Match image",
+    "ratio_4_3": "4:3",
+    "ratio_16_9": "16:9",
+    "max_width": "Maximum width",
+    "max_width_info": "Up to 480 px, which keeps uMap’s credits under its ? button."
+  },
+  "gamma_editorial": {
+    "name": "Editorial panel",
+    "label": "Label",
+    "action": "Button",
+    "rental_site": "Link to the rental site",
+    "rental_site_info": "Uses the rental site addresses in Theme settings, in the storefront’s language, and opens in a new tab."
+  },
+  "gamma_section_heading": {
+    "name": "Counted heading",
+    "heading_info": "Leave blank to use the collection’s title.",
+    "show_count": "Show product count",
+    "show_link": "Show “View all” link",
+    "show_link_info": "Shown when the collection has more products than the list shows."
+  },
+  "gamma_header": {
+    "home_heading_header": "Home page heading",
+    "home_heading": "Add the store name as a hidden page heading",
+    "home_heading_info": "Turn off when the home page content has its own main heading (H1), such as the hero’s."
+  },
+  "gamma_promotion": {
+    "campaign_name": "Promotion page",
+    "campaign_info": "Shows the promotion from Shopify content. Scheduled, paused, ended and unavailable promotions show a notice instead of offers.",
+    "group_card_limit": "Product cards per group",
+    "group_card_limit_info": "The page shows at most 60 cards in all; further eligible items appear as links.",
+    "index_name": "Promotions index",
+    "index_info": "Lists live promotions from Shopify content, grouped by business and sorted by priority, end date and title. Without JavaScript, every promotion is listed.",
+    "page_size": "Promotions per page",
+    "show_coming_soon": "Show coming soon",
+    "show_recently_ended": "Show recently ended",
+    "home_name": "Current promotions",
+    "home_info": "Shows the live promotions from Shopify content in the promotions index’s order. Shows nothing when none is live.",
+    "home_limit": "Promotions to show",
+    "home_link": "“View all” link",
+    "notices_name": "Promotion notices",
+    "notices_info": "Shows the live promotions that apply to the selected variant, from Shopify content. Shows nothing when there are none.",
+    "notices_limit": "Notices to show",
+    "callout_name": "Promotion callout",
+    "callout_info": "Lists live promotions linked to this collection. Shows nothing when there are none."
+  },
   "categories": {
     "banners": "Banners",
     // Category for fundamental content blocks (text, images, buttons)

@@ -1,0 +1,350 @@
+{%- liquid
+  assign at = 'now' | date: '%s' | plus: 0
+  assign item_separator = '@@gamma-promotion@@'
+  assign key_separator = '~~gamma-key~~'
+  assign sales = ''
+  assign rental = ''
+  assign coming = ''
+  assign ended = ''
+  assign total_pages = 1
+
+  # Read every published campaign once, then sort the whole list so the order doesn't depend on
+  # how Shopify stores entries or where a page boundary falls.
+  paginate metaobjects.promotion.values by 250
+    assign total_pages = paginate.pages
+    for promotion in metaobjects.promotion.values
+      capture state
+        render 'gamma-promotion-state', promotion: promotion, at: at
+      endcapture
+      assign state = state | strip
+      assign parts = state | split: '|'
+      assign status = parts[0]
+      assign business = promotion.business.value | append: ''
+
+      assign group = ''
+      case status
+        when 'live'
+          assign group = 'live'
+        when 'scheduled'
+          if section.settings.show_coming_soon
+            assign group = 'coming'
+          endif
+        when 'ended'
+          if section.settings.show_recently_ended
+            assign group = 'ended'
+          endif
+      endcase
+      if group == blank
+        continue
+      endif
+
+      capture key
+        render 'gamma-promotion-sort-key', promotion: promotion, state: state, group: group
+      endcapture
+
+      capture card
+        if group == 'live'
+          echo '<li class="gamma-promotion-index__item" data-gamma-hide-at="' | append: parts[2] | append: '">'
+        else
+          echo '<li class="gamma-promotion-index__item">'
+        endif
+        render 'gamma-promotion-card', promotion: promotion, state: state, heading_level: 'h3'
+        echo '</li>'
+      endcapture
+      assign entry = item_separator | append: key | append: key_separator | append: card
+
+      case group
+        when 'live'
+          if business == 'equipment_sales' or business == 'sales_and_rental'
+            assign sales = sales | append: entry
+          endif
+          if business == 'equipment_rental' or business == 'sales_and_rental'
+            assign rental = rental | append: entry
+          endif
+        when 'coming'
+          assign coming = coming | append: entry
+        when 'ended'
+          assign ended = ended | append: entry
+      endcase
+    endfor
+  endpaginate
+
+  assign page_size = section.settings.page_size | plus: 0
+  assign groups = 'sales,rental,coming,ended' | split: ','
+  assign has_live = false
+  if sales != blank or rental != blank
+    assign has_live = true
+  endif
+-%}
+
+<div class="section-background"></div>
+<div
+  class="section section--page-width gamma-promotion-index spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <header class="gamma-promotion-index__header">
+    <h1 class="gamma-promotion-index__title gamma-type-page">{{ page.title | escape }}</h1>
+    {%- if page.content != blank -%}
+      <div class="rte">{{ page.content }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- unless has_live -%}
+    {%- assign empty_message = 'gamma_promotion.index.empty' | t -%}
+    <div class="gamma-promotion-index__empty gamma-actions">
+      {%- render 'gamma-notice', icon: 'icon-info.svg', message: empty_message -%}
+      <a class="button-secondary" href="{{ routes.all_products_collection_url }}">{{ 'actions.continue_shopping' | t }}</a>
+    </div>
+  {%- endunless -%}
+
+  {%- assign featured = false -%}
+  {%- for name in groups -%}
+    {%- liquid
+      case name
+        when 'sales'
+          assign list = sales
+        when 'rental'
+          assign list = rental
+        when 'coming'
+          assign list = coming
+        when 'ended'
+          assign list = ended
+      endcase
+      if list == blank
+        continue
+      endif
+      assign sorted = list | remove_first: item_separator | split: item_separator | sort
+      assign heading_key = 'gamma_promotion.index.groups.' | append: name
+      assign group_id = 'GammaPromotions-' | append: section.id | append: '-' | append: name
+      assign group_heading = heading_key | t
+
+      # The first campaign of the first live group, in the order above, is the two-column feature card.
+      assign group_class = 'gamma-promotion-index__group'
+      if featured == false
+        if name == 'sales' or name == 'rental'
+          assign group_class = group_class | append: ' gamma-promotion-index__group--feature'
+          assign featured = true
+        endif
+      endif
+    -%}
+    <section class="{{ group_class }}" aria-labelledby="{{ group_id }}-title">
+      <div class="gamma-section-heading">
+        <h2 id="{{ group_id }}-title" class="gamma-type-section">{{ group_heading }}</h2>
+        <p class="gamma-section-heading__count">{{ 'gamma_promotion.index.count' | t: count: sorted.size }}</p>
+      </div>
+      <gamma-promotion-pager
+        id="{{ group_id }}"
+        data-page-size="{{ page_size }}"
+        data-label="{{ 'gamma_promotion.index.pages' | t: group: group_heading | escape }}"
+        data-page-label="{{ 'gamma_promotion.index.page' | t: number: '__n__' | escape }}"
+        data-previous="{{ 'gamma_promotion.index.previous' | t | escape }}"
+        data-next="{{ 'gamma_promotion.index.next' | t | escape }}"
+      >
+        <ul class="gamma-promotion-index__grid" role="list">
+          {%- comment -%} Printed in runs of 50 so no single loop exceeds Shopify's documented 50 iterations. {%- endcomment -%}
+          {%- for run in (0..4) -%}
+            {%- assign offset = run | times: 50 -%}
+            {%- if offset >= sorted.size -%}{%- break -%}{%- endif -%}
+            {%- for item in sorted limit: 50 offset: offset -%}
+              {%- assign card = item | split: key_separator | last -%}
+              {%- if offset == 0 and forloop.first and group_class contains '--feature' -%}
+                {%- assign card = card | replace_first: 'class="gamma-promotion-index__item', 'class="gamma-promotion-index__item gamma-promotion-feature' -%}
+              {%- endif -%}
+              {{- card -}}
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      </gamma-promotion-pager>
+    </section>
+  {%- endfor -%}
+
+  {%- if total_pages > 1 -%}
+    {%- if request.design_mode -%}
+      <p class="gamma-promotion-index__diagnostic">{{ 'gamma_promotion.index.too_many' | t }}</p>
+    {%- endif -%}
+    {%- paginate metaobjects.promotion.values by 250 -%}
+      {{ paginate | default_pagination }}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+<script src="{{ 'gamma-hide-at.js' | asset_url }}" type="module" fetchpriority="low"></script>
+<script src="{{ 'gamma-promotion-pager.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .gamma-promotion-index {
+    row-gap: var(--gap-2xl, 3rem);
+  }
+
+  .gamma-promotion-index [hidden] {
+    display: none !important;
+  }
+
+  .gamma-promotion-index__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm, 0.75rem);
+    max-width: 48rem;
+  }
+
+  .gamma-promotion-index__title {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .gamma-promotion-index__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gamma-space-inner);
+    max-width: 48rem;
+  }
+
+  .gamma-promotion-index__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md, 1rem);
+  }
+
+  .gamma-promotion-index__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gamma-space-inner);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gamma-promotion-index__item {
+    min-width: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-promotion-index__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gamma-promotion-index__item.gamma-promotion-feature {
+      grid-column: span 2;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .gamma-promotion-index__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .gamma-promotion-index__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .gamma-promotion-index__diagnostic {
+    margin: 0;
+    padding: var(--padding-sm, 0.75rem);
+    border: 1px dashed currentColor;
+  }
+
+  .gamma-promotion-pager__nav {
+    margin-block-start: var(--margin-md, 1rem);
+  }
+
+  .gamma-promotion-pager__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap-xs, 0.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gamma-promotion-pager__button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-30, 30%));
+    border-radius: var(--style-border-radius-buttons-secondary, 0);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .gamma-promotion-pager__button[aria-current='page'] {
+    border-color: currentColor;
+    font-weight: var(--font-weight-bold, 700);
+    text-decoration: underline;
+  }
+
+  .gamma-promotion-pager__button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .gamma-promotion-pager__button:focus-visible {
+    outline: var(--focus-outline-width, 2px) solid currentColor;
+    outline-offset: var(--focus-outline-offset, 3px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_promotion.index_name",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:gamma_promotion.index_info"
+    },
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "t:gamma_promotion.page_size",
+      "min": 6,
+      "max": 48,
+      "step": 3,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "show_coming_soon",
+      "label": "t:gamma_promotion.show_coming_soon",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recently_ended",
+      "label": "t:gamma_promotion.show_recently_ended",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 80
+    }
+  ]
+}
+{% endschema %}

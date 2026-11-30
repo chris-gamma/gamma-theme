@@ -43,6 +43,12 @@
   type="module"
   fetchpriority="low"
 ></script>
+{%- comment -%} Gamma: hide time-limited promotion notices on carts that stay open. {%- endcomment -%}
+<script
+  src="{{ 'gamma-hide-at.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
 
 {% render 'text-component-shimmer-styles' %}
 
@@ -58,20 +64,57 @@
   "
 >
   {% if cart.empty? or force_empty %}
+    {%- comment -%}
+      Gamma: with a menu chosen in Theme settings > Cart (or its English or French override), the empty
+      cart shows a quiet notice of its links instead of the continue-shopping button. The notice repeats
+      the cart's heading, which is then only
+      visually hidden, so its own line is hidden from assistive technology.
+    {%- endcomment -%}
+    {%- capture gamma_empty_menu_handle -%}
+      {%- render 'gamma-menu-handle',
+        menu: settings.gamma_empty_cart_menu,
+        menu_en: settings.gamma_empty_cart_menu_en,
+        menu_fr: settings.gamma_empty_cart_menu_fr,
+        locale_code: request.locale.iso_code
+      -%}
+    {%- endcapture -%}
+    {%- assign gamma_empty_menu = linklists[gamma_empty_menu_handle] -%}
+    {%- if gamma_empty_menu.links.size > 0 -%}
+      <nav
+        class="gamma-notice gamma-notice--compact gamma-tokens gamma-empty-cart"
+        aria-label="{{ 'actions.continue_shopping' | t }}"
+      >
+        <div class="gamma-notice__body">
+          <p aria-hidden="true">
+            <strong>{{ 'content.your_cart_is_empty' | t }}</strong>
+          </p>
+          <ul class="gamma-empty-cart__links">
+            {%- for link in gamma_empty_menu.links -%}
+              <li>
+                <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </nav>
+    {%- endif -%}
+
     {%- if shop.customer_accounts_enabled and customer == null -%}
       <p>
         {{ 'actions.log_in_html' | t: link: routes.account_login_url }}
       </p>
     {%- endif -%}
 
-    <a
-      class="button cart-items__empty-button"
-      href="{{ settings.empty_cart_button_link | default: routes.all_products_collection_url }}"
-    >
-      <span class="button-text">
-        {{ 'actions.continue_shopping' | t }}
-      </span>
-    </a>
+    {%- unless gamma_empty_menu.links.size > 0 -%}
+      <a
+        class="button cart-items__empty-button"
+        href="{{ settings.empty_cart_button_link | default: routes.all_products_collection_url }}"
+      >
+        <span class="button-text">
+          {{ 'actions.continue_shopping' | t }}
+        </span>
+      </a>
+    {%- endunless -%}
   {%- else -%}
     <span
       class="visually-hidden"
@@ -101,7 +144,7 @@
           >
             {{ 'content.cart_total' | t }}
             <span
-              ><bdi>{{ cart.total_price | money_with_currency }}</bdi></span
+              ><bdi>{% render 'gamma-money', price: cart.total_price, with_currency: true %}</bdi></span
             >
           </caption>
 
@@ -145,7 +188,12 @@
           </thead>
 
           <tbody role="rowgroup">
+            {%- comment -%} Gamma: one promotion lookup serves every line. {%- endcomment -%}
+            {%- capture gamma_cart_notices -%}
+              {%- render 'gamma-promotion-cart', cart: cart -%}
+            {%- endcapture -%}
             {% for item in cart.items %}
+              {%- assign gamma_line_marker = '@@gamma-line-' | append: forloop.index0 | append: '@@' -%}
               <tr
                 id="CartItem-{{ item.key }}"
                 role="row"
@@ -159,7 +207,29 @@
                   role="cell"
                   headers="productImage"
                 >
-                  {% if item.image -%}
+                  {% liquid
+                    # Gamma: line thumbnails follow the storefront language's eligible media.
+                    assign gamma_line_image = item.image
+                    if item.image and item.product.media.size > 1
+                      capture gamma_excluded_media_ids
+                        render 'gamma-media-exclusions', media: item.product.media
+                      endcapture
+                      if gamma_excluded_media_ids != blank
+                        assign gamma_line_media = item.variant.featured_media | default: item.product.featured_media
+                        assign gamma_token = gamma_line_media.id | prepend: ',' | append: ','
+                        if gamma_excluded_media_ids contains gamma_token
+                          for gamma_item in item.product.media
+                            assign gamma_token = gamma_item.id | prepend: ',' | append: ','
+                            unless gamma_excluded_media_ids contains gamma_token
+                              assign gamma_line_image = gamma_item.preview_image
+                              break
+                            endunless
+                          endfor
+                        endif
+                      endif
+                    endif
+                  %}
+                  {% if gamma_line_image -%}
                     {% liquid
                       assign ratio = 1
                       assign border_opacity = settings.cart_thumbnail_border_opacity | divided_by: 100.0
@@ -171,7 +241,11 @@
                       if block_settings.image_ratio == 'portrait'
                         assign ratio = 0.8
                       elsif block_settings.image_ratio == 'adapt'
-                        assign ratio = item.image.aspect_ratio
+                        assign ratio = gamma_line_image.aspect_ratio
+                      endif
+                      # Gamma: the drawer has no ratio setting; its lines keep the image's own ratio, like the cart page.
+                      if context == 'drawer'
+                        assign ratio = gamma_line_image.aspect_ratio
                       endif
                     %}
                     <a
@@ -180,7 +254,7 @@
                       style="--ratio:{{ ratio }};"
                     >
                       {%- liquid
-                        echo item.image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
+                        echo gamma_line_image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
                       -%}
                     </a>
                   {%- endif %}
@@ -299,6 +373,15 @@
                         </ul>
                       {%- endif -%}
                     {%- endif -%}
+                    {%- render 'gamma-availability-line', item: item -%}
+                    {%- liquid
+                      if gamma_cart_notices contains gamma_line_marker
+                        assign gamma_line_notices = gamma_cart_notices | split: gamma_line_marker
+                        for gamma_line_notice in gamma_line_notices offset: 1
+                          echo gamma_line_notice | split: '@@gamma-line-end@@' | first
+                        endfor
+                      endif
+                    -%}
                   </div>
 
                   <div class="cart-items__unit-price-wrapper">
@@ -306,14 +389,14 @@
                       {% if item.original_price != item.final_price %}
                         <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
                         <span
-                          ><bdi>{{ item.final_price | money }}</bdi></span
+                          ><bdi>{% render 'gamma-money', price: item.final_price %}</bdi></span
                         >
                         <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
                         <s class="compare-at-price">
                           {% if item.variant.compare_at_price > item.original_price %}
-                            <bdi>{{ item.variant.compare_at_price | money }}</bdi>
+                            <bdi>{% render 'gamma-money', price: item.variant.compare_at_price %}</bdi>
                           {% else %}
-                            <bdi>{{ item.original_price | money }}</bdi>
+                            <bdi>{% render 'gamma-money', price: item.original_price %}</bdi>
                           {% endif %}
                         </s>
                       {% else %}
@@ -324,13 +407,13 @@
                         {% endif %}
 
                         <span
-                          ><bdi>{{ item.original_price | money }}</bdi></span
+                          ><bdi>{% render 'gamma-money', price: item.original_price %}</bdi></span
                         >
 
                         {% if item.variant.compare_at_price > item.original_price %}
                           <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
                           <s class="compare-at-price"
-                            ><bdi>{{ item.variant.compare_at_price | money }}</bdi></s
+                            ><bdi>{% render 'gamma-money', price: item.variant.compare_at_price %}</bdi></s
                           >
                         {% endif %}
                       {% endif %}
@@ -397,20 +480,19 @@
                   </div>
                 </td>
                 {%- liquid
-                  if settings.currency_code_enabled_cart_items
-                    assign price = item.final_line_price | money_with_currency
-                    assign unit_price = item.unit_price | money_with_currency
-                  else
-                    assign price = item.final_line_price | money
-                    assign unit_price = item.unit_price | money
-                  endif
+                  capture price
+                    render 'gamma-money', price: item.final_line_price, with_currency: settings.currency_code_enabled_cart_items
+                  endcapture
+                  capture unit_price
+                    render 'gamma-money', price: item.unit_price, with_currency: settings.currency_code_enabled_cart_items
+                  endcapture
                 -%}
                 <td
                   class="cart-items__price cart-secondary-typography"
                   role="cell"
                   headers="productTotal"
                 >
-                  <text-component value="{{ price | strip_html }}"
+                  <text-component value="{{ price | strip_html | escape }}"
                     ><bdi>{{ price }}</bdi></text-component
                   >
                   {%- if item.unit_price_measurement -%}
@@ -626,7 +708,11 @@
     margin-block-start: var(--margin-3xs);
   }
 
-  .cart-items__details * {
+  /*
+    Gamma: Horizon 4.4.0 sets this size with `.cart-items__details *`, so nested elements can't
+    inherit a smaller size. Set it on the details cell so components in the line size their own text.
+  */
+  .cart-items__details {
     font-size: var(--font-size--sm);
   }
 

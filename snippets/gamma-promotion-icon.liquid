@@ -1,0 +1,26 @@
+{%- doc -%}
+  Outputs the icon for a kind of campaign offer from its stored `benefit` value: a gift, a price tag
+  (prices, discounts, rebates, rental rates) or an information mark. The icon is decorative.
+
+  @param {string} [benefit] - The offer's `benefit` value, such as `free_gift`.
+  @param {string} [output] - `name` to output the icon's asset name, for the notice shell, instead of the icon.
+
+  @example
+  <span class="svg-wrapper" aria-hidden="true">{% render 'gamma-promotion-icon', benefit: offer.benefit.value %}</span>
+{%- enddoc -%}
+
+{%- liquid
+  case benefit
+    when 'free_gift'
+      assign icon = 'icon-gamma-gift.svg'
+    when 'promotional_price', 'percent_or_amount_off', 'kit_price', 'manufacturer_rebate', 'rental_rate'
+      assign icon = 'icon-discount.svg'
+    else
+      assign icon = 'icon-info.svg'
+  endcase
+  if output == 'name'
+    echo icon
+  else
+    echo icon | inline_asset_content
+  endif
+-%}

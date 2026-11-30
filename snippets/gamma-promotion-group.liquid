@@ -1,0 +1,75 @@
+{%- doc -%}
+  Outputs `result|collection_id|min_quantity|companion_id|companion_quantity|staff|notes` for one `promotion_group` against a product's collections and selected variant (gamma-promotion-lookup only).
+
+  @param {object} group - The `promotion_group` metaobject entry.
+  @param {object} variant - The selected product variant.
+  @param {string} collection_ids - The product's collection IDs as `,id,id,` (leading and trailing commas).
+  @param {string} claim - The offer's claim class from gamma-promotion-offer.
+{%- enddoc -%}
+
+{%- liquid
+  assign result = ''
+  assign collection_id = ''
+  assign min_quantity = ''
+  assign companion_id = ''
+  assign companion_quantity = ''
+  assign staff = '0'
+  assign notes = ''
+
+  if group == blank
+    assign result = 'invalid'
+    assign notes = ',group_missing'
+  elsif group.system.type != 'promotion_group'
+    assign result = 'invalid'
+    assign notes = ',wrong_type'
+  else
+    assign qualifying = group.collection.value
+    if qualifying == blank
+      assign result = 'none'
+    else
+      assign token = ',' | append: qualifying.id | append: ','
+      unless collection_ids contains token
+        assign result = 'none'
+      endunless
+    endif
+  endif
+
+  if result == blank
+    capture data
+      render 'gamma-promotion-group-data', group: group, claim: claim
+    endcapture
+    assign data_parts = data | strip | split: '|'
+    if data_parts[0] == 'valid'
+      assign result = 'eligible'
+      assign collection_id = data_parts[1]
+      assign min_quantity = data_parts[2]
+      assign companion_id = data_parts[3]
+      assign companion_quantity = data_parts[4]
+      assign staff = data_parts[5]
+
+      if group.variants_only.value == true
+        assign listed_ids = group.variants.value | map: 'id' | join: ','
+        assign listed_ids = ',' | append: listed_ids | append: ','
+        assign token = ',' | append: variant.id | append: ','
+        unless listed_ids contains token
+          assign result = 'ineligible'
+        endunless
+      endif
+
+      if companion_id != blank
+        assign token = ',' | append: companion_id | append: ','
+        if collection_ids contains token
+          assign notes = notes | append: ',companion_overlap'
+        endif
+      endif
+    else
+      assign result = 'invalid'
+      if data_parts[6] != blank
+        assign notes = ',' | append: data_parts[6]
+      endif
+    endif
+  endif
+
+  assign notes = notes | remove_first: ','
+  echo result | append: '|' | append: collection_id | append: '|' | append: min_quantity | append: '|' | append: companion_id | append: '|' | append: companion_quantity | append: '|' | append: staff | append: '|' | append: notes
+-%}

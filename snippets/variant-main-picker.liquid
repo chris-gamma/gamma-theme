@@ -43,6 +43,8 @@
     data-product-title="{{ product_resource.title | escape }}"
     data-block-id="{{ block.id }}"
     data-product-url="{{ product_resource.url }}"
+    data-selection-restored="{{ 'gamma_information.restored' | t | escape_once }}"
+    data-selection-error="{{ 'gamma_information.error' | t | escape_once }}"
     ref="mainVariantPicker"
     {% if product.id == product_resource.id %}
       data-template-product-match="true"
@@ -138,8 +140,21 @@
 
                     # If the variant has no featured media, and we have a combined listing product, then fall back to
                     # using the featured media of the child product that is linked to this option value.
+                    assign gamma_media_product = product_resource
                     if featured_media == blank and product_option_value.product_url
                       assign featured_media = product_option_value.variant.product.featured_media
+                      assign gamma_media_product = product_option_value.variant.product
+                    endif
+
+                    # Gamma: variant-image swatches omit media marked for the other storefront language.
+                    if settings.show_variant_image and featured_media
+                      capture gamma_excluded_media_ids
+                        render 'gamma-media-exclusions', media: gamma_media_product.media
+                      endcapture
+                      assign gamma_token = featured_media.id | prepend: ',' | append: ','
+                      if gamma_excluded_media_ids contains gamma_token
+                        assign featured_media = nil
+                      endif
                     endif
                   %}
 
@@ -241,6 +256,8 @@
         {{ product_resource.selected_or_first_available_variant | json }}
       </script>
     </form>
+    <p data-selection-status role="status" aria-live="polite" hidden></p>
+    <a data-selection-recovery href="{{ product_resource.url }}" hidden>{{ 'gamma_information.reload' | t }}</a>
   </variant-picker>
 {% endunless %}
 
