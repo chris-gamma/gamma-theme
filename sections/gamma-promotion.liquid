@@ -651,8 +651,10 @@
   {%- endcase -%}
 
   {%- if request.design_mode and diagnostics != blank -%}
+    {%- # Each code is appended with a leading comma, and codes never contain spaces. -%}
+    {%- assign codes = diagnostics | split: ',' | join: ' ' | strip | split: ' ' | join: ', ' -%}
     <p class="gamma-promotion__diagnostic">
-      {{- 'gamma_promotion.editor_diagnostics' | t: state: state, codes: diagnostics -}}
+      {{- 'gamma_promotion.editor_diagnostics' | t: state: state, codes: codes -}}
     </p>
   {%- endif -%}
 </div>
