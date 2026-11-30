@@ -73,7 +73,7 @@ Push with `git push origin dev`. The `upstream` remote is only for pulling Horiz
 
 ## Releases
 
-`dev` collects integrated work and `main` holds releases. Shopify's GitHub integration connects the `live` branch to the development store's published theme now and, from launch, to the production store's live theme. Pushes to `dev` and other branches never reach it.
+`dev` collects integrated work and `main` holds releases. Shopify's GitHub integration connects the `live` branch to the published theme of both the production and the development store. Pushes to `dev` and other branches never reach it.
 
 To release:
 
