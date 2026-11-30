@@ -4,6 +4,8 @@ Location Gamma's storefront theme is based on Shopify Horizon 4.5.0.
 
 ## Unreleased
 
+## 0.1.0 - 2026-11-30
+
 ### Added
 
 - English/French storefront and editor translations, localized navigation and configurable three-level footer links.
