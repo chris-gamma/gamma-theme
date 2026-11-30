@@ -121,7 +121,10 @@
     endfor
   endfor
 
-  # Pass 2: count each group's units across the whole cart, then render its notices.
+  # Pass 2: count each group's units across the whole cart. A companion unit counts toward one offer
+  # only, so pass 3 needs every group's companion use before it renders any notice.
+  assign summaries = ''
+  assign companion_use = '|'
   for record in groups
     assign fields = record | split: field_separator
     if fields[0] != 'G'
@@ -202,10 +205,46 @@
       endif
     endif
 
-    echo '@@gamma-line-' | append: first_line | append: '@@'
-    render 'gamma-promotion-gift-notice', state: state, gift: fields[13], quantity: quantity, companion: fields[14], min_quantity: min_quantity, staff: fields[9], backordered: fields[15], url: fields[16], variant: 'line', hide_at: fields[12]
+    assign companion_used = 0
+    if companion_token != blank and entitlements > 0
+      assign companion_used = entitlements | times: companion_quantity
+      assign companion_use = companion_use | append: 'C' | append: fields[7] | append: '=' | append: companion_used | append: '|'
+    endif
+    assign summary = forloop.index0 | append: '~' | append: first_line | append: '~' | append: state | append: '~' | append: quantity | append: '~' | append: companion_units | append: '~' | append: companion_used | append: '~' | append: other_lines
+    assign summaries = summaries | append: summary | append: '^'
+  endfor
+
+  # Pass 3: render. When groups sharing a companion collection need more of its units than the cart
+  # holds, their gifts become "to be confirmed" rather than earned.
+  assign companion_entries = companion_use | split: '|'
+  assign group_summaries = summaries | split: '^'
+  for summary in group_summaries
+    assign parts = summary | split: '~'
+    assign index = parts[0] | plus: 0
+    assign fields = groups[index] | split: field_separator
+    assign state = parts[2]
+    assign staff = fields[9]
+    if parts[5] != '0'
+      assign prefix = 'C' | append: fields[7] | append: '='
+      assign demand = 0
+      for entry in companion_entries
+        if entry contains prefix
+          assign used = entry | remove_first: prefix | plus: 0
+          assign demand = demand | plus: used
+        endif
+      endfor
+      assign available = parts[4] | plus: 0
+      if demand > available
+        assign state = 'unconfirmed'
+        assign staff = '1'
+      endif
+    endif
+
+    echo '@@gamma-line-' | append: parts[1] | append: '@@'
+    render 'gamma-promotion-gift-notice', state: state, gift: fields[13], quantity: parts[3], companion: fields[14], min_quantity: fields[6], staff: staff, backordered: fields[15], url: fields[16], variant: 'line', hide_at: fields[12]
     echo '@@gamma-line-end@@'
 
+    assign other_lines = parts[6]
     if other_lines != blank
       assign note = 'gamma_promotion.notice.counts_toward_html' | t: gift: fields[13]
       assign note_lines = other_lines | split: ','
