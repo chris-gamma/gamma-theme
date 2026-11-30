@@ -83,9 +83,9 @@ decision. Cite commits by their short hashes in backticks.
 ## 6. Push
 
 Use step 4's evidence: reused if the tree matched, rerun if it didn't. Step 5 changes only the plan. Then
-ask Chris to approve the push, naming both refs. During
-development a push to `dev` updates Primary's password-protected published theme; after release it no
-longer reaches the live store (AGENTS.md, "Project"). With approval:
+ask Chris to approve the push, naming both refs. A push to `dev`
+updates the unpublished `gamma-theme/dev` themes on Primary and Gamma-Dev, not the published themes,
+which follow `live` (AGENTS.md, "Project"). With approval:
 
 ```sh
 git push origin dev <branch>
