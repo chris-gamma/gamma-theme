@@ -10,7 +10,9 @@ Re-check before relying on it; other sessions change this store.
 
 - Campaigns: `g19-proof-*`, `g19v-*` (`g19v-weekend-rentals` has the only campaign rental groups),
   `s2-fixture-*` (states), `t5-fixture-*` (gift and offer kinds), `t5-worst-c1..8` (Draft, for worst-case
-  timing). Campaign pages are `/pages/promotions/<handle>`.
+  timing), `t33-fixture-preview` (paused, starts 2026-12-07; for the theme editor preview, with public,
+  later-starting, unverified, stale-verified and Draft offers `t33-fixture-offer-*`), `t33-fixture-companion` (live; two gift offers whose groups
+  share the companion collection `t33-fixture-companion`; tools in `t33-fixture-tools-a` and `-b`). Campaign pages are `/pages/promotions/<handle>`.
 - Product cards: `t8-fixture-swatches` (three colour swatches), `t8-fixture-localized-media`
   (`-en`/`-fr` images), `t8-fixture-sale-backorder` (sale and backorder badges together), collection
   `t8-fixture-cards`; hidden collection `t8-fixture-hidden`.
