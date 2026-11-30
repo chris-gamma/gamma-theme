@@ -324,7 +324,6 @@
         "panel_about",
         "panel_rental"
       ],
-      "disabled": true,
       "name": "t:gamma_editorial.name",
       "settings": {
         "content_direction": "row",
