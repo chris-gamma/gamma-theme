@@ -12,6 +12,23 @@
   assign campaign_end = state_parts[2]
   assign diagnostics = state_parts[3]
 
+  # In the theme editor a paused campaign renders as if live, so the campaign app can preview it; the
+  # public still gets the unavailable notice. A campaign that hasn't started is shown as at its start.
+  # Offers are still evaluated by gamma-promotion-offer, so every claim gate applies.
+  assign view = state
+  assign preview = false
+  if request.design_mode and state == 'paused'
+    assign view = 'live'
+    assign preview = true
+    assign state_result = 'live|' | append: campaign_start | append: '|' | append: campaign_end | append: '|' | append: diagnostics
+    if campaign_start != blank
+      assign start_seconds = campaign_start | plus: 0
+      if at < start_seconds
+        assign at = start_seconds
+      endif
+    endif
+  endif
+
   # The index page owns the parent path of every campaign URL (/pages/{index}/{campaign}).
   assign url_parts = entry.system.url | split: '/'
   assign last_part = url_parts | last
@@ -28,8 +45,15 @@
   class="section section--page-width gamma-promotion spacing-style"
   style="{% render 'spacing-style', settings: section.settings %}"
 >
-  {%- case state -%}
+  {%- case view -%}
     {%- when 'live' -%}
+      {%- if preview -%}
+        {%- liquid
+          assign preview_lead = 'gamma_promotion.preview_lead' | t
+          assign preview_message = 'gamma_promotion.preview' | t
+        -%}
+        {%- render 'gamma-notice', icon: 'icon-info.svg', lead: preview_lead, message: preview_message -%}
+      {%- endif -%}
       {%- liquid
         assign shown_offers = ','
         assign shown_count = 0
@@ -52,6 +76,13 @@
               render 'gamma-promotion-offer', offer: offer, parent: state_result, at: at
             endcapture
             assign offer_parts = offer_result | strip | split: '|'
+            # A preview shows an offer that starts later as at its own start.
+            if preview and offer_parts[0] == 'scheduled'
+              capture offer_result
+                render 'gamma-promotion-offer', offer: offer, parent: state_result, at: offer_parts[2]
+              endcapture
+              assign offer_parts = offer_result | strip | split: '|'
+            endif
             assign claim = offer_parts[1]
             if claim == blank or claim == 'none'
               if request.design_mode and offer_parts[5] != blank
@@ -173,6 +204,12 @@
             render 'gamma-promotion-offer', offer: offer, parent: state_result, at: at
           endcapture
           assign offer_parts = offer_result | strip | split: '|'
+          if preview and offer_parts[0] == 'scheduled'
+            capture offer_result
+              render 'gamma-promotion-offer', offer: offer, parent: state_result, at: offer_parts[2]
+            endcapture
+            assign offer_parts = offer_result | strip | split: '|'
+          endif
           assign claim = offer_parts[1]
           assign offer_end = offer_parts[3]
           assign hide_at = offer_parts[4]
@@ -614,8 +651,10 @@
   {%- endcase -%}
 
   {%- if request.design_mode and diagnostics != blank -%}
+    {%- # Each code is appended with a leading comma, and codes never contain spaces. -%}
+    {%- assign codes = diagnostics | split: ',' | join: ' ' | strip | split: ' ' | join: ', ' -%}
     <p class="gamma-promotion__diagnostic">
-      {{- 'gamma_promotion.editor_diagnostics' | t: state: state, codes: diagnostics -}}
+      {{- 'gamma_promotion.editor_diagnostics' | t: state: state, codes: codes -}}
     </p>
   {%- endif -%}
 </div>

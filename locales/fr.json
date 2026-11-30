@@ -216,6 +216,8 @@
     "ended": "Cette promotion est terminée.",
     "unavailable_heading": "Cette promotion n’est pas offerte",
     "unavailable": "Cette promotion n’a pas encore commencé, est suspendue ou est terminée. Consultez nos promotions en cours.",
+    "preview_lead": "Suspendue : aperçu seulement.",
+    "preview": "Affiché seulement dans l’éditeur de thème. Les clients voient que cette promotion n’est pas offerte.",
     "index_link": "Voir les promotions en cours",
     "all_link": "Voir toutes les promotions",
     "back": "Toutes les promotions",

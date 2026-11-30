@@ -225,6 +225,8 @@
     "ended": "This promotion has ended.",
     "unavailable_heading": "This promotion isn’t available",
     "unavailable": "This promotion hasn’t started, is paused or has ended. See our current promotions.",
+    "preview_lead": "Paused: preview only.",
+    "preview": "Shown only in the theme editor. Customers see that this promotion isn’t available.",
     "index_link": "See current promotions",
     "all_link": "See all promotions",
     "back": "All promotions",
