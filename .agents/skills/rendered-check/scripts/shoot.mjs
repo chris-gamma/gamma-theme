@@ -6,13 +6,20 @@
 // document or element returning JSON). `vclip: true` adds text clipped vertically by an ancestor.
 // `text: true` records the page's visible text and its aria-label, alt, placeholder and title values,
 // which compare.mjs diffs word by word; use it for wording changes.
-// Phones (< 750 px) emulate touch. Chromium keeps reporting `ontouchstart` once touch emulation has been
-// on, so the first wider width after a phone width restarts the browser (same profile, so cookies, the
-// cart and localStorage carry over).
+// Every capture is a fresh, unfocused window in one browser, so a page never inherits a previous width's touch
+// emulation (Horizon checks touch at load) while cookies, the cart and localStorage are shared. Up to
+// TABS (default 4) captures run at once, and page loads start at least GAP ms apart (default 1500) so the
+// storefront isn't hit in bursts; that spacing is the speed floor. Waits follow the page rather than a
+// clock: network quiet, fonts, decoded images and finished animations. Jobs that change stored state
+// (names starting `zz-`, or `barrier: true`) run alone, after everything before them.
+// Phones (< 750 px) emulate touch. Telemetry and checkout-prefetch requests are blocked (BLOCK_DEFAULT).
 // Job: { name, fr, en?, langs?, widths?, h?, maxh?, mode?, sel?, index?, pad?, wait?, pre?, info?,
-//        vclip?, text?, block?: [url patterns], hideHeader?, zoom?, typeText?, typeTextEn?, typeWait? }
+//        vclip?, text?, block?: [url patterns], hideHeader?, zoom?, typeText?, typeTextEn?, typeWait?, barrier? }
+//   wait: ms of extra fixed wait after the scroll pass, for content the page can't signal (a live map iframe).
+//   pre runs in the page with `sleep(ms)`, `frames(n)` and `quiet(ms?)` (resolves when the network is quiet
+//   and animations have finished) in scope; prefer `quiet()` to a fixed sleep.
 // Writes <outdir>/<name>-<lang>-<width>[-z200].png and <outdir>/info-<time>.json.
-import { launch, sleep } from './cdp.mjs';
+import { launch, sleep, trackNetwork, settle, BLOCK_DEFAULT } from './cdp.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -56,114 +63,178 @@ const VCLIP = `(d) => {
   return { clipped: out.length, examples: out.slice(0, 6) };
 }`;
 
+
+const BASE = process.env.BASE || 'http://127.0.0.1:9293';
+const GAP = Number(process.env.GAP || 1500);
+const TABS = Math.max(1, Number(process.env.TABS || 4));
 const [jobsFile, outdir, portArg = '0', only = ''] = process.argv.slice(2);
 const jobs = JSON.parse(fs.readFileSync(jobsFile, 'utf8')).filter((j) => !only || j.name.includes(only));
 fs.mkdirSync(outdir, { recursive: true });
-const BASE = process.env.BASE || 'http://127.0.0.1:9293';
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gamma-shoot-'));
 process.on('exit', () => fs.rmSync(profile, { recursive: true, force: true }));
-let b;
-let touched = false;
-const start = async () => {
-  b = await launch({ port: Number(portArg), profile });
-  await b.send('Network.enable');
-  touched = false;
+const b = await launch({ port: Number(portArg), profile });
+
+// Page loads start at least GAP ms apart across all tabs.
+let nextNav = 0;
+const gate = async () => {
+  const at = Math.max(Date.now(), nextNav);
+  nextNav = at + GAP;
+  if (at > Date.now()) await sleep(at - Date.now());
 };
-await start();
-const log = [];
-for (const j of jobs) {
-  for (const lang of j.langs || ['fr', 'en']) {
-    for (const w of j.widths || [320, 390, 768, 1440]) {
-      const url = lang === 'en' ? j.en || '/en' + j.fr : j.fr;
-      const phone = w < 750;
-      if (!phone && touched) {
-        await b.close();
-        await start();
-      }
-      touched ||= phone;
-      const h = j.h || (phone ? 844 : 900);
-      await b.send('Network.setBlockedURLs', { urls: j.block || [] });
-      await b.send('Emulation.setTouchEmulationEnabled', { enabled: phone, maxTouchPoints: phone ? 5 : 0 });
-      await b.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: phone });
-      await b.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
-      await b.nav(BASE + url, j.wait || 2500);
-      if (j.zoom) {
-        // 200% zoom: a CSS-pixel viewport half as wide, rendered at twice the density.
-        await b.send('Emulation.setDeviceMetricsOverride', { width: Math.round(w / j.zoom), height: Math.round(h / j.zoom), deviceScaleFactor: j.zoom, mobile: phone });
-        await sleep(1200);
-      }
-      if (j.typeText) {
-        await b.ev(`(async () => { document.querySelector('search-button button').click(); await new Promise((r) => setTimeout(r, 900)); document.querySelector('#cmdk-input').focus(); })()`);
-        await b.send('Input.insertText', { text: lang === 'en' ? (j.typeTextEn || j.typeText) : j.typeText });
-        await sleep(j.typeWait || 5000);
-      }
-      const r = await b.ev(`(async () => {
-        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-        ${j.hideHeader ? `const st = document.createElement('style'); st.textContent = '#header-group, .shopify-section-group-header-group { visibility: hidden !important; }'; document.head.append(st);` : ''}
-        ${j.pre || ''}
-        const pw = document.querySelector('.page-wrapper');
-        const scroller = pw && pw.scrollHeight > pw.clientHeight + 4 ? pw : document.scrollingElement;
-        // Scroll through once so lazy images and recommendations load, then return to the top.
-        for (let y = 0; y < scroller.scrollHeight; y += 600) { scroller.scrollTop = y; await sleep(120); }
-        scroller.scrollTop = 0; await sleep(500);
-        const out = { title: document.title, overflow: document.documentElement.scrollWidth > innerWidth, contentH: Math.max(scroller.scrollHeight, document.body.scrollHeight) };
-        ${j.mode === 'el' ? `
-          const els = [...document.querySelectorAll(${JSON.stringify(j.sel || 'main')})].filter((e) => e.getBoundingClientRect().width > 0);
-          const el = els[${j.index || 0}];
-          if (!el) return { ...out, missing: true };
-          out.el = { w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height };
-          out.info = (${j.info || '() => null'})(el);
-        ` : `out.info = (${j.info || '() => null'})(document);`}
-        ${j.vclip ? `out.vclip = (${VCLIP})(document);` : ''}
-        ${j.text ? `out.text = (${TEXT})(document);` : ''}
-        return out;
-      })()`);
-      const tag = j.zoom ? `-z${j.zoom * 100}` : '';
-      const f = `${j.name}-${lang}-${w}${tag}.png`;
-      if (!r || r.__error || r.missing) {
-        console.log(f, 'MISSING', JSON.stringify(r).slice(0, 300));
-        log.push({ f, error: r });
-        await sleep(1500);
-        continue;
-      }
-      if (j.mode === 'el') {
-        // Grow the viewport so the element fits, scroll it to the top, then clip it.
-        const need = Math.min(Math.ceil(r.el.h) + 2 * (j.pad ?? 12) + 200, j.maxh || 4000);
-        const vw = j.zoom ? Math.round(w / j.zoom) : w;
-        if (need > h) await b.send('Emulation.setDeviceMetricsOverride', { width: vw, height: need, deviceScaleFactor: j.zoom || 1, mobile: phone });
-        await sleep(900);
-        const c = await b.ev(`(async () => {
-          const els = [...document.querySelectorAll(${JSON.stringify(j.sel || 'main')})].filter((e) => e.getBoundingClientRect().width > 0);
-          const el = els[${j.index || 0}];
-          // The sticky header would cover the element's top, so hide it unless it's the subject.
-          if (!el.closest('#header-group, .shopify-section-group-header-group')) {
-            const st = document.createElement('style'); st.textContent = '#header-group, .shopify-section-group-header-group { visibility: hidden !important; }'; document.head.append(st);
-          }
-          el.scrollIntoView({ block: 'start' }); await new Promise((r) => setTimeout(r, 900));
-          const q = el.getBoundingClientRect(); const pad = ${j.pad ?? 12};
-          return { x: scrollX + Math.max(0, q.left - pad), y: scrollY + Math.max(0, q.top - pad), width: Math.min(q.width + 2 * pad, innerWidth), height: Math.min(q.height + 2 * pad, innerHeight - Math.max(0, q.top - pad)) };
-        })()`);
-        await b.shot(`${outdir}/${f}`, c);
-      } else {
-        const vw = j.zoom ? Math.round(w / j.zoom) : w;
-        // Let the document scroll instead of .page-wrapper and capture beyond the viewport, so
-        // viewport-sized sections (100svh heroes) keep their real height.
-        const H = await b.ev(`(async () => {
-          const st = document.createElement('style');
-          st.textContent = 'html:has(.page-wrapper), html:has(.page-wrapper) body, .page-wrapper { height: auto !important; max-height: none !important; overflow: visible !important; }';
-          document.head.append(st); await new Promise((r) => setTimeout(r, 600));
-          return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-        })()`);
-        const fullH = Math.min(H, j.maxh || 2400);
-        const r2 = await b.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: vw, height: fullH, scale: 1 } });
-        fs.writeFileSync(`${outdir}/${f}`, Buffer.from(r2.result.data, 'base64'));
-      }
-      log.push({ f, info: r.info, overflow: r.overflow, vclip: r.vclip, text: r.text });
-      console.log(f, r.overflow ? 'OVERFLOW' : '', r.vclip?.clipped ? `CLIPPED ${r.vclip.clipped}` : '', JSON.stringify(r.info || '').slice(0, 400));
-      await sleep(1500);
+
+// Page-side helpers for `pre` and the capture script; `quiet()` asks the host to run settle().
+const HELPERS = `
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const frames = (n = 2) => new Promise((r) => { const f = (i) => (i ? requestAnimationFrame(() => f(i - 1)) : r()); f(n); });
+  const quiet = (ms = 300, max = 8000) => new Promise((res) => { const id = (window.__gq = (window.__gq || 0) + 1); (window.__gqw ||= {})[id] = res; window.__gammaQuiet(JSON.stringify({ id, ms, max })); });
+`;
+
+async function capture(t, attempt = 0) {
+  const { j, lang, w } = t;
+  const url = lang === 'en' ? j.en || '/en' + j.fr : j.fr;
+  const phone = w < 750;
+  const h = j.h || (phone ? 844 : 900);
+  const tag = j.zoom ? `-z${j.zoom * 100}` : '';
+  const f = `${j.name}-${lang}-${w}${tag}.png`;
+  // Background windows: like the old single tab, never focused, so a dialog's first control shows no focus ring.
+  const tab = await b.newTab({ background: true });
+  const net = trackNetwork(tab, BASE);
+  const t0 = performance.now();
+  const stage = {};
+  try {
+    await tab.send('Network.enable');
+    await tab.send('Network.setBlockedURLs', { urls: j.noBlock ? [] : [...BLOCK_DEFAULT, ...(j.block || [])] });
+    await tab.send('Runtime.addBinding', { name: '__gammaQuiet' });
+    tab.listeners.push(async (d) => {
+      if (d.method !== 'Runtime.bindingCalled' || d.params.name !== '__gammaQuiet') return;
+      const q = JSON.parse(d.params.payload);
+      await settle(tab, net, q.ms, q.max);
+      tab.send('Runtime.evaluate', { expression: `window.__gqw[${q.id}]()` });
+    });
+    await tab.send('Emulation.setTouchEmulationEnabled', { enabled: phone, maxTouchPoints: phone ? 5 : 0 });
+    await tab.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: phone });
+    await gate();
+    stage.wait = performance.now() - t0;
+    await tab.nav(BASE + url, 0);
+    stage.load = performance.now() - t0;
+    if (rateLimited) return null;
+    if (net.status === 429) { rateLimited = true; console.log(f, 'HTTP 429: the storefront is rate-limiting; stopping.'); return null; }
+    if (net.status === 502 && attempt === 0) { await tab.close(); return capture(t, 1); }
+    let settled = await settle(tab, net);
+    if (j.zoom) {
+      // 200% zoom: a CSS-pixel viewport half as wide, rendered at twice the density.
+      await tab.send('Emulation.setDeviceMetricsOverride', { width: Math.round(w / j.zoom), height: Math.round(h / j.zoom), deviceScaleFactor: j.zoom, mobile: phone });
+      settled &&= await settle(tab, net);
     }
+    if (j.typeText) {
+      await tab.ev(`(async () => { ${HELPERS} document.querySelector('search-button button').click(); await quiet(); document.querySelector('#cmdk-input').focus(); })()`);
+      await tab.send('Input.insertText', { text: lang === 'en' ? (j.typeTextEn || j.typeText) : j.typeText });
+      // The predictive search debounces its input, then fetches results.
+      if (j.typeWait) await sleep(j.typeWait);
+      else { await sleep(700); settled &&= await settle(tab, net, 400); }
+    }
+    stage.settled = performance.now() - t0;
+    const r = await tab.ev(`(async () => {
+      ${HELPERS}
+      ${j.hideHeader ? `const st = document.createElement('style'); st.textContent = '#header-group, .shopify-section-group-header-group { visibility: hidden !important; }'; document.head.append(st);` : ''}
+      ${j.pre || ''}
+      const pw = document.querySelector('.page-wrapper');
+      const scroller = pw && pw.scrollHeight > pw.clientHeight + 4 ? pw : document.scrollingElement;
+      const jump = (y) => scroller.scrollTo({ top: y, behavior: 'instant' });
+      // Scroll through so lazy images and recommendations load, then return to the top; go again if the page grew.
+      for (let pass = 0; pass < 3; pass++) {
+        const before = scroller.scrollHeight;
+        for (let y = 0; y < scroller.scrollHeight; y += 600) { jump(y); await frames(2); }
+        jump(0); await quiet();
+        if (scroller.scrollHeight <= before + 4) break;
+      }
+      ${j.wait ? `await sleep(${Number(j.wait)});` : ''}
+      const out = { title: document.title, overflow: document.documentElement.scrollWidth > innerWidth, contentH: Math.max(scroller.scrollHeight, document.body.scrollHeight) };
+      ${j.mode === 'el' ? `
+        const els = [...document.querySelectorAll(${JSON.stringify(j.sel || 'main')})].filter((e) => e.getBoundingClientRect().width > 0);
+        const el = els[${j.index || 0}];
+        if (!el) return { ...out, missing: true };
+        out.el = { w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height };
+        out.info = (${j.info || '() => null'})(el);
+      ` : `out.info = (${j.info || '() => null'})(document);`}
+      ${j.vclip ? `out.vclip = (${VCLIP})(document);` : ''}
+      ${j.text ? `out.text = (${TEXT})(document);` : ''}
+      return out;
+    })()`);
+    stage.scrolled = performance.now() - t0;
+    if (!r || r.__error || r.missing) {
+      console.log(f, 'MISSING', JSON.stringify(r).slice(0, 300), net.status !== 200 ? `HTTP ${net.status}` : '');
+      return { f, error: r, status: net.status };
+    }
+    if (j.mode === 'el') {
+      // Grow the viewport so the element fits, scroll it to the top, then clip it.
+      const need = Math.min(Math.ceil(r.el.h) + 2 * (j.pad ?? 12) + 200, j.maxh || 4000);
+      const vw = j.zoom ? Math.round(w / j.zoom) : w;
+      if (need > h) await tab.send('Emulation.setDeviceMetricsOverride', { width: vw, height: need, deviceScaleFactor: j.zoom || 1, mobile: phone });
+      settled &&= await settle(tab, net);
+      const c = await tab.ev(`(async () => {
+        ${HELPERS}
+        const els = [...document.querySelectorAll(${JSON.stringify(j.sel || 'main')})].filter((e) => e.getBoundingClientRect().width > 0);
+        const el = els[${j.index || 0}];
+        // The sticky header would cover the element's top, so hide it unless it's the subject.
+        if (!el.closest('#header-group, .shopify-section-group-header-group')) {
+          const st = document.createElement('style'); st.textContent = '#header-group, .shopify-section-group-header-group { visibility: hidden !important; }'; document.head.append(st);
+        }
+        el.scrollIntoView({ block: 'start', behavior: 'instant' }); await quiet();
+        const q = el.getBoundingClientRect(); const pad = ${j.pad ?? 12};
+        return { x: scrollX + Math.max(0, q.left - pad), y: scrollY + Math.max(0, q.top - pad), width: Math.min(q.width + 2 * pad, innerWidth), height: Math.min(q.height + 2 * pad, innerHeight - Math.max(0, q.top - pad)) };
+      })()`);
+      stage.prepared = performance.now() - t0;
+      const r2 = await tab.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, captureBeyondViewport: false, clip: { ...c, scale: 1 } });
+      fs.writeFileSync(`${outdir}/${f}`, Buffer.from(r2.result.data, 'base64'));
+    } else {
+      const vw = j.zoom ? Math.round(w / j.zoom) : w;
+      // Let the document scroll instead of .page-wrapper and capture beyond the viewport, so
+      // viewport-sized sections (100svh heroes) keep their real height.
+      const H = await tab.ev(`(async () => {
+        ${HELPERS}
+        const st = document.createElement('style');
+        st.textContent = 'html:has(.page-wrapper), html:has(.page-wrapper) body, .page-wrapper { height: auto !important; max-height: none !important; overflow: visible !important; }';
+        document.head.append(st);
+        const height = () => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        let last = -1;
+        for (let i = 0; i < 20 && height() !== last; i++) { last = height(); await frames(3); }
+        await quiet(200);
+        return height();
+      })()`);
+      stage.prepared = performance.now() - t0;
+      const fullH = Math.min(H, j.maxh || 2400);
+      const r2 = await tab.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, captureBeyondViewport: true, clip: { x: 0, y: 0, width: vw, height: fullH, scale: 1 } });
+      fs.writeFileSync(`${outdir}/${f}`, Buffer.from(r2.result.data, 'base64'));
+    }
+    stage.done = performance.now() - t0;
+    console.log(f, r.overflow ? 'OVERFLOW' : '', r.vclip?.clipped ? `CLIPPED ${r.vclip.clipped}` : '', net.status !== 200 ? `HTTP ${net.status}` : '', settled ? '' : 'SETTLE-TIMEOUT', JSON.stringify(r.info || '').slice(0, 400));
+    if (process.env.TIMING) console.log('  ', f, JSON.stringify(Object.fromEntries(Object.entries(stage).map(([k, v]) => [k, Math.round(v)]))));
+    return { f, info: r.info, overflow: r.overflow, vclip: r.vclip, text: r.text, status: net.status };
+  } catch (e) {
+    console.log(f, 'ERROR', String(e).slice(0, 300));
+    return { f, error: String(e) };
+  } finally {
+    await tab.close().catch(() => {});
   }
 }
-fs.writeFileSync(`${outdir}/info-${Date.now()}.json`, JSON.stringify(log, null, 1));
+
+let rateLimited = false;
+const tasks = [];
+for (const j of jobs) for (const lang of j.langs || ['fr', 'en']) for (const w of j.widths || [320, 390, 768, 1440]) tasks.push({ j, lang, w, barrier: j.barrier ?? j.name.startsWith('zz-') });
+const log = new Array(tasks.length);
+const running = new Set();
+const started = Date.now();
+for (const [i, t] of tasks.entries()) {
+  if (rateLimited) break;
+  if (t.barrier) await Promise.all(running);
+  else while (running.size >= TABS) await Promise.race(running);
+  const p = capture(t).then((r) => { log[i] = r; running.delete(p); });
+  running.add(p);
+  if (t.barrier) await p;
+}
+await Promise.all(running);
+fs.writeFileSync(`${outdir}/info-${Date.now()}.json`, JSON.stringify(log.filter(Boolean), null, 1));
+console.log(`${log.filter(Boolean).length}/${tasks.length} captures in ${Math.round((Date.now() - started) / 1000)} s`);
 await b.close();
 fs.rmSync(profile, { recursive: true, force: true });

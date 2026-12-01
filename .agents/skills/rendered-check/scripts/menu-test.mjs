@@ -6,7 +6,7 @@
 // phone. Pages load about 1.5 s apart. Writes screenshots and menu-test-<time>.json to <outdir>.
 // Hover needs a browser that never had touch emulation on, and the phone sticky check runs last for that
 // reason; don't reorder it. Use the collection and product handles below for another store.
-import { launch, sleep } from './cdp.mjs';
+import { launch, sleep, trackNetwork, settle, BLOCK_DEFAULT } from './cdp.mjs';
 import fs from 'node:fs';
 
 const COLLECTION = process.env.COLLECTION || '/collections/chainsaws';
@@ -21,7 +21,21 @@ const setView = (w, h, phone = false) =>
     b.send('Emulation.setTouchEmulationEnabled', { enabled: phone, maxTouchPoints: phone ? 5 : 0 }),
     b.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: phone }),
   ]);
-const go = async (path, wait = 2500) => { await b.nav(BASE + path, wait); await sleep(1500); };
+await b.send('Network.enable');
+await b.send('Network.setBlockedURLs', { urls: BLOCK_DEFAULT });
+const net = trackNetwork(b, BASE);
+// Page loads start at least 1.5 s apart; the page is ready when the network is quiet and nothing is animating.
+let lastLoad = 0;
+const go = async (path) => {
+  await sleep(Math.max(0, lastLoad + 1500 - Date.now()));
+  lastLoad = Date.now();
+  await b.nav(BASE + path, 0);
+  await settle(b, net);
+};
+// Nothing is animating or loading, without a minimum wait.
+const idle = () => settle(b, net, 0, 3000);
+// Poll an expression until it is true.
+const until = async (expr, max = 2000) => { for (const t = Date.now(); Date.now() - t < max; await sleep(30)) if (await b.ev(expr)) return true; return false; };
 
 // Top-level items, their submenus' links, and how the header chose to show them.
 const MENU = `(() => {
@@ -59,6 +73,7 @@ const PANEL = `(() => {
     links: links.length, linkH: { min: hs[0], median: hs[hs.length >> 1] }, linkFont: getComputedStyle(links[0]).fontSize + ' ' + getComputedStyle(links[0]).fontWeight,
     xCols: cols, viewportH: innerHeight, fitsViewport: r.bottom <= innerHeight };
 })()`;
+const frames = () => b.ev('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
 const expanded = `[...document.querySelectorAll('header-menu [aria-expanded="true"]')].length`;
 
 if (!only || only === 'megamenu') {
@@ -71,11 +86,11 @@ if (!only || only === 'megamenu') {
       const rec = { lang, w, h, drawerIcon: menu.drawerIcon, menuVisible: menu.menuVisible, items: menu.items.map(({ links, ...r }) => ({ ...r, links: links.length })), panels: [] };
       if (w === 1440) (out.inventory ||= {})[lang] = menu.items.map(({ text, href, slot, links }) => ({ text, href, slot, links }));
       for (const it of menu.items.filter((x) => x.visible && x.links > 0 || (x.visible && x.links?.length))) {
-        await b.move(w / 2, h - 10); await sleep(700);
+        await b.move(w / 2, h - 10); await until(`${expanded} === 0`); await idle();
         await b.move(it.cx, it.cy);
         const t = {};
         for (const ms of [60, 120, 200, 350]) { await sleep(ms - (Object.keys(t).length ? +Object.keys(t).at(-1) : 0)); t[ms] = await b.ev(expanded); }
-        await sleep(450);
+        await idle();
         const panel = await b.ev(PANEL);
         const f = `megamenu-${lang}-${w}-${it.i}.png`;
         await b.shot(`${outdir}/${f}`);
@@ -91,16 +106,16 @@ if (!only || only === 'megamenu') {
       await go(lang === 'en' ? '/en' : '/');
       const k = { seq: [] };
       for (let n = 0; n < 40; n++) {
-        await b.key('Tab', 'Tab', 9); await sleep(150);
+        await b.key('Tab', 'Tab', 9); await frames();
         const a = await b.ev(`(() => { const e = document.activeElement; return { cls: e.className.slice(0, 40), text: (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30), exp: e.getAttribute('aria-expanded') }; })()`);
         k.seq.push(a);
         if (/disclosure/.test(a.cls)) {
-          await b.key('Enter', 'Enter', 13); await sleep(400);
+          await b.key('Enter', 'Enter', 13); await idle();
           k.afterEnter = await b.ev(`document.activeElement.getAttribute('aria-expanded')`);
           await b.shot(`${outdir}/megamenu-kbd-disclosure-${lang}-${w}.png`);
-          await b.key('Tab', 'Tab', 9); await sleep(150);
+          await b.key('Tab', 'Tab', 9); await frames();
           k.nextFocus = await b.ev(`(() => { const e = document.activeElement; return [e.tagName, e.textContent.trim().slice(0, 30), !!e.closest('.menu-list__submenu')]; })()`);
-          await b.key('Escape', 'Escape', 27); await sleep(400);
+          await b.key('Escape', 'Escape', 27); await idle();
           k.afterEscape = await b.ev(`(() => { const e = document.activeElement; return [e.className.slice(0, 40), document.querySelectorAll('header-menu [aria-expanded="true"]').length]; })()`);
           break;
         }
@@ -120,10 +135,10 @@ if (!only || only === 'sticky') {
       await setView(w, h, phone);
       await go(path);
       await b.ev(`(() => { const pw = document.querySelector('.page-wrapper'); const sc = pw && pw.scrollHeight > pw.clientHeight + 4 ? pw : document.scrollingElement; sc.scrollTo({ top: 1600, behavior: 'instant' }); })()`);
-      await sleep(1200);
+      await frames(); await idle();
       await b.shot(`${outdir}/sticky-${name}-down-fr-${w}.png`);
       await b.ev(`(() => { const pw = document.querySelector('.page-wrapper'); const sc = pw && pw.scrollHeight > pw.clientHeight + 4 ? pw : document.scrollingElement; sc.scrollTo({ top: 1300, behavior: 'instant' }); })()`);
-      await sleep(1200);
+      await frames(); await idle();
       await b.shot(`${outdir}/sticky-${name}-up-fr-${w}.png`);
       out.sticky.push({ name, w, header: await b.ev(`(() => { const e = document.querySelector('header-component, .header'); const r = e.getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height), attrs: [...e.attributes].map((a) => a.name + '=' + a.value.slice(0, 30)).join(' ') }; })()`) });
     }

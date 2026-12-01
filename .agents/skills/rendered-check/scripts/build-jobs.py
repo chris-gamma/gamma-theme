@@ -4,7 +4,7 @@
 # 1440 px. Run it with `node shoot.mjs jobs.json <outdir>`; the same file serves before and after.
 # Handles are Gamma-Dev's test data (see fixtures.md). Order matters: the maps load interactive until
 # `zz-set-map-off` stores the choice, and the cart is empty until `zz-seed-cart` fills it. shoot.mjs
-# keeps one profile across its browser restarts, so both carry over.
+# runs the `zz-` jobs alone and in order, in one browser profile, so both carry over.
 import json
 import sys
 MEASURE = r"""(d) => {
@@ -37,7 +37,7 @@ MEASURE = r"""(d) => {
   };
 }"""
 M = MEASURE
-open_ = lambda sel, wait=900: f"(() => {{ const e = document.querySelector({json.dumps(sel)}); if (e) e.click(); }})(); await sleep({wait});"
+open_ = lambda sel: f"(() => {{ const e = document.querySelector({json.dumps(sel)}); if (e) e.click(); }})(); await quiet();"
 VIEW = {"maxh": 844}
 P, PH = [320, 390, 768, 1440], [320, 390, 768]
 jobs = [
@@ -84,17 +84,17 @@ jobs = [
   {"name": "header-top", "fr": "/collections/chainsaws", "maxh": 300, "h": 300, "info": M},
   {"name": "header-zoom200", "fr": "/", "widths": [768, 1440], "zoom": 2, "maxh": 900},
   # Overlays (viewport captures).
-  {"name": "menu-drawer", "fr": "/", "widths": PH, **VIEW, "pre": open_(".header__icon--menu", 1200)},
-  {"name": "search-dialog-empty", "fr": "/", **VIEW, "pre": open_("search-button button", 1500)},
+  {"name": "menu-drawer", "fr": "/", "widths": PH, **VIEW, "pre": open_(".header__icon--menu")},
+  {"name": "search-dialog-empty", "fr": "/", **VIEW, "pre": open_("search-button button")},
   {"name": "search-dialog-typed", "fr": "/", "typeText": "scie", "typeTextEn": "saw", **VIEW},
-  {"name": "filters-drawer", "fr": "/collections/chainsaws", "widths": PH, **VIEW, "pre": open_(".facets-toggle__button", 1200)},
-  {"name": "quick-add", "fr": "/collections/chainsaws", **VIEW, "pre": open_(".quick-add__button--choose", 3000)},
-  {"name": "cart-drawer-empty", "fr": "/", **VIEW, "pre": "(() => { const c = document.querySelector('cart-icon'); (c.closest('button, a') || c).click(); })(); await sleep(1500);"},
+  {"name": "filters-drawer", "fr": "/collections/chainsaws", "widths": PH, **VIEW, "pre": open_(".facets-toggle__button")},
+  {"name": "quick-add", "fr": "/collections/chainsaws", **VIEW, "pre": open_(".quick-add__button--choose")},
+  {"name": "cart-drawer-empty", "fr": "/", **VIEW, "pre": "(() => { const c = document.querySelector('cart-icon'); (c.closest('button, a') || c).click(); })(); await quiet();"},
   {"name": "cart-page-empty", "fr": "/cart", "maxh": 2500},
   {"name": "zz-seed-cart", "fr": "/", "langs": ["fr"], "widths": [1440], "maxh": 900,
-   "pre": "await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: 68382931419372, quantity: 1 }, { id: 68038716817644, quantity: 1 }, { id: 68524902711532, quantity: 2 }] }) }); await sleep(800);"},
+   "pre": "await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: 68382931419372, quantity: 1 }, { id: 68038716817644, quantity: 1 }, { id: 68524902711532, quantity: 2 }] }) }); await quiet();"},
   {"name": "cart-page", "fr": "/cart", "maxh": 3500, "vclip": True},
-  {"name": "cart-drawer", "fr": "/", **VIEW, "pre": "(() => { const c = document.querySelector('cart-icon'); (c.closest('button, a') || c).click(); })(); await sleep(1800);"},
+  {"name": "cart-drawer", "fr": "/", **VIEW, "pre": "(() => { const c = document.querySelector('cart-icon'); (c.closest('button, a') || c).click(); })(); await quiet();"},
 ]
 out = sys.argv[1] if len(sys.argv) > 1 else 'jobs.json'
 with open(out, 'w') as f:

@@ -69,11 +69,15 @@ Write a job file and run `node scripts/shoot.mjs jobs.json <evidence>/after`:
   cases: the two-line title clamp in the search dialog, the 1 px filter checkbox overhang and the
   closed sort menu (`sorting-filter__options-inner`).
 - Page captures let the document scroll and capture beyond the viewport, so `svh` heroes keep their real
-  height, up to `maxh`. After a phone width the script restarts the browser for wider ones (Chromium keeps
-  reporting touch), keeping the profile, so a stored choice or a seeded cart carries over.
+  height, up to `maxh`. Each capture is a fresh unfocused window in one browser (Chromium keeps reporting touch
+  in a tab once touch emulation has been on, a new window starts clean), so a stored choice or a seeded cart
+  carries over. Four captures run at once (`TABS`) with page loads at least 1.5 s apart (`GAP`, in ms), which
+  is the speed floor: about 1.5 s per capture. Waits follow the page (network quiet, fonts, decoded images,
+  finished animations); in a job's `pre`, use `await quiet()` rather than a fixed `sleep`, and set `wait`
+  only for content the page can't signal, such as a live map. Jobs named `zz-*` run alone, in order.
 - For a full baseline, `python3 scripts/build-jobs.py jobs.json` writes the job file for every template, page,
   overlay, map and cart state (about 300 captures at Gamma-Dev's test handles; edit the handles for other data).
-  Run it in chunks with the `only` argument, and keep the evidence folder; the same file serves the after run.
+  A full run takes about 10 minutes. Keep the evidence folder; the same file serves the after run.
 - Look at the screenshots that matter; a passing log isn't a visual review.
 - Before/after: shoot the same job file into `before/` and `after/`, then run
   `node scripts/compare.mjs <evidence>`. It writes `compare.json` and lists the captures that differ, with
