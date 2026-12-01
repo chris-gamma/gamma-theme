@@ -68,6 +68,12 @@ Write a job file and run `node scripts/shoot.mjs jobs.json <evidence>/after`:
 - The log flags horizontal overflow and, with `vclip`, text clipped by an ancestor. Known Horizon
   cases: the two-line title clamp in the search dialog, the 1 px filter checkbox overhang and the
   closed sort menu (`sorting-filter__options-inner`).
+- Page captures let the document scroll and capture beyond the viewport, so `svh` heroes keep their real
+  height, up to `maxh`. After a phone width the script restarts the browser for wider ones (Chromium keeps
+  reporting touch), keeping the profile, so a stored choice or a seeded cart carries over.
+- For a full baseline, `python3 scripts/build-jobs.py jobs.json` writes the job file for every template, page,
+  overlay, map and cart state (about 300 captures at Gamma-Dev's test handles; edit the handles for other data).
+  Run it in chunks with the `only` argument, and keep the evidence folder; the same file serves the after run.
 - Look at the screenshots that matter; a passing log isn't a visual review.
 - Before/after: shoot the same job file into `before/` and `after/`, then run
   `node scripts/compare.mjs <evidence>`. It writes `compare.json` and lists the captures that differ, with
@@ -99,8 +105,13 @@ file. Pitfalls that cost time before:
 
 - Run hover and keyboard checks in a fresh browser that never had touch emulation on; `launch()`
   declares a fine pointer by default, which headless Chromium otherwise lacks. Playwright's browser needs
-  no declaration, but a phone-width capture from `shoot.mjs` or an emulated device leaves touch on for
-  that browser.
+  no declaration, but an emulated device leaves touch on for that browser.
+- `key()` sends Enter and Space with their text, which is what activates a focused button; a key event
+  without it does nothing.
+- `node scripts/menu-test.mjs <evidence>/menu` runs the header checks that need real input: mega menu by
+  hover at 1024, 1280 and 1440 px (open and close timing, panel size and fit, link inventory), the keyboard
+  path (Tab to the disclosure button, Enter, Tab into the panel, Escape) and the sticky header scrolled down
+  and up on a collection and a product page. Pass `megamenu` or `sticky` to run one part.
 - Horizon scrolls `.page-wrapper`, not the document. Scroll it (with `behavior: 'instant'`) before
   measuring positions, and to load lazy images.
 - `:focus-visible` needs real Tab key events (`browser_press_key`, `key()`); programmatic `focus()`
@@ -155,7 +166,10 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
 
 - Keep page loads about 1.5 s apart. Bursts earn HTTP 429 and a verification page for 10–25 minutes.
 - The preview proxy sometimes answers 502 under load; retry that page once on its own before calling it
-  a failure. A 401 for about a minute means the preview session is renewing.
+  a failure. A 401 for about a minute means the preview session is renewing; a captured 401 means
+  re-shoot that page.
+- The preview's theme-dev session expires after about an hour of running (401 on every request). Restart
+  the preview and re-shoot what it served after that; for a long sweep, run it in chunks.
 - Run one heavy job at a time (a sweep, an interaction run, a Theme Check).
 
 ## 6. Evidence and report

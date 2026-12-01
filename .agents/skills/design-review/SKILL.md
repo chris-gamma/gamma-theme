@@ -63,7 +63,9 @@ Pick lenses by what the change touches; they inform the options and the review, 
 ## 2. Baseline
 
 - Start the preview and capture the current state with the `rendered-check` skill: every surface, French
-  and English, 320, 390, 768 and 1440 px, into `<evidence>/before/`.
+  and English, 320, 390, 768 and 1440 px, into `<evidence>/before/`. For a redesign of the whole theme, its
+  `build-jobs.py` lists every surface, `menu-test.mjs` covers the header's hover, keyboard and sticky
+  behaviour, and `performance-check`'s `lab-perf.mjs` gives the load numbers to beat.
 - Measure what the decision depends on with `info` functions: sizes, ratios, type sizes and weights,
   spacing, colours, how many lines titles take, how rows align. Note real-content edge cases: long
   French text, missing images, sale and availability badges together, empty states.

@@ -34,6 +34,24 @@ node scripts/cart-timing.mjs carts.json 12 big --drawer # the cart drawer, one c
 The section request's `render;dur` is uncached but noisy (±15 ms between runs); take 12+ samples and
 compare medians of runs made the same way.
 
+## Lab load metrics
+
+```sh
+node scripts/lab-perf.mjs <evidence>/lab-after.json 10 / /products/<handle> /collections/<handle>
+```
+
+Loads each page from Shopify's CDN (`preview_theme_id` of the development theme, not the preview's proxy)
+in a fresh browser profile, as a phone (390x844, touch, 4x CPU, 562 ms RTT, 1.26 Mbps) and as a desktop
+(1440x900, no throttling). It records FCP, LCP and its element, CLS, total blocking time, requests and
+bytes by type. `STORE` and `THEME` default to Gamma-Dev and the preview's theme; the storefront password
+comes from `SHOPIFY_FLAG_STORE_PASSWORD` and is never printed.
+
+- Server timing is noisy: take medians of 10 runs per page and profile before comparing; three runs
+  mislead.
+- The phone network profile is harsher than Lighthouse's mobile one, so absolute numbers sit above
+  Lighthouse's. Keep the settings fixed between baseline and branch and compare only like with like.
+- A load that returns the password page or a 401 isn't a measurement: check the recorded `title`.
+
 ## Images
 
 ```sh
