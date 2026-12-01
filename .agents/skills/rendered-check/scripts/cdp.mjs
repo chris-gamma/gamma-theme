@@ -124,8 +124,11 @@ export async function launch({ port = 0, fine = true, profile, extra = [], scrol
     fs.writeFileSync(file, Buffer.from(r.result.data, 'base64'));
   };
   // Real input: Horizon reacts to trusted events only (focus-visible, predictive search typing).
+  // Enter and Space carry their text, or Chromium doesn't activate the focused button or link.
+  const KEY_TEXT = { Enter: '\r', ' ': ' ' };
   const key = async (key, code = key, keyCode = 0) => {
-    await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode });
+    const text = KEY_TEXT[key];
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode, ...(text ? { text } : {}) });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: keyCode });
   };
   const move = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
