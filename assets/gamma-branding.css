@@ -1045,6 +1045,15 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/* Below 300 CSS px (a phone at 200% zoom) two plates and their prices don't fit across: one card per row. */
+@media screen and (max-width: 299px) {
+  .product-grid:not(.product-grid--organic)[product-grid-view='default']:has(.gamma-product-card),
+  .resource-list--grid:has(> .resource-list__item > .gamma-product-card),
+  .gamma-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (any-pointer: fine) {
   .gamma-product-card:hover {
     --gamma-card-frame: var(--gamma-color-accent);
