@@ -25,6 +25,11 @@
     --gamma-badge-font-family: var(--font-{{ settings.badge_font_family }}--family);
     --gamma-badge-text-transform: {{ settings.badge_text_transform }};
   }
+
+  :root:root {
+    {% if settings.drawer_drop_shadow %}--shadow-drawer: var(--gamma-panel-shadow);{% endif %}
+    {% if settings.popover_drop_shadow %}--shadow-popover: var(--gamma-panel-shadow);{% endif %}
+  }
 {% endstyle %}
 
 {%- comment -%}

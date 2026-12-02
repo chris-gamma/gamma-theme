@@ -8,7 +8,7 @@
 :is(.gamma-policy, .gamma-warranty-policies, .gamma-faq) .details-content {
   :is(p, ul, ol) {
     font-size: var(--gamma-type-reading-size);
-    line-height: 1.55;
+    line-height: var(--gamma-type-reading-leading);
   }
 
   :is(p, ul, ol, h2, h3, h4, h5, h6) {
@@ -41,8 +41,8 @@
     font-weight: var(--font-h6--weight);
     font-size: var(--gamma-type-label-size);
     line-height: 1.35;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   :is(h5, h6) {
@@ -59,11 +59,11 @@
   /* Fine print: small text, and a paragraph that is only an italic disclaimer. */
   :is(small, p:has(> em:only-child)) {
     color: var(--gamma-color-muted);
-    font-size: var(--gamma-type-body-size);
+    font-size: var(--gamma-type-fine-size);
   }
 
   p:has(> small:only-child) {
-    font-size: var(--gamma-type-body-size);
+    font-size: var(--gamma-type-fine-size);
     line-height: 1.5;
   }
 }

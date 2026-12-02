@@ -136,6 +136,8 @@ The phone promotion carousel retains Horizon's `.resource-list__carousel` and `.
 
 Card rows use subgrid on the standard `.product-grid[product-grid-view="default"]`, `.resource-list--grid` and the campaign grid with their immediate item wrappers. Check that the image, title and price line up and that the Zoom out and carousel layouts keep their native item structure. The spacing uses `--product-card-gap` and the zoom-out heading uses `.product-grid-view-zoom-out--details`.
 
+Check the hero search control on `.hero` and the square dialog shells (`.dialog-modal`, `.dialog-drawer`, `.theme-drawer__dialog`). The shared panel shadow overrides `--shadow-drawer` and `--shadow-popover` only when each native shadow setting is enabled.
+
 During each update:
 
 - Keep Shopify's unmodified README, license and release notes as `README-horizon.md`, `LICENSE-horizon.md` and `release-notes-horizon.md`; Gamma's own README and license stay in place.
