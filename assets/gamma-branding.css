@@ -878,7 +878,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     min-inline-size: 0;
     height: auto;
     row-gap: 0;
-    margin-block-end: var(--gamma-grid-gap);
+    /* The grid's own vertical gap moves to each card's foot. The product grid only exposes its gap as
+       "row column", so the margin shorthand takes it and the other three sides are reset. */
+    margin: var(--product-grid-gap, var(--resource-list-row-gap, var(--gamma-grid-gap)));
+    margin-block-start: 0;
+    margin-inline: 0;
   }
 
   :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid):has(> :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card) {
