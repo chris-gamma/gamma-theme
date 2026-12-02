@@ -1011,6 +1011,10 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   margin: 0;
 }
 
+.gamma-product-card .text-block--gamma-card-spec-line:has(> p:only-child:empty) {
+  display: none;
+}
+
 .gamma-product-card quick-add-component.quick-add {
   position: relative;
   inset: auto;

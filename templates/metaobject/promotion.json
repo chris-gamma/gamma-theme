@@ -108,7 +108,7 @@
               "type": "text",
               "name": "t:gamma_card.spec_line",
               "settings": {
-                "text": "{{ closest.product.metafields.custom.card_spec_line.value }}",
+                "text": "<p>{{ closest.product.metafields.custom.card_spec_line.value }}</p>",
                 "type_preset": "paragraph"
               }
             }
