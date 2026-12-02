@@ -1,8 +1,8 @@
 {%- doc -%}
   Renders one campaign card for the promotions index from campaign-level fields only: a 3:2 media
   tile showing the artwork whole with the sponsor badge over its corner, then the title, a
-  three-line summary and the date. A live card shows only its last day. Without artwork the tile is
-  a plain panel from 750px, and a slim band for the badge below that. The title link covers the card.
+  summary and the date. A live card shows only its last day. A Concrete tile holds the
+  badge when artwork is missing. The title link covers the card.
 
   @param {object} promotion - The `promotion` entry.
   @param {string} state - The campaign's gamma-promotion-state output.
@@ -34,7 +34,7 @@
         | image_url: width: 900
         | image_tag:
           widths: '300, 450, 600, 900',
-          sizes: '(min-width: 1200px) 25vw, (min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+          sizes: '(min-width: 1200px) 25vw, (min-width: 990px) 33vw, 50vw',
           loading: 'lazy',
           alt: ''
       }}
@@ -69,36 +69,28 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    overflow: hidden;
-    border: var(--style-border-width, 1px) solid var(--gamma-color-rule);
+    padding: var(--gamma-card-padding);
+    padding-block-end: max(var(--gamma-card-padding), 14px);
+    gap: 8px;
+    background-color: var(--gamma-color-tile);
+    color: var(--gamma-color-coal);
+    border: 1px solid var(--gamma-card-frame, var(--gamma-color-frame));
+    border-block-start: var(--gamma-plate-edge) solid var(--gamma-card-frame, var(--gamma-color-coal));
     border-radius: var(--gamma-radius-card);
+    transition: border-color var(--gamma-motion-frame);
   }
 
-  /* The card clips its tile, and a rule separates white artwork from the text. */
   .gamma-promotion-card .gamma-promotion-card__media {
     flex: none;
-    border-block-end: var(--style-border-width, 1px) solid var(--gamma-color-rule);
-    border-radius: 0;
   }
 
   .gamma-promotion-card .gamma-promotion-card__media--empty {
-    background-color: var(--gamma-color-panel);
+    background-color: var(--gamma-color-concrete);
   }
 
-  @media screen and (max-width: 749px) {
-    .gamma-promotion-card .gamma-promotion-card__media--empty {
-      display: flex;
-      aspect-ratio: auto;
-      padding: var(--gamma-badge-inset, 12px);
-    }
-
-    .gamma-promotion-card .gamma-promotion-card__media--empty:not(:has(.gamma-brand-badge)) {
-      display: none;
-    }
-
-    .gamma-promotion-card__media--empty > .gamma-brand-badge--overlay {
-      position: static;
-      max-inline-size: 100%;
+  @media (any-pointer: fine) {
+    .gamma-promotion-card:hover {
+      --gamma-card-frame: var(--gamma-color-accent);
     }
   }
 
@@ -108,7 +100,6 @@
     flex-direction: column;
     gap: var(--gap-xs, 0.5rem);
     min-width: 0;
-    padding: var(--padding-md, 1rem);
   }
 
   .gamma-promotion-card__body > * {
@@ -138,17 +129,13 @@
   }
 
   .gamma-promotion-card:has(.gamma-promotion-card__link:focus-visible) {
-    outline: var(--focus-outline-width, 2px) solid currentColor;
-    outline-offset: var(--focus-outline-offset, 3px);
+    outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+    outline-offset: var(--gamma-card-focus-offset);
   }
 
   .gamma-promotion-card__summary {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--gamma-color-muted);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    color: var(--gamma-color-ink);
+    font-size: 0.9375rem;
   }
 
   .gamma-promotion-card__footer {
@@ -158,13 +145,14 @@
     gap: var(--gap-sm, 0.75rem);
     margin-block-start: auto;
     padding-block-start: var(--padding-xs, 0.5rem);
+    border-block-start: 1px solid var(--gamma-color-frame);
     font-weight: var(--font-weight-bold, 700);
   }
 
   .gamma-promotion-card__arrow {
     flex-shrink: 0;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 18px;
+    height: 18px;
   }
 
   .gamma-promotion-card__arrow svg {
@@ -178,26 +166,12 @@
       flex-direction: row;
 
       .gamma-promotion-card__media {
-        flex: 0 0 50%;
-        aspect-ratio: auto;
-        min-block-size: 14rem;
-        border-block-end: 0;
-        border-inline-end: var(--style-border-width, 1px) solid var(--gamma-color-rule);
-      }
-
-      /* Out of flow, so tall artwork is fitted to the row instead of setting its height. */
-      .gamma-promotion-card__media > img {
-        position: absolute;
-        inset: 0;
+        flex: 0 0 calc(50% - 4px);
+        align-self: flex-start;
       }
 
       .gamma-promotion-card__body {
         justify-content: center;
-        padding: var(--gamma-space-inner);
-      }
-
-      .gamma-promotion-card__title {
-        font-size: var(--gamma-type-section-size);
       }
 
       .gamma-promotion-card__footer {

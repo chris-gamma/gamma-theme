@@ -84,7 +84,7 @@
         {%- endif -%}
       </div>
 
-      {%- comment -%} Phones swipe through two or more campaigns in Horizon's carousel; one campaign spans the width. {%- endcomment -%}
+      {%- comment -%} Phones swipe through two or more campaigns in Horizon's carousel. {%- endcomment -%}
       <ul
         class="gamma-promotion-home__grid{% if shown > 1 %} hidden--mobile{% endif %}"
         role="list"
@@ -92,7 +92,7 @@
         {{- items -}}
       </ul>
       {%- if shown > 1 -%}
-        <div class="gamma-promotion-home__carousel hidden--desktop" style="--mobile-card-size: 82cqw;">
+        <div class="gamma-promotion-home__carousel hidden--desktop">
           {% render 'resource-list-carousel',
             ref: 'gammaPromotionHomeCarousel',
             slides: slides,
@@ -122,11 +122,19 @@
 
   .gamma-promotion-home__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--gamma-space-inner);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gamma-grid-gap);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .gamma-promotion-home__carousel .resource-list__carousel {
+    --resource-list-column-gap: var(--gamma-grid-gap);
+  }
+
+  .gamma-promotion-home__carousel .resource-list__carousel .resource-list__slide {
+    --slide-width: calc((100cqw - var(--gamma-grid-gap)) / 2);
   }
 
   .gamma-promotion-home__item {
@@ -138,10 +146,6 @@
   }
 
   @media screen and (min-width: 750px) {
-    .gamma-promotion-home__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .gamma-promotion-home__item.gamma-promotion-feature {
       grid-column: span 2;
     }

@@ -208,8 +208,8 @@
 
   .gamma-promotion-index__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--gamma-space-inner);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gamma-grid-gap);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -220,10 +220,6 @@
   }
 
   @media screen and (min-width: 750px) {
-    .gamma-promotion-index__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .gamma-promotion-index__item.gamma-promotion-feature {
       grid-column: span 2;
     }
