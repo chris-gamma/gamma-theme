@@ -932,6 +932,9 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 .gamma-product-card .card-gallery .product-card-gallery__title-placeholder {
   display: grid;
   place-items: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   inline-size: 100%;
   aspect-ratio: 1;
   contain: size;
