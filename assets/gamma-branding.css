@@ -904,13 +904,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
       grid-template-rows: subgrid;
       row-gap: 0;
 
-      > :not(.product-grid-view-zoom-out--details) {
+      > :not(.product-grid-view-zoom-out--details, :last-child) {
         margin-block-end: var(--product-card-gap);
-      }
-
-      > .quick-add {
-        grid-row: -2;
-        margin-block: auto 0;
       }
     }
   }
@@ -1015,40 +1010,23 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   margin: 0;
 }
 
-.gamma-product-card quick-add-component.quick-add {
-  position: relative;
-  inset: auto;
-  margin-block-start: auto;
-  padding-block-start: 4px;
-}
-
-.gamma-product-card .quick-add__product-form-component .shopify-product-form {
-  display: block;
-  block-size: auto;
-}
-
+/*
+  Quick Add keeps Horizon's behaviour: an icon button in the image's corner that shows with the card's hover
+  or focus (always, on phones, when mobile Quick Add is on) and opens to its label. It takes the card
+  controls' shape and colour fade instead of the round blurred button and its scale.
+*/
 .gamma-product-card .quick-add button.quick-add__button {
-  position: relative;
-  inset: auto;
-  justify-content: center;
-  gap: 8px;
-  inline-size: 100%;
-  max-inline-size: none;
-  min-block-size: var(--gamma-buy-control-height);
-  block-size: auto;
-  padding: 5px;
+  --quick-add-collapsed-width: var(--gamma-control-height);
+  --quick-add-icon-width: calc(var(--gamma-control-height) - 3px);
+  block-size: var(--gamma-control-height);
   border: 1.5px solid var(--gamma-color-coal);
   border-radius: var(--gamma-radius-card);
   background: var(--gamma-color-tile);
-  box-shadow: none;
+  backdrop-filter: none;
   color: var(--gamma-color-coal);
   font-family: var(--font-body--family);
   font-size: var(--gamma-type-quick-add-size);
   font-weight: 700;
-  opacity: 1;
-  white-space: normal;
-  backdrop-filter: none;
-  transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
 }
 
 .gamma-product-card .quick-add button.quick-add__button:is(:hover, :active) {
@@ -1056,17 +1034,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   scale: none;
 }
 
-.gamma-product-card .quick-add button.quick-add__button:hover::before {
-  content: none;
-}
-
-.gamma-product-card .quick-add button.quick-add__button[data-added='true'] {
-  color: transparent;
-}
-
-.gamma-product-card .quick-add__button > .add-to-cart-icon {
-  inline-size: 24px;
-  block-size: 24px;
+@media (prefers-reduced-motion: no-preference) {
+  .gamma-product-card .quick-add button.quick-add__button {
+    transition-property: opacity, width, background-color;
+    transition-duration: var(--animation-speed), var(--animation-speed), var(--gamma-motion-control);
+  }
 }
 
 @media (any-pointer: fine) {
@@ -1075,18 +1047,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
-@media screen and (max-width: 359px) {
-  .gamma-product-card .quick-add__button > .add-to-cart-icon {
-    display: none;
-  }
-}
-
 @media screen and (min-width: 750px) {
   .gamma-product-card {
     --gamma-type-card-title-size: 1.0625rem;
     --gamma-type-card-price-size: 1.5rem;
     --gamma-type-card-detail-size: 0.9375rem;
-    --gamma-type-quick-add-size: 1.0625rem;
   }
 
   .gamma-product-card .card-gallery .product-card-gallery__title-placeholder {

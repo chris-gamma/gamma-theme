@@ -8,6 +8,7 @@
   @param {object} [block] - The block object
   @param {number} [product_card_gap] - The gap between the product card children (overrides block settings)
   @param {string} [product_view_context] - The context in which the product card is being rendered. Used for standard events.
+  @param {boolean} [gamma_card] - Gamma: adds the card plate class
 {%- enddoc -%}
 
 {% assign block_settings = block.settings %}
@@ -96,6 +97,7 @@
   endif
 %}
 
+{% # Gamma: the product card block opts into the card plate class. %}
 <product-card
   class="product-card size-style{% if gamma_card %} gamma-product-card{% endif %}"
   style="{% render 'size-style', settings: block_settings %}"
@@ -151,10 +153,6 @@
     "
   >
     {{ children }}
-    {% # Gamma: preserve one Quick Add instance after the swatches in source order. %}
-    {% if gamma_card and has_quick_add %}
-      {% render 'quick-add', product: product, section_id: section.id, gamma_variant: gamma_variant %}
-    {% endif %}
   </div>
 </product-card>
 
