@@ -715,9 +715,10 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 /*
   The product description takes the reading role's size. The text block's size setting only applies to
-  its custom preset, which drops the rich-text styles; its own max-width setting keeps the measure.
+  its custom preset, which drops the rich-text styles.
 */
 .product-details rte-formatter.text-block {
+  max-inline-size: var(--gamma-measure-text);
   font-size: var(--gamma-type-reading-size);
   line-height: var(--gamma-type-reading-leading);
 }
@@ -932,6 +933,9 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 .gamma-product-card .card-gallery .product-card-gallery__title-placeholder {
   display: grid;
   place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  contain: size;
   background: var(--gamma-color-concrete);
   border-radius: var(--gamma-radius-media);
   padding: var(--gamma-card-padding);
@@ -977,7 +981,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .gamma-card-status,
-.gamma-product-card .text-block--gamma-card-spec-line.text-block {
+.gamma-product-card .text-block[class*='gamma-card-spec-line'] {
   font-family: var(--font-body--family);
   font-size: var(--gamma-type-card-detail-size);
   font-weight: 400;
@@ -1001,18 +1005,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   margin-block-start: 0.15em;
 }
 
-.gamma-product-card .text-block--gamma-card-spec-line.text-block {
+.gamma-product-card .text-block[class*='gamma-card-spec-line'] {
   color: var(--gamma-color-ink);
   font-variant-numeric: tabular-nums;
 }
 
-.gamma-product-card .text-block--gamma-card-spec-line p {
+.gamma-product-card .text-block[class*='gamma-card-spec-line'] p {
   font: inherit;
   margin: 0;
-}
-
-.gamma-product-card .text-block--gamma-card-spec-line:has(> p:only-child:empty) {
-  display: none;
 }
 
 .gamma-product-card quick-add-component.quick-add {
