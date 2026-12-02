@@ -60,9 +60,7 @@
         {{ gamma_availability_badge }}
       </div>
     {%- endif -%}
-    {% if gamma_card_available and settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add', product: product, section_id: section.id, gamma_variant: gamma_variant %}
-    {% endif %}
+    {% # Gamma: the product card renders Quick Add after its content. %}
   {% endunless %}
 {% endcapture %}
 

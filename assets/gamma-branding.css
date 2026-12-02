@@ -828,9 +828,196 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   border: 0;
 }
 
-/* Quick Add takes the buttons' rounding instead of Horizon's fixed pill. */
-button.quick-add__button.button {
-  border-radius: var(--style-border-radius-buttons-primary);
+/* The product frame follows its block settings. The plate edge belongs to the card. */
+.gamma-product-card {
+  --gamma-type-card-title-size: 1rem;
+  --gamma-type-card-price-size: 1.375rem;
+  --gamma-type-card-detail-size: 0.875rem;
+  --gamma-type-quick-add-size: 1rem;
+}
+
+.gamma-product-card .product-grid__card.product-grid__card {
+  align-items: stretch;
+  min-inline-size: 0;
+  padding: min(var(--gamma-card-padding), var(--padding-block-start)) min(var(--gamma-card-padding), var(--padding-inline-end))
+    min(var(--gamma-card-padding), var(--padding-block-end)) min(var(--gamma-card-padding), var(--padding-inline-start));
+  border-color: var(--gamma-card-frame, var(--border-color, var(--gamma-color-frame)));
+  border-block-start-color: var(--gamma-card-frame, var(--gamma-color-coal));
+  border-block-start-width: var(--gamma-plate-edge);
+  transition: border-color var(--gamma-motion-frame);
+}
+
+.gamma-product-card:has(:focus-visible) {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-card-focus-offset);
+}
+
+.gamma-product-card .card-gallery.card-gallery {
+  flex: none;
+  background: var(--gamma-color-tile);
+}
+
+.gamma-product-card .card-gallery .product-media-container.media-fit img {
+  object-fit: contain;
+}
+
+.gamma-product-card .card-gallery .product-card-gallery__title-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--gamma-color-concrete);
+  border-radius: var(--gamma-radius-media);
+  padding: var(--gamma-card-padding);
+  font-family: var(--font-heading--family);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  color: var(--gamma-color-ink);
+  text-align: center;
+}
+
+.gamma-product-card .card-gallery .product-card-gallery__title-placeholder .title-text {
+  font-size: inherit;
+}
+
+.gamma-product-card [ref='productTitleLink'] .text-block.text-block {
+  min-block-size: 2lh;
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-card-title-size);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gamma-product-card [ref='productTitleLink'] .text-block p {
+  font: inherit;
+  margin: 0;
+}
+
+.gamma-product-card product-price.text-block {
+  font-family: var(--font-heading--family);
+  font-size: var(--gamma-type-card-price-size);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.gamma-product-card product-price :is(.compare-at-price, .unit-price) {
+  color: var(--gamma-color-ink);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-card-detail-size);
+}
+
+.gamma-card-status,
+.gamma-product-card .text-block--gamma-card-spec-line.text-block {
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-card-detail-size);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gamma-card-status {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-block-size: 1lh;
+  color: var(--gamma-color-coal);
+}
+
+.gamma-card-status .svg-wrapper {
+  align-self: flex-start;
+  flex: 0 0 16px;
+  inline-size: 16px;
+  block-size: 16px;
+  margin-block-start: 0.15em;
+}
+
+.gamma-product-card .text-block--gamma-card-spec-line.text-block {
+  color: var(--gamma-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.gamma-product-card .text-block--gamma-card-spec-line p {
+  font: inherit;
+  margin: 0;
+}
+
+.gamma-product-card quick-add-component.quick-add {
+  position: relative;
+  inset: auto;
+  margin-block-start: auto;
+  padding-block-start: 4px;
+}
+
+.gamma-product-card .quick-add__product-form-component .shopify-product-form {
+  display: block;
+  block-size: auto;
+}
+
+.gamma-product-card .quick-add button.quick-add__button {
+  position: relative;
+  inset: auto;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-block-size: var(--gamma-buy-control-height);
+  block-size: auto;
+  padding: 5px;
+  border: 1.5px solid var(--gamma-color-coal);
+  border-radius: var(--gamma-radius-card);
+  background: var(--gamma-color-tile);
+  box-shadow: none;
+  color: var(--gamma-color-coal);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-quick-add-size);
+  font-weight: 700;
+  opacity: 1;
+  white-space: normal;
+  backdrop-filter: none;
+  transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
+}
+
+.gamma-product-card .quick-add button.quick-add__button:is(:hover, :active) {
+  background: var(--gamma-color-concrete);
+  scale: none;
+}
+
+.gamma-product-card .quick-add button.quick-add__button:hover::before {
+  content: none;
+}
+
+.gamma-product-card .quick-add button.quick-add__button[data-added='true'] {
+  color: transparent;
+}
+
+.gamma-product-card .quick-add__button > .add-to-cart-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+@media (any-pointer: fine) {
+  .gamma-product-card:hover {
+    --gamma-card-frame: var(--gamma-color-accent);
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .gamma-product-card .quick-add__button > .add-to-cart-icon {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .gamma-product-card {
+    --gamma-type-card-title-size: 1.0625rem;
+    --gamma-type-card-price-size: 1.5rem;
+    --gamma-type-card-detail-size: 0.9375rem;
+    --gamma-type-quick-add-size: 1.0625rem;
+  }
+
+  .gamma-product-card .card-gallery .product-card-gallery__title-placeholder {
+    font-size: 1.375rem;
+  }
 }
 
 /* Shop-wide controls take the shared geometry; Horizon owns button and variant states. */

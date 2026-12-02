@@ -1,0 +1,50 @@
+{%- liquid
+  assign product = closest.product
+  capture variant_id
+    render 'gamma-card-variant', product: product
+  endcapture
+  assign variant_id = variant_id | strip
+  if variant_id != blank
+    assign variant_id = variant_id | plus: 0
+    assign variant = product.variants | where: 'id', variant_id | first
+  endif
+
+  capture availability
+    if variant
+      render 'gamma-availability-status', product: product, variant: variant
+    else
+      render 'gamma-availability-status', product: product, mode: 'product'
+    endif
+  endcapture
+
+  assign availability = availability | strip
+  case availability
+    when 'backorder'
+      assign label = 'gamma_availability.backorder.badge' | t
+      assign icon = 'icon-gamma-backorder.svg'
+    when 'partial_backorder'
+      assign label = 'gamma_availability.partial_backorder.label' | t
+      assign icon = 'icon-gamma-backorder.svg'
+    when 'special_order'
+      assign label = 'gamma_availability.special_order.label' | t
+      assign icon = 'icon-gamma-special-order.svg'
+    when 'varies'
+      assign label = 'gamma_availability.varies' | t
+      assign icon = 'icon-gamma-backorder.svg'
+  endcase
+-%}
+
+<div class="gamma-card-status" {{ block.shopify_attributes }}>
+  {%- if label != blank -%}
+    <span class="svg-wrapper" aria-hidden="true">{{- icon | inline_asset_content -}}</span>
+    <span>{{- label -}}</span>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:gamma_card.status",
+  "tag": null,
+  "presets": [{ "name": "t:gamma_card.status" }]
+}
+{% endschema %}

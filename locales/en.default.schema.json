@@ -43,6 +43,10 @@
     "hide_product_type": "Hide product type filter",
     "hide_power_source": "Hide power source filter"
   },
+  "gamma_card": {
+    "status": "Card status",
+    "spec_line": "Card specification"
+  },
   "gamma_availability": {
     "badges": "Show backorder and special-order badges",
     "badges_info": "Product cards check up to 250 variants. Mixed or incomplete options show a neutral badge.",

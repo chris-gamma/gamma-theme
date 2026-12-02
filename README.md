@@ -130,6 +130,8 @@ The shared control rules use `.button`, `.button-secondary`, `.button-unstyled`,
 
 Check `.product__pickup-availabilities .pickup-availability__row` for the framed pickup panel and `.product-badges .product-badges__badge` for the shared badge type.
 
+The regular product card renders Quick Add after the merchant blocks in `snippets/product-card.liquid`. `blocks/_product-card-gallery.liquid` leaves it to the card, and `blocks/_product-card.liquid` and `blocks/_product-card-group.liquid` allow the status block. Verify that each card has one `ref="quickAdd"` and that swatch selection still updates it. Its CSS uses `.product-grid__card`, `.card-gallery`, `.product-media-container.media-fit`, `.product-card-gallery__title-placeholder` and `.title-text`, `ref="productTitleLink"`, `.text-block`, `.text-block--<block-id>`, `product-price`, `.compare-at-price`, `.unit-price`, `.svg-wrapper`, `quick-add-component.quick-add`, `.quick-add__product-form-component .shopify-product-form`, `.quick-add__button`, `.add-to-cart-icon`, `data-added` and `--padding-block-start`, `--padding-block-end`, `--padding-inline-start`, `--padding-inline-end`. Check the native desktop and mobile visibility, Add and Choose buttons, and add confirmation.
+
 During each update:
 
 - Keep Shopify's unmodified README, license and release notes as `README-horizon.md`, `LICENSE-horizon.md` and `release-notes-horizon.md`; Gamma's own README and license stay in place.
