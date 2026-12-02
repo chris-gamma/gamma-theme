@@ -1033,7 +1033,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-weight: 700;
 }
 
-.gamma-product-card .quick-add button.quick-add__button:is(:hover, :active) {
+.gamma-product-card .quick-add button.quick-add__button:is(:hover, :active):not(:disabled) {
   background: var(--gamma-color-concrete);
   scale: none;
 }
