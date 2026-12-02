@@ -53,10 +53,6 @@
     line-height: 1.25;
   }
 
-  /*
-    The keyline and shadow are box shadows, so they take no space; the transparent border keeps an
-    edge on uncoloured plates in forced-colours mode.
-  */
   .gamma-brand-badge--overlay {
     position: absolute;
     inset-block-start: var(--gamma-badge-inset, 12px);
@@ -65,9 +61,6 @@
     max-inline-size: calc(100% - 2 * var(--gamma-badge-inset, 12px));
     border-color: var(--gamma-badge-background, transparent);
     background-color: var(--gamma-badge-background, var(--gamma-color-paper));
-    box-shadow:
-      0 0 0 2px var(--gamma-color-paper),
-      var(--gamma-shadow-badge);
     color: var(--gamma-badge-text, var(--color-foreground));
     text-wrap: balance;
     pointer-events: none;

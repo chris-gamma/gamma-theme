@@ -583,6 +583,21 @@ product-recommendations .section-resource-list__content:has(> *),
   margin-block-start: 0.15em;
 }
 
+/* Pickup is visually separate from the notice above it. */
+.product__pickup-availabilities .pickup-availability__row {
+  border: 1px solid var(--gamma-color-frame);
+  border-radius: var(--gamma-radius-card);
+  padding: 14px 16px;
+  background: var(--gamma-color-concrete);
+  color: var(--gamma-color-coal);
+}
+
+.product-badges .product-badges__badge,
+.gamma-badge {
+  font-size: var(--gamma-badge-font-size);
+  font-weight: 700;
+}
+
 /*
   Badges: one family with the theme's badge radius, font and case (Theme settings > Badges),
   Horizon's badge padding and its 13px text. `gamma-badge` gives a Gamma badge the same geometry and

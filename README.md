@@ -128,6 +128,8 @@ The shared tokens override Horizon's `--style-border-radius-sm`, `--style-border
 
 The shared control rules use `.button`, `.button-secondary`, `.button-unstyled`, `.product-details`, `.product-form-buttons`, `.quick-add-modal`, `.shopify-payment-button__button`, `.variant-option`, `.variant-option__button-label`, `.variant-option__button-label--has-swatch`, `.variant-option__select-wrapper`, `.quantity-selector` with `.quantity-minus` and `.quantity-plus`, `.facets .facets__summary`, `.field` and `.contact-form` with `.field__input`, and `.theme-drawer` with `.theme-drawer__close-button` or `.quick-add-modal__close`. Check `--input-box-shadow-focus`, `--color-input-border`, `--color-variant-hover-background` and `--color-variant-hover-border`.
 
+Check `.product__pickup-availabilities .pickup-availability__row` for the framed pickup panel and `.product-badges .product-badges__badge` for the shared badge type.
+
 During each update:
 
 - Keep Shopify's unmodified README, license and release notes as `README-horizon.md`, `LICENSE-horizon.md` and `release-notes-horizon.md`; Gamma's own README and license stay in place.
