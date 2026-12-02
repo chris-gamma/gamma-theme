@@ -850,7 +850,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 /* Share card rows across a grid so a long title never pushes just one card's price down. */
 @supports (grid-template-rows: subgrid) {
   :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid):has(> :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card)
-    :is(.product-grid__item, .resource-list__item, .gamma-promotion__card):has(> .gamma-product-card) {
+    > :is(.product-grid__item, .resource-list__item, .gamma-promotion__card):has(> .gamma-product-card) {
     display: grid;
     grid-row: span 9;
     grid-template-rows: subgrid;
@@ -941,7 +941,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   margin: 0;
 }
 
-.gamma-product-card product-price.text-block {
+.gamma-product-card product-price.text-block,
+.gamma-product-card product-price.text-block > [ref="priceContainer"] {
   font-family: var(--font-heading--family);
   font-size: var(--gamma-type-card-price-size);
   font-weight: 500;
@@ -1089,21 +1090,25 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   min-block-size: var(--gamma-buy-control-height);
 }
 
-:is(.field, .contact-form) .field__input,
+.field .field__input,
+.contact-form__input.contact-form__input,
 .variant-option .variant-option__select-wrapper {
   min-block-size: var(--gamma-control-height);
 }
 
-.field .field__input:not(textarea):hover {
+.field .field__input:hover,
+.contact-form__input.contact-form__input:hover {
   --color-input-border: var(--gamma-color-coal);
 }
 
-.field .field__input:focus-visible {
+.field .field__input:focus-visible,
+.contact-form__input.contact-form__input:focus-visible {
+  box-shadow: var(--input-box-shadow-focus);
   outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
   outline-offset: var(--gamma-focus-offset);
 }
 
-.field__input::placeholder {
+:is(.field__input, .contact-form__input)::placeholder {
   color: var(--gamma-color-ink);
   opacity: 1;
 }
@@ -1153,17 +1158,19 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 @media (forced-colors: active) {
-  .field .field__input {
+  .field .field__input,
+  .contact-form__input.contact-form__input {
     border: 1px solid ButtonText;
   }
 
-  .field .field__input:focus-visible {
+  :is(.field .field__input, .contact-form__input.contact-form__input):focus-visible {
     outline-color: Highlight;
   }
 }
 
 @media (prefers-contrast: more) {
-  .field .field__input {
+  .field .field__input,
+  .contact-form__input.contact-form__input {
     --color-input-border: var(--gamma-color-coal);
   }
 }
