@@ -422,7 +422,7 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
   height: 18px;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   .gamma-section-heading__arrow {
     transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
   }
@@ -1058,7 +1058,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-pointer: fine) {
   .gamma-product-card:hover {
     --gamma-card-frame: var(--gamma-color-accent);
   }
