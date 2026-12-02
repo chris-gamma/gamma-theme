@@ -144,8 +144,13 @@
   }
 
   .gamma-promotion-card__summary {
+    display: -webkit-box;
+    overflow: hidden;
     color: var(--gamma-color-ink);
     font-size: 0.9375rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 
   .gamma-promotion-card__footer {
