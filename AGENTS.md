@@ -64,7 +64,7 @@ Location Gamma is moving its storefront from WordPress to Shopify. This reposito
 
 - Resume from the named checkout or worktree in Fedora WSL. Verify the branch, HEAD, integration base and dirty paths first. Use this file and the current plan as shared context.
 - Pass the exact revision, pending work, check commands and results, and any open verification or approval in the handoff. Keep the same store and preview boundaries when switching agents.
-- In Codex, trust the checkout so its local Repowise MCP config loads. If the MCP is unavailable, use `repowise status`, `repowise doctor` and the query commands from this repository. Verify index freshness before relying on the answers.
+- In Codex, trust the checkout to load its local Repowise MCP config. The local config binds to a specific checkout and belongs in Git's local excludes. For a new checkout or worktree, verify the index root before using MCP. If the MCP is unavailable, use `repowise status`, `repowise doctor` and the query commands from this repository. Verify index freshness before relying on the answers.
 
 ## Skills
 
