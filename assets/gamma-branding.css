@@ -367,6 +367,9 @@ product-recommendations .section-resource-list__content:has(> *),
 }
 
 .gamma-section-heading__count {
+  font-family: var(--font-body--family);
+  font-size: 0.9375rem;
+  font-weight: 400;
   color: var(--gamma-color-muted);
 }
 
@@ -397,6 +400,16 @@ product-recommendations .section-resource-list__content:has(> *),
   display: inline-flex;
   width: 18px;
   height: 18px;
+}
+
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gamma-section-heading__arrow {
+    transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
+  }
+
+  .gamma-section-heading__link:hover .gamma-section-heading__arrow {
+    transform: translateX(4px);
+  }
 }
 
 .gamma-section-heading__arrow svg {
@@ -803,6 +816,106 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 /* Quick Add takes the buttons' rounding instead of Horizon's fixed pill. */
 button.quick-add__button.button {
   border-radius: var(--style-border-radius-buttons-primary);
+}
+
+/* Shop-wide controls take the shared geometry; Horizon owns button and variant states. */
+:root:root {
+  --input-box-shadow-focus: inset 0 0 0 1px var(--gamma-color-coal);
+}
+
+:is(.button, .button-secondary):not(.button-unstyled) {
+  min-block-size: var(--gamma-control-height);
+  font-size: var(--gamma-type-button-size);
+}
+
+:is(.button, .button-secondary):focus-visible:not(.button-unstyled) {
+  outline-color: var(--gamma-color-coal);
+}
+
+:is(.product-details, .quick-add-modal) :is(.product-form-buttons .button, .shopify-payment-button__button),
+:is(.product-details, .quick-add-modal) .variant-option__button-label:not(.variant-option__button-label--has-swatch),
+.quantity-selector.quantity-selector,
+.facets .facets__summary {
+  min-block-size: var(--gamma-buy-control-height);
+}
+
+:is(.field, .contact-form) .field__input,
+.variant-option .variant-option__select-wrapper {
+  min-block-size: var(--gamma-control-height);
+}
+
+.field .field__input:not(textarea):hover {
+  --color-input-border: var(--gamma-color-coal);
+}
+
+.field .field__input:focus-visible {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-focus-offset);
+}
+
+.field__input::placeholder {
+  color: var(--gamma-color-ink);
+  opacity: 1;
+}
+
+:is(.product-details, .quick-add-modal) .variant-option__button-label:not(.variant-option__button-label--has-swatch, :has(:checked)) {
+  --color-variant-hover-background: var(--gamma-color-concrete);
+  --color-variant-hover-border: var(--gamma-color-coal);
+}
+
+.quantity-selector.quantity-selector:focus-within,
+.quantity-selector.quantity-selector:hover,
+.cart-discount .cart-discount__form:focus-within,
+.cart-discount .cart-discount__form:hover {
+  border-color: var(--gamma-color-coal);
+}
+
+.quantity-selector :is(.quantity-minus, .quantity-plus):not(:disabled):hover {
+  background: var(--gamma-color-concrete);
+}
+
+:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--gamma-control-height);
+  block-size: var(--gamma-control-height);
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-tile);
+  transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
+}
+
+:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close):hover {
+  border-color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-concrete);
+}
+
+:is(.theme-drawer__close-button, .quick-add-modal__close) svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+@media screen and (max-width: 749px) {
+  :is(.gamma-actions, .product-form-buttons) > .button:not(.button-secondary, .button-unstyled) {
+    inline-size: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .field .field__input {
+    border: 1px solid ButtonText;
+  }
+
+  .field .field__input:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .field .field__input {
+    --color-input-border: var(--gamma-color-coal);
+  }
 }
 
 /* Horizon dims the other filter summaries while one is hovered; the dimming fades like the caret. */
