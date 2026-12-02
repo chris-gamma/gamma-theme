@@ -847,6 +847,54 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   transition: border-color var(--gamma-motion-frame);
 }
 
+/* Share card rows across a grid so a long title never pushes just one card's price down. */
+@supports (grid-template-rows: subgrid) {
+  :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid):has(> :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card)
+    :is(.product-grid__item, .resource-list__item, .gamma-promotion__card):has(> .gamma-product-card) {
+    display: grid;
+    grid-row: span 9;
+    grid-template-rows: subgrid;
+    min-inline-size: 0;
+    height: auto;
+    row-gap: 0;
+    margin-block-end: var(--gamma-grid-gap);
+  }
+
+  :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid):has(> :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card) {
+    row-gap: 0;
+  }
+
+  :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card {
+    min-inline-size: 0;
+  }
+
+  :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid)
+    > :is(.product-grid__item, .resource-list__item, .gamma-promotion__card)
+    > .gamma-product-card {
+    display: grid;
+    grid-row: 1 / span 8;
+    grid-template-rows: subgrid;
+    height: auto;
+    row-gap: 0;
+
+    > .product-grid__card.product-grid__card {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+
+      > :not(.product-grid-view-zoom-out--details) {
+        margin-block-end: var(--product-card-gap);
+      }
+
+      > .quick-add {
+        grid-row: -2;
+        margin-block: auto 0;
+      }
+    }
+  }
+}
+
 .gamma-product-card:has(:focus-visible) {
   outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
   outline-offset: var(--gamma-card-focus-offset);

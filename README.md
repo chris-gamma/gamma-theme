@@ -134,6 +134,8 @@ The regular product card renders Quick Add after the merchant blocks in `snippet
 
 The phone promotion carousel retains Horizon's `.resource-list__carousel` and `.resource-list__slide` and overrides `--resource-list-column-gap` and `--slide-width`. Check it still shows two complete cards and wraps focus as the carousel scrolls.
 
+Card rows use subgrid on the standard `.product-grid[product-grid-view="default"]`, `.resource-list--grid` and the campaign grid with their immediate item wrappers. Check that the image, title and price line up and that the Zoom out and carousel layouts keep their native item structure. The spacing uses `--product-card-gap` and the zoom-out heading uses `.product-grid-view-zoom-out--details`.
+
 During each update:
 
 - Keep Shopify's unmodified README, license and release notes as `README-horizon.md`, `LICENSE-horizon.md` and `release-notes-horizon.md`; Gamma's own README and license stay in place.
