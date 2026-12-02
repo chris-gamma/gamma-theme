@@ -954,6 +954,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-weight: 400;
   line-height: 1.4;
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .gamma-product-card [ref='productTitleLink'] .text-block p {
@@ -1060,8 +1061,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .gamma-product-card .quick-add__button > .add-to-cart-icon {
-  inline-size: 18px;
-  block-size: 18px;
+  inline-size: 24px;
+  block-size: 24px;
 }
 
 @media (any-pointer: fine) {
