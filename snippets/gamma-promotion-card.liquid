@@ -88,6 +88,16 @@
     background-color: var(--gamma-color-concrete);
   }
 
+  /* Without artwork, the store's monogram (the favicon setting) at 8% Coal marks the empty tile. */
+  .gamma-promotion-card .gamma-promotion-card__media--empty::after {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    background-color: color-mix(in srgb, var(--gamma-color-coal) 8%, transparent);
+    -webkit-mask: var(--gamma-monogram, linear-gradient(transparent, transparent)) center / contain no-repeat;
+    mask: var(--gamma-monogram, linear-gradient(transparent, transparent)) center / contain no-repeat;
+  }
+
   @media (any-pointer: fine) {
     .gamma-promotion-card:hover {
       --gamma-card-frame: var(--gamma-color-accent);

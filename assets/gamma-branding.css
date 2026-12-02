@@ -422,7 +422,7 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
   height: 18px;
 }
 
-@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .gamma-section-heading__arrow {
     transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
   }
@@ -915,7 +915,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
-.gamma-product-card:has(:focus-visible) {
+/* A focused Quick Add draws its own ring, so the card's outline is for the card link and swatches. */
+.gamma-product-card:has(:focus-visible:not(.quick-add__button)) {
   outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
   outline-offset: var(--gamma-card-focus-offset);
 }
@@ -1057,7 +1058,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
-@media (any-pointer: fine) {
+@media (hover: hover) and (pointer: fine) {
   .gamma-product-card:hover {
     --gamma-card-frame: var(--gamma-color-accent);
   }

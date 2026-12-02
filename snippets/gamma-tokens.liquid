@@ -17,6 +17,9 @@
     --gamma-color-concrete: {{ settings.color_palette.color2 | default: '#f5f5f6' }};
     --gamma-color-ink: {{ settings.color_palette.ink | default: '#55575c' }};
     --gamma-color-frame: {{ settings.color_palette.frame | default: '#dcdde0' }};
+    {%- if settings.favicon != blank %}
+    --gamma-monogram: url('{{ settings.favicon | image_url: width: 256 }}');
+    {%- endif %}
     --gamma-color-control: {{ settings.color_palette.control | default: '#6b6e74' }};
     --gamma-color-signal: {{ settings.color_palette.signal | default: '#f6c700' }};
     --gamma-radius-card: {{ settings.card_corner_radius }}px;
