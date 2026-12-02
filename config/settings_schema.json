@@ -76,13 +76,16 @@
         "id": "color_palette",
         "default": {
           "background": "#ffffff",
-          "foreground": "#000000",
+          "foreground": "#111111",
           "color1": "#333333",
           "color2": "#f5f5f6",
-          "color3": "#DFDFDF",
+          "color3": "#dcdde0",
           "brand": "#ee2622",
           "brand_accessible": "#c41f1c",
-          "signal": "#F6C700"
+          "signal": "#f6c700",
+          "ink": "#55575c",
+          "frame": "#dcdde0",
+          "control": "#6b6e74"
         }
       }
     ]
@@ -171,7 +174,7 @@
             "label": "18px"
           }
         ],
-        "default": "14"
+        "default": "16"
       },
       {
         "type": "select",
@@ -1225,7 +1228,7 @@
         "step": 2,
         "unit": "px",
         "label": "t:settings.badge_corner_radius",
-        "default": 40
+        "default": 2
       },
       {
         "type": "header",
@@ -1235,7 +1238,7 @@
         "type": "color",
         "id": "badge_sale_background_color",
         "label": "t:settings.badge_sale_background_color",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "{{ settings.color_palette.brand }}"
       },
       {
         "type": "color",
@@ -1246,7 +1249,7 @@
         "type": "color",
         "id": "badge_sold_out_background_color",
         "label": "t:settings.badge_sold_out_background_color",
-        "default": "{{ settings.color_palette.background }}"
+        "default": "{{ settings.color_palette.color2 }}"
       },
       {
         "type": "color",
@@ -1280,7 +1283,7 @@
             "label": "t:options.accent"
           }
         ],
-        "default": "body"
+        "default": "accent"
       },
       {
         "type": "select",
@@ -1303,7 +1306,7 @@
         "id": "gamma_availability_badges",
         "label": "t:gamma_availability.badges",
         "info": "t:gamma_availability.badges_info",
-        "default": true
+        "default": false
       }
     ]
   },
@@ -1318,7 +1321,7 @@
         "type": "color",
         "id": "palette_primary_button_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "{{ settings.color_palette.brand }}",
         "alpha": true
       },
       {
@@ -1332,7 +1335,7 @@
         "type": "color",
         "id": "palette_primary_button_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.background }}",
+        "default": "{{ settings.color_palette.brand }}",
         "alpha": true
       },
       {
@@ -1353,7 +1356,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.border_radius",
-        "default": 100
+        "default": 2
       },
       {
         "type": "select",
@@ -1369,7 +1372,7 @@
             "label": "t:options.accent"
           }
         ],
-        "default": "body"
+        "default": "accent"
       },
       {
         "type": "select",
@@ -1409,7 +1412,7 @@
         "type": "color",
         "id": "palette_secondary_button_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "{{ settings.color_palette.brand }}",
         "alpha": true
       },
       {
@@ -1430,7 +1433,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.border_radius",
-        "default": 100
+        "default": 2
       },
       {
         "type": "select",
@@ -1446,7 +1449,7 @@
             "label": "t:options.accent"
           }
         ],
-        "default": "body"
+        "default": "accent"
       },
       {
         "type": "select",
@@ -1480,7 +1483,7 @@
         "max": 40,
         "step": 1,
         "unit": "px",
-        "default": 40
+        "default": 2
       }
     ]
   },
@@ -1668,7 +1671,7 @@
         "max": 100,
         "step": 1,
         "unit": "px",
-        "default": 0
+        "default": 2
       }
     ]
   },
@@ -1740,7 +1743,7 @@
         "type": "color",
         "id": "palette_input_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "{{ settings.color_palette.control }}"
       },
       {
         "type": "range",
@@ -1760,7 +1763,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.border_radius",
-        "default": 8
+        "default": 2
       },
       {
         "type": "select",
@@ -1827,7 +1830,7 @@
         "max": 16,
         "step": 1,
         "unit": "px",
-        "default": 8
+        "default": 2
       },
       {
         "type": "color",
@@ -1964,7 +1967,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.product_corner_radius",
-        "default": 0
+        "default": 2
       },
       {
         "type": "range",
@@ -1974,7 +1977,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.card_corner_radius",
-        "default": 0
+        "default": 2
       },
       {
         "type": "select",
@@ -2054,7 +2057,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.border_radius",
-        "default": 100
+        "default": 2
       },
       {
         "type": "select",
@@ -2121,7 +2124,7 @@
         "type": "color",
         "id": "palette_variant_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "{{ settings.color_palette.control }}",
         "alpha": true
       },
       {
@@ -2171,7 +2174,7 @@
         "step": 1,
         "unit": "px",
         "label": "t:settings.border_radius",
-        "default": 8
+        "default": 2
       },
       {
         "type": "select",

@@ -1,6 +1,6 @@
 {%- doc -%}
-  Writes on `:root` the design tokens that come straight from theme settings: Gamma Red, the card,
-  media and badge radii, and the badge font and case. It also writes the header logo's optical offset
+  Writes on `:root` the design tokens that come straight from theme settings: the palette, framed
+  corner radius and badge settings. It also writes the header logo's optical offset
   (Theme settings > Logo and favicon) when it isn't 0. `snippets/stylesheets.liquid` renders it once
   on every layout. The tokens that alias Horizon's variables, the type roles and the shared
   components are in `assets/gamma-branding.css`.
@@ -12,8 +12,15 @@
 {% style %}
   :root {
     --gamma-color-accent: {{ settings.color_palette.brand }};
+    --gamma-color-coal: {{ settings.color_palette.foreground | default: '#111111' }};
+    --gamma-color-tile: {{ settings.color_palette.background | default: '#ffffff' }};
+    --gamma-color-concrete: {{ settings.color_palette.color2 | default: '#f5f5f6' }};
+    --gamma-color-ink: {{ settings.color_palette.ink | default: '#55575c' }};
+    --gamma-color-frame: {{ settings.color_palette.frame | default: '#dcdde0' }};
+    --gamma-color-control: {{ settings.color_palette.control | default: '#6b6e74' }};
+    --gamma-color-signal: {{ settings.color_palette.signal | default: '#f6c700' }};
     --gamma-radius-card: {{ settings.card_corner_radius }}px;
-    --gamma-radius-media: {{ settings.product_corner_radius }}px;
+    --gamma-radius-media: 0;
     --gamma-radius-badge: {{ settings.badge_corner_radius }}px;
     --gamma-badge-font-family: var(--font-{{ settings.badge_font_family }}--family);
     --gamma-badge-text-transform: {{ settings.badge_text_transform }};
