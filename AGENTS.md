@@ -60,6 +60,12 @@ Location Gamma is moving its storefront from WordPress to Shopify. This reposito
 - Answers without a model are ranked evidence marked `degraded`; missing evidence isn't a negative finding, and platform behaviour still comes from Shopify's documentation.
 - `repowise generate`, a model provider, `repowise publish` and the hosted service send code off this machine or spend; each needs Chris's approval.
 
+### Handoff between coding agents
+
+- Resume from the named checkout or worktree in Fedora WSL. Verify the branch, HEAD, integration base and dirty paths first. Use this file and the current plan as shared context.
+- Pass the exact revision, pending work, check commands and results, and any open verification or approval in the handoff. Keep the same store and preview boundaries when switching agents.
+- In Codex, trust the checkout so its local Repowise MCP config loads. If the MCP is unavailable, use `repowise status`, `repowise doctor` and the query commands from this repository. Verify index freshness before relying on the answers.
+
 ## Skills
 
 Repeated workflows are skills in [.agents/skills/](.agents/skills/), one folder each with a `SKILL.md` and any scripts. Codex and GitHub Copilot read them there; `.claude/skills/` links to the same folders for Claude Code, so each skill exists once. Use the one that fits the task, or read its `SKILL.md` directly if your tool doesn't load skills:
