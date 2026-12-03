@@ -5,10 +5,8 @@
 
   A group weighs 10 plus 10 per line of its heading and 10 per line of each link (a heading line
   holds 24 characters, a link line 34); a childless category weighs 6 plus 10 per heading line.
-  Up to eight groups, every split into the columns is tried: the shortest longest column wins,
-  then the smallest gap between columns, then the order closest to the menu's. Columns are
-  numbered by their first group, so each split is listed once. More groups are placed in menu
-  order, each into the lightest column.
+  The first three groups open the columns and each later group, in menu order, goes into the
+  lightest column. Trying every split balanced slightly better but cost about 100 ms per page.
 
   @param {link} parent_link - The top-level link whose groups the panel shows.
 {%- enddoc -%}
@@ -38,22 +36,19 @@
     assign column_count = 3
   endif
 
+  # Each group, in menu order, goes into the lightest column; the first groups open the columns.
+  assign c0 = weights[0] | plus: 0
+  assign c1 = 0
+  assign c2 = 0
   assign assignment = '0'
-  if group_count > 8
-    # Greedy: each group, in menu order, into the lightest column.
-    assign c0 = weights[0] | plus: 0
-    assign c1 = 0
-    assign c2 = 0
-    assign assignment = '0'
-    for i in (1..group_count)
-      if i >= group_count
-        break
-      endif
+  if group_count > 1
+    assign last_group = group_count | minus: 1
+    for i in (1..last_group)
       assign w = weights[i] | plus: 0
-      if i < column_count and i == 1
+      if i == 1
         assign c1 = c1 | plus: w
         assign assignment = assignment | append: ',1'
-      elsif i < column_count and i == 2
+      elsif i == 2
         assign c2 = c2 | plus: w
         assign assignment = assignment | append: ',2'
       elsif c0 <= c1 and c0 <= c2
@@ -65,91 +60,6 @@
       else
         assign c2 = c2 | plus: w
         assign assignment = assignment | append: ',2'
-      endif
-    endfor
-  elsif group_count > 1
-    assign code_count = 1
-    for i in (2..group_count)
-      assign code_count = code_count | times: 3
-    endfor
-    assign last_code = code_count | minus: 1
-    assign last_group = group_count | minus: 1
-    assign best_max = 1000000
-    assign best_gap = 1000000
-    assign best_moves = 1000000
-    assign first_weight = weights[0] | plus: 0
-
-    for code in (0..last_code)
-      assign rest = code
-      assign used = 1
-      assign valid = true
-      assign c0 = first_weight
-      assign c1 = 0
-      assign c2 = 0
-      assign previous = 0
-      assign moves = 0
-      assign digits = '0'
-      for i in (1..last_group)
-        assign column = rest | modulo: 3
-        assign rest = rest | divided_by: 3
-        if column > used
-          assign valid = false
-          break
-        endif
-        if column == used
-          assign used = used | plus: 1
-        endif
-        if column < previous
-          assign moves = moves | plus: 1
-        endif
-        assign previous = column
-        assign w = weights[i] | plus: 0
-        case column
-          when 0
-            assign c0 = c0 | plus: w
-          when 1
-            assign c1 = c1 | plus: w
-          else
-            assign c2 = c2 | plus: w
-        endcase
-        assign digits = digits | append: ',' | append: column
-      endfor
-
-      if valid and used == column_count
-        assign longest = c0
-        assign shortest = c0
-        if c1 > longest
-          assign longest = c1
-        endif
-        if c1 < shortest
-          assign shortest = c1
-        endif
-        if column_count == 3
-          if c2 > longest
-            assign longest = c2
-          endif
-          if c2 < shortest
-            assign shortest = c2
-          endif
-        endif
-        assign gap = longest | minus: shortest
-
-        assign better = false
-        if longest < best_max
-          assign better = true
-        elsif longest == best_max
-          if gap < best_gap
-            assign better = true
-          elsif gap == best_gap and moves < best_moves
-            assign better = true
-          endif
-        endif
-        if better
-          assign best_max = longest
-          assign best_gap = gap
-          assign best_moves = moves
-          assign assignment = digits
-        endif
       endif
     endfor
   endif
