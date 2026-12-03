@@ -34,6 +34,7 @@ class GammaStatusRow extends Component {
   /** @type {ResizeObserver | undefined} */
   #observer;
   #width = 0;
+  #fitPending = false;
 
   connectedCallback() {
     super.connectedCallback();
@@ -63,7 +64,13 @@ class GammaStatusRow extends Component {
 
   /** Measures every step in one task, so nothing paints in between. */
   fit() {
-    if (this.#isOpen) return;
+    // Measuring hides the announcement's button for a moment, which would drop its keyboard focus;
+    // wait until focus leaves it.
+    if (this.#isOpen || this.refs.toggle?.contains(document.activeElement)) {
+      this.#fitPending = true;
+      return;
+    }
+    this.#fitPending = false;
 
     const { inner } = this.refs;
     const previousStep = this.dataset.step;
@@ -124,10 +131,13 @@ class GammaStatusRow extends Component {
 
   /** @param {FocusEvent} event */
   #onFocusOut = (event) => {
-    if (!this.#isOpen) return;
     const next = /** @type {Node | null} */ (event.relatedTarget);
-    if (next && this.contains(next)) return;
-    this.#setOpen(false);
+    if (this.#isOpen) {
+      if (next && this.contains(next)) return;
+      this.#setOpen(false);
+    } else if (this.#fitPending && event.target === this.refs.toggle) {
+      queueMicrotask(() => this.fit());
+    }
   };
 
   /** @param {MouseEvent} event */

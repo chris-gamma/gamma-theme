@@ -325,6 +325,15 @@
     cursor: pointer;
   }
 
+  .gamma-status-row__cell > :is(a, form),
+  .gamma-status-row__announcement > :is(a, button) {
+    align-self: stretch;
+  }
+
+  .gamma-status-row__language-form {
+    display: flex;
+  }
+
   .gamma-status-row__language {
     margin-inline-start: auto;
     padding-inline-end: 0;
@@ -354,6 +363,7 @@
 
   .gamma-status-row__announcement-text {
     display: block;
+    align-content: center;
     overflow: hidden;
     text-overflow: ellipsis;
   }
