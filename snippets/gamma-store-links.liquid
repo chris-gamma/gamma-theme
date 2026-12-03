@@ -1,0 +1,151 @@
+{%- doc -%}
+  Renders the store-links menu chosen in Theme settings > Store links, as status row cells
+  or as the phone menu's store group. Only top-level links are used.
+
+  @param {string} placement - 'row' (status row cells, up to three links) or 'drawer' (phone menu group, call row first).
+{%- enddoc -%}
+
+{%- liquid
+  assign menu_handle = blank
+  if settings.gamma_store_links_menu != blank
+    capture menu_handle
+      render 'gamma-menu-handle', menu: settings.gamma_store_links_menu, menu_en: settings.gamma_store_links_menu_en, menu_fr: settings.gamma_store_links_menu_fr, locale_code: request.locale.iso_code
+    endcapture
+    assign menu_handle = menu_handle | strip
+  endif
+
+  assign store_links = blank
+  if menu_handle != blank
+    assign store_links = linklists[menu_handle].links
+  endif
+
+  assign phone = shop.phone | strip
+  assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign limit = 50
+  if placement == 'row'
+    assign limit = 3
+  endif
+-%}
+
+{%- capture link_items -%}
+  {%- for link in store_links limit: limit -%}
+    {%- liquid
+      assign kind = 'info'
+      assign external = false
+      if link.type == 'http_link'
+        assign link_host = link.url | split: '://' | last | split: '/' | first
+        if link.url contains '://' and link_host != request.host
+          assign external = true
+          assign kind = 'external'
+        endif
+      elsif link.type == 'page_link' and link.object.template_suffix == 'contact'
+        assign kind = 'contact'
+      endif
+    -%}
+    <li class="gamma-store-links__item">
+      <a
+        class="gamma-store-links__link"
+        href="{{ link.url }}"
+        data-kind="{{ kind }}"
+        {% if external %}
+          target="_blank" rel="noopener"
+        {% endif %}
+        {% if link.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        <span class="svg-wrapper gamma-store-links__icon" aria-hidden="true">
+          {%- case kind -%}
+            {%- when 'external' -%}
+              {{- 'icon-gamma-pin.svg' | inline_asset_content -}}
+            {%- when 'contact' -%}
+              {{- 'icon-gamma-mail.svg' | inline_asset_content -}}
+            {%- else -%}
+              {{- 'icon-info.svg' | inline_asset_content -}}
+          {%- endcase -%}
+        </span>
+        <span class="gamma-store-links__label">{{ link.title | escape }}</span>
+        {%- if external -%}
+          <span class="svg-wrapper gamma-store-links__new-tab" aria-hidden="true">
+            {{- 'icon-external.svg' | inline_asset_content -}}
+          </span>
+          <span class="visually-hidden">{{ 'gamma_store.new_tab' | t }}</span>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if placement == 'drawer' -%}
+  {%- if phone != blank or link_items != blank -%}
+    <ul class="gamma-store-links gamma-store-links--drawer gamma-tokens" role="list">
+      {%- if phone != blank -%}
+        <li class="gamma-store-links__item">
+          <a class="gamma-store-links__link" href="tel:{{ phone_digits }}" data-kind="phone">
+            <span class="svg-wrapper gamma-store-links__icon" aria-hidden="true">
+              {{- 'icon-gamma-phone.svg' | inline_asset_content -}}
+            </span>
+            <span class="gamma-store-links__label">
+              {{- 'gamma_store.call' | t }} <span class="gamma-store-links__number">{{ phone | escape }}</span>
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+      {{- link_items -}}
+    </ul>
+  {%- endif -%}
+{%- else -%}
+  {{- link_items -}}
+{%- endif -%}
+
+{% stylesheet %}
+  .gamma-store-links--drawer {
+    display: grid;
+    margin: 24px 0 0;
+    padding: 2px 16px;
+    list-style: none;
+    background: var(--gamma-color-concrete);
+  }
+
+  .gamma-store-links--drawer .gamma-store-links__item + .gamma-store-links__item {
+    border-block-start: 1px solid color-mix(in srgb, var(--gamma-color-coal) 16%, transparent);
+  }
+
+  .gamma-store-links--drawer .gamma-store-links__link {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-block-size: 48px;
+    color: var(--gamma-color-coal);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .gamma-store-links--drawer .gamma-store-links__icon {
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+  }
+
+  .gamma-store-links--drawer .gamma-store-links__new-tab {
+    inline-size: 14px;
+    block-size: 14px;
+    flex: none;
+  }
+
+  .gamma-store-links__number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-store-links--drawer {
+      display: none;
+    }
+  }
+
+  .gamma-store-links--drawer .gamma-store-links__link:focus-visible {
+    outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
+    outline-offset: 2px;
+  }
+{% endstylesheet %}

@@ -184,6 +184,10 @@
       "near_limit": "Près de 50 entrées Store hours sont publiées. Mettez les exceptions passées en brouillon dans Contenu > Métaobjets."
     }
   },
+  "gamma_store": {
+    "call": "Appelez-nous",
+    "new_tab": "(nouvel onglet)"
+  },
   "gamma_map": {
     "show": "Afficher la carte interactive",
     "hide": "Désactiver la carte interactive",

@@ -112,6 +112,11 @@
       "exceptions_info": "Exceptions datées : une entrée qui a un Display start s’affiche à partir de ce moment jusqu’à son Display end, ou pendant 7 jours s’il n’y en a pas. Activez son avis de congé et précisez-y les dates touchées; une exception sans avis affiche plutôt le message de contact. Si des exceptions se chevauchent, la plus courte s’affiche. Force off ou l’état Brouillon masque une entrée. Jusqu’à 49 entrées publiées peuvent être vérifiées : mettez les exceptions passées en brouillon."
     }
   },
+  "gamma_store_links": {
+    "name": "Liens du magasin",
+    "info": "Les pages du magasin, comme l’itinéraire, À propos et Nous joindre, affichées dans la barre d’état à partir de 750 px et au bas du menu mobile. Seuls les liens de premier niveau sont utilisés, et la barre d’état affiche les trois premiers. Modifiez les liens dans Contenu > Menus.",
+    "menu": "Menu des liens du magasin"
+  },
   "gamma_map": {
     "name": "Carte",
     "block_info": "Affiche une carte statique, l’adresse et les itinéraires Google Maps et Apple Maps. La carte interactive uMap ne se charge qu’après qu’un client clique sur la carte, ou lorsque les paramètres de confidentialité client de Shopify autorisent les préférences et que le client n’a pas désactivé les cartes. L’activation ou la désactivation s’applique à toutes les cartes et est mémorisée sur l’appareil du client.",

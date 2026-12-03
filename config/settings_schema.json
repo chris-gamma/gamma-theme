@@ -2220,5 +2220,31 @@
         "content": "t:gamma_hours.settings.exceptions_info"
       }
     ]
+  },
+  {
+    "name": "t:gamma_store_links.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:gamma_store_links.info"
+      },
+      {
+        "type": "link_list",
+        "id": "gamma_store_links_menu",
+        "label": "t:gamma_store_links.menu"
+      },
+      {
+        "type": "link_list",
+        "id": "gamma_store_links_menu_en",
+        "label": "t:gamma.menu_en",
+        "info": "t:gamma.menu_override_info"
+      },
+      {
+        "type": "link_list",
+        "id": "gamma_store_links_menu_fr",
+        "label": "t:gamma.menu_fr",
+        "info": "t:gamma.menu_override_info"
+      }
+    ]
   }
 ]

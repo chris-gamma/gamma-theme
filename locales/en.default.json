@@ -193,6 +193,10 @@
       "near_limit": "Almost 50 Store hours entries are published. Set past exceptions to Draft in Content > Metaobjects."
     }
   },
+  "gamma_store": {
+    "call": "Call us",
+    "new_tab": "(new tab)"
+  },
   "gamma_map": {
     "show": "Show interactive map",
     "hide": "Turn off interactive map",

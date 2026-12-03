@@ -121,6 +121,11 @@
       "exceptions_info": "Dated exceptions: an entry with a Display start is shown from that time until its Display end, or for 7 days without one. Turn on its holiday notice and state the affected dates in it; an exception without a notice shows the contact message instead. If exceptions overlap, the shortest is shown. Force off or Draft status hides an entry. Up to 49 published entries can be checked, so set past exceptions to Draft."
     }
   },
+  "gamma_store_links": {
+    "name": "Store links",
+    "info": "The store's own pages, such as directions, about us and contact, shown in the status row from 750 px and at the foot of the phone menu. Only top-level links are used, and the status row shows the first three. Edit links in Content > Menus.",
+    "menu": "Store links menu"
+  },
   "gamma_map": {
     "name": "Map",
     "block_info": "Shows a static map, the address and Google Maps and Apple Maps directions. The interactive uMap map loads only after a customer clicks the map, or when Shopify’s customer privacy settings allow preferences and the customer hasn’t turned maps off. Turning maps on or off applies to every map and is remembered on the customer’s device.",
