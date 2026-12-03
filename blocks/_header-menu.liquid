@@ -101,6 +101,11 @@
       endif
     %}
 
+    {%- # Gamma: the mega menu's note settings, read once for every panel. -%}
+    {%- liquid
+      assign gamma_note_collection_url = settings.gamma_rental_note_collection.url
+      assign gamma_store_page_url = settings.gamma_store_page.url
+    -%}
     {% capture children %}
       {% for link in menu.links %}
         <li
@@ -162,7 +167,11 @@
                   >
                     {%- # Gamma: text panels share whole groups over balanced columns, with the rental note. -%}
                     {%- if block_settings.menu_style == 'text' -%}
-                      {%- render 'gamma-mega-menu', parent_link: link -%}
+                      {%- render 'gamma-mega-menu',
+                        parent_link: link,
+                        note_collection_url: gamma_note_collection_url,
+                        store_page_url: gamma_store_page_url
+                      -%}
                     {%- else -%}
                     {% render 'mega-menu-list',
                       parent_link: link,

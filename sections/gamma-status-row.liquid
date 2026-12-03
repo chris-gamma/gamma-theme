@@ -25,7 +25,11 @@
     endif
   endif
 
-  assign hours_url = section.settings.hours_page.url
+  # The information page is read only when the row links to it.
+  assign hours_url = blank
+  if notice != blank or today_value == blank
+    assign hours_url = section.settings.hours_page.url
+  endif
 
   assign phone = shop.phone | strip
   assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'

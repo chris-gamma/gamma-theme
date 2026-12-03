@@ -9,6 +9,8 @@
   lightest column. Trying every split balanced slightly better but cost about 100 ms per page.
 
   @param {link} parent_link - The top-level link whose groups the panel shows.
+  @param {string} [note_collection_url] - URL of the collection in Theme settings > Header whose panel shows the note.
+  @param {string} [store_page_url] - URL of the store information page for the note's « Heures et adresse » link.
 {%- enddoc -%}
 
 {%- liquid
@@ -83,10 +85,8 @@
   assign show_note = false
   if rental_match != blank and parent_link.url contains rental_match
     assign show_note = true
-  elsif settings.gamma_rental_note_collection != blank and parent_link.type == 'collection_link'
-    if parent_link.object.id == settings.gamma_rental_note_collection.id
-      assign show_note = true
-    endif
+  elsif note_collection_url != blank and parent_link.url == note_collection_url
+    assign show_note = true
   endif
 
   assign long_group = false
@@ -188,9 +188,9 @@
                 </a>
               </li>
             {%- endif -%}
-            {%- if settings.gamma_store_page != blank -%}
+            {%- if store_page_url != blank -%}
               <li>
-                <a href="{{ settings.gamma_store_page.url }}" class="gamma-mega__note-link">
+                <a href="{{ store_page_url }}" class="gamma-mega__note-link">
                   <span class="svg-wrapper gamma-mega__note-icon" aria-hidden="true">
                     {{- 'icon-gamma-clock.svg' | inline_asset_content -}}
                   </span>
