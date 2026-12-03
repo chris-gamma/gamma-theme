@@ -101,6 +101,11 @@
       endif
     %}
 
+    {%- # Gamma: the mega menu's note settings, read once for every panel. -%}
+    {%- liquid
+      assign gamma_note_collection_url = settings.gamma_rental_note_collection.url
+      assign gamma_store_page_url = settings.gamma_store_page.url
+    -%}
     {% capture children %}
       {% for link in menu.links %}
         <li
@@ -160,6 +165,14 @@
                     class="mega-menu__grid"
                     data-menu-grid-id="{{ list_id }}"
                   >
+                    {%- # Gamma: text panels share whole groups over balanced columns, with the rental note. -%}
+                    {%- if block_settings.menu_style == 'text' -%}
+                      {%- render 'gamma-mega-menu',
+                        parent_link: link,
+                        note_collection_url: gamma_note_collection_url,
+                        store_page_url: gamma_store_page_url
+                      -%}
+                    {%- else -%}
                     {% render 'mega-menu-list',
                       parent_link: link,
                       id: list_id,
@@ -171,6 +184,7 @@
                       content_aspect_ratio: ratio,
                       image_border_radius: image_border_radius
                     %}
+                    {%- endif -%}
                   </div>
                 </div>
               </div>
@@ -178,6 +192,8 @@
           {%- endif -%}
         </li>
       {% endfor %}
+      {%- # Gamma: with the menu on two lines nothing moves into More. -%}
+      {%- unless settings.gamma_menu_rows -%}
       <li
         class="menu-list__list-item"
         slot="more"
@@ -197,6 +213,7 @@
           <span class="menu-list__link-title">{{ 'actions.more' | t }}</span>
         </button>
       </li>
+      {%- endunless -%}
     {% endcapture %}
 
     <header-menu
@@ -213,6 +230,12 @@
           style="{% render 'menu-font-styles', settings: block_settings, menu_type: 'mega_menu' %}"
         >
           {% assign class = 'overflow-menu' | append: background_color_classes %}
+          {%- # Gamma: a plain list that wraps onto a second line; it keeps the ref header-menu.js requires. -%}
+          {%- if settings.gamma_menu_rows -%}
+            <ul class="{{ class }} gamma-menu-rows" ref="overflowMenu" data-skip-node-update>
+              {{- children -}}
+            </ul>
+          {%- else -%}
           {% render 'overflow-list',
             class: class,
             ref: 'overflowMenu',
@@ -221,6 +244,7 @@
             data-testid: 'header-menu-overflow-list',
             attributes: 'data-skip-node-update'
           %}
+          {%- endif -%}
         </nav>
       </div>
 

@@ -193,6 +193,26 @@
       "near_limit": "Almost 50 Store hours entries are published. Set past exceptions to Draft in Content > Metaobjects."
     }
   },
+  "gamma_mega": {
+    "see_all": "See all",
+    "note_title": "Renting at Gamma",
+    "note_text": "Find the equipment in the rental catalogue, then call us or come to the counter.",
+    "catalogue": "Rental catalogue",
+    "hours": "Hours and address"
+  },
+  "gamma_status": {
+    "label": "Store status",
+    "open_today": "Open today",
+    "today": "Today",
+    "closed_today": "Closed today",
+    "closed": "Closed",
+    "hours_fallback": "See our hours",
+    "see_hours": "See the hours"
+  },
+  "gamma_store": {
+    "call": "Call us",
+    "new_tab": "(new tab)"
+  },
   "gamma_map": {
     "show": "Show interactive map",
     "hide": "Turn off interactive map",

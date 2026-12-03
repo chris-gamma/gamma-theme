@@ -1,0 +1,4 @@
+<svg aria-hidden="true" class="icon icon-gamma-pin" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 17.5C10 17.5 15.5 12.4 15.5 8C15.5 4.96 13.04 2.5 10 2.5C6.96 2.5 4.5 4.96 4.5 8C4.5 12.4 10 17.5 10 17.5Z" stroke="currentColor" stroke-width="var(--icon-stroke-width)" stroke-linejoin="round"/>
+  <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="var(--icon-stroke-width)"/>
+</svg>

@@ -2220,5 +2220,55 @@
         "content": "t:gamma_hours.settings.exceptions_info"
       }
     ]
+  },
+  {
+    "name": "t:gamma_store_links.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:gamma_store_links.info"
+      },
+      {
+        "type": "link_list",
+        "id": "gamma_store_links_menu",
+        "label": "t:gamma_store_links.menu"
+      },
+      {
+        "type": "link_list",
+        "id": "gamma_store_links_menu_en",
+        "label": "t:gamma.menu_en",
+        "info": "t:gamma.menu_override_info"
+      },
+      {
+        "type": "link_list",
+        "id": "gamma_store_links_menu_fr",
+        "label": "t:gamma.menu_fr",
+        "info": "t:gamma.menu_override_info"
+      }
+    ]
+  },
+  {
+    "name": "t:gamma_header.settings.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "gamma_menu_rows",
+        "label": "t:gamma_header.settings.menu_rows",
+        "info": "t:gamma_header.settings.menu_rows_info",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "gamma_rental_note_collection",
+        "label": "t:gamma_header.settings.rental_note_collection",
+        "info": "t:gamma_header.settings.rental_note_collection_info"
+      },
+      {
+        "type": "page",
+        "id": "gamma_store_page",
+        "label": "t:gamma_header.settings.store_page",
+        "info": "t:gamma_header.settings.store_page_info"
+      }
+    ]
   }
 ]

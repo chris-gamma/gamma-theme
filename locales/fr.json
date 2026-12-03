@@ -184,6 +184,26 @@
       "near_limit": "Près de 50 entrées Store hours sont publiées. Mettez les exceptions passées en brouillon dans Contenu > Métaobjets."
     }
   },
+  "gamma_mega": {
+    "see_all": "Tout voir",
+    "note_title": "Louer chez Gamma",
+    "note_text": "Trouvez l’équipement dans le catalogue de location, puis appelez-nous ou passez au comptoir.",
+    "catalogue": "Catalogue de location",
+    "hours": "Heures et adresse"
+  },
+  "gamma_status": {
+    "label": "État du magasin",
+    "open_today": "Ouvert aujourd’hui",
+    "today": "Aujourd’hui",
+    "closed_today": "Fermé aujourd’hui",
+    "closed": "Fermé",
+    "hours_fallback": "Voir nos heures",
+    "see_hours": "Voir les heures"
+  },
+  "gamma_store": {
+    "call": "Appelez-nous",
+    "new_tab": "(nouvel onglet)"
+  },
   "gamma_map": {
     "show": "Afficher la carte interactive",
     "hide": "Désactiver la carte interactive",

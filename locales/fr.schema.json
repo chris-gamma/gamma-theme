@@ -112,6 +112,22 @@
       "exceptions_info": "Exceptions datées : une entrée qui a un Display start s’affiche à partir de ce moment jusqu’à son Display end, ou pendant 7 jours s’il n’y en a pas. Activez son avis de congé et précisez-y les dates touchées; une exception sans avis affiche plutôt le message de contact. Si des exceptions se chevauchent, la plus courte s’affiche. Force off ou l’état Brouillon masque une entrée. Jusqu’à 49 entrées publiées peuvent être vérifiées : mettez les exceptions passées en brouillon."
     }
   },
+  "gamma_status": {
+    "name": "Barre d’état du magasin",
+    "info": "Affiche les heures d’aujourd’hui selon Paramètres du thème > Heures d’ouverture, le numéro de téléphone de Paramètres > Détails de la boutique, les liens de Paramètres du thème > Liens du magasin et le choix de langue. Tant que l’horaire affiché a son avis de congé activé, l’avis remplace l’annonce.",
+    "announcement": "Annonce",
+    "announcement_highlight": "Mettre l’annonce en évidence",
+    "announcement_link": "Lien de l’annonce",
+    "announcement_link_label": "Libellé du lien",
+    "announcement_link_label_info": "Nomme le lien lorsque l’annonce est trop longue pour la barre et que son lien devient une icône.",
+    "hours_page": "Page d’information du magasin",
+    "hours_page_info": "Liée depuis l’avis de congé et lorsque les heures ne sont pas disponibles."
+  },
+  "gamma_store_links": {
+    "name": "Liens du magasin",
+    "info": "Les pages du magasin, comme l’itinéraire, À propos et Nous joindre, affichées dans la barre d’état à partir de 750 px et au bas du menu mobile. Seuls les liens de premier niveau sont utilisés, et la barre d’état affiche les trois premiers. Modifiez les liens dans Contenu > Menus.",
+    "menu": "Menu des liens du magasin"
+  },
   "gamma_map": {
     "name": "Carte",
     "block_info": "Affiche une carte statique, l’adresse et les itinéraires Google Maps et Apple Maps. La carte interactive uMap ne se charge qu’après qu’un client clique sur la carte, ou lorsque les paramètres de confidentialité client de Shopify autorisent les préférences et que le client n’a pas désactivé les cartes. L’activation ou la désactivation s’applique à toutes les cartes et est mémorisée sur l’appareil du client.",
@@ -151,7 +167,21 @@
   "gamma_header": {
     "home_heading_header": "Titre de la page d’accueil",
     "home_heading": "Ajouter le nom de la boutique comme titre de page masqué",
-    "home_heading_info": "Désactivez cette option quand le contenu de la page d’accueil a son propre titre principal (H1), comme celui de la bannière."
+    "home_heading_info": "Désactivez cette option quand le contenu de la page d’accueil a son propre titre principal (H1), comme celui de la bannière.",
+    "search_header": "Champ de recherche",
+    "search_field": "Afficher un champ de recherche",
+    "search_field_info": "À partir d’un en-tête de 990 px de large; les en-têtes plus étroits gardent l’icône de recherche.",
+    "search_home_icon": "Garder l’icône sur la page d’accueil",
+    "search_home_icon_info": "Utilisez cette option lorsque la page d’accueil a son propre champ de recherche.",
+    "settings": {
+      "name": "En-tête",
+      "menu_rows": "Afficher le menu sur une deuxième ligne",
+      "menu_rows_info": "Lorsque le menu n’a pas assez de place à côté du logo, de la recherche et des icônes, il continue sur une deuxième ligne au lieu de regrouper des éléments sous Plus.",
+      "rental_note_collection": "Collection de la note sur la location",
+      "rental_note_collection_info": "La note « Louer chez Gamma » s’affiche dans le panneau de menu de la location et dans celui de l’élément de menu qui mène à cette collection.",
+      "store_page": "Page d’information du magasin",
+      "store_page_info": "Liée depuis la note sur la location sous « Heures et adresse »."
+    }
   },
   "gamma_promotion": {
     "campaign_name": "Page de promotion",

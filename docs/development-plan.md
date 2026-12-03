@@ -207,7 +207,7 @@ The remaining work is divided into the branches below. Each is one reviewable in
 | S6 | Primary checkout wording check | Read-only on Primary: the published theme's `shopify.*` and `customer_accounts.*` keys in every locale file, compared with the eight French keys known from the prototype and with Shopify's default text for each; the French checkout's own term for shipping. Run on 2026-11-10 with the results under G32; Shopify's default text was read through the Admin API on 2026-11-27, from Gamma-Dev's published theme, and is recorded under G32 | T17's checkout keys; the Primary cutover |
 | S7 | Release flow pilot | Gamma-Dev: a `live-pilot` branch connected to an unpublished theme, running T30's collection and release workflows by manual dispatch; the four checks under [Pilot and launch setup](#pilot-and-launch-setup) | Enabling T30's release workflow on Primary; the launch setup of `live`. Run on 2026-11-30, with the results under [Pilot and launch setup](#pilot-and-launch-setup) |
 | S8 | French outside the theme | Last, after T30 and the Primary cutover, on Primary with approval for each change: every customer-facing Shopify text the theme can't override, brought to G32's glossary in Admin, mostly through Translate & Adapt. Notification templates (order confirmation, shipping, ready for pickup, abandoned checkout, account, gift card), shipping and delivery (rate and pickup names, pickup instructions and ready times, local delivery, and the names the DG rate service returns per language), payment method names and instructions, policies, the cookie banner, store metadata, packing slips, discount titles shown in cart and checkout, and text from apps (the campaign app, Shopify Email, Forms). Surfaces Shopify doesn't translate, or translates only in part (Shop Pay and the Shop app), are recorded with what customers see | Launch |
-| S9 | Revamp store data on Gamma-Dev | The Gamma-Dev content steps under [Store data and content for the revamp](#store-data-and-content-for-the-revamp), run with the branch that needs each one (pre-approved by Chris on 2026-12-01; the store identity check first) | Rendered checks of T34–T41 |
+| S9 | Revamp store data on Gamma-Dev | The Gamma-Dev content steps under [Store data and content for the revamp](#store-data-and-content-for-the-revamp), run with the branch that needs each one (pre-approved by Chris on 2026-12-01; the store identity check first). Items 1–4 and item 5's hours wording ran with T35 on 2026-12-02 and 2026-12-03, with the French Tools link pointed at its collection; the store phone is still empty on Gamma-Dev | Rendered checks of T34–T41 |
 | S10 | Revamp store data on Primary | The same steps on Primary, each with Chris's go-ahead for that operation, run with the release that carries the revamp (additive steps before it, the main menu right after publication): menus, collections, translations, the store phone, the announcement, doors and ad content, map previews and checkout branding | The revamp release |
 
 **Theme track (this repository).**
@@ -1821,7 +1821,7 @@ T11 (integrated 2026-11-22): `sections/gamma-promotion-home.liquid` with `snippe
 
 ### G30 — Header, mega menu and footer
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T12); revamp planned (T35 for the header and mega menu, T40 for the footer). **Dependencies:** G03, G04, G05, G13, G15, G16, G17, G25, G33, G34, G35, G38.
+**Priority:** P3. **Status:** Implemented for the original rendering (T12); header and mega menu revamp built on `feature/revamp-header` (T35, not integrated; checks open); footer revamp planned (T40). **Dependencies:** G03, G04, G05, G13, G15, G16, G17, G25, G33, G34, G35, G38.
 
 #### Purpose
 
@@ -1898,6 +1898,15 @@ B's header with the two-line menu, C's panel with whole groups in three columns,
 
 T12 (integrated 2026-11-23): the footer bands (visit, menus, brand) with the four menus in one group, the map at 320 px, `localization_font: body`, the narrow-screen header for windows under 300 CSS px, and drawer rows of 48 px with 44 px controls, all through settings and scoped rules in `assets/gamma-branding.css`. The underline, drawer and footer rules change in place; the drawer moves to G35.
 
+#### Built so far
+
+The header and mega menu revamp (T35, `feature/revamp-header`; rendered on Gamma-Dev's development theme on 2026-12-02 and 2026-12-03): the header settings above, with the logo at 36 px (44 px on phones) from the logo settings and 42 px from 1440 px in CSS; Theme settings > Header > `gamma_menu_rows` and the marked plain list in `blocks/_header-menu.liquid`; one grid row (logo at its own width, the menu up to its one-line width, the icons taking the rest) with the list as inline items under `text-wrap: balance`; the narrow-header container query, with 5 px link padding instead of 6 px so French fits two lines at 768 px; the 2 px Coal underline; the search field (`snippets/gamma-header-search.liquid`, sharing the home block's component); the square cart count; `snippets/gamma-mega-menu.liquid` with the rental note, its collection and information page in Theme settings > Header (Tools & equipment and the contact page on Gamma-Dev). The phone menu keeps its language select through a marked line in `snippets/header-drawer.liquid`, because Horizon's drawer reads the header's `show_language`.
+
+- The plain list passed the browser check before it was built on: Horizon's menu script needs only the `overflowMenu` ref; with a pointer the desktop menu stays at 768, 1024 and 1440 px, with touch the drawer is used, and hover, Enter and Escape behave as with Horizon's list, with no console error.
+- The 10 px sweep from 750 to 1920 px: French on one line from 1360 px and two lines from 770 to 1350 px; English on one line from 1270 px and two lines below; never "Plus"; the two lines differ by less than their widest item. French wraps to three lines at 750 and 760 px only. The header measures 77 px with one line and 101 px with two, its 1 px rule included.
+- Column rule in force: greedy. The exhaustive split search cost about 101 ms of Liquid per page for the three panels; greedy (the first three groups open the columns, each later group goes into the lightest one) costs about 4 ms once the note's settings are read once per page. Columns at 1280 px in French: Tools [Scies et outils de coupe, Par marque | Pelouse et jardin, Outils et équipement de chantier | Nettoyage et entretien, Autres équipements, Par système de batterie] with the note; Parts [Accessoires pour…, Carburants, lubrifiants et produits chimiques | Coupe et perçage, Sécurité et vêtements de travail | Fixation et ancrage, Accessoires pour barbecue], as the revision G capture shows; Rentals [Béton, maçonnerie et toiture, Énergie, air et eau | Terrassement et paysagement, Déménagement et événements | Chantier et accès, Intérieur et finition] with the note.
+- Open: the panels at the other widths and in English, the note's strip, panel heights and scrolling at 1366×768 and 1440×900, pointer paths, the cart docked, the revamp checks and the theme editor check; the Liquid cost against `927b82d`.
+
 ### G31 — Business-information pages
 
 **Priority:** P3. **Status:** Implemented for the original rendering (T13); revamp planned (T40). **Dependencies:** G15, G16, G17, G25, G38.
@@ -1938,7 +1947,7 @@ T13 (integrated 2026-11-27): `assets/gamma-page-content.css` on every page and p
 
 ### G33 — Store status row
 
-**Priority:** P3. **Status:** Planned (T35). **Dependencies:** G03, G16, G25. Gate 2 feature F1. G34 supplies its store-link cells.
+**Priority:** P3. **Status:** Built on `feature/revamp-header` (T35, not integrated; checks open). **Dependencies:** G03, G16, G25. Gate 2 feature F1. G34 supplies its store-link cells.
 
 #### Purpose
 
@@ -1980,9 +1989,13 @@ Closed today; a holiday override; no hours entry; no phone; no store menu; a lon
 - [ ] The accessibility tree gives every compacted cell its full text (a screen-reader pass when one is available); icon cells are at least 44 px.
 - [ ] The unit tests for the step choice pass, and the revamp checks pass on the home page, a product page and the contact page.
 
+#### Built so far
+
+T35 (`feature/revamp-header`; rendered on Gamma-Dev's development theme on 2026-12-02): `sections/gamma-status-row.liquid` in place of Horizon's announcement section in `sections/header-group.json`, with the announcement settings and the holiday notice's precedence, and a page setting for the store information page; `assets/gamma-status-row.js` with the step choice and its unit tests. Rendered in French and English from 320 to 1920 px as one line of 44 or 40 px with no overflow; a long highlighted announcement is cut at 390 and 1024 px after step 6 and opens and closes by click, a second click, Enter, Space, Escape (focus stays on it) and a click elsewhere, with its link button at the row's end; it fits whole at 1440 px. The container-query steps are estimates until the cells are measured with the phone; Gamma-Dev's store phone is empty, so the phone cell hasn't rendered. With the header, it adds 6–11 ms of Liquid per page over the `927b82d` baseline on two of three measured pages, over the 3 ms budget: the hours lookup now runs for the row and for the footer's table, and the store links load their pages to recognise the contact template. Chris accepted that cost on 2026-12-03; it is measured again on Primary's data before launch.
+
 ### G34 — Store-links menu
 
-**Priority:** P3. **Status:** Planned (T35). **Dependencies:** G03. G33 and G35 render it.
+**Priority:** P3. **Status:** Built on `feature/revamp-header` (T35, not integrated; checks open). **Dependencies:** G03. G33 and G35 render it.
 
 #### Purpose
 
@@ -2012,9 +2025,13 @@ No menu chosen (nothing renders), a fourth link, nested links (ignored), long Fr
 - [ ] The main menu holds only the six equipment items, with no store links.
 - [ ] Icons and the new-tab note follow each link's type.
 
+#### Built so far
+
+T35 (`feature/revamp-header`): `snippets/gamma-store-links.liquid` and Theme settings > Store links (with the language counterparts); on Gamma-Dev the `le-magasin` menu (S9 item 2). Gamma-Dev's primary language is English, so the menu is titled "The store" with « Le magasin » and the link titles as French translations. Both placements render in both languages with the icons by link type.
+
 ### G35 — Phone menu
 
-**Priority:** P3. **Status:** Planned (T35). **Dependencies:** G03, G25, G34.
+**Priority:** P3. **Status:** Built on `feature/revamp-header` (T35, not integrated; checks open). **Dependencies:** G03, G25, G34.
 
 #### Purpose
 
@@ -2043,6 +2060,10 @@ Long French labels at 320 px, three-level menus, 200% zoom, a touch laptop at 14
 - [ ] Every target in the drawer measures at least 44 px, top-level rows 54 px.
 - [ ] The store group shows below 750 px only, call row first; the language control switches language.
 - [ ] Opening, submenus, back, close, Escape and focus containment behave as before; the revamp checks pass at 320, 390, 768 and 1024 px with touch.
+
+#### Built so far
+
+T35 (`feature/revamp-header`): scoped CSS on the drawer and the marked store-links render. Measured at 390 px with touch: top rows 54 px in the group role at 22 px, child rows 44 px spanning the drawer, close and back framed 44 px squares on the 16 px margin, the store group inset on the margin below 750 px, the language select 44 px and framed. Open: the drawer's behaviour checks at 320, 390, 768 and 1024 px with touch and on a touch laptop.
 
 ### G36 — Home doors
 

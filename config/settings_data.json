@@ -9,8 +9,8 @@
  */
 {
   "current": {
-    "logo_height": 60,
-    "logo_height_mobile": 40,
+    "logo_height": 36,
+    "logo_height_mobile": 44,
     "gamma_logo_offset": 2.5,
     "type_body_font": "inter_n4",
     "type_subheading_font": "oswald_n5",
@@ -116,7 +116,10 @@
     "gamma_rental_search": true,
     "gamma_rental_site_fr": "https://www.locationgamma.com/fr/",
     "gamma_rental_site_en": "https://www.locationgamma.com/",
-    "gamma_hours_regular": "regular-hours"
+    "gamma_hours_regular": "regular-hours",
+    "gamma_store_links_menu": "le-magasin",
+    "gamma_rental_note_collection": "tools-equipment",
+    "gamma_store_page": "contact"
   },
   "presets": {
     "Default": {

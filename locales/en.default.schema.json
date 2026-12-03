@@ -121,6 +121,22 @@
       "exceptions_info": "Dated exceptions: an entry with a Display start is shown from that time until its Display end, or for 7 days without one. Turn on its holiday notice and state the affected dates in it; an exception without a notice shows the contact message instead. If exceptions overlap, the shortest is shown. Force off or Draft status hides an entry. Up to 49 published entries can be checked, so set past exceptions to Draft."
     }
   },
+  "gamma_status": {
+    "name": "Store status row",
+    "info": "Shows today's hours from Theme settings > Store hours, the phone number from Settings > Store details, the store links from Theme settings > Store links and the language switch. While the hours shown have their holiday notice on, the notice replaces the announcement.",
+    "announcement": "Announcement",
+    "announcement_highlight": "Highlight the announcement",
+    "announcement_link": "Announcement link",
+    "announcement_link_label": "Link label",
+    "announcement_link_label_info": "Names the link when the announcement is too long for the row and its link becomes an icon.",
+    "hours_page": "Store information page",
+    "hours_page_info": "Linked from the holiday notice and when hours aren't available."
+  },
+  "gamma_store_links": {
+    "name": "Store links",
+    "info": "The store's own pages, such as directions, about us and contact, shown in the status row from 750 px and at the foot of the phone menu. Only top-level links are used, and the status row shows the first three. Edit links in Content > Menus.",
+    "menu": "Store links menu"
+  },
   "gamma_map": {
     "name": "Map",
     "block_info": "Shows a static map, the address and Google Maps and Apple Maps directions. The interactive uMap map loads only after a customer clicks the map, or when Shopify’s customer privacy settings allow preferences and the customer hasn’t turned maps off. Turning maps on or off applies to every map and is remembered on the customer’s device.",
@@ -160,7 +176,21 @@
   "gamma_header": {
     "home_heading_header": "Home page heading",
     "home_heading": "Add the store name as a hidden page heading",
-    "home_heading_info": "Turn off when the home page content has its own main heading (H1), such as the hero’s."
+    "home_heading_info": "Turn off when the home page content has its own main heading (H1), such as the hero’s.",
+    "search_header": "Search field",
+    "search_field": "Show a search field",
+    "search_field_info": "From a 990 px wide header; narrower headers keep the search icon.",
+    "search_home_icon": "Keep the icon on the home page",
+    "search_home_icon_info": "Use when the home page has its own search field.",
+    "settings": {
+      "name": "Header",
+      "menu_rows": "Wrap the menu onto a second line",
+      "menu_rows_info": "When the menu doesn’t fit beside the logo, search and icons, it continues on a second line instead of moving items into More.",
+      "rental_note_collection": "Rental note collection",
+      "rental_note_collection_info": "The “Renting at Gamma” note shows in the rental menu panel and in the panel of the menu item that links to this collection.",
+      "store_page": "Store information page",
+      "store_page_info": "Linked from the rental note as “Hours and address”."
+    }
   },
   "gamma_promotion": {
     "campaign_name": "Promotion page",

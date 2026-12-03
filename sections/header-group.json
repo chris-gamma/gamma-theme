@@ -11,35 +11,14 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
-    "header_announcements_9jGBFp": {
-      "type": "header-announcements",
-      "blocks": {
-        "announcement_BxgCk9": {
-          "type": "_announcement",
-          "settings": {
-            "text": "Welcome to our store",
-            "link": "",
-            "font": "var(--font-accent--family)",
-            "font_size": "0.75rem",
-            "weight": "",
-            "letter_spacing": "loose",
-            "case": "uppercase"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "announcement_BxgCk9"
-      ],
-      "name": "t:names.announcement_bar",
+    "gamma_status_row": {
+      "type": "gamma-status-row",
       "settings": {
-        "speed": 5,
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.signal }}",
-        "divider_width": 1,
-        "padding-block-start": 12,
-        "padding-block-end": 12,
-        "divider_color": "{{ settings.color_palette.color3 }}"
+        "announcement": "",
+        "announcement_highlight": false,
+        "announcement_link": "",
+        "announcement_link_label": "",
+        "hours_page": ""
       }
     },
     "header_section": {
@@ -78,15 +57,15 @@
         }
       },
       "settings": {
-        "logo_position": "center",
+        "logo_position": "left",
         "menu_position": "center",
-        "menu_row": "bottom",
+        "menu_row": "top",
         "show_search": true,
         "search_position": "right",
         "search_row": "top",
         "show_country": true,
         "country_selector_style": false,
-        "show_language": true,
+        "show_language": false,
         "localization_font": "body",
         "localization_font_size": "0.875rem",
         "localization_position": "right",
@@ -96,18 +75,25 @@
         "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
-        "border_width": 0,
-        "enable_transparent_header_home": true,
+        "border_width": 1,
+        "bottom_border_color": "{{ settings.color_palette.frame }}",
+        "actions_display_style": "icon",
+        "bubble_style": "custom",
+        "bubble_background_color": "{{ settings.color_palette.foreground }}",
+        "bubble_text_color": "{{ settings.color_palette.background }}",
+        "enable_transparent_header_home": false,
         "home_inverse_logo": true,
         "text_color_transparent_home": "{{ settings.color_palette.background }}",
         "enable_transparent_header_product": false,
         "enable_transparent_header_collection": false,
-        "gamma_home_heading": false
+        "gamma_home_heading": false,
+        "gamma_search_field": true,
+        "gamma_search_home_icon": true
       }
     }
   },
   "order": [
-    "header_announcements_9jGBFp",
+    "gamma_status_row",
     "header_section"
   ]
 }

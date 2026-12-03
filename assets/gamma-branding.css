@@ -1257,9 +1257,57 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   --menu-parent-font-weight: var(--font-weight-bold, 700);
 }
 
-/* Drawer rows reach 48 px; the language select and a submenu's back button and title link reach 44 px. */
-.menu-drawer :is(.menu-drawer__menu-item--mainlist, .menu-drawer__menu-item--parent, .menu-drawer__menu-item--child) {
-  min-block-size: 48px;
+/* Phone menu: top-level rows 54 px in the group role, child rows 44 px; the language select and a
+   submenu's back button and title link reach 44 px. */
+.menu-drawer .menu-drawer__menu-item--mainlist {
+  min-block-size: 54px;
+  font-family: var(--font-h4--family);
+  font-style: var(--font-h4--style);
+  font-weight: var(--font-h4--weight);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.menu-drawer :is(.menu-drawer__menu-item--parent, .menu-drawer__menu-item--child) {
+  min-block-size: 44px;
+  font-size: 15px;
+}
+
+/* Group headings in a submenu sit on a 1 px Coal rule. */
+.menu-drawer .menu-drawer__menu-item--parent {
+  border-block-end: 1px solid var(--gamma-color-coal);
+}
+
+/* Close and back are framed 44 px squares with 20 px Coal icons, on the drawer's 16 px margin. */
+#header-component .menu-drawer :is(.menu-drawer__close-button, .menu-drawer__back-button) {
+  flex: none;
+  margin: 6px 16px;
+  inline-size: 44px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: 2px;
+  color: var(--gamma-color-coal);
+}
+
+.menu-drawer :is(.menu-drawer__close-button, .menu-drawer__back-button) .svg-wrapper {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.menu-drawer .menu-drawer__title {
+  font-family: var(--font-h4--family);
+  font-style: var(--font-h4--style);
+  font-weight: var(--font-h4--weight);
+  font-size: 20px;
+}
+
+/* The language select: 44 px with a 1 px Control border and the 2 px radius. */
+.menu-drawer .menu-drawer__localization .localization-form__select {
+  border: 1px solid var(--gamma-color-control);
+  border-radius: 2px;
 }
 
 .menu-drawer :is(.localization-form__select, .menu-drawer__back-button, a.menu-drawer__title) {
@@ -1272,6 +1320,17 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
+}
+
+/* Child rows span the drawer, so their rules do too. */
+.menu-drawer .menu-drawer__menu--childlist > .menu-drawer__list-item,
+.menu-drawer .menu-drawer__menu--grandchildlist > .menu-drawer__list-item {
+  align-self: stretch;
+}
+
+.menu-drawer .menu-drawer__menu--grandchildlist,
+.menu-drawer .menu-drawer__menu--childlist .menu-drawer__menu-item--child {
+  inline-size: 100%;
 }
 
 /* Hairlines between drawer rows. Horizon's divider setting draws them only under items with submenus. */
@@ -1512,4 +1571,158 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
     flex: 1 1 0;
   }
+}
+
+/* Header: one row of logo, menu, search and icons. With Theme settings > Header > menu rows on,
+   the menu is a plain list (blocks/_header-menu.liquid) that wraps onto two balanced lines
+   instead of moving items into More. */
+#header-component {
+  container: gamma-header / inline-size;
+}
+
+@media screen and (min-width: 750px) {
+  #header-component .header__columns:has(.gamma-menu-rows) {
+    --header-left: max-content;
+    --header-center: minmax(0, max-content);
+    --header-right: minmax(max-content, 1fr);
+    --gamma-menu-side: 24px;
+
+    --padding-block-start: 0px;
+    --padding-block-end: 0px;
+
+    column-gap: var(--gamma-menu-side);
+    min-block-size: 76px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  #header-component .header-logo__image {
+    block-size: 42px;
+    inline-size: auto;
+  }
+}
+
+#header-component header-menu:has(.gamma-menu-rows) .header-menu__inner {
+  display: flex;
+  align-items: center;
+}
+
+.header-menu .menu-list:has(.gamma-menu-rows) {
+  --gamma-menu-gap: 8px;
+  --gamma-menu-size: 16px;
+  --gamma-menu-pad: 6px;
+
+  block-size: auto;
+  padding-block: 10px;
+}
+
+.menu-list .gamma-menu-rows {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  text-wrap: balance;
+  /* No space characters between the inline items: the gap is the items' margin. */
+  font-size: 0;
+  line-height: 0;
+}
+
+.menu-list .gamma-menu-rows > .menu-list__list-item {
+  display: inline-flex;
+  vertical-align: top;
+  block-size: 40px;
+  font-size: var(--gamma-menu-size);
+  line-height: normal;
+}
+
+.menu-list .gamma-menu-rows > .menu-list__list-item + .menu-list__list-item {
+  margin-inline-start: var(--gamma-menu-gap);
+}
+
+.menu-list .gamma-menu-rows .menu-list__link {
+  font-size: var(--gamma-menu-size);
+}
+
+.menu-list .gamma-menu-rows .menu-list__link-title {
+  position: relative;
+  padding-inline: var(--gamma-menu-pad);
+}
+
+/* The bar below replaces the text underline the header uses otherwise. */
+#header-component .menu-list .gamma-menu-rows .menu-list__list-item .menu-list__link-title {
+  text-decoration-line: none;
+}
+
+/* A 2 px Coal underline grows under the hovered, focused, open or current item. */
+.menu-list .gamma-menu-rows .menu-list__link-title::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--gamma-menu-pad);
+  inset-block-end: -6px;
+  block-size: 2px;
+  background: var(--gamma-color-coal);
+  transform: scaleX(0);
+  transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
+}
+
+.menu-list .gamma-menu-rows .menu-list__list-item:is(:hover, :focus-within) .menu-list__link-title::after,
+.menu-list .gamma-menu-rows .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__link-title::after,
+.menu-list .gamma-menu-rows .menu-list__link:is(.menu-list__link--active, [aria-current='page']) .menu-list__link-title::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-list .gamma-menu-rows .menu-list__link-title::after {
+    transition: none;
+  }
+}
+
+/* Horizon's submenu button sits in the gap after a link, where its focus ring would cover the
+   label beside it; the ring goes around the whole item instead. */
+.menu-list .gamma-menu-rows .menu-list__disclosure {
+  opacity: 0;
+}
+
+.menu-list .gamma-menu-rows .menu-list__list-item:has(.menu-list__disclosure:focus-visible) {
+  outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
+  outline-offset: 2px;
+}
+
+/* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the
+   header before they scroll (Horizon stops at 80%). */
+.menu-list .gamma-menu-rows .menu-list__submenu {
+  text-align: start;
+  text-wrap: wrap;
+  white-space: normal;
+}
+
+.header-menu .gamma-menu-rows .menu-list__submenu-inner {
+  max-height: calc(100dvh - var(--header-height));
+}
+
+@container gamma-header (750px <= width < 1100px) {
+  .header-menu .menu-list:has(.gamma-menu-rows) {
+    --gamma-menu-gap: 4px;
+    --gamma-menu-size: 15px;
+    /* 1 px under the wide header's padding keeps French to two lines from 750 px. */
+    --gamma-menu-pad: 5px;
+  }
+
+  #header-component .header__columns:has(.gamma-menu-rows) {
+    --gamma-menu-side: 16px;
+  }
+}
+
+/* The header's cart count: a 2 px Coal square (colours from the header's custom bubble setting). */
+#header-component .cart-bubble,
+#header-component .cart-bubble[data-maintain-ratio] .cart-bubble__background,
+#header-component .cart-bubble .cart-bubble__background {
+  border-radius: 2px;
+}
+
+#header-component .cart-bubble .cart-bubble__text {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
