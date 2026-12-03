@@ -118,6 +118,11 @@
                 {% endif %}
               >
                 {{- group.title -}}
+                {%- if group.links == blank -%}
+                  <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
+                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                  </span>
+                {%- endif -%}
               </a>
               {%- if group.links != blank -%}
                 <ul class="list-unstyled gamma-mega__links" role="list">
@@ -262,6 +267,9 @@
   }
 
   .gamma-mega .gamma-mega__group--single .gamma-mega__heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-block-end: 0;
     padding-block: 8px;
     border-block-end-color: color-mix(in srgb, var(--gamma-color-coal) 16%, transparent);
@@ -300,7 +308,8 @@
     transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
   }
 
-  .gamma-mega__all-link:hover .gamma-mega__arrow {
+  .gamma-mega__all-link:hover .gamma-mega__arrow,
+  .gamma-mega__heading:hover .gamma-mega__arrow {
     transform: translateX(4px);
   }
 
@@ -309,7 +318,8 @@
       transition: none;
     }
 
-    .gamma-mega__all-link:hover .gamma-mega__arrow {
+    .gamma-mega__all-link:hover .gamma-mega__arrow,
+    .gamma-mega__heading:hover .gamma-mega__arrow {
       transform: none;
     }
   }
@@ -377,11 +387,16 @@
       grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr));
     }
 
+    /* The strip stays in view at the panel's foot while a tall panel scrolls. */
     .gamma-mega__note {
+      position: sticky;
+      inset-block-end: 0;
       grid-column: 1 / -1;
       margin-block-start: 32px;
+      padding-block: 12px 0;
       padding-inline: 0;
       border-inline-start: 0;
+      background: var(--gamma-color-paper);
     }
 
     .gamma-mega__note-box {

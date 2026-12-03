@@ -1678,6 +1678,17 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/* Horizon's submenu button sits in the gap after a link, where its focus ring would cover the
+   label beside it; the ring goes around the whole item instead. */
+.menu-list .gamma-menu-rows .menu-list__disclosure {
+  opacity: 0;
+}
+
+.menu-list .gamma-menu-rows .menu-list__list-item:has(.menu-list__disclosure:focus-visible) {
+  outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
+  outline-offset: 2px;
+}
+
 /* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the
    header before they scroll (Horizon stops at 80%). */
 .menu-list .gamma-menu-rows .menu-list__submenu {
