@@ -73,8 +73,15 @@
     assign rental_site = settings.gamma_rental_site_fr
   endif
 
+  # Matched without a trailing slash, so a menu link written either way finds the rental panel.
+  assign rental_match = rental_site
+  assign last_character = rental_site | slice: -1
+  if last_character == '/'
+    assign trimmed_size = rental_site.size | minus: 1
+    assign rental_match = rental_site | slice: 0, trimmed_size
+  endif
   assign show_note = false
-  if rental_site != blank and parent_link.url contains rental_site
+  if rental_match != blank and parent_link.url contains rental_match
     assign show_note = true
   elsif settings.gamma_rental_note_collection != blank and parent_link.type == 'collection_link'
     if parent_link.object.id == settings.gamma_rental_note_collection.id
