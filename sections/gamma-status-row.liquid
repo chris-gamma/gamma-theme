@@ -416,10 +416,27 @@
   .gamma-status-row[data-cut] .gamma-status-row__toggle[aria-expanded='true'] {
     position: absolute;
     z-index: 1;
-    inset: 0;
-    padding-inline: var(--page-margin) calc(var(--page-margin) + 44px);
+    inset: 0 0 auto;
+    min-block-size: 100%;
+    padding-block: 11px;
+    padding-inline: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin))) calc(max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin))) + 52px);
     background: var(--gamma-color-coal);
     white-space: normal;
+  }
+
+  /* While open, the link button keeps its place at the row's end, beside the open text. */
+  .gamma-status-row[data-cut]:has(.gamma-status-row__toggle[aria-expanded='true']) .gamma-status-row__announcement-link {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin)));
+    block-size: 44px;
+    inline-size: 44px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-status-row[data-cut]:has(.gamma-status-row__toggle[aria-expanded='true']) .gamma-status-row__announcement-link {
+      block-size: 40px;
+    }
   }
 
   [data-highlight][data-cut] .gamma-status-row__toggle[aria-expanded='true'] {
