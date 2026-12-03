@@ -176,7 +176,12 @@
   "gamma_header": {
     "home_heading_header": "Home page heading",
     "home_heading": "Add the store name as a hidden page heading",
-    "home_heading_info": "Turn off when the home page content has its own main heading (H1), such as the hero’s."
+    "home_heading_info": "Turn off when the home page content has its own main heading (H1), such as the hero’s.",
+    "settings": {
+      "name": "Header",
+      "menu_rows": "Wrap the menu onto a second line",
+      "menu_rows_info": "When the menu doesn’t fit beside the logo, search and icons, it continues on a second line instead of moving items into More."
+    }
   },
   "gamma_promotion": {
     "campaign_name": "Promotion page",

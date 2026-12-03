@@ -167,7 +167,12 @@
   "gamma_header": {
     "home_heading_header": "Titre de la page d’accueil",
     "home_heading": "Ajouter le nom de la boutique comme titre de page masqué",
-    "home_heading_info": "Désactivez cette option quand le contenu de la page d’accueil a son propre titre principal (H1), comme celui de la bannière."
+    "home_heading_info": "Désactivez cette option quand le contenu de la page d’accueil a son propre titre principal (H1), comme celui de la bannière.",
+    "settings": {
+      "name": "En-tête",
+      "menu_rows": "Afficher le menu sur une deuxième ligne",
+      "menu_rows_info": "Lorsque le menu n’a pas assez de place à côté du logo, de la recherche et des icônes, il continue sur une deuxième ligne au lieu de regrouper des éléments sous Plus."
+    }
   },
   "gamma_promotion": {
     "campaign_name": "Page de promotion",

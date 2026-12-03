@@ -2246,5 +2246,17 @@
         "info": "t:gamma.menu_override_info"
       }
     ]
+  },
+  {
+    "name": "t:gamma_header.settings.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "gamma_menu_rows",
+        "label": "t:gamma_header.settings.menu_rows",
+        "info": "t:gamma_header.settings.menu_rows_info",
+        "default": true
+      }
+    ]
   }
 ]
