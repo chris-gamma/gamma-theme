@@ -34,6 +34,10 @@
     "hide_product_type": "Masquer le filtre de type de produit",
     "hide_power_source": "Masquer le filtre de source d’alimentation"
   },
+  "gamma_card": {
+    "status": "État du produit",
+    "spec_line": "Caractéristique du produit"
+  },
   "gamma_availability": {
     "badges": "Afficher les pastilles de rupture et de commande spéciale",
     "badges_info": "Les cartes produit vérifient jusqu’à 250 variantes. Les options mixtes ou incomplètes affichent une pastille neutre.",

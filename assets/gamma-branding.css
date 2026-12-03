@@ -6,74 +6,110 @@
 */
 
 :root {
-  /* Artwork is prepared for a white ground, whatever the colour scheme. */
-  --gamma-color-tile: rgb(255 255 255);
-  --gamma-shadow-badge: 0 1px 5px 2px rgb(0 0 0 / 28%);
-  --gamma-tile-frame-width: 1.5px;
-
-  /* Phone sizes have no Horizon variable; from 750px the roles follow the theme's heading presets. */
   --gamma-type-display-size: 2.25rem;
-  --gamma-type-page-size: var(--font-h2--size);
-  --gamma-type-section-size: 1.625rem;
-  --gamma-type-group-size: 1.25rem;
-  --gamma-type-label-size: var(--font-h6--size);
-  --gamma-type-lede-size: var(--font-size--md);
-  --gamma-type-reading-size: var(--font-size--md);
+  --gamma-type-page-size: clamp(2.25rem, 3.8vw, 2.75rem);
+  --gamma-type-section-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  --gamma-type-group-size: 1.375rem;
+  --gamma-type-label-size: 0.8125rem;
+  --gamma-type-lede-size: 1.125rem;
+  --gamma-type-reading-size: 1.0625rem;
+  --gamma-type-reading-leading: 1.65;
+  --gamma-type-lede-leading: 1.6;
   --gamma-type-body-size: var(--font-paragraph--size);
+  --gamma-type-fine-size: 0.875rem;
+  --gamma-type-button-size: 1rem;
 
   --gamma-space-section: 2.5rem;
   --gamma-space-group: 1.75rem;
   --gamma-space-inner: 1rem;
-
-  /*
-    About 60 to 68 characters of Inter per line: its 1ch, the zero, is wider than an average character.
-    Panels of short rows, such as a campaign's facts, keep a wider box.
-  */
-  --gamma-measure-lede: 44ch;
-  --gamma-measure-text: 49ch;
+  --gamma-measure-lede: 66ch;
+  --gamma-measure-text: 64ch;
   --gamma-measure-panel: 68ch;
 
-  /* The collection grid: two columns on phones, then as many 250px cards as fit. */
   --gamma-grid-card-min: 250px;
   --gamma-grid-gap: 12px;
+  --gamma-card-padding: 8px;
   --gamma-rail-size: 264px;
-
   --gamma-ratio-campaign: 3 / 2;
+  --gamma-plate-edge: 3px;
+  --gamma-focus-width: 2px;
+  --gamma-focus-offset: 3px;
+  --gamma-card-focus-offset: 2px;
+  --gamma-control-height: 44px;
+  --gamma-buy-control-height: 52px;
+  --gamma-hero-field-height: 56px;
+  --gamma-panel-shadow: 0 10px 28px rgb(17 17 17 / 14%);
+  --gamma-motion-control: 125ms;
+  --gamma-motion-frame: 150ms;
+  --gamma-motion-link: 160ms;
+  --gamma-motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* Horizon's badge padding, tighter on phones, and its badge text size. */
   --gamma-badge-padding-block: var(--badge-rectangle-padding-block);
   --gamma-badge-padding-inline: var(--badge-rectangle-padding-inline);
-  --gamma-badge-font-size: var(--font-size--xs);
+  --gamma-badge-font-size: 0.8125rem;
+}
+
+/* Horizon emits its root variables after this stylesheet. */
+:root:root {
+  --style-border-radius-sm: var(--gamma-radius-card);
+  --style-border-radius-md: var(--gamma-radius-card);
+  --style-border-radius-lg: var(--gamma-radius-card);
+  --focus-outline-width: var(--gamma-focus-width);
+  --focus-outline-offset: var(--gamma-focus-offset);
+  --line-height--body-normal: 1.5;
 }
 
 @media screen and (min-width: 750px) {
   :root {
-    --gamma-grid-gap: 24px 16px;
-
+    --gamma-grid-gap: 20px;
+    --gamma-card-padding: 12px;
     --gamma-type-display-size: var(--font-h1--size);
-    --gamma-type-section-size: var(--font-h3--size);
-    --gamma-type-group-size: var(--font-h4--size);
-    --gamma-type-lede-size: var(--font-size--lg);
-
     --gamma-space-section: 3.5rem;
     --gamma-space-group: 2.25rem;
     --gamma-space-inner: 1.5rem;
   }
 }
 
-/*
-  A custom property resolves on the element that declares it, so the colour tokens are declared again
-  wherever Horizon's colour variables change: on sections and blocks with their own colours
-  (`color-custom-*`, from `snippets/contrast-override.liquid`) and on any element with the
-  `gamma-tokens` class.
-*/
+/* Local colour schemes keep their contrast while sharing the foundation's geometry. */
 :root,
 [class*='color-custom-'],
 .gamma-tokens {
-  --gamma-color-muted: var(--color-foreground-muted);
-  --gamma-color-panel: rgb(var(--color-foreground-rgb) / var(--opacity-5, 0.05));
-  --gamma-color-rule: rgb(var(--color-foreground-rgb) / 12%);
+  --gamma-color-muted: var(--gamma-color-ink);
+  --gamma-color-panel: var(--gamma-color-concrete);
+  --gamma-color-rule: var(--gamma-color-frame);
   --gamma-color-paper: var(--color-background);
+}
+
+[class*='color-custom-'] {
+  --gamma-color-muted: var(--color-foreground-muted);
+}
+
+::selection {
+  background: var(--gamma-color-signal);
+  color: var(--gamma-color-coal);
+}
+
+:is(input, textarea, [contenteditable]) {
+  caret-color: var(--gamma-color-accent);
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:is(.price, .gamma-section-heading__count, .gamma-card-spec-line, .cart-items__price, .cart-total) {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-block a:not(.button, .button-secondary),
+.rte a:not(.button, .button-secondary) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 /* Type roles. A role changes a heading's size, never its level. */
@@ -92,7 +128,7 @@
   font-style: var(--font-h2--style);
   font-weight: var(--font-h2--weight);
   font-size: var(--gamma-type-page-size);
-  line-height: var(--font-h2--line-height);
+  line-height: 1.05;
   letter-spacing: var(--font-h2--letter-spacing);
   text-transform: var(--font-h2--case);
 }
@@ -102,7 +138,7 @@
   font-style: var(--font-h3--style);
   font-weight: var(--font-h3--weight);
   font-size: var(--gamma-type-section-size);
-  line-height: var(--font-h3--line-height);
+  line-height: 1.05;
   letter-spacing: var(--font-h3--letter-spacing);
   text-transform: var(--font-h3--case);
 }
@@ -112,7 +148,7 @@
   font-style: var(--font-h4--style);
   font-weight: var(--font-h4--weight);
   font-size: var(--gamma-type-group-size);
-  line-height: var(--font-h4--line-height);
+  line-height: 1.15;
   letter-spacing: var(--font-h4--letter-spacing);
   text-transform: var(--font-h4--case);
 }
@@ -123,27 +159,27 @@
   font-weight: var(--font-h6--weight);
   font-size: var(--gamma-type-label-size);
   line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .gamma-type-lede {
   max-inline-size: var(--gamma-measure-lede);
   font-size: var(--gamma-type-lede-size);
-  line-height: 1.5;
+  line-height: var(--gamma-type-lede-leading);
 }
 
 .gamma-type-reading {
   max-inline-size: var(--gamma-measure-text);
   font-size: var(--gamma-type-reading-size);
-  line-height: 1.55;
+  line-height: var(--gamma-type-reading-leading);
 }
 
 /* Fine print: terms stay visible, muted and never larger than the content they qualify. */
 .gamma-fine-print {
   max-inline-size: var(--gamma-measure-text);
   color: var(--gamma-color-muted);
-  font-size: var(--gamma-type-body-size);
+  font-size: var(--gamma-type-fine-size);
 }
 
 .gamma-fine-print > .gamma-type-label {
@@ -175,54 +211,11 @@
   object-fit: contain;
 }
 
-/*
-  Tile frame: card images keep Horizon's shape and crop, framed by a ring at 12% Coal that turns Gamma
-  Red on hover or keyboard focus. Images are rounded at `--gamma-radius-media` instead of the card
-  blocks' own radius. The ring is drawn once per tile on an overlay above the images, so Horizon's
-  slides (each rounded up to a whole pixel) and the hover zoom can't cut it; a ring rather than a
-  border so 1.5px isn't snapped to one device pixel. The colour fade stays under reduced motion
-  because nothing moves.
-*/
+/* The framed card owns the boundary; its media stays square. */
 .card-gallery.card-gallery,
-.collection-card:not(.collection-card--image-bg) .collection-card__image {
-  overflow: hidden;
-  border-radius: var(--gamma-radius-media);
-}
-
+.collection-card:not(.collection-card--image-bg) .collection-card__image,
 .predictive-search-results__card--product .resource-card__media {
-  position: relative;
-  border-radius: var(--resource-card-corner-radius, var(--gamma-radius-media));
-}
-
-.card-gallery::after,
-.collection-card:not(.collection-card--image-bg) .collection-card__image::after,
-.predictive-search-results__card--product .resource-card__media::after,
-.gamma-rental-card__media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: var(--layer-flat, 1);
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--gamma-tile-frame-width) var(--gamma-tile-frame-color, var(--gamma-color-rule));
-  pointer-events: none;
-  transition: box-shadow var(--animation-speed-medium, 0.15s) var(--animation-easing, ease-in-out);
-}
-
-@media (any-pointer: fine) {
-  product-card:hover .card-gallery,
-  .collection-card:hover .collection-card__image,
-  .predictive-search-results__card--product:hover .resource-card__media,
-  .gamma-rental-card:hover .gamma-rental-card__media {
-    --gamma-tile-frame-color: var(--gamma-color-accent);
-  }
-}
-
-product-card:has(:focus-visible) .card-gallery,
-.collection-card:has(:focus-visible) .collection-card__image,
-.predictive-search-results__card--product:is(:has(:focus-visible), [aria-selected='true'].keyboard-focus)
-  .resource-card__media,
-.gamma-rental-card:has(:focus-visible) .gamma-rental-card__media {
-  --gamma-tile-frame-color: var(--gamma-color-accent);
+  border-radius: var(--gamma-radius-media);
 }
 
 /*
@@ -285,19 +278,8 @@ product-card:has(:focus-visible) .card-gallery,
 }
 
 /*
-  On phones Horizon runs card media to the screen edges in a full-width grid
-  (`collection-wrapper--full-width-on-mobile`), where a frame would lose its outer corners, so those
-  tiles have none.
-*/
-@media screen and (max-width: 749px) {
-  :is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile) .card-gallery::after {
-    display: none;
-  }
-}
-
-/*
   Horizon's subtle zoom scales the whole tile, and the card around it (`.product-grid__card`,
-  `.collection-card__inner`) clips the scaled edges, frame included. The image zooms inside the still
+  `.collection-card__inner`) clips the scaled edges. The image zooms inside the still
   tile instead. Doubled classes outrank Horizon's rules, which load after this file.
 */
 @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -310,7 +292,7 @@ product-card:has(:focus-visible) .card-gallery,
 
   .card-hover-effect-subtle-zoom .card-gallery .product-media-container img,
   .card-hover-effect-subtle-zoom .collection-card__image img.resource-image__image {
-    transition: transform var(--hover-transition-duration, 0.25s) var(--hover-transition-timing, ease-out);
+    transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
   }
 
   .card-hover-effect-subtle-zoom .product-card:hover .card-gallery .product-media-container.product-media-container img,
@@ -337,8 +319,8 @@ product-card:has(:focus-visible) .card-gallery,
   font-weight: var(--font-h6--weight);
   font-size: var(--gamma-type-label-size);
   line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* The recently viewed title holds its Clear button, which keeps body type. */
@@ -389,14 +371,33 @@ product-recommendations .section-resource-list__content:has(> *),
 }
 
 .gamma-section-heading__count {
+  font-family: var(--font-body--family);
+  font-size: 0.9375rem;
+  font-weight: 400;
   color: var(--gamma-color-muted);
 }
 
-/* The hero heading takes the display role, 36 px on phones; Horizon's H1 preset stays at 48 px there. */
+.gamma-section-heading:has(> .gamma-type-page) .gamma-section-heading__count {
+  font-size: 1.0625rem;
+}
+
+/* The hero keeps its layout and uses the shared search control size. */
+.hero .gamma-search-entry .gamma-search-entry__field {
+  min-block-size: var(--gamma-hero-field-height);
+}
+
+.hero .gamma-search-entry .gamma-search-entry__input {
+  font-size: var(--gamma-type-reading-size);
+}
+
+dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
+  border-radius: 0;
+}
+
 @media screen and (max-width: 749px) {
   .hero .text-block.h1,
   .hero .text-block.h1 > :is(h1, h2, p) {
-    font-size: var(--gamma-type-display-size);
+    font-size: 2.5rem;
   }
 }
 
@@ -417,8 +418,18 @@ product-recommendations .section-resource-list__content:has(> *),
 
 .gamma-section-heading__arrow {
   display: inline-flex;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gamma-section-heading__arrow {
+    transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
+  }
+
+  .gamma-section-heading__link:hover .gamma-section-heading__arrow {
+    transform: translateX(4px);
+  }
 }
 
 .gamma-section-heading__arrow svg {
@@ -480,9 +491,9 @@ product-recommendations .section-resource-list__content:has(> *),
   gap: var(--gap-sm, 0.7rem);
   margin: 0;
   padding: var(--padding-md, 0.8rem);
-  border-radius: var(--gamma-radius-media);
+  border-radius: var(--gamma-radius-card);
   background: var(--gamma-color-panel);
-  color: var(--color-foreground);
+  color: var(--gamma-color-coal);
   font-size: var(--font-paragraph--size);
   line-height: var(--font-paragraph--line-height);
   overflow-wrap: anywhere;
@@ -592,6 +603,21 @@ product-recommendations .section-resource-list__content:has(> *),
   margin-block-start: 0.15em;
 }
 
+/* Pickup is visually separate from the notice above it. */
+.product__pickup-availabilities .pickup-availability__row {
+  border: 1px solid var(--gamma-color-frame);
+  border-radius: var(--gamma-radius-card);
+  padding: 14px 16px;
+  background: var(--gamma-color-concrete);
+  color: var(--gamma-color-coal);
+}
+
+.product-badges .product-badges__badge,
+.gamma-badge {
+  font-size: var(--gamma-badge-font-size);
+  font-weight: 700;
+}
+
 /*
   Badges: one family with the theme's badge radius, font and case (Theme settings > Badges),
   Horizon's badge padding and its 13px text. `gamma-badge` gives a Gamma badge the same geometry and
@@ -689,11 +715,12 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 /*
   The product description takes the reading role's size. The text block's size setting only applies to
-  its custom preset, which drops the rich-text styles; its own max-width setting keeps the measure.
+  its custom preset, which drops the rich-text styles.
 */
 .product-details rte-formatter.text-block {
+  max-inline-size: var(--gamma-measure-text);
   font-size: var(--gamma-type-reading-size);
-  line-height: 1.55;
+  line-height: var(--gamma-type-reading-leading);
 }
 
 .product-details .text-block:not(.custom-typography) > h1 {
@@ -705,34 +732,10 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   overflow-wrap: anywhere;
 }
 
-/*
-  Cart line images keep their own ratio (the cart page's adaptive setting; the drawer in
-  `snippets/cart-products.liquid`) on the white tile, in the card tile's frame, which turns Gamma Red on
-  hover or keyboard focus like a card's.
-*/
-.cart-items__media-container {
+/* Cart line images keep their own ratio on a square Paper tile. */
+.cart-items__media-container.cart-items__media-container {
   border-radius: var(--gamma-radius-media);
   background-color: var(--gamma-color-tile);
-}
-
-.cart-items__media-container::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--gamma-tile-frame-width) var(--gamma-tile-frame-color, var(--gamma-color-rule));
-  pointer-events: none;
-  transition: box-shadow var(--animation-speed-medium, 0.15s) var(--animation-easing, ease-in-out);
-}
-
-@media (any-pointer: fine) {
-  .cart-items__media-container:hover {
-    --gamma-tile-frame-color: var(--gamma-color-accent);
-  }
-}
-
-.cart-items__media-container:focus-visible {
-  --gamma-tile-frame-color: var(--gamma-color-accent);
 }
 
 /*
@@ -846,9 +849,337 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   border: 0;
 }
 
-/* Quick Add takes the buttons' rounding instead of Horizon's fixed pill. */
-button.quick-add__button.button {
-  border-radius: var(--style-border-radius-buttons-primary);
+/* The product frame follows its block settings. The plate edge belongs to the card. */
+.gamma-product-card {
+  --gamma-type-card-title-size: 1rem;
+  --gamma-type-card-price-size: 1.375rem;
+  --gamma-type-card-detail-size: 0.875rem;
+  --gamma-type-quick-add-size: 1rem;
+}
+
+.gamma-product-card .product-grid__card.product-grid__card {
+  align-items: stretch;
+  min-inline-size: 0;
+  padding: min(var(--gamma-card-padding), var(--padding-block-start)) min(var(--gamma-card-padding), var(--padding-inline-end))
+    min(var(--gamma-card-padding), var(--padding-block-end)) min(var(--gamma-card-padding), var(--padding-inline-start));
+  border-color: var(--gamma-card-frame, var(--border-color, var(--gamma-color-frame)));
+  border-block-start-color: var(--gamma-card-frame, var(--gamma-color-coal));
+  border-block-start-width: var(--gamma-plate-edge);
+  transition: border-color var(--gamma-motion-frame);
+}
+
+/* Share card rows across a grid so a long title never pushes just one card's price down. */
+@supports (grid-template-rows: subgrid) {
+  :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid):has(> :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card)
+    > :is(.product-grid__item, .resource-list__item, .gamma-promotion__card):has(> .gamma-product-card) {
+    display: grid;
+    grid-row: span 9;
+    grid-template-rows: subgrid;
+    min-inline-size: 0;
+    height: auto;
+    row-gap: 0;
+    /* The grid's own vertical gap moves to each card's foot. The product grid only exposes its gap as
+       "row column", so the margin shorthand takes it and the other three sides are reset. */
+    margin: var(--product-grid-gap, var(--resource-list-row-gap, var(--gamma-grid-gap)));
+    margin-block-start: 0;
+    margin-inline: 0;
+  }
+
+  :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid):has(> :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card) {
+    row-gap: 0;
+  }
+
+  :is(.product-grid__item, .resource-list__item, .gamma-promotion__card) > .gamma-product-card {
+    min-inline-size: 0;
+  }
+
+  :is(.product-grid:not(.product-grid--organic)[product-grid-view='default'], .resource-list--grid, .gamma-card-grid)
+    > :is(.product-grid__item, .resource-list__item, .gamma-promotion__card)
+    > .gamma-product-card {
+    display: grid;
+    grid-row: 1 / span 8;
+    grid-template-rows: subgrid;
+    height: auto;
+    row-gap: 0;
+
+    > .product-grid__card.product-grid__card {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+
+      > :not(.product-grid-view-zoom-out--details, :last-child) {
+        margin-block-end: var(--product-card-gap);
+      }
+    }
+  }
+}
+
+/* A focused Quick Add draws its own ring, so the card's outline is for the card link and swatches. */
+.gamma-product-card:has(:focus-visible:not(.quick-add__button)) {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-card-focus-offset);
+}
+
+.gamma-product-card .card-gallery.card-gallery {
+  flex: none;
+  background: var(--gamma-color-tile);
+}
+
+.gamma-product-card .card-gallery .product-media-container.media-fit img {
+  object-fit: contain;
+}
+
+.gamma-product-card .card-gallery .product-card-gallery__title-placeholder {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  contain: size;
+  background: var(--gamma-color-concrete);
+  border-radius: var(--gamma-radius-media);
+  padding: var(--gamma-card-padding);
+  font-family: var(--font-heading--family);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  color: var(--gamma-color-ink);
+  text-align: center;
+}
+
+.gamma-product-card .card-gallery .product-card-gallery__title-placeholder .title-text {
+  font-size: inherit;
+}
+
+.gamma-product-card [ref='productTitleLink'] .text-block.text-block {
+  min-block-size: 2lh;
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-card-title-size);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.gamma-product-card [ref='productTitleLink'] .text-block p {
+  font: inherit;
+  margin: 0;
+}
+
+.gamma-product-card product-price.text-block,
+.gamma-product-card product-price.text-block > [ref="priceContainer"] {
+  font-family: var(--font-heading--family);
+  font-size: var(--gamma-type-card-price-size);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.gamma-product-card product-price :is(.compare-at-price, .unit-price) {
+  color: var(--gamma-color-ink);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-card-detail-size);
+}
+
+.gamma-card-status,
+.gamma-product-card .text-block[class*='gamma-card-spec-line'] {
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-card-detail-size);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gamma-card-status {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-block-size: 1lh;
+  color: var(--gamma-color-coal);
+}
+
+.gamma-card-status .svg-wrapper {
+  align-self: flex-start;
+  flex: 0 0 16px;
+  inline-size: 16px;
+  block-size: 16px;
+  margin-block-start: 0.15em;
+}
+
+.gamma-product-card .text-block[class*='gamma-card-spec-line'] {
+  color: var(--gamma-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.gamma-product-card .text-block[class*='gamma-card-spec-line'] p {
+  font: inherit;
+  margin: 0;
+}
+
+/*
+  Quick Add keeps Horizon's behaviour: an icon button in the image's corner that shows with the card's hover
+  or focus (always, on phones, when mobile Quick Add is on) and opens to its label. It takes the card
+  controls' shape and colour fade instead of the round blurred button and its scale.
+*/
+.gamma-product-card .quick-add button.quick-add__button {
+  --quick-add-collapsed-width: var(--gamma-control-height);
+  --quick-add-icon-width: calc(var(--gamma-control-height) - 3px);
+  block-size: var(--gamma-control-height);
+  border: 1.5px solid var(--gamma-color-coal);
+  border-radius: var(--gamma-radius-card);
+  background: var(--gamma-color-tile);
+  backdrop-filter: none;
+  color: var(--gamma-color-coal);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-quick-add-size);
+  font-weight: 700;
+}
+
+.gamma-product-card .quick-add button.quick-add__button:is(:hover, :active):not(:disabled) {
+  background: var(--gamma-color-concrete);
+  scale: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gamma-product-card .quick-add button.quick-add__button {
+    transition-property: opacity, width, background-color;
+    transition-duration: var(--animation-speed), var(--animation-speed), var(--gamma-motion-control);
+  }
+}
+
+/* Below 300 CSS px (a phone at 200% zoom) two plates and their prices don't fit across: one card per row. */
+@media screen and (max-width: 299px) {
+  .product-grid:not(.product-grid--organic)[product-grid-view='default']:has(.gamma-product-card),
+  .resource-list--grid:has(> .resource-list__item > .gamma-product-card),
+  .gamma-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gamma-product-card:hover {
+    --gamma-card-frame: var(--gamma-color-accent);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .gamma-product-card {
+    --gamma-type-card-title-size: 1.0625rem;
+    --gamma-type-card-price-size: 1.5rem;
+    --gamma-type-card-detail-size: 0.9375rem;
+  }
+
+  .gamma-product-card .card-gallery .product-card-gallery__title-placeholder {
+    font-size: 1.375rem;
+  }
+}
+
+/* Shop-wide controls take the shared geometry; Horizon owns button and variant states. */
+:root:root {
+  --input-box-shadow-focus: inset 0 0 0 1px var(--gamma-color-coal);
+}
+
+:is(.button, .button-secondary):not(.button-unstyled) {
+  min-block-size: var(--gamma-control-height);
+  font-size: var(--gamma-type-button-size);
+}
+
+:is(.button, .button-secondary):focus-visible:not(.button-unstyled) {
+  outline-color: var(--gamma-color-coal);
+}
+
+:is(.product-details, .quick-add-modal) :is(.product-form-buttons .button, .shopify-payment-button__button),
+:is(.product-details, .quick-add-modal) .variant-option__button-label:not(.variant-option__button-label--has-swatch),
+.quantity-selector.quantity-selector,
+.facets .facets__summary {
+  min-block-size: var(--gamma-buy-control-height);
+}
+
+.field .field__input,
+.contact-form__input.contact-form__input:not(textarea),
+.variant-option .variant-option__select-wrapper {
+  min-block-size: var(--gamma-control-height);
+}
+
+.field .field__input:hover,
+.contact-form__input.contact-form__input:hover {
+  --color-input-border: var(--gamma-color-coal);
+}
+
+.field .field__input:focus-visible,
+.contact-form__input.contact-form__input:focus-visible {
+  box-shadow: var(--input-box-shadow-focus);
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-focus-offset);
+}
+
+:is(.field__input, .contact-form__input)::placeholder {
+  color: var(--gamma-color-ink);
+  opacity: 1;
+}
+
+:is(.product-details, .quick-add-modal) .variant-option__button-label:not(.variant-option__button-label--has-swatch, :has(:checked)) {
+  --color-variant-hover-background: var(--gamma-color-concrete);
+  --color-variant-hover-border: var(--gamma-color-coal);
+}
+
+.quantity-selector.quantity-selector:focus-within,
+.quantity-selector.quantity-selector:hover,
+.cart-discount .cart-discount__form:focus-within,
+.cart-discount .cart-discount__form:hover {
+  border-color: var(--gamma-color-coal);
+}
+
+.quantity-selector :is(.quantity-minus, .quantity-plus):not(:disabled):hover {
+  background: var(--gamma-color-concrete);
+}
+
+:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--gamma-control-height);
+  block-size: var(--gamma-control-height);
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-tile);
+  transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
+}
+
+:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close):hover {
+  border-color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-concrete);
+}
+
+:is(.theme-drawer__close-button, .quick-add-modal__close) svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+@media screen and (max-width: 749px) {
+  :is(.gamma-actions, .product-form-buttons) > .button:not(.button-secondary, .button-unstyled) {
+    inline-size: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .field .field__input,
+  .contact-form__input.contact-form__input {
+    border: 1px solid ButtonText;
+  }
+
+  :is(.field .field__input, .contact-form__input.contact-form__input):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .field .field__input,
+  .contact-form__input.contact-form__input {
+    --color-input-border: var(--gamma-color-coal);
+  }
 }
 
 /* Horizon dims the other filter summaries while one is hovered; the dimming fades like the caret. */

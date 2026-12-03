@@ -82,9 +82,9 @@
   },
   "gamma_availability": {
     "backorder": {
-      "badge": "En rupture",
-      "label": "En rupture de stock",
-      "message": "Cet article est en rupture de stock, mais vous pouvez quand même le commander."
+      "badge": "Sur commande",
+      "label": "Sur commande",
+      "message": "Cet article n'est pas en stock, mais vous pouvez le commander."
     },
     "partial_backorder": {
       "label": "Partiellement en rupture de stock",
@@ -95,10 +95,10 @@
       "message": "Cet article est commandé spécialement pour vous."
     },
     "pickup": {
-      "backorder_html": "En rupture de stock : pas encore prêt pour le retrait à <b>{{ location }}</b>",
+      "backorder_html": "Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b>",
       "special_order_html": "En commande spéciale : pas encore prêt pour le retrait à <b>{{ location }}</b>",
       "timing": "Le moment du retrait dépend de la disponibilité chez le fournisseur.",
-      "backorder_row": "En rupture de stock : retrait selon la disponibilité chez le fournisseur",
+      "backorder_row": "Sur commande : retrait selon la disponibilité chez le fournisseur",
       "special_order_row": "En commande spéciale : retrait selon la disponibilité chez le fournisseur"
     },
     "varies": "Variable",

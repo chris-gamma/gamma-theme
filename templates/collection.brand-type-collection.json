@@ -90,20 +90,22 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
-            "border": "none",
+            "border": "solid",
+            "border_color": "#dcdde0",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "border_radius": 2,
+            "padding-block-start": 12,
+            "padding-block-end": 12,
+            "padding-inline-start": 12,
+            "padding-inline-end": 12,
+            "background_color": "#ffffff"
           },
           "blocks": {
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -170,12 +172,26 @@
                 "product_swatches_padding_left": 0,
                 "product_swatches_padding_right": 0
               }
+            },
+            "gamma-card-status": {
+              "type": "gamma-card-status",
+              "settings": {}
+            },
+            "gamma-card-spec-line": {
+              "type": "text",
+              "name": "t:gamma_card.spec_line",
+              "settings": {
+                "text": "<p>{{ closest.product.metafields.custom.card_spec_line.value }}</p>",
+                "type_preset": "paragraph"
+              }
             }
           },
           "block_order": [
             "card-gallery",
             "product_title_4nY4eT",
             "price_EzJzMm",
+            "gamma-card-status",
+            "gamma-card-spec-line",
             "swatches"
           ]
         }
@@ -185,9 +201,9 @@
         "product_card_size": "medium",
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
-        "full_width_on_mobile": true,
-        "columns_gap_horizontal": 16,
-        "columns_gap_vertical": 24,
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 20,
+        "columns_gap_vertical": 20,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "padding-block-start": 0,
