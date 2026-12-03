@@ -326,7 +326,12 @@
   }
 
   .gamma-status-row__language {
+    margin-inline-start: auto;
     padding-inline-end: 0;
+  }
+
+  .gamma-status-row__announcement + .gamma-status-row__language {
+    margin-inline-start: 0;
   }
 
   .gamma-status-row__figures {
@@ -486,13 +491,47 @@
   }
 
   /* The usual step per row width, used until the script measures. Without scripts these are the
-     only steps, and a long announcement is cut with an ellipsis. Widths are provisional until the
-     row's cells are measured in both languages. */
-  @container gamma-status (width < 1280px) {
+     only steps, and a long announcement is cut with an ellipsis. Below 750 px the store links leave
+     the row, so the steps restart. Widths are estimates for French with the phone and no
+     announcement; measure the cells to refine them. */
+  @container gamma-status (950px <= width < 1000px) or (530px <= width < 580px) {
     .gamma-status-row:not([data-step]) .gamma-status-row__inner {
       --gamma-status-step: 1;
     }
+  }
 
+  @container gamma-status (855px <= width < 950px) or (435px <= width < 530px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 2;
+    }
+  }
+
+  @container gamma-status (820px <= width < 855px) or (400px <= width < 435px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 3;
+    }
+  }
+
+  @container gamma-status (750px <= width < 820px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 4;
+    }
+  }
+
+  @container gamma-status (325px <= width < 400px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 5;
+    }
+  }
+
+  @container gamma-status (width < 325px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 6;
+    }
+  }
+
+  /* Each step's changes, by the widths whose usual step includes it. */
+  @container gamma-status (750px <= width < 1000px) or (width < 580px) {
     .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
       display: none;
     }
@@ -502,12 +541,13 @@
     }
   }
 
-  @container gamma-status (750px <= width < 1100px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 3;
+  @container gamma-status (750px <= width < 950px) or (width < 530px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__call {
+      display: none;
     }
+  }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__call,
+  @container gamma-status (750px <= width < 855px) or (width < 435px) {
     .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
       display: none;
     }
@@ -517,33 +557,29 @@
     }
   }
 
-  @container gamma-status (width < 560px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 3;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call,
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
+  @container gamma-status (750px <= width < 820px) {
+    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] :is(.gamma-store-links__label, .gamma-store-links__new-tab) {
       display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
-      display: inline;
     }
   }
 
-  @container gamma-status (width < 420px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 5;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__full,
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
+  @container gamma-status (width < 400px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__hours :is(.gamma-status-row__full, .gamma-status-row__open-short) {
       display: none;
     }
 
     .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
       display: inline;
+    }
+  }
+
+  @container gamma-status (width < 325px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
+      display: none;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__phone-icon {
+      display: flex;
     }
   }
 
