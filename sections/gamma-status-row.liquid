@@ -485,8 +485,16 @@
     display: inline;
   }
 
-  /* Step 4: external store links (directions) to their icon. */
-  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label,
+  /* Step 4: external store links (directions) to their icon; the label stays for screen readers. */
+  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
     display: none;
   }
@@ -585,7 +593,16 @@
   }
 
   @container gamma-status (750px <= width < 820px) {
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] :is(.gamma-store-links__label, .gamma-store-links__new-tab) {
+    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
       display: none;
     }
   }

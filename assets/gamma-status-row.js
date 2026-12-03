@@ -64,9 +64,9 @@ class GammaStatusRow extends Component {
 
   /** Measures every step in one task, so nothing paints in between. */
   fit() {
-    // Measuring hides the announcement's button for a moment, which would drop its keyboard focus;
-    // wait until focus leaves it.
-    if (this.#isOpen || this.refs.toggle?.contains(document.activeElement)) {
+    // Measuring hides the announcement's buttons for a moment, which would drop their keyboard
+    // focus; wait until focus leaves the announcement.
+    if (this.#isOpen || this.#announcement?.contains(document.activeElement)) {
       this.#fitPending = true;
       return;
     }
@@ -97,6 +97,10 @@ class GammaStatusRow extends Component {
 
     if (previousStep === this.dataset.step && previousCut === this.dataset.cut) return;
     this.dispatchEvent(new CustomEvent('gamma-status-row:fit', { detail: result }));
+  }
+
+  get #announcement() {
+    return this.querySelector('.gamma-status-row__announcement');
   }
 
   get #isOpen() {
@@ -135,7 +139,7 @@ class GammaStatusRow extends Component {
     if (this.#isOpen) {
       if (next && this.contains(next)) return;
       this.#setOpen(false);
-    } else if (this.#fitPending && event.target === this.refs.toggle) {
+    } else if (this.#fitPending && !(next && this.#announcement?.contains(next))) {
       queueMicrotask(() => this.fit());
     }
   };

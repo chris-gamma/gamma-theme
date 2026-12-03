@@ -47,6 +47,9 @@
         class="gamma-store-links__link"
         href="{{ link.url }}"
         data-kind="{{ kind }}"
+        {% if placement == 'row' %}
+          title="{{ link.title | escape }}"
+        {% endif %}
         {% if external %}
           target="_blank" rel="noopener"
         {% endif %}
