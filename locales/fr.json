@@ -184,6 +184,15 @@
       "near_limit": "Près de 50 entrées Store hours sont publiées. Mettez les exceptions passées en brouillon dans Contenu > Métaobjets."
     }
   },
+  "gamma_status": {
+    "label": "État du magasin",
+    "open_today": "Ouvert aujourd’hui",
+    "today": "Aujourd’hui",
+    "closed_today": "Fermé aujourd’hui",
+    "closed": "Fermé",
+    "hours_fallback": "Voir nos heures",
+    "see_hours": "Voir les heures"
+  },
   "gamma_store": {
     "call": "Appelez-nous",
     "new_tab": "(nouvel onglet)"

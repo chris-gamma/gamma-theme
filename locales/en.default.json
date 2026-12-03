@@ -193,6 +193,15 @@
       "near_limit": "Almost 50 Store hours entries are published. Set past exceptions to Draft in Content > Metaobjects."
     }
   },
+  "gamma_status": {
+    "label": "Store status",
+    "open_today": "Open today",
+    "today": "Today",
+    "closed_today": "Closed today",
+    "closed": "Closed",
+    "hours_fallback": "See our hours",
+    "see_hours": "See the hours"
+  },
   "gamma_store": {
     "call": "Call us",
     "new_tab": "(new tab)"

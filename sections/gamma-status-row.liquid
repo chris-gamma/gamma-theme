@@ -1,0 +1,604 @@
+{%- liquid
+  # Today's hours come from the same entry as the hours tables.
+  capture selection
+    render 'gamma-store-hours-entry'
+  endcapture
+  assign parts = selection | strip | split: '|'
+  assign hours_handle = parts[1]
+  assign hours = nil
+  if hours_handle != blank
+    assign hours = metaobjects.store_hours[hours_handle]
+  endif
+
+  assign today = 'now' | date: '%A' | downcase
+  assign today_value = blank
+  assign closed = false
+  assign notice = blank
+  if hours
+    assign today_value = hours[today].value | strip
+    assign today_key = today_value | downcase
+    if today_key == 'fermé' or today_key == 'closed'
+      assign closed = true
+    endif
+    if hours.show_holiday_hours_notice.value == true
+      assign notice = hours.holiday_hours_notice.value | strip
+    endif
+  endif
+
+  assign hours_url = section.settings.hours_page.url
+
+  assign phone = shop.phone | strip
+  assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+
+  # The holiday notice of the selected entry takes precedence over the merchant's announcement.
+  assign announcement = section.settings.announcement | strip
+  assign announcement_link = section.settings.announcement_link
+  assign announcement_label = section.settings.announcement_link_label | strip
+  assign highlight = section.settings.announcement_highlight
+  if notice != blank
+    assign announcement = notice
+    assign announcement_link = hours_url
+    assign announcement_label = 'gamma_status.see_hours' | t
+    assign highlight = true
+  endif
+  if announcement_label == blank
+    assign announcement_label = announcement
+  endif
+
+  assign announcement_external = false
+  if announcement_link contains '://'
+    assign link_host = announcement_link | split: '://' | last | split: '/' | first
+    if link_host != request.host
+      assign announcement_external = true
+    endif
+  endif
+
+  assign other_language = nil
+  for language in localization.available_languages
+    if language.iso_code != request.locale.iso_code
+      assign other_language = language
+      break
+    endif
+  endfor
+-%}
+
+<script src="{{ 'gamma-status-row.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+<gamma-status-row
+  class="gamma-status-row gamma-tokens"
+  {% if highlight and announcement != blank %}
+    data-highlight
+  {% endif %}
+>
+  <div
+    class="gamma-status-row__inner"
+    role="region"
+    aria-label="{{ 'gamma_status.label' | t }}"
+    ref="inner"
+  >
+    <div class="gamma-status-row__cell gamma-status-row__hours">
+      <span class="svg-wrapper gamma-status-row__icon" aria-hidden="true">
+        {{- 'icon-gamma-clock.svg' | inline_asset_content -}}
+      </span>
+      {%- if today_value != blank -%}
+        {%- liquid
+          if closed
+            assign full_text = 'gamma_status.closed_today' | t
+          else
+            assign open_today = 'gamma_status.open_today' | t
+            assign full_text = open_today | append: ' ' | append: today_value
+          endif
+        -%}
+        <span class="gamma-status-row__text" title="{{ full_text | escape }}">
+          <span class="visually-hidden">{{ full_text | escape }}</span>
+          <span class="gamma-status-row__visible" aria-hidden="true">
+            {%- if closed -%}
+              <span class="gamma-status-row__full">{{ 'gamma_status.closed_today' | t }}</span>
+              <span class="gamma-status-row__short">{{ 'gamma_status.closed' | t }}</span>
+            {%- else -%}
+              <span class="gamma-status-row__full gamma-status-row__open-long">{{ open_today }} </span>
+              <span class="gamma-status-row__open-short">{{ 'gamma_status.today' | t }} </span>
+              <span class="gamma-status-row__figures">{{ today_value | escape }}</span>
+            {%- endif -%}
+          </span>
+        </span>
+      {%- else -%}
+        {%- if hours_url != blank -%}
+          <a class="gamma-status-row__link" href="{{ hours_url }}">{{ 'gamma_status.hours_fallback' | t }}</a>
+        {%- else -%}
+          <span>{{ 'gamma_status.hours_fallback' | t }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    {%- if phone != blank -%}
+      {%- assign call = 'gamma_store.call' | t -%}
+      <div class="gamma-status-row__cell gamma-status-row__phone">
+        <a class="gamma-status-row__link" href="tel:{{ phone_digits }}" title="{{ call }} {{ phone | escape }}">
+          <span class="svg-wrapper gamma-status-row__icon gamma-status-row__phone-icon" aria-hidden="true">
+            {{- 'icon-gamma-phone.svg' | inline_asset_content -}}
+          </span>
+          <span class="visually-hidden">{{ call }} {{ phone | escape }}</span>
+          <span class="gamma-status-row__visible" aria-hidden="true">
+            <span class="gamma-status-row__call">{{ call }} </span>
+            <span class="gamma-status-row__figures gamma-status-row__number">{{ phone | escape }}</span>
+          </span>
+        </a>
+      </div>
+    {%- endif -%}
+
+    <ul class="gamma-status-row__store-links" role="list">
+      {%- render 'gamma-store-links', placement: 'row' -%}
+    </ul>
+
+    {%- if announcement != blank -%}
+      <div class="gamma-status-row__cell gamma-status-row__announcement">
+        {%- if announcement_link != blank -%}
+          <a
+            class="gamma-status-row__announcement-text gamma-status-row__link"
+            href="{{ announcement_link }}"
+            {% if announcement_external %}
+              target="_blank" rel="noopener"
+            {% endif %}
+          >
+            {{- announcement | escape -}}
+            {%- if announcement_external -%}
+              <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
+            {%- endif -%}
+          </a>
+        {%- else -%}
+          <span class="gamma-status-row__announcement-text">{{ announcement | escape }}</span>
+        {%- endif -%}
+        <button
+          type="button"
+          class="gamma-status-row__toggle"
+          aria-expanded="false"
+          ref="toggle"
+        >
+          {{- announcement | escape -}}
+        </button>
+        {%- if announcement_link != blank -%}
+          <a
+            class="gamma-status-row__announcement-link"
+            href="{{ announcement_link }}"
+            title="{{ announcement_label | escape }}"
+            {% if announcement_external %}
+              target="_blank" rel="noopener"
+            {% endif %}
+          >
+            <span class="svg-wrapper gamma-status-row__icon" aria-hidden="true">
+              {%- if announcement_external -%}
+                {{- 'icon-external.svg' | inline_asset_content -}}
+              {%- else -%}
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              {%- endif -%}
+            </span>
+            <span class="visually-hidden">
+              {{- announcement_label | escape -}}
+              {%- if announcement_external %} {{ 'gamma_store.new_tab' | t }}{% endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if other_language -%}
+      <div class="gamma-status-row__cell gamma-status-row__language">
+        {%- form 'localization', id: 'GammaStatusRowLocalization', class: 'gamma-status-row__language-form' -%}
+          <input type="hidden" name="language_code" value="{{ other_language.iso_code }}">
+          <button
+            type="submit"
+            class="gamma-status-row__language-button"
+            lang="{{ other_language.iso_code }}"
+            title="{{ other_language.endonym_name | capitalize | escape }}"
+          >
+            <span class="visually-hidden">{{ other_language.endonym_name | capitalize | escape }}</span>
+            <span class="gamma-status-row__visible" aria-hidden="true">
+              <span class="gamma-status-row__language-name">{{ other_language.endonym_name | capitalize | escape }}</span>
+              <span class="gamma-status-row__language-code">{{ other_language.iso_code | split: '-' | first | upcase }}</span>
+            </span>
+          </button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</gamma-status-row>
+
+{% stylesheet %}
+  /* Steps are cumulative: step N applies every change up to N. The script sets data-step when the
+     usual step for the width (from the container queries below) doesn't fit the actual text. */
+  .gamma-status-row {
+    --gamma-status-rule: color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
+
+    display: block;
+    position: relative;
+    container: gamma-status / inline-size;
+    background: var(--gamma-color-coal);
+    color: var(--gamma-color-paper);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .gamma-status-row__inner {
+    --gamma-status-step: 0;
+    --gamma-status-pad: 12px;
+
+    display: flex;
+    align-items: stretch;
+    block-size: 44px;
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+    overflow: clip;
+    white-space: nowrap;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-status-row {
+      font-size: 14px;
+    }
+
+    .gamma-status-row__inner {
+      --gamma-status-pad: 14px;
+
+      block-size: 40px;
+    }
+  }
+
+  .gamma-status-row__cell,
+  .gamma-status-row .gamma-store-links__item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-inline: var(--gamma-status-pad);
+  }
+
+  .gamma-status-row__cell + .gamma-status-row__cell,
+  .gamma-status-row__cell + .gamma-status-row__store-links .gamma-store-links__item,
+  .gamma-status-row .gamma-store-links__item + .gamma-store-links__item,
+  .gamma-status-row__store-links + .gamma-status-row__cell {
+    border-inline-start: 1px solid var(--gamma-status-rule);
+  }
+
+  .gamma-status-row__inner > :first-child {
+    padding-inline-start: 0;
+  }
+
+  .gamma-status-row__inner > :last-child {
+    padding-inline-end: 0;
+  }
+
+  .gamma-status-row__store-links {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-status-row__store-links:not(:empty) {
+      display: flex;
+    }
+  }
+
+  .gamma-status-row__icon,
+  .gamma-status-row .gamma-store-links__icon,
+  .gamma-status-row .gamma-store-links__new-tab {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+  }
+
+  .gamma-status-row__hours,
+  .gamma-status-row__link,
+  .gamma-status-row .gamma-store-links__link {
+    gap: 6px;
+  }
+
+  .gamma-status-row__link,
+  .gamma-status-row .gamma-store-links__link,
+  .gamma-status-row__language-button,
+  .gamma-status-row__toggle,
+  .gamma-status-row__announcement-link {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+    min-inline-size: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gamma-status-row .gamma-store-links__link,
+  .gamma-status-row__language-button {
+    font-weight: 600;
+  }
+
+  .gamma-status-row__language-button {
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gamma-status-row__language {
+    padding-inline-end: 0;
+  }
+
+  .gamma-status-row__figures {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gamma-status-row__open-short,
+  .gamma-status-row__short,
+  .gamma-status-row__language-code {
+    display: none;
+  }
+
+  /* The announcement takes the free space, stays on the right and is cut last. */
+  .gamma-status-row__announcement {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+    color: color-mix(in srgb, var(--gamma-color-paper) 82%, transparent);
+  }
+
+  .gamma-status-row__announcement-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gamma-status-row__announcement-text.gamma-status-row__link {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  [data-highlight] .gamma-status-row__announcement {
+    background: var(--gamma-color-signal);
+    color: var(--gamma-color-coal);
+    font-weight: 700;
+    padding-inline-end: var(--gamma-status-pad);
+  }
+
+  [data-highlight] .gamma-status-row__announcement,
+  [data-highlight] .gamma-status-row__announcement + .gamma-status-row__cell {
+    border-inline-start: 0;
+  }
+
+  .gamma-status-row__toggle,
+  .gamma-status-row__announcement-link {
+    display: none;
+  }
+
+  .gamma-status-row[data-measuring] .gamma-status-row__announcement {
+    flex-shrink: 0;
+  }
+
+  /* A cut announcement becomes a disclosure: the button opens over the whole row. */
+  .gamma-status-row[data-cut] .gamma-status-row__announcement-text {
+    display: none;
+  }
+
+  .gamma-status-row[data-cut] .gamma-status-row__toggle {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .gamma-status-row[data-cut] .gamma-status-row__announcement-link {
+    display: flex;
+    justify-content: center;
+    flex: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .gamma-status-row[data-cut] .gamma-status-row__toggle[aria-expanded='true'] {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding-inline: var(--page-margin) calc(var(--page-margin) + 44px);
+    background: var(--gamma-color-coal);
+    white-space: normal;
+  }
+
+  [data-highlight][data-cut] .gamma-status-row__toggle[aria-expanded='true'] {
+    background: var(--gamma-color-signal);
+  }
+
+  .gamma-status-row :is(a, button):focus-visible {
+    outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-paper);
+    outline-offset: -4px;
+  }
+
+  [data-highlight] .gamma-status-row__announcement :is(a, button):focus-visible {
+    outline-color: var(--gamma-color-coal);
+  }
+
+  /* Step 1: shorter hours label. */
+  .gamma-status-row:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__open-long {
+    display: none;
+  }
+
+  .gamma-status-row:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4']) .gamma-status-row__open-short {
+    display: inline;
+  }
+
+  /* Step 2: the number without "Call us". */
+  .gamma-status-row:is([data-step='2'], [data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__call {
+    display: none;
+  }
+
+  /* Step 3: language code. */
+  .gamma-status-row:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__language-name {
+    display: none;
+  }
+
+  .gamma-status-row:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__language-code {
+    display: inline;
+  }
+
+  /* Step 4: external store links (directions) to their icon. */
+  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label,
+  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
+    display: none;
+  }
+
+  /* Step 5: the clock with the hours only. */
+  .gamma-status-row:is([data-step='5'], [data-step='6']) .gamma-status-row__hours .gamma-status-row__full {
+    display: none;
+  }
+
+  .gamma-status-row:is([data-step='5'], [data-step='6']) .gamma-status-row__hours .gamma-status-row__short {
+    display: inline;
+  }
+
+  /* Step 6: the phone to its icon. */
+  .gamma-status-row[data-step='6'] .gamma-status-row__phone .gamma-status-row__visible {
+    display: none;
+  }
+
+  .gamma-status-row__phone-icon {
+    display: none;
+  }
+
+  .gamma-status-row[data-step='6'] .gamma-status-row__phone-icon {
+    display: flex;
+  }
+
+  .gamma-status-row[data-step='6'] .gamma-status-row__phone .gamma-status-row__link {
+    justify-content: center;
+  }
+
+  /* The usual step per row width, used until the script measures. Without scripts these are the
+     only steps, and a long announcement is cut with an ellipsis. Widths are provisional until the
+     row's cells are measured in both languages. */
+  @container gamma-status (width < 1280px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 1;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
+      display: none;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
+      display: inline;
+    }
+  }
+
+  @container gamma-status (750px <= width < 1100px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 3;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__call,
+    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
+      display: none;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
+      display: inline;
+    }
+  }
+
+  @container gamma-status (width < 560px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 3;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__call,
+    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
+      display: none;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
+      display: inline;
+    }
+  }
+
+  @container gamma-status (width < 420px) {
+    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
+      --gamma-status-step: 5;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__full,
+    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
+      display: none;
+    }
+
+    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
+      display: inline;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .gamma-status-row__inner {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_status.name",
+  "class": "gamma-status-row-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:gamma_status.info"
+    },
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "t:gamma_status.announcement"
+    },
+    {
+      "type": "checkbox",
+      "id": "announcement_highlight",
+      "label": "t:gamma_status.announcement_highlight",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "t:gamma_status.announcement_link"
+    },
+    {
+      "type": "text",
+      "id": "announcement_link_label",
+      "label": "t:gamma_status.announcement_link_label",
+      "info": "t:gamma_status.announcement_link_label_info"
+    },
+    {
+      "type": "page",
+      "id": "hours_page",
+      "label": "t:gamma_status.hours_page",
+      "info": "t:gamma_status.hours_page_info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:gamma_status.name"
+    }
+  ]
+}
+{% endschema %}

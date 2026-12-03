@@ -121,6 +121,17 @@
       "exceptions_info": "Dated exceptions: an entry with a Display start is shown from that time until its Display end, or for 7 days without one. Turn on its holiday notice and state the affected dates in it; an exception without a notice shows the contact message instead. If exceptions overlap, the shortest is shown. Force off or Draft status hides an entry. Up to 49 published entries can be checked, so set past exceptions to Draft."
     }
   },
+  "gamma_status": {
+    "name": "Store status row",
+    "info": "Shows today's hours from Theme settings > Store hours, the phone number from Settings > Store details, the store links from Theme settings > Store links and the language switch. While the hours shown have their holiday notice on, the notice replaces the announcement.",
+    "announcement": "Announcement",
+    "announcement_highlight": "Highlight the announcement",
+    "announcement_link": "Announcement link",
+    "announcement_link_label": "Link label",
+    "announcement_link_label_info": "Names the link when the announcement is too long for the row and its link becomes an icon.",
+    "hours_page": "Store information page",
+    "hours_page_info": "Linked from the holiday notice and when hours aren't available."
+  },
   "gamma_store_links": {
     "name": "Store links",
     "info": "The store's own pages, such as directions, about us and contact, shown in the status row from 750 px and at the foot of the phone menu. Only top-level links are used, and the status row shows the first three. Edit links in Content > Menus.",
