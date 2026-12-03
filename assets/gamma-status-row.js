@@ -81,10 +81,14 @@ class GammaStatusRow extends Component {
     delete this.dataset.cut;
     const usual = Number.parseInt(getComputedStyle(inner).getPropertyValue('--gamma-status-step'), 10) || 0;
 
+    // The row clips its overflow, so scrollWidth can't show it; the cells' widths are compared with
+    // the room inside the page margins instead (the announcement at its whole width while measuring).
+    const style = getComputedStyle(inner);
+    const room = inner.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
     this.dataset.measuring = '';
     const result = chooseStep((step) => {
       this.dataset.step = String(step);
-      return inner.scrollWidth <= inner.clientWidth;
+      return this.#cellsWidth() <= room + 0.5;
     });
     delete this.dataset.measuring;
 
@@ -97,6 +101,16 @@ class GammaStatusRow extends Component {
 
     if (previousStep === this.dataset.step && previousCut === this.dataset.cut) return;
     this.dispatchEvent(new CustomEvent('gamma-status-row:fit', { detail: result }));
+  }
+
+  /** The row's cells side by side; store links count one by one. */
+  #cellsWidth() {
+    let width = 0;
+    for (const cell of this.refs.inner.children) {
+      const cells = cell.classList.contains('gamma-status-row__store-links') ? cell.children : [cell];
+      for (const part of cells) width += part.getBoundingClientRect().width;
+    }
+    return width;
   }
 
   get #announcement() {
