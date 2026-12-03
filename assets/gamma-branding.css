@@ -1257,9 +1257,57 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   --menu-parent-font-weight: var(--font-weight-bold, 700);
 }
 
-/* Drawer rows reach 48 px; the language select and a submenu's back button and title link reach 44 px. */
-.menu-drawer :is(.menu-drawer__menu-item--mainlist, .menu-drawer__menu-item--parent, .menu-drawer__menu-item--child) {
-  min-block-size: 48px;
+/* Phone menu: top-level rows 54 px in the group role, child rows 44 px; the language select and a
+   submenu's back button and title link reach 44 px. */
+.menu-drawer .menu-drawer__menu-item--mainlist {
+  min-block-size: 54px;
+  font-family: var(--font-h4--family);
+  font-style: var(--font-h4--style);
+  font-weight: var(--font-h4--weight);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.menu-drawer :is(.menu-drawer__menu-item--parent, .menu-drawer__menu-item--child) {
+  min-block-size: 44px;
+  font-size: 15px;
+}
+
+/* Group headings in a submenu sit on a 1 px Coal rule. */
+.menu-drawer .menu-drawer__menu-item--parent {
+  border-block-end: 1px solid var(--gamma-color-coal);
+}
+
+/* Close and back are framed 44 px squares with 20 px Coal icons, on the drawer's 16 px margin. */
+#header-component .menu-drawer :is(.menu-drawer__close-button, .menu-drawer__back-button) {
+  flex: none;
+  margin: 6px 16px;
+  inline-size: 44px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: 2px;
+  color: var(--gamma-color-coal);
+}
+
+.menu-drawer :is(.menu-drawer__close-button, .menu-drawer__back-button) .svg-wrapper {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.menu-drawer .menu-drawer__title {
+  font-family: var(--font-h4--family);
+  font-style: var(--font-h4--style);
+  font-weight: var(--font-h4--weight);
+  font-size: 20px;
+}
+
+/* The language select: 44 px with a 1 px Control border and the 2 px radius. */
+.menu-drawer .menu-drawer__localization .localization-form__select {
+  border: 1px solid var(--gamma-color-control);
+  border-radius: 2px;
 }
 
 .menu-drawer :is(.localization-form__select, .menu-drawer__back-button, a.menu-drawer__title) {
@@ -1272,6 +1320,17 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
+}
+
+/* Child rows span the drawer, so their rules do too. */
+.menu-drawer .menu-drawer__menu--childlist > .menu-drawer__list-item,
+.menu-drawer .menu-drawer__menu--grandchildlist > .menu-drawer__list-item {
+  align-self: stretch;
+}
+
+.menu-drawer .menu-drawer__menu--grandchildlist,
+.menu-drawer .menu-drawer__menu--childlist .menu-drawer__menu-item--child {
+  inline-size: 100%;
 }
 
 /* Hairlines between drawer rows. Horizon's divider setting draws them only under items with submenus. */
