@@ -1,0 +1,493 @@
+{%- doc -%}
+  Renders a mega menu panel with whole groups shared over at most three columns, balanced when
+  the panel renders, and the « Louer chez Gamma » note in the rental panel and the panel of the
+  collection named in Theme settings > Header.
+
+  A group weighs 10 plus 10 per line of its heading and 10 per line of each link (a heading line
+  holds 24 characters, a link line 34); a childless category weighs 6 plus 10 per heading line.
+  Up to eight groups, every split into the columns is tried: the shortest longest column wins,
+  then the smallest gap between columns, then the order closest to the menu's. Columns are
+  numbered by their first group, so each split is listed once. More groups are placed in menu
+  order, each into the lightest column.
+
+  @param {link} parent_link - The top-level link whose groups the panel shows.
+{%- enddoc -%}
+
+{%- liquid
+  assign groups = parent_link.links
+  assign group_count = groups.size
+
+  assign weight_list = ''
+  for group in groups
+    assign heading_lines = group.title.size | plus: 23 | divided_by: 24
+    if group.links == blank
+      assign weight = heading_lines | times: 10 | plus: 6
+    else
+      assign weight = heading_lines | times: 10 | plus: 10
+      for child in group.links
+        assign link_lines = child.title.size | plus: 33 | divided_by: 34
+        assign weight = link_lines | times: 10 | plus: weight
+      endfor
+    endif
+    assign weight_list = weight_list | append: weight | append: ','
+  endfor
+  assign weights = weight_list | split: ','
+
+  assign column_count = group_count
+  if column_count > 3
+    assign column_count = 3
+  endif
+
+  assign assignment = '0'
+  if group_count > 8
+    # Greedy: each group, in menu order, into the lightest column.
+    assign c0 = weights[0] | plus: 0
+    assign c1 = 0
+    assign c2 = 0
+    assign assignment = '0'
+    for i in (1..group_count)
+      if i >= group_count
+        break
+      endif
+      assign w = weights[i] | plus: 0
+      if i < column_count and i == 1
+        assign c1 = c1 | plus: w
+        assign assignment = assignment | append: ',1'
+      elsif i < column_count and i == 2
+        assign c2 = c2 | plus: w
+        assign assignment = assignment | append: ',2'
+      elsif c0 <= c1 and c0 <= c2
+        assign c0 = c0 | plus: w
+        assign assignment = assignment | append: ',0'
+      elsif c1 <= c2
+        assign c1 = c1 | plus: w
+        assign assignment = assignment | append: ',1'
+      else
+        assign c2 = c2 | plus: w
+        assign assignment = assignment | append: ',2'
+      endif
+    endfor
+  elsif group_count > 1
+    assign code_count = 1
+    for i in (2..group_count)
+      assign code_count = code_count | times: 3
+    endfor
+    assign last_code = code_count | minus: 1
+    assign last_group = group_count | minus: 1
+    assign best_max = 1000000
+    assign best_gap = 1000000
+    assign best_moves = 1000000
+    assign first_weight = weights[0] | plus: 0
+
+    for code in (0..last_code)
+      assign rest = code
+      assign used = 1
+      assign valid = true
+      assign c0 = first_weight
+      assign c1 = 0
+      assign c2 = 0
+      assign previous = 0
+      assign moves = 0
+      assign digits = '0'
+      for i in (1..last_group)
+        assign column = rest | modulo: 3
+        assign rest = rest | divided_by: 3
+        if column > used
+          assign valid = false
+          break
+        endif
+        if column == used
+          assign used = used | plus: 1
+        endif
+        if column < previous
+          assign moves = moves | plus: 1
+        endif
+        assign previous = column
+        assign w = weights[i] | plus: 0
+        case column
+          when 0
+            assign c0 = c0 | plus: w
+          when 1
+            assign c1 = c1 | plus: w
+          else
+            assign c2 = c2 | plus: w
+        endcase
+        assign digits = digits | append: ',' | append: column
+      endfor
+
+      if valid and used == column_count
+        assign longest = c0
+        assign shortest = c0
+        if c1 > longest
+          assign longest = c1
+        endif
+        if c1 < shortest
+          assign shortest = c1
+        endif
+        if column_count == 3
+          if c2 > longest
+            assign longest = c2
+          endif
+          if c2 < shortest
+            assign shortest = c2
+          endif
+        endif
+        assign gap = longest | minus: shortest
+
+        assign better = false
+        if longest < best_max
+          assign better = true
+        elsif longest == best_max
+          if gap < best_gap
+            assign better = true
+          elsif gap == best_gap and moves < best_moves
+            assign better = true
+          endif
+        endif
+        if better
+          assign best_max = longest
+          assign best_gap = gap
+          assign best_moves = moves
+          assign assignment = digits
+        endif
+      endif
+    endfor
+  endif
+  assign columns = assignment | split: ','
+
+  # The rental note: in the rental panel, and in the panel of the collection named in Theme settings.
+  assign language_family = request.locale.iso_code | downcase | split: '-' | first
+  if language_family == 'en'
+    assign rental_site = settings.gamma_rental_site_en
+  else
+    assign rental_site = settings.gamma_rental_site_fr
+  endif
+
+  assign show_note = false
+  if rental_site != blank and parent_link.url contains rental_site
+    assign show_note = true
+  elsif settings.gamma_rental_note_collection != blank and parent_link.type == 'collection_link'
+    if parent_link.object.id == settings.gamma_rental_note_collection.id
+      assign show_note = true
+    endif
+  endif
+
+  assign long_group = false
+  if group_count == 1 and groups[0].links != blank
+    assign long_group = true
+  endif
+
+  assign phone = shop.phone | strip
+  assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+-%}
+
+<div class="gamma-mega-wrap gamma-tokens">
+  <div
+    class="gamma-mega{% if show_note %} gamma-mega--note{% endif %}{% if long_group %} gamma-mega--long{% endif %}"
+    style="--gamma-mega-columns: {{ column_count }};"
+  >
+    {%- for column_index in (1..column_count) -%}
+      {%- assign column_key = column_index | minus: 1 | append: '' -%}
+      <div class="gamma-mega__column">
+        {%- for group in groups -%}
+          {%- assign group_index = forloop.index0 -%}
+          {%- if columns[group_index] == column_key -%}
+            <div class="gamma-mega__group{% if group.links == blank %} gamma-mega__group--single{% endif %}">
+              <a
+                href="{{ group.url }}"
+                class="mega-menu__link mega-menu__link--parent gamma-mega__heading"
+                {% if group.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- group.title -}}
+              </a>
+              {%- if group.links != blank -%}
+                <ul class="list-unstyled gamma-mega__links" role="list">
+                  {%- for child in group.links -%}
+                    <li>
+                      <a
+                        href="{{ child.url }}"
+                        class="mega-menu__link gamma-mega__link"
+                        {% if child.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{- child.title -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                  <li class="gamma-mega__all">
+                    <a href="{{ group.url }}" class="mega-menu__link gamma-mega__link gamma-mega__all-link">
+                      {{- 'gamma_mega.see_all' | t -}}
+                      <span class="visually-hidden">: {{ group.title }}</span>
+                      <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
+                        {{- 'icon-arrow.svg' | inline_asset_content -}}
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+
+    {%- if show_note -%}
+      <aside class="gamma-mega__note" aria-labelledby="GammaMegaNote-{{ parent_link.handle | default: parent_link.title | handleize }}">
+        <p
+          class="gamma-mega__note-title"
+          id="GammaMegaNote-{{ parent_link.handle | default: parent_link.title | handleize }}"
+        >
+          {{- 'gamma_mega.note_title' | t -}}
+        </p>
+        <div class="gamma-mega__note-box">
+          <p class="gamma-mega__note-text">{{ 'gamma_mega.note_text' | t }}</p>
+          <ul class="list-unstyled gamma-mega__note-links" role="list">
+            {%- if rental_site != blank -%}
+              <li>
+                <a href="{{ rental_site }}" class="gamma-mega__note-link" target="_blank" rel="noopener">
+                  <span class="svg-wrapper gamma-mega__note-icon" aria-hidden="true">
+                    {{- 'icon-external.svg' | inline_asset_content -}}
+                  </span>
+                  <span>{{ 'gamma_mega.catalogue' | t }}</span>
+                  <span class="visually-hidden">{{ 'gamma_store.new_tab' | t }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+            {%- if phone != blank -%}
+              <li>
+                <a href="tel:{{ phone_digits }}" class="gamma-mega__note-link">
+                  <span class="svg-wrapper gamma-mega__note-icon" aria-hidden="true">
+                    {{- 'icon-gamma-phone.svg' | inline_asset_content -}}
+                  </span>
+                  <span class="gamma-mega__note-figures">{{ phone | escape }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+            {%- if settings.gamma_store_page != blank -%}
+              <li>
+                <a href="{{ settings.gamma_store_page.url }}" class="gamma-mega__note-link">
+                  <span class="svg-wrapper gamma-mega__note-icon" aria-hidden="true">
+                    {{- 'icon-gamma-clock.svg' | inline_asset_content -}}
+                  </span>
+                  <span>{{ 'gamma_mega.hours' | t }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </div>
+      </aside>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .gamma-mega-wrap {
+    container: gamma-mega / inline-size;
+    inline-size: 100%;
+    padding-block: 28px 32px;
+    text-align: start;
+  }
+
+  .gamma-mega {
+    display: grid;
+    grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .gamma-mega--note {
+    grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr)) minmax(240px, 0.8fr);
+  }
+
+  .gamma-mega__column,
+  .gamma-mega__note {
+    min-inline-size: 0;
+    padding-inline: 28px;
+    border-inline-start: 1px solid var(--gamma-color-frame);
+  }
+
+  .gamma-mega__column:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .gamma-mega__group + .gamma-mega__group {
+    margin-block-start: 36px;
+  }
+
+  /* Consecutive childless categories stack as one short group. */
+  .gamma-mega__group--single + .gamma-mega__group--single {
+    margin-block-start: 0;
+  }
+
+  .gamma-mega .gamma-mega__heading,
+  .gamma-mega__note-title {
+    display: block;
+    margin: 0 0 6px;
+    padding: 0 0 10px;
+    border-block-end: 1px solid var(--gamma-color-coal);
+    color: var(--gamma-color-coal);
+    font-family: var(--font-h4--family);
+    font-style: var(--font-h4--style);
+    font-weight: var(--font-h4--weight);
+    font-size: 20px;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  @container gamma-mega (width >= 1180px) {
+    .gamma-mega .gamma-mega__heading,
+    .gamma-mega__note-title {
+      font-size: 22px;
+    }
+  }
+
+  .gamma-mega .gamma-mega__group--single .gamma-mega__heading {
+    margin-block-end: 0;
+    padding-block: 8px;
+    border-block-end-color: color-mix(in srgb, var(--gamma-color-coal) 16%, transparent);
+  }
+
+  .gamma-mega .gamma-mega__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 36px;
+    padding: 0;
+    color: var(--gamma-color-coal);
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    hyphens: manual;
+    text-decoration: none;
+  }
+
+  .gamma-mega .gamma-mega__link:hover,
+  .gamma-mega .gamma-mega__heading:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .gamma-mega .gamma-mega__all-link {
+    font-weight: 700;
+  }
+
+  .gamma-mega__arrow {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+    transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
+  }
+
+  .gamma-mega__all-link:hover .gamma-mega__arrow {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gamma-mega__arrow {
+      transition: none;
+    }
+
+    .gamma-mega__all-link:hover .gamma-mega__arrow {
+      transform: none;
+    }
+  }
+
+  /* A panel built around one long group spreads its links over columns. */
+  .gamma-mega--long .gamma-mega__links {
+    columns: 15rem;
+    column-gap: 28px;
+  }
+
+  .gamma-mega--long .gamma-mega__links > li {
+    break-inside: avoid;
+  }
+
+  .gamma-mega__note-box {
+    padding: 4px 16px 8px;
+    background: var(--gamma-color-concrete);
+  }
+
+  .gamma-mega__note-text {
+    margin: 12px 0 8px;
+    color: var(--gamma-color-coal);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .gamma-mega__note-links > li + li {
+    border-block-start: 1px solid color-mix(in srgb, var(--gamma-color-coal) 16%, transparent);
+  }
+
+  .gamma-mega__note-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-block-size: 36px;
+    color: var(--gamma-color-coal);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .gamma-mega__note-link:hover {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+
+  .gamma-mega__note-icon {
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+  }
+
+  .gamma-mega__note-figures {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gamma-mega :is(a):focus-visible {
+    outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
+    outline-offset: 2px;
+  }
+
+  /* In a narrower panel the note becomes a strip across the foot. */
+  @container gamma-mega (width < 1180px) {
+    .gamma-mega--note {
+      grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr));
+    }
+
+    .gamma-mega__note {
+      grid-column: 1 / -1;
+      margin-block-start: 32px;
+      padding-inline: 0;
+      border-inline-start: 0;
+    }
+
+    .gamma-mega__note-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 32px;
+      padding-block: 4px;
+    }
+
+    .gamma-mega__note-text {
+      flex: 1 1 18rem;
+      margin-block: 8px;
+    }
+
+    .gamma-mega__note-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 24px;
+    }
+
+    .gamma-mega__note-links > li + li {
+      border-block-start: 0;
+    }
+  }
+{% endstylesheet %}

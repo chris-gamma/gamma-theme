@@ -176,7 +176,11 @@
     "settings": {
       "name": "En-tête",
       "menu_rows": "Afficher le menu sur une deuxième ligne",
-      "menu_rows_info": "Lorsque le menu n’a pas assez de place à côté du logo, de la recherche et des icônes, il continue sur une deuxième ligne au lieu de regrouper des éléments sous Plus."
+      "menu_rows_info": "Lorsque le menu n’a pas assez de place à côté du logo, de la recherche et des icônes, il continue sur une deuxième ligne au lieu de regrouper des éléments sous Plus.",
+      "rental_note_collection": "Collection de la note sur la location",
+      "rental_note_collection_info": "La note « Louer chez Gamma » s’affiche dans le panneau de menu de la location et dans celui de l’élément de menu qui mène à cette collection.",
+      "store_page": "Page d’information du magasin",
+      "store_page_info": "Liée depuis la note sur la location sous « Heures et adresse »."
     }
   },
   "gamma_promotion": {

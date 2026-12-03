@@ -185,7 +185,11 @@
     "settings": {
       "name": "Header",
       "menu_rows": "Wrap the menu onto a second line",
-      "menu_rows_info": "When the menu doesn’t fit beside the logo, search and icons, it continues on a second line instead of moving items into More."
+      "menu_rows_info": "When the menu doesn’t fit beside the logo, search and icons, it continues on a second line instead of moving items into More.",
+      "rental_note_collection": "Rental note collection",
+      "rental_note_collection_info": "The “Renting at Gamma” note shows in the rental menu panel and in the panel of the menu item that links to this collection.",
+      "store_page": "Store information page",
+      "store_page_info": "Linked from the rental note as “Hours and address”."
     }
   },
   "gamma_promotion": {

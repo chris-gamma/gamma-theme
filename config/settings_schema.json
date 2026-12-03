@@ -2256,6 +2256,18 @@
         "label": "t:gamma_header.settings.menu_rows",
         "info": "t:gamma_header.settings.menu_rows_info",
         "default": true
+      },
+      {
+        "type": "collection",
+        "id": "gamma_rental_note_collection",
+        "label": "t:gamma_header.settings.rental_note_collection",
+        "info": "t:gamma_header.settings.rental_note_collection_info"
+      },
+      {
+        "type": "page",
+        "id": "gamma_store_page",
+        "label": "t:gamma_header.settings.store_page",
+        "info": "t:gamma_header.settings.store_page_info"
       }
     ]
   }

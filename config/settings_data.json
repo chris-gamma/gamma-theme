@@ -117,7 +117,9 @@
     "gamma_rental_site_fr": "https://www.locationgamma.com/fr/",
     "gamma_rental_site_en": "https://www.locationgamma.com/",
     "gamma_hours_regular": "regular-hours",
-    "gamma_store_links_menu": "le-magasin"
+    "gamma_store_links_menu": "le-magasin",
+    "gamma_rental_note_collection": "tools-equipment",
+    "gamma_store_page": "contact"
   },
   "presets": {
     "Default": {

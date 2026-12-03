@@ -160,6 +160,10 @@
                     class="mega-menu__grid"
                     data-menu-grid-id="{{ list_id }}"
                   >
+                    {%- # Gamma: text panels share whole groups over balanced columns, with the rental note. -%}
+                    {%- if block_settings.menu_style == 'text' -%}
+                      {%- render 'gamma-mega-menu', parent_link: link -%}
+                    {%- else -%}
                     {% render 'mega-menu-list',
                       parent_link: link,
                       id: list_id,
@@ -171,6 +175,7 @@
                       content_aspect_ratio: ratio,
                       image_border_radius: image_border_radius
                     %}
+                    {%- endif -%}
                   </div>
                 </div>
               </div>

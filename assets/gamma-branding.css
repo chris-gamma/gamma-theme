@@ -1678,11 +1678,16 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
-/* Panels keep normal text flow under a centred, balanced menu. */
+/* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the
+   header before they scroll (Horizon stops at 80%). */
 .menu-list .gamma-menu-rows .menu-list__submenu {
   text-align: start;
   text-wrap: wrap;
   white-space: normal;
+}
+
+.header-menu .gamma-menu-rows .menu-list__submenu-inner {
+  max-height: calc(100dvh - var(--header-height));
 }
 
 @container gamma-header (750px <= width < 1100px) {
