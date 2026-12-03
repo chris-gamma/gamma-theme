@@ -177,6 +177,11 @@
     "home_heading_header": "Home page heading",
     "home_heading": "Add the store name as a hidden page heading",
     "home_heading_info": "Turn off when the home page content has its own main heading (H1), such as the hero’s.",
+    "search_header": "Search field",
+    "search_field": "Show a search field",
+    "search_field_info": "From a 990 px wide header; narrower headers keep the search icon.",
+    "search_home_icon": "Keep the icon on the home page",
+    "search_home_icon_info": "Use when the home page has its own search field.",
     "settings": {
       "name": "Header",
       "menu_rows": "Wrap the menu onto a second line",

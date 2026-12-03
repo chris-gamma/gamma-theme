@@ -168,6 +168,11 @@
     "home_heading_header": "Titre de la page d’accueil",
     "home_heading": "Ajouter le nom de la boutique comme titre de page masqué",
     "home_heading_info": "Désactivez cette option quand le contenu de la page d’accueil a son propre titre principal (H1), comme celui de la bannière.",
+    "search_header": "Champ de recherche",
+    "search_field": "Afficher un champ de recherche",
+    "search_field_info": "À partir d’un en-tête de 990 px de large; les en-têtes plus étroits gardent l’icône de recherche.",
+    "search_home_icon": "Garder l’icône sur la page d’accueil",
+    "search_home_icon_info": "Utilisez cette option lorsque la page d’accueil a son propre champ de recherche.",
     "settings": {
       "name": "En-tête",
       "menu_rows": "Afficher le menu sur une deuxième ligne",

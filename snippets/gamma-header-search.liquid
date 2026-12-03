@@ -1,0 +1,137 @@
+{%- doc -%}
+  Renders the header's search field. Typing hands the query to the search dialog through the same
+  component as the home search block (assets/gamma-search-entry.js); without scripts the form
+  submits to the search page.
+{%- enddoc -%}
+
+<script
+  src="{{ 'gamma-search-entry.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<gamma-search-entry-component class="gamma-header-search gamma-tokens">
+  <form
+    action="{{ routes.search_url }}"
+    method="get"
+    role="search"
+    class="gamma-header-search__form"
+    ref="form"
+  >
+    <label
+      for="GammaHeaderSearch"
+      class="visually-hidden"
+    >
+      {{- 'content.search_input_label' | t -}}
+    </label>
+    <input
+      id="GammaHeaderSearch"
+      class="gamma-header-search__input"
+      type="search"
+      name="q"
+      placeholder="{{ 'content.search_input_label' | t | escape }}"
+      autocomplete="off"
+      enterkeyhint="search"
+      ref="input"
+    >
+    <input
+      name="options[prefix]"
+      type="hidden"
+      value="last"
+    >
+    <button
+      type="submit"
+      class="button-unstyled gamma-header-search__submit"
+    >
+      <span
+        class="svg-wrapper"
+        aria-hidden="true"
+      >
+        {{- 'icon-search.svg' | inline_asset_content -}}
+      </span>
+      <span class="visually-hidden">{{ 'content.search' | t }}</span>
+    </button>
+  </form>
+</gamma-search-entry-component>
+
+{% stylesheet %}
+  /* Shown in a header 990 px wide or more; the header's search icon takes over below that. */
+  .gamma-header-search {
+    display: none;
+    flex: 1 1 200px;
+    min-inline-size: 200px;
+  }
+
+  @container gamma-header (width >= 990px) {
+    .gamma-header-search {
+      display: block;
+    }
+
+    #header-component .header__column:has(.gamma-header-search) .search-action {
+      display: none;
+    }
+  }
+
+  .gamma-header-search__form {
+    display: flex;
+    align-items: center;
+    block-size: 44px;
+    border: 1px solid var(--gamma-color-control);
+    border-radius: 2px;
+    background: var(--gamma-color-paper);
+    color: var(--gamma-color-coal);
+  }
+
+  .gamma-header-search__form:hover {
+    border-color: var(--gamma-color-coal);
+  }
+
+  .gamma-header-search__form:has(.gamma-header-search__input:focus-visible) {
+    border-color: var(--gamma-color-coal);
+    box-shadow: inset 0 0 0 1px var(--gamma-color-coal);
+  }
+
+  /* No intrinsic width, so the field's 200 px minimum is what the header reserves for it. */
+  .gamma-header-search__input {
+    flex: 1 1 auto;
+    inline-size: 0;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0 0 0 14px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .gamma-header-search__input::placeholder {
+    color: var(--gamma-color-ink);
+    opacity: 1;
+  }
+
+  .gamma-header-search__input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .gamma-header-search__submit {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 100%;
+    color: inherit;
+  }
+
+  .gamma-header-search__submit .svg-wrapper {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .gamma-header-search__submit:focus-visible {
+    outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
+    outline-offset: -4px;
+  }
+{% endstylesheet %}

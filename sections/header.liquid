@@ -132,6 +132,12 @@
     endif
   endif
   capture search
+    # Gamma: the header search field beside Horizon's icon, which takes over in narrow headers and, when set, on the home page.
+    if section.settings.gamma_search_field
+      unless template.name == 'index' and section.settings.gamma_search_home_icon
+        render 'gamma-header-search'
+      endunless
+    endif
     render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style
   endcapture
 
@@ -1850,6 +1856,25 @@
       "label": "t:gamma_header.home_heading",
       "info": "t:gamma_header.home_heading_info",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:gamma_header.search_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "gamma_search_field",
+      "label": "t:gamma_header.search_field",
+      "info": "t:gamma_header.search_field_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "gamma_search_home_icon",
+      "label": "t:gamma_header.search_home_icon",
+      "info": "t:gamma_header.search_home_icon_info",
+      "default": true,
+      "visible_if": "{{ section.settings.gamma_search_field }}"
     }
   ],
   "presets": []
