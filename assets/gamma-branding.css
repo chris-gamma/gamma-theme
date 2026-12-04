@@ -1200,6 +1200,85 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
+  Filters and sort are labelled controls: Paper, a Control boundary and bold 17px text, on the desktop bar
+  and in the filter drawer. The phone bar keeps Horizon's text opener and grid density toggle.
+*/
+.facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
+.facets--drawer .sorting-filter__container {
+  gap: var(--gap-xs, 0.5rem);
+  align-items: center;
+  padding-inline: 16px;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-tile);
+  font-family: var(--font-body--family);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold, 700);
+  transition: opacity var(--animation-speed) var(--animation-easing),
+    background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
+}
+
+.facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary:hover,
+.facets--horizontal details[open] > .facets__summary,
+.facets--drawer .sorting-filter__container:hover {
+  border-color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-concrete);
+}
+
+.facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary .icon-caret {
+  --icon-opacity: 1;
+}
+
+/* The drawer's sort row is one framed control: its label, then the native select. */
+.facets--drawer .sorting-filter__container {
+  min-block-size: var(--gamma-buy-control-height);
+  margin-inline: var(--theme-drawer-padding);
+  padding-block: 0;
+}
+
+.facets--drawer .sorting-filter__container .facets__label {
+  font-size: inherit;
+}
+
+.facets--drawer .sorting-filter__container .sorting-filter__select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Framed controls replace the rules between the drawer's and the vertical list's rows. */
+:is(.facets--drawer, .facets--vertical) :is(.facets__item, .sorting-filter)::before {
+  content: none;
+}
+
+:is(.facets--drawer, .facets--vertical) :is(.facets__item, .sorting-filter) {
+  margin-block-end: var(--gap-xs, 0.5rem);
+}
+
+.facets--horizontal .facets__filters-wrapper {
+  column-gap: var(--gap-xs, 0.5rem);
+}
+
+.facets .products-count-wrapper {
+  color: var(--gamma-color-ink);
+}
+
+.facets .facets__panel-content {
+  border-radius: var(--gamma-radius-card);
+}
+
+.facets .facets-remove__pill {
+  border-radius: var(--gamma-radius-card);
+}
+
+@media (forced-colors: active) {
+  .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
+  .facets--drawer .sorting-filter__container {
+    border-color: ButtonText;
+  }
+}
+
+/*
   The discount code's button sits inside its field, like the newsletter block's integrated button: the
   form draws the field and the button keeps Horizon's size, inset by the same margin.
 */
