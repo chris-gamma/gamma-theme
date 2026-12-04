@@ -9,7 +9,7 @@
 
 {% stylesheet %}
   /*
-    Rental photos follow the product cards beside them: in the search dialog, Horizon's 4:5 crop; on
+    Rental photos follow the product cards beside them: in the search dialog, the square contained tile; on
     campaign pages, each photo's own shape with the product corner radius. Their frame is in
     assets/gamma-branding.css.
   */
@@ -27,12 +27,12 @@
   }
 
   .resource-card .gamma-rental-card__media {
-    --resource-card-aspect-ratio: 4 / 5;
+    --resource-card-aspect-ratio: 1 / 1;
   }
 
   .resource-card .gamma-rental-card__media .gamma-rental-card__image {
     aspect-ratio: var(--resource-card-aspect-ratio);
-    object-fit: cover;
+    object-fit: contain;
   }
 
   /* Rental titles often differ only at the end (size, power source), so they aren't clamped. */

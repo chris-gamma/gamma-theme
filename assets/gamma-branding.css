@@ -333,12 +333,135 @@ p {
 }
 
 /*
-  Search dialog: product results keep Horizon's 4:5 crop and take the product card's price weight and
-  sale-first order; each group's title, rentals included, uses the label role. Doubled classes
-  outrank Horizon's rules, which load after this file.
+  Search dialog: product and rental results share the card's square contained tile and price figure.
+  From 750px they are tiles: sale results are plates with the Coal top edge, rentals are framed
+  without it (their own rules are in snippets/gamma-rental-search.liquid). On phones they are compact
+  rows with a 72px thumbnail. Each group's title, rentals included, uses the label role. Doubled
+  classes outrank Horizon's rules, which load after this file.
 */
 .predictive-search-results__card--product .resource-card__content.resource-card__content .price {
-  font-weight: var(--font-weight-bold, 700);
+  font-family: var(--font-heading--family);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.predictive-search-results__card--product .resource-card__content.resource-card__content :is(.compare-at-price, .unit-price) {
+  color: var(--gamma-color-ink);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-fine-size);
+  font-weight: 400;
+}
+
+.predictive-search-results__card--product .resource-card .resource-card__title {
+  color: var(--gamma-color-coal);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.predictive-search-results__card--product .resource-card__media.resource-card__media {
+  background-color: var(--gamma-color-tile);
+}
+
+.predictive-search-results__card--product :is(.resource-card__image, .resource-card__image-placeholder) {
+  --resource-card-aspect-ratio: 1 / 1;
+}
+
+.predictive-search-results__card--product .resource-card__image.resource-card__image {
+  object-fit: contain;
+}
+
+/* A result without an image shows its title in the tile, as the product card does. */
+.predictive-search-results__card--product .resource-card__image-placeholder.resource-card__image-placeholder {
+  background-color: var(--gamma-color-concrete);
+  color: var(--gamma-color-ink);
+  font-family: var(--font-heading--family);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* Horizon's hover and selection pad and fill the item; the tile or row draws its own state instead. */
+.predictive-search-results__card--product.predictive-search-results__card--product:is(
+    :hover,
+    [aria-selected='true'].keyboard-focus,
+    :focus-visible,
+    :has(.resource-card:focus-visible)
+  ) {
+  padding: 0;
+  margin: 0;
+  outline: none;
+  background-color: transparent;
+}
+
+.predictive-search-results__card--product:is([aria-selected='true'].keyboard-focus, :focus-visible, :has(.resource-card:focus-visible))
+  .resource-card.resource-card {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-card-focus-offset);
+}
+
+.predictive-search-results__card--product .resource-card.resource-card {
+  border-radius: var(--gamma-radius-card);
+  transition: border-color var(--gamma-motion-frame), background-color var(--gamma-motion-frame);
+}
+
+@media screen and (min-width: 750px) {
+  .predictive-search-results__wrapper-products.predictive-search-results__wrapper-products {
+    gap: var(--gamma-grid-gap);
+  }
+
+  .predictive-search-results__card--product .resource-card.resource-card {
+    row-gap: var(--gamma-card-padding);
+    padding: var(--gamma-card-padding);
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
+    border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+    background-color: var(--gamma-color-paper);
+  }
+
+  .predictive-search-results__card--product:is(:hover, [aria-selected='true']) .resource-card.resource-card {
+    border-color: var(--gamma-color-accent);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .predictive-search-results__wrapper-products.predictive-search-results__wrapper-products {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .predictive-search-results__card--product .resource-card.resource-card {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 4px;
+    border-block-end: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
+    border-radius: 0;
+  }
+
+  .predictive-search-results__card--product .resource-card__media.resource-card__media {
+    inline-size: 72px;
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
+  }
+
+  .predictive-search-results__card--product .resource-card__image-placeholder.resource-card__image-placeholder {
+    padding: 4px;
+    font-size: 0.75rem;
+  }
+
+  .predictive-search-results__card--product .resource-card__content.resource-card__content .price {
+    font-size: 1.125rem;
+  }
+
+  .predictive-search-results__card--product:is(:hover, [aria-selected='true']) .resource-card.resource-card {
+    background-color: var(--gamma-color-concrete);
+  }
+}
+
+@media (forced-colors: active) {
+  .predictive-search-results__card--product .resource-card.resource-card {
+    border-color: CanvasText;
+  }
 }
 
 .search-modal .predictive-search-results__title.predictive-search-results__title {
