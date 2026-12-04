@@ -334,9 +334,8 @@ p {
 
 /*
   Search dialog: product and rental results share the card's square contained tile and price figure.
-  From 750px they are tiles: sale results are plates with the Coal top edge, rentals are framed
-  without it (their own rules are in snippets/gamma-rental-search.liquid). On phones they are compact
-  rows with a 72px thumbnail. Each group's title, rentals included, uses the label role. Doubled
+  From 750px they are plates with the Coal top edge; on phones, compact rows with a 72px thumbnail.
+  Rentals look the same and carry a rental badge (snippets/gamma-rental-search.liquid). Each group's title, rentals included, uses the label role. Doubled
   classes outrank Horizon's rules, which load after this file.
 */
 .predictive-search-results__card--product .resource-card__content.resource-card__content .price {

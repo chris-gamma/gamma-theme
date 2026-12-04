@@ -268,19 +268,30 @@
     padding: 0;
   }
 
-  /* Says the card leads to the rental site, which opens in a new tab. */
-  .gamma-rental-search__kind::after {
-    content: '\00a0\2197';
+  /*
+    Rental results share the sale card's plate; an outlined badge in the price's place marks them as
+    rentals and says the card leads to the rental site, which opens in a new tab.
+  */
+  .gamma-rental-search .resource-card__subtext.gamma-rental-search__kind {
+    display: inline-flex;
+    align-self: flex-start;
+    justify-self: start;
+    align-items: center;
+    gap: 0.25em;
+    margin-block-start: 2px;
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-coal);
+    background-color: var(--gamma-color-paper);
+    color: var(--gamma-color-coal);
+    line-height: 1.2;
   }
 
-  /* Rentals are framed without the sale plate's top edge, and their hover frame stays neutral. */
-  @media screen and (min-width: 750px) {
-    .gamma-rental-search .predictive-search-results__card--product .resource-card.resource-card {
-      border-block-start: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
-    }
+  .gamma-rental-search__kind::after {
+    content: '\2197';
+  }
 
-    .gamma-rental-search .predictive-search-results__card--product:is(:hover, [aria-selected='true']) .resource-card.resource-card {
-      border-color: var(--gamma-color-control);
+  @media (forced-colors: active) {
+    .gamma-rental-search .resource-card__subtext.gamma-rental-search__kind {
+      border-color: CanvasText;
     }
   }
 

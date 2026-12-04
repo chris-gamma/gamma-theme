@@ -824,8 +824,8 @@ class GammaRentalSearch extends Component {
     const media = element('div', 'resource-card__media gamma-rental-card__media');
     const content = element('div', 'resource-card__content');
     const title = element('p', 'resource-card__title paragraph gamma-rental-card__title');
-    // Takes the line native cards use for the price, so card heights match, and says where the card leads.
-    const kind = element('p', 'resource-card__subtext paragraph gamma-rental-search__kind');
+    // A badge in the line native cards use for the price, so card heights match.
+    const kind = element('p', 'resource-card__subtext gamma-badge gamma-rental-search__kind');
 
     link.href = result.url;
     link.target = '_blank';
