@@ -1278,6 +1278,23 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/* Pagination items are 52px squares; the current page is Coal. */
+.pagination.pagination {
+  --pagination-size: var(--gamma-buy-control-height);
+  --pagination-inset: 0px;
+  --pagination-radius: 2;
+}
+
+.pagination .pagination__link {
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination .pagination__link:focus-visible {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-focus-offset);
+}
+
 /*
   The discount code's button sits inside its field, like the newsletter block's integrated button: the
   form draws the field and the button keeps Horizon's size, inset by the same margin.
