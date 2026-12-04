@@ -279,6 +279,33 @@ p {
 }
 
 /*
+  Collection cards take the card's frame from their block settings, without the plate's top edge: they lead
+  to a collection rather than sell. The image is contained on Paper inside the card's padding.
+*/
+.collection-card.border-style:not(.collection-card--image-bg) {
+  padding: var(--gamma-card-padding);
+  background-color: var(--gamma-color-tile);
+  transition: border-color var(--gamma-motion-frame);
+}
+
+.collection-card:not(.collection-card--image-bg) .collection-card__image img.resource-image__image {
+  object-fit: contain;
+}
+
+/* A grid of collection cards takes columns of at least 280px from 750px, like the product grid. */
+@media screen and (min-width: 750px) {
+  .resource-list.resource-list--grid:has(> .resource-list__item > .collection-card) {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--gamma-grid-column-min), 100%), 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card.border-style:not(.collection-card--image-bg):hover {
+    border-color: var(--gamma-color-control);
+  }
+}
+
+/*
   Horizon's subtle zoom scales the whole tile, and the card around it (`.product-grid__card`,
   `.collection-card__inner`) clips the scaled edges. The image zooms inside the still
   tile instead. Doubled classes outrank Horizon's rules, which load after this file.
@@ -634,20 +661,23 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
 }
 
 /*
-  A price block in the group-heading role (the product page's, which Quick Add copies) and a
-  collection card title in it follow the role's 20px phone size; Horizon's h4 preset stays 24px at
-  every width. The product title takes the section-title role's 26px the same way. The price's tax,
-  unit-price and instalment lines keep body type.
+  A price block in the group-heading role (the product page's, which Quick Add copies) follows the
+  role's phone size; Horizon's h4 preset stays 24px at every width. The product title takes the
+  section-title role's 26px the same way. The price's tax, unit-price and instalment lines keep body type.
 */
 @media screen and (max-width: 749px) {
-  product-price.text-block.h4,
-  .collection-card .text-block.h4 {
+  product-price.text-block.h4 {
     --font-h4--size: var(--gamma-type-group-size);
   }
 
   .product-details .text-block.h3:has(> h1) {
     --font-h3--size: var(--gamma-type-section-size);
   }
+}
+
+/* A collection card title in the h4 preset takes the group role's 22px at every width. */
+.collection-card .text-block.h4 {
+  --font-h4--size: var(--gamma-type-group-size);
 }
 
 /*
