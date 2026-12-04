@@ -381,8 +381,11 @@ p {
   line-height: 1.15;
 }
 
-/* Horizon's hover and selection pad and fill the item; the tile or row draws its own state instead. */
-.predictive-search-results__card--product.predictive-search-results__card--product:is(
+/*
+  Horizon's hover and selection pad, fill and outline the item; the tile or row draws its own state
+  instead. Horizon's nested rule works out to (0,6,0), so this one adds the list and component.
+*/
+predictive-search-component .predictive-search-results__list .predictive-search-results__card--product.predictive-search-results__card--product.predictive-search-results__card--product:is(
     :hover,
     [aria-selected='true'].keyboard-focus,
     :focus-visible,
