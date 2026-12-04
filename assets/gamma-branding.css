@@ -1148,7 +1148,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   background: var(--gamma-color-concrete);
 }
 
-:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
+:is(theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
   display: inline-grid;
   place-items: center;
   inline-size: var(--gamma-control-height);
@@ -1157,12 +1157,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   border-radius: var(--gamma-radius-card);
   color: var(--gamma-color-coal);
   background-color: var(--gamma-color-tile);
+  box-shadow: none;
   transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
 }
 
-:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close):hover {
+:is(theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close):hover:not(:active) {
   border-color: var(--gamma-color-coal);
   background-color: var(--gamma-color-concrete);
+  box-shadow: none;
 }
 
 :is(.theme-drawer__close-button, .quick-add-modal__close) svg {
