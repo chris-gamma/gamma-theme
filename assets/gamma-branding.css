@@ -27,6 +27,7 @@
   --gamma-measure-panel: 68ch;
 
   --gamma-grid-card-min: 250px;
+  --gamma-grid-column-min: 280px;
   --gamma-grid-gap: 12px;
   --gamma-card-padding: 8px;
   --gamma-rail-size: 264px;
@@ -912,6 +913,17 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
         margin-block-end: var(--product-card-gap);
       }
     }
+  }
+}
+
+/*
+  Collection and search grids at Horizon's medium card size take columns of at least 280px from 750px,
+  four at 1440px. Horizon writes each section's own minimum; other sizes, zoom-out and the organic layout
+  keep theirs.
+*/
+@media screen and (min-width: 750px) {
+  .product-grid.product-grid--grid[data-product-card-size='medium']:not([product-grid-view='zoom-out']) {
+    --product-grid-columns-desktop: repeat(auto-fill, minmax(min(var(--gamma-grid-column-min), 100%), 1fr));
   }
 }
 
