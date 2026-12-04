@@ -464,6 +464,11 @@ p {
   }
 }
 
+/* Horizon's dialog lets the Clear button shrink below its text, which clips the start of the word. */
+.predictive-search__reset-button.predictive-search__reset-button {
+  flex-shrink: 0;
+}
+
 .search-modal .predictive-search-results__title.predictive-search-results__title {
   font-family: var(--font-h6--family);
   font-style: var(--font-h6--style);
