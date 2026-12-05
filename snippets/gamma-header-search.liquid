@@ -55,7 +55,10 @@
 </gamma-search-entry-component>
 
 {% stylesheet %}
-  /* Shown in a header 990 px wide or more; the header's search icon takes over below that. */
+  /*
+    Shown in a header 990 px wide or more with the inline menu; the header's search icon takes over
+    below that and in the touch layout, whose icon slots can't hold the field.
+  */
   .gamma-header-search {
     display: none;
     flex: 1 1 200px;
@@ -63,11 +66,11 @@
   }
 
   @container gamma-header (width >= 990px) {
-    .gamma-header-search {
+    #header-component:not([data-menu-style='drawer']) .gamma-header-search {
       display: block;
     }
 
-    #header-component .header__column:has(.gamma-header-search) .search-action {
+    #header-component:not([data-menu-style='drawer']) .header__column:has(.gamma-header-search) .search-action {
       display: none;
     }
   }

@@ -1,7 +1,7 @@
 # Header search field only with the inline menu (T43)
 
-Status: ready
-Repository: gamma-theme · Branch: `fix/header-search-overlap` from `dev` at `4e6c37f` (built: one commit, `2a5d105`; never pushed; checked out in the worktree `.claude/worktrees/header-search-overlap`)
+Status: in review
+Repository: gamma-theme · Branch: `fix/header-search-overlap` from `dev` at `4e6c37f` (rebased onto `dev` at `cdabf34`; never pushed; checked out in the worktree `.claude/worktrees/header-search-overlap`)
 
 ## Goal
 On touch devices the header uses the phone menu at every width, but the header revamp (T35) showed its search field whenever the header was 990 px or wider, so on an iPad in landscape or a touch laptop the field ran under the account and cart icons and off the window, beside a second search icon. Shoppers on those devices should get the search icon, as on phones, and the field only where the inline menu shows.
@@ -15,11 +15,11 @@ On touch devices the header uses the phone menu at every width, but the header r
    - French: « À partir d’un en-tête de 990 px de large avec le menu en ligne; les écrans tactiles et les en-têtes plus étroits gardent l’icône de recherche. » (typographic apostrophes, as in the file)
 
 ## Acceptance criteria
-- [x] A1 (R1): with touch at 1024 and 1440 px in French and English, no field, the search icon shows and opens the dialog, and nothing overlaps or overflows (rendered on `2a5d105`, 2026-12-04).
-- [x] A2 (R1, R3): with a pointer at 990, 1024 and 1440 px in French and English, the field shows at 200 px or more, the icon is hidden, nothing overlaps or overflows (rendered on `2a5d105`, 2026-12-04).
-- [ ] A3 (R2): a cold load with the cache off at 1024 px with touch and at 1440 px with a pointer shows the final state in its first painted frame, in both languages. The frame comes from a Chrome DevTools performance trace with screenshots, recorded with the cache disabled.
-- [ ] A4 (R4): the theme editor's header settings show the new help text in both languages (Chris).
-- [ ] A5: `npm run check:all` passes on the final tree.
+- [x] A1 (R1): with touch at 1024 and 1440 px in French and English, no field, the search icon shows and opens the dialog, and nothing overlaps or overflows (rendered on `2a5d105`, 2026-12-04; again on `7e16d3c`).
+- [x] A2 (R1, R3): with a pointer at 990, 1024 and 1440 px in French and English, the field shows at 200 px or more, the icon is hidden, nothing overlaps or overflows (rendered on `2a5d105`, 2026-12-04; again on `7e16d3c`, with the home page keeping its icon).
+- [x] A3 (R2): a cold load with the cache off at 1024 px with touch and at 1440 px with a pointer, in both languages, never shows the field with touch or the icon with a pointer in any frame, and the field paints in its final place the first time it shows. The frames come from a Chrome DevTools performance trace with screenshots, recorded with the cache disabled (on `7e16d3c`; see Progress).
+- [x] A4 (R4): the theme editor's header settings show the new help text in both languages (Chris, on `7e16d3c`).
+- [x] A5: `npm run check:all` passes on the final tree (`7e16d3c`: seven known Horizon warnings, 31 tests).
 
 ## Out of scope
 - The font-swap shift in the row and header (T49, `fix/header-font-swap`).
@@ -47,7 +47,13 @@ AGENTS.md applies, including its pre-launch allowance. The session starts in the
 3. Record the result in the development plan: G30's "Verification" and the T43 row.
 
 ## Progress
-Done: the rule change and README's header paragraph (`2a5d105`); A1 and A2 rendered. Remaining: steps 1–3.
+Done: the rule change and README's header paragraph (`e6eccff`, rebased from `2a5d105`); the help text (`7e16d3c`); the branch rebased onto `dev` at `cdabf34`; A1–A3 and A5 on `7e16d3c`; the development plan's T43 row, G13 note and G30 verification. A4 confirmed by Chris. Remaining: review and integration.
+
+Notes:
+- A3 read as the field and icon state. The first painted frames are partial because the page streams in (the touch header shows only the menu button, the pointer header only part of the menu), so no first frame holds the whole final header. Across every frame of the four traces the touch layout never shows the field and the pointer layout never shows the icon, and the field paints at its final place the first time it shows. Chris accepted this reading.
+- In the French touch trace one frame (986 ms) shows the search icon in the right-hand slot before it moves left: Horizon's `&:not(:has(shopify-account)) .search-action { grid-area: rightA }` applies until the account button is parsed. That's Horizon's header, out of scope.
+- The trace screenshots are in the evidence folder's `2026-12-05-7e16d3c-header-search-overlap/a3/` (raw traces, first frames, per-trace frame strips).
+- The G13 note in the development plan said T43 still needed its help text and check; it now says it waits for integration, since leaving it would contradict the T43 row.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #16 and #50–#53; `t43/`, with `t43/jobs-t43.json` and `t43/probe.log`; `critique-header/touch-*-closed.png` for the defect).
