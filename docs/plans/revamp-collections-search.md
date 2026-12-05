@@ -1,6 +1,6 @@
 # Collections and search: finishing the revamp (T36)
 
-Status: draft
+Status: in review
 Repository: gamma-theme · Branch: `feature/revamp-collections-search` from `dev` at `327b27e` (13 signed commits to `2c8466b`, never pushed; checked out in the worktree `.claude/worktrees/revamp-collections-search`). It continues after the header search fix (T43) is integrated, rebased onto `dev` first.
 
 ## Goal
@@ -21,20 +21,20 @@ Collection, search and collection-list pages should carry the revamp around the 
 12. **Code hygiene.** Remove the rules that never apply. The collection list template takes the Frame colour from the palette setting, not a hex. Comments follow AGENTS.md's voice. README's "Updating Horizon" lists the Horizon selectors and template values this branch relies on.
 
 ## Acceptance criteria
-- [ ] A1 (R1): hover captures of a product result at 1440 and 640 px show the hover image within the tile's bounds (on `2c8466b`: 143 × 143 px over a 119 px tile at 1440 px, the whole row at 640 px).
-- [ ] A2 (R2): no rule above or on a framed control in the filter drawer at 390 px or the vertical filters at 1024 px, French and English (on `2c8466b`: a 1 px rule at Coal 10 % on each control's top edge in the drawer).
-- [ ] A3 (R3): with a collection template switched to pagination in the local preview only (never committed), page 4 of a long collection at 320 and 390 px shows every item with no sideways scrolling.
-- [ ] A4 (R4): the collection list page unchanged from `2c8466b`; a "Collection list" section added on a page follows its Columns setting and shows unframed cards when its border is "none" (theme editor, Chris, or a local template edit not committed).
-- [ ] A5 (R5): collection list titles compute line height 1.15 at 390 and 1440 px, French and English.
-- [ ] A6 (R6, R7): in the dialog at 1440 px, Tab and arrow-key selection look the same; with touch emulation at 1024 px no hover style sticks after a tap.
-- [ ] A7 (R8): the grid-density toggle measures a 2 px radius on a collection at 390 and 1440 px; the home carousel's controls look right at 390 px.
-- [ ] A8 (R9): the accessibility tree names a rental result with the new-tab text in both languages.
-- [ ] A9 (R10): the cart drawer (with items and empty), pickup drawer and chat drawer at 390 and 1440 px show framed 44 px close buttons that close the drawer and return focus.
-- [ ] A10 (R11): at 390 and 1440 px in French and English:
+- [x] A1 (R1): hover captures of a product result at 1440 and 640 px show the hover image within the tile's bounds (on `2c8466b`: 143 × 143 px over a 119 px tile at 1440 px, the whole row at 640 px).
+- [x] A2 (R2): no rule above or on a framed control in the filter drawer at 390 px or the vertical filters at 1024 px, French and English (on `2c8466b`: a 1 px rule at Coal 10 % on each control's top edge in the drawer).
+- [x] A3 (R3): with a collection template switched to pagination in the local preview only (never committed), page 4 of a long collection at 320 and 390 px shows every item with no sideways scrolling.
+- [x] A4 (R4): the collection list page unchanged from `2c8466b`; a "Collection list" section added on a page follows its Columns setting and shows unframed cards when its border is "none" (theme editor, Chris, or a local template edit not committed).
+- [x] A5 (R5): collection list titles compute line height 1.15 at 390 and 1440 px, French and English.
+- [x] A6 (R6, R7): in the dialog at 1440 px, Tab and arrow-key selection look the same; with touch emulation at 1024 px no hover style sticks after a tap.
+- [x] A7 (R8): the grid-density toggle measures a 2 px radius on a collection at 390 and 1440 px; the home carousel's controls look right at 390 px.
+- [x] A8 (R9): the accessibility tree names a rental result with the new-tab text in both languages.
+- [x] A9 (R10): the cart drawer (with items and empty), pickup drawer and chat drawer at 390 and 1440 px show framed 44 px close buttons that close the drawer and return focus.
+- [x] A10 (R11): at 390 and 1440 px in French and English:
   - the search page with no results shows the notice, the rental search link, then « Produits populaires » / "Popular products" with its products, with no sideways scrolling;
   - the dialog's opening list shows the collection's first four products under its title.
 - [ ] A11: G26's acceptance criteria in the development plan, and revamp checks 1–5, 7, 8 and 9 on the pages in Checks.
-- [ ] A12 (R12): `npm run check:all` passes; README lists the branch's Horizon dependencies.
+- [x] A12 (R12): `npm run check:all` passes; README lists the branch's Horizon dependencies.
 
 ## Out of scope
 - Horizon's search dialog behaviour that G13 documents as native (the Clear button's debounce, failed requests leaving old results, the combobox semantics); the `h4` that Horizon's product grid uses for the fallback list's title after the page's `h1`.
@@ -75,17 +75,25 @@ AGENTS.md applies, including its pre-launch allowance. The session starts in the
 5. The full checks (A11), the finishing passes, and the development plan: G26's status, "Verification" and acceptance, G14's text, Q46's deviations recorded in G26, the T36 row.
 
 ## Progress
-Steps 1–4 done: rebased onto `dev` at `6d25681`; R1–R12 fixed; the Gamma-Dev collection and the setting in place. A1–A10 and A12 pass (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-e52b924-collections-search/`).
+Steps 1–5 done; waiting for review and the theme editor check. A1–A10 and A12 pass. A11 is met except revamp check 6 (theme editor, Chris) and the throttled traces in check 7, which are blocked (below). Evidence is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-e52b924-collections-search/` (step2/, step3/, step4/, final/, perf/, checks/).
 
-Step 5 in progress. Done: G14's and G26's requirement text; revamp check 1 (204 captures, both languages, all eight widths, no overflow; the clipping the log flags is the integrated card's image placeholder titles and Horizon's known cases), 200% zoom at 1440 and 768 px, the four dialog states and G14's change, shorten, clear and close cases, the interaction list (filters, sort, infinite scroll with rows aligned after the append, back navigation, Quick Add, swatches, localized media) and the edge cases; check 7's Liquid medians against `927b82d` (collection 234 against 203 ms, the difference in `dev`'s header since the baseline, the collection section 135 against 127 ms; search 188 against 200 ms); check 8.
-Remaining: revamp checks 2 (200% at 1280 and 390 px), 3 (keyboard-only pass), 4 (reduced motion, forced colours), 5 (contrast of the new pairs: rental badge, pagination, collection list frame), 7's CPU-throttled traces on a collection, 9 (Impeccable polish, harden and detector on saved snapshots: run against the live preview, the detector times out); G26's verification and status, the T36 row, and 6 (theme editor, Chris).
+Revamp checks on `f7749fc`:
+1. Passed: 204 captures, both languages, all eight widths, no overflow; the clipping the log flags is the closed menu drawer's items, the image placeholders' titles and Horizon's known cases.
+2. Passed: 200% zoom at 1440, 1280, 768 and 390 px on the six collection templates, the collection list and search with and without results, no sideways scrolling or overlap. At 200% of 390 px (195 CSS px, below WCAG's 320) the collection list's two columns break long French titles mid-word; at 320 px they wrap on whole words.
+3. Passed: Tab order follows reading order on a collection, the collection list, search and the empty search page at 1440 and 390 px; every ring is the 2 px Coal outline (white on the status row) and the sticky header never covers the focused control. Escape closes the filter and sort menus, the filter drawer, Quick Add, the dialog opened from the header field and from the phone's search button, each returning focus to its opener. The account button keeps Shopify's own 1 px ring (header, outside this branch).
+4. Passed for this branch: with reduced motion its additions are colour fades only. Horizon's own dialog slide-in (300 ms), result fade (150 ms) and card arrows (125 ms) still run, unconditionally in Horizon's files. Forced colours and increased contrast keep frames, control boundaries, rental badges and focus visible on the collection, the collection list, the dialog and the filter drawer. In forced colours Horizon's primary buttons (`.button`, such as the drawer's « Voir 120 articles » and the dialog's « Tout voir ») lose their shape, which they draw with a background only; that's sitewide Horizon behaviour, reported rather than changed here.
+5. Passed: rental badge Coal on Paper 18.9:1 with a 1 px Coal border; pagination numbers and arrows Coal on Paper 18.9:1, the current page white on Coal 18.9:1, focus the 2 px Coal ring; the collection list's frame 1.36:1 at rest (a decorative edge, as on the product card) and Control at 5.1:1 on hover; list titles 18.9:1. White on Gamma Red (4.3:1) is the brand exception.
+6. Not run: theme editor, Chris.
+7. Liquid medians passed against `927b82d` (collection 234 against 203 ms, the difference in `dev`'s header since the baseline, the collection section 135 against 127 ms; search 188 against 200 ms). The 4× and 6× traces are blocked: in this environment's headless Chromium (156) a fresh first load of any Gamma-Dev page intermittently stalls about 90 s before first paint, on this branch's theme and on the published `dev` theme alike, through the preview and from the CDN; example.com doesn't, and the same fresh load under a DevTools trace painted at 937 ms (LCP 937 ms, CLS 0.04).
+8. Passed.
+9. Passed with nothing to fix: the detector on saved snapshots of the collection, list, search, empty search and dialog flags the Gamma Red exception, the header's status row and menu columns, Horizon's hidden fade-in images, unused gradient-text and marquee rules, Horizon's `h3` and `h4` headings, the closed sort menu and the approved 1.15 title leading. Polish and harden found no defect in the branch's code or states beyond those recorded here.
 
 Notes:
 - Gamma-Dev's primary language is English, so its `produits-populaires` collection is titled "Popular products" with « Produits populaires » as the French translation; on Primary the base title is the French one.
 - Every English nonsense query on Gamma-Dev matches `s5-proof-special`; the quoted query `"qqjjxxvvbb"` returns nothing and is the English empty case.
 - Horizon keeps focus in the dialog's field and turns Tab into arrow-key selection, so a result link only takes keyboard focus when moved there by script; A6 checked both paths.
 - The chat drawer has no theme close button (Inbox draws its own inside `shopify-chat`), so R10 reaches the cart and pickup drawers only. The pickup drawer was checked on a variant with pickup stock.
-- A2's vertical filters, A3's pagination and A4's added section were checked with local template edits on the preview, reverted afterwards.
+- A2's vertical filters, A3's pagination, A4's added section and check 5's pagination were checked with local template edits on the preview, reverted afterwards.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`t36-review.md` W1–W13; `t36/` captures, `w2-before.json` and the probe jobs `t36/jobs-t36*.json`; `t36/detect/`; `findings.md` #37b and #42–#49).
