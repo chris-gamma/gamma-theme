@@ -44,7 +44,9 @@ AGENTS.md applies, including its pre-launch allowance. Agent configuration only:
 3. Run the checks and read the diff (A4).
 
 ## Progress
-- Remaining: steps 1–3.
+- Done: steps 1–3. Step 5 of the skill lists the row, the verification note and the "Current state" paragraph.
+- Checks: `npm run check:all` passes; `git diff --check dev...HEAD` is clean; the diff touches only the skill and this plan; "State on" no longer appears in `.agents/skills/`.
+- Remaining: none.
 
 ## References
 - `docs/development-plan.md`: "From row to branch", the T rows under "Branch sequence" and its "Current state" paragraph.
