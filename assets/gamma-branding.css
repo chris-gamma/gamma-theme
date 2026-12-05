@@ -1990,8 +1990,15 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   outline-offset: 2px;
 }
 
+/* On two lines, the open item's way down to its panel crosses the second line, whose items paint
+   above Horizon's safety box. The box goes above them while the pointer moves; at rest, the item
+   under the pointer takes it as usual. */
+.menu-list .gamma-menu-rows .menu-list__link[data-safety-box='true']::after {
+  z-index: 1;
+}
+
 /* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the
-   header before they scroll (Horizon stops at 80%). */
+   status row and header before they scroll (Horizon stops at 80%). */
 .menu-list .gamma-menu-rows .menu-list__submenu {
   text-align: start;
   text-wrap: wrap;
@@ -1999,7 +2006,10 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .header-menu .gamma-menu-rows .menu-list__submenu-inner {
-  max-height: calc(100dvh - var(--header-height));
+  /* The status row above the header is 40 px wherever the panels show. */
+  max-height: calc(100dvh - var(--header-height) - 40px);
+  /* A link scrolled into view by Tab keeps its focus ring inside the panel. */
+  scroll-padding-block: calc(var(--gamma-focus-width) + var(--gamma-focus-offset));
 }
 
 @container gamma-header (750px <= width < 1100px) {
