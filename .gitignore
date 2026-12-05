@@ -20,3 +20,10 @@ reports/
 !.vscode/settings.json
 .DS_Store
 Thumbs.db
+
+# Impeccable: local settings and generated scratch
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
