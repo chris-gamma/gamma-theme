@@ -72,7 +72,10 @@ Sizes are on `dev` at `07a730d`.
 11. Carry in any plan changes that reached `dev` meanwhile, run every check and inventory on the final tree, and write the report (A2–A4, A6 lists).
 
 ## Progress
-Not started; waits for `docs/plan-agent-setup`.
+Base: `dev` at `ee691c5` (the full-text revision the plan names); `dev` hadn't moved by the final checks, so nothing needed carrying in.
+- Done: all steps. Every feature has the shape, the project-level sections are trimmed, the row plans point at the new subsections, and the independent review's findings are fixed.
+- Notes: features still above 6 KB carry data contracts, approved design values or required measurements (G04, G08, G18–G20, G25, G30 and G32 most). No acceptance criterion was merged or split. G24–G38 never had a prototype, so the shape's "Prototype:" line applies only where a feature had one.
+- Remaining: integration, with any plan changes that reach `dev` first carried into the reshaped text (D3).
 
 ## References
 - The shape applied to G16 (8.6 KB today, about 3 KB after): the status line; "Customers plan a visit from the schedule that actually applies, holidays included, and every placement shows the same one."; requirements for the override → dated exception → regular entry precedence with the contact message as fallback, what makes an entry usable, the exception window and overlap order, the 50-entry limit, the table's notice, highlights and layouts, and Q35's closed-day wording, all taken from today's "Local implementation" paragraph; the seven criteria unchanged; one verification note for `feature/store-hours` (27 fixed-instant cases, the 50-entry fallback, both languages and placements at 320–1440 px; open: theme editor, screen readers, Firefox and Safari, DST authoring in Admin, Primary's content); "Prototype: `blocks/hours-table.liquid`, precedence kept, typed access, overlaps and dates redesigned."

@@ -72,7 +72,7 @@ AGENTS.md applies, including its pre-launch allowance. Rendered checks on Gamma-
 2. R1–R5 and R10's check; A1–A5, A9.
 3. R6–R9 and R12; A6–A8, A12.
 4. R11: the collection on Gamma-Dev and the setting; A10.
-5. The full checks (A11), the finishing passes, and the development plan: G26's status, "Built so far" and acceptance, G14's text, Q46's deviations recorded in G26, the T36 row.
+5. The full checks (A11), the finishing passes, and the development plan: G26's status, "Verification" and acceptance, G14's text, Q46's deviations recorded in G26, the T36 row.
 
 ## Progress
 Built: every G26 requirement has code (13 commits to `2c8466b`). Rendered on 2026-12-04 from `2c8466b`: A1's and A2's defects confirmed; the collection list's line height (R5) found. Remaining: steps 1–5.

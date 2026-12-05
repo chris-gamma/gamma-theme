@@ -50,6 +50,6 @@ AGENTS.md applies, including its pre-launch allowance.
 Not started.
 
 ## References
-- The header revamp's sweep: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-02-b8d5cc3-revamp-header/evidence/header-sweep.mjs`. G30's "Built so far" records French on one line from 1360 px, two lines from 770 to 1350 px and three lines at 750 and 760 px only; English one line from 1270 px.
-- Narrow headers: G30's step for headers 750 to 1099 px wide sets 15 px links, a 4 px gap between items and 16 px on each side of the menu, with 5 px link padding (G30, "Built so far").
+- The header revamp's sweep: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-02-b8d5cc3-revamp-header/evidence/header-sweep.mjs`. G30's verification note for T35 records French on one line from 1360 px, two lines from 770 to 1350 px and three lines at 750 and 760 px only; English one line from 1270 px.
+- Narrow headers: G30's step for headers 750 to 1099 px wide sets 15 px links, a 4 px gap between items and 16 px on each side of the menu, with 5 px link padding (G30, "Requirements").
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`probe.mjs`, `mega5.mjs`).
