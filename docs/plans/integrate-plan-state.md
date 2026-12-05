@@ -50,4 +50,4 @@ AGENTS.md applies, including its pre-launch allowance. Agent configuration only:
 
 ## References
 - `docs/development-plan.md`: "From row to branch", the T rows under "Branch sequence" and its "Current state" paragraph.
-- [plan-agent-setup.md](plan-agent-setup.md), whose review noted the skill's stale reference.
+- [plan-agent-setup.done.md](plan-agent-setup.done.md), whose review noted the skill's stale reference.

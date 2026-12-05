@@ -1,9 +1,9 @@
 # Trimming the development plan's decisions and questions
 
 Status: done
-Repository: gamma-theme · Branch: `docs/plan-slim-decisions` from `dev` once `docs/plan-slim-features` ([plan-slim-features.md](plan-slim-features.md)) is integrated
+Repository: gamma-theme · Branch: `docs/plan-slim-decisions` from `dev` once `docs/plan-slim-features` ([plan-slim-features.done.md](plan-slim-features.done.md)) is integrated
 
-The last of three plans for the development plan, after [plan-agent-setup.md](plan-agent-setup.md) and [plan-slim-features.md](plan-slim-features.md).
+The last of three plans for the development plan, after [plan-agent-setup.done.md](plan-agent-setup.done.md) and [plan-slim-features.done.md](plan-slim-features.done.md).
 
 ## Goal
 The questions table and the decision log (about 58 KB together) repeat each other and the features: a settled question's long resolution is often restated as a dated decision and again as a feature requirement, and superseded decisions sit beside the ones that replaced them. Each decision should be stated once, briefly, with its reason, and the open questions should be visible at a glance.

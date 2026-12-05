@@ -1,7 +1,7 @@
 # Slimming the development plan's features
 
-Status: ready
-Repository: gamma-theme · Branch: `docs/plan-slim-features` from `dev` once `docs/plan-agent-setup` ([plan-agent-setup.md](plan-agent-setup.md)) is integrated
+Status: done
+Repository: gamma-theme · Branch: `docs/plan-slim-features` from `dev` once `docs/plan-agent-setup` ([plan-agent-setup.done.md](plan-agent-setup.done.md)) is integrated
 
 The second of three plans for the development plan; [plan-slim-decisions.done.md](plan-slim-decisions.done.md) follows it.
 
@@ -32,7 +32,7 @@ The second of three plans for the development plan; [plan-slim-decisions.done.md
 
 ## Out of scope
 - The decisions and questions tables: [plan-slim-decisions.done.md](plan-slim-decisions.done.md).
-- What [plan-agent-setup.md](plan-agent-setup.md) changed: permissions, store tasks, the branch sequence, Releases.
+- What [plan-agent-setup.done.md](plan-agent-setup.done.md) changed: permissions, store tasks, the branch sequence, Releases.
 - Settling open questions, changing statuses or re-verifying anything: this rewrites the record, it doesn't extend it.
 - README.md, AGENTS.md, the skills, the SCS proposals and other repositories. A gap found in README's Horizon dependencies goes in the report as a suggestion.
 - Archiving removed text anywhere but Git history.
