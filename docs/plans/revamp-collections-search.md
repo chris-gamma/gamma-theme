@@ -75,7 +75,14 @@ AGENTS.md applies, including its pre-launch allowance. The session starts in the
 5. The full checks (A11), the finishing passes, and the development plan: G26's status, "Verification" and acceptance, G14's text, Q46's deviations recorded in G26, the T36 row.
 
 ## Progress
-Built: every G26 requirement has code (13 commits to `2c8466b`). Rendered on 2026-12-04 from `2c8466b`: A1's and A2's defects confirmed; the collection list's line height (R5) found. Remaining: steps 1–5.
+Steps 1–4 done: rebased onto `dev` at `6d25681`; R1–R12 fixed; the Gamma-Dev collection and the setting in place. A1–A10 and A12 pass (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-e52b924-collections-search/`). Remaining: step 5.
+
+Notes:
+- Gamma-Dev's primary language is English, so its `produits-populaires` collection is titled "Popular products" with « Produits populaires » as the French translation; on Primary the base title is the French one.
+- Every English nonsense query on Gamma-Dev matches `s5-proof-special`; the quoted query `"qqjjxxvvbb"` returns nothing and is the English empty case.
+- Horizon keeps focus in the dialog's field and turns Tab into arrow-key selection, so a result link only takes keyboard focus when moved there by script; A6 checked both paths.
+- The chat drawer has no theme close button (Inbox draws its own inside `shopify-chat`), so R10 reaches the cart and pickup drawers only. The pickup drawer was checked on a variant with pickup stock.
+- A2's vertical filters, A3's pagination and A4's added section were checked with local template edits on the preview, reverted afterwards.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`t36-review.md` W1–W13; `t36/` captures, `w2-before.json` and the probe jobs `t36/jobs-t36*.json`; `t36/detect/`; `findings.md` #37b and #42–#49).
