@@ -1,7 +1,7 @@
 # Header search field only with the inline menu (T43)
 
 Status: ready
-Repository: gamma-theme · Branch: `fix/header-search-overlap` from `dev` at `4e6c37f` (built: one commit, `2a5d105`; never pushed; worktree `../gamma-theme-header-search-overlap`)
+Repository: gamma-theme · Branch: `fix/header-search-overlap` from `dev` at `4e6c37f` (built: one commit, `2a5d105`; never pushed; checked out in the worktree `.claude/worktrees/header-search-overlap`)
 
 ## Goal
 On touch devices the header uses the phone menu at every width, but the header revamp (T35) showed its search field whenever the header was 990 px or wider, so on an iPad in landscape or a touch laptop the field ran under the account and cart icons and off the window, beside a second search icon. Shoppers on those devices should get the search icon, as on phones, and the field only where the inline menu shows.
@@ -33,7 +33,7 @@ On touch devices the header uses the phone menu at every width, but the header r
 None.
 
 ## Boundaries
-AGENTS.md applies, including its pre-launch allowance. Rendered checks run on Gamma-Dev's development theme through the `rendered-check` skill on port 9293 after the identity check; say which tree the development theme holds when you stop. No Admin or Primary operation is needed. Impeccable isn't needed for this fix.
+AGENTS.md applies, including its pre-launch allowance. The session starts in the main checkout (`gamma-theme`, on `dev`) and does all of the branch's work in `.claude/worktrees/header-search-overlap`, where the branch is checked out: edits, commits, the rebase, checks and `shopify theme dev` run from there, and the main checkout stays on `dev`, untouched. Rendered checks run on Gamma-Dev's development theme through the `rendered-check` skill on port 9293 after the identity check; say which tree the development theme holds when you stop. No Admin or Primary operation is needed. Impeccable isn't needed for this fix.
 
 ## Checks
 - `npm run check:all` passes: Theme Check with no errors and only the known Horizon warnings listed in README.md, types, unit tests, whitespace.
