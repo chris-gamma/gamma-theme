@@ -30,6 +30,8 @@
     data-label-loading="{{ 'gamma_rental.loading' | t | escape }}"
     data-label-error="{{ 'gamma_rental.error' | t | escape }}"
     data-label-view-all="{{ 'gamma_rental.view_all' | t | escape }}"
+    data-label-view-all-name="{{ 'gamma_rental.view_all_label' | t | escape }}"
+    data-label-kind="{{ 'gamma_rental.card_kind' | t | escape }}"
     data-label-see-results="{{ 'gamma_rental.see_results' | t | escape }}"
     data-label-search="{{ 'gamma_rental.search_terms' | t: terms: '[terms]' | escape }}"
     data-label-count-one="{{ 'gamma_rental.results_count.one' | t: terms: '[terms]' | escape }}"
@@ -266,8 +268,31 @@
     padding: 0;
   }
 
-  .gamma-rental-search__spacer::before {
-    content: '\00a0';
+  /*
+    Rental results share the sale card's plate; an outlined badge in the price's place marks them as
+    rentals and says the card leads to the rental site, which opens in a new tab.
+  */
+  .gamma-rental-search .resource-card__subtext.gamma-rental-search__kind {
+    display: inline-flex;
+    align-self: flex-start;
+    justify-self: start;
+    align-items: center;
+    gap: 0.25em;
+    margin-block-start: 2px;
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-coal);
+    background-color: var(--gamma-color-paper);
+    color: var(--gamma-color-coal);
+    line-height: 1.2;
+  }
+
+  .gamma-rental-search__kind::after {
+    content: '\2197';
+  }
+
+  @media (forced-colors: active) {
+    .gamma-rental-search .resource-card__subtext.gamma-rental-search__kind {
+      border-color: CanvasText;
+    }
   }
 
   .gamma-rental-search__actions {
@@ -297,8 +322,43 @@
     background-color: transparent;
   }
 
-  .gamma-rental-search__action .predictive-search-results__pill {
+  /* The rental link is a secondary button; its short "see all" label fits beside the switch on phones. */
+  .gamma-rental-search__action .predictive-search-results__pill.predictive-search-results__pill {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--gamma-control-height);
+    padding: 0.375rem 0.875rem;
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-accent);
+    border-radius: var(--gamma-radius-card);
+    background-color: var(--gamma-color-paper);
+    color: var(--gamma-color-coal);
+    font-size: var(--gamma-type-button-size);
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.25;
     white-space: normal;
     overflow-wrap: anywhere;
+    transition: background-color var(--gamma-motion-control);
+  }
+
+  /* Horizon's pill state swaps the border for an outline and lifts the pill; the button keeps its frame. */
+  .gamma-rental-search__action:is(:hover, :focus-within, [aria-selected='true'])
+    .predictive-search-results__pill.predictive-search-results__pill {
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-accent);
+    outline: none;
+    background-color: var(--gamma-color-concrete);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .gamma-rental-search__action:is([aria-selected='true'].keyboard-focus, :has(:focus-visible))
+    .predictive-search-results__pill.predictive-search-results__pill {
+    outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+    outline-offset: var(--gamma-focus-offset);
+  }
+
+  @media (forced-colors: active) {
+    .gamma-rental-search__action .predictive-search-results__pill.predictive-search-results__pill {
+      border-color: ButtonText;
+    }
   }
 {% endstylesheet %}

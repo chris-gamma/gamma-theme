@@ -788,7 +788,9 @@ class GammaRentalSearch extends Component {
 
     const { results: items, total } = view.matches;
     if (Math.max(total ?? 0, items.length) > items.length) {
-      actions.append(this.#createAction(this.dataset.labelViewAll ?? '', searchPageUrl(site, view.query)));
+      actions.append(
+        this.#createAction(this.dataset.labelViewAll ?? '', searchPageUrl(site, view.query), this.dataset.labelViewAllName)
+      );
       actions.hidden = false;
     }
 
@@ -822,19 +824,20 @@ class GammaRentalSearch extends Component {
     const media = element('div', 'resource-card__media gamma-rental-card__media');
     const content = element('div', 'resource-card__content');
     const title = element('p', 'resource-card__title paragraph gamma-rental-card__title');
-    // Keeps the line native cards use for the price, so card heights match.
-    const spacer = element('p', 'resource-card__subtext paragraph gamma-rental-search__spacer');
+    // A badge in the line native cards use for the price, so card heights match.
+    const kind = element('p', 'resource-card__subtext gamma-badge gamma-rental-search__kind');
 
     link.href = result.url;
     link.target = '_blank';
     link.rel = 'noopener';
     name.textContent = fill(this.dataset.labelCard, { title: result.title });
     title.textContent = result.title;
-    spacer.setAttribute('aria-hidden', 'true');
+    kind.textContent = this.dataset.labelKind ?? '';
+    kind.setAttribute('aria-hidden', 'true');
 
     link.append(name);
     media.append(createImage(result.image));
-    content.append(title, spacer);
+    content.append(title, kind);
     card.append(link, media, content);
     item.append(card);
     return item;
@@ -845,8 +848,9 @@ class GammaRentalSearch extends Component {
    * in a new tab, like the result cards.
    * @param {string} text
    * @param {string} url
+   * @param {string} [name] An accessible name that starts with the visible text and adds its context.
    */
-  #createAction(text, url) {
+  #createAction(text, url, name) {
     const item = element(
       'li',
       'predictive-search-results__card predictive-search-results__card--query gamma-rental-search__action'
@@ -857,6 +861,7 @@ class GammaRentalSearch extends Component {
     link.target = '_blank';
     link.rel = 'noopener';
     link.textContent = text;
+    if (name) link.setAttribute('aria-label', name);
     item.append(link);
     return item;
   }

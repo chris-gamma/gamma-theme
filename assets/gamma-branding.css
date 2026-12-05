@@ -27,6 +27,7 @@
   --gamma-measure-panel: 68ch;
 
   --gamma-grid-card-min: 250px;
+  --gamma-grid-column-min: 280px;
   --gamma-grid-gap: 12px;
   --gamma-card-padding: 8px;
   --gamma-rail-size: 264px;
@@ -51,6 +52,7 @@
 
 /* Horizon emits its root variables after this stylesheet. */
 :root:root {
+  --style-border-radius-xs: var(--gamma-radius-card);
   --style-border-radius-sm: var(--gamma-radius-card);
   --style-border-radius-md: var(--gamma-radius-card);
   --style-border-radius-lg: var(--gamma-radius-card);
@@ -278,6 +280,37 @@ p {
 }
 
 /*
+  Collection cards with a border take the card's frame, without the plate's top edge: they lead to a
+  collection rather than sell. The image is contained on Paper inside the card's padding. Horizon always
+  adds `border-style`, so a card whose border is "none" is matched by its style, as Horizon's accordion does.
+*/
+.collection-card.border-style:not(.collection-card--image-bg, [style*='--border-style: none']) {
+  padding: var(--gamma-card-padding);
+  background-color: var(--gamma-color-tile);
+  transition: border-color var(--gamma-motion-frame);
+}
+
+.collection-card:not(.collection-card--image-bg, [style*='--border-style: none'])
+  .collection-card__image
+  img.resource-image__image {
+  object-fit: contain;
+}
+
+/* The collection list page's grid takes columns of at least 280px from 750px, like the product grid. */
+@media screen and (min-width: 750px) {
+  main[data-template^='list-collections']
+    .resource-list.resource-list--grid:has(> .resource-list__item > .collection-card) {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--gamma-grid-column-min), 100%), 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card.border-style:not(.collection-card--image-bg, [style*='--border-style: none']):hover {
+    border-color: var(--gamma-color-control);
+  }
+}
+
+/*
   Horizon's subtle zoom scales the whole tile, and the card around it (`.product-grid__card`,
   `.collection-card__inner`) clips the scaled edges. The image zooms inside the still
   tile instead. Doubled classes outrank Horizon's rules, which load after this file.
@@ -305,12 +338,168 @@ p {
 }
 
 /*
-  Search dialog: product results keep Horizon's 4:5 crop and take the product card's price weight and
-  sale-first order; each group's title, rentals included, uses the label role. Doubled classes
-  outrank Horizon's rules, which load after this file.
+  Search dialog: product and rental results share the card's square contained tile and price figure.
+  From 750px they are plates with the Coal top edge; on phones, compact rows with a 72px thumbnail.
+  Rentals look the same and carry a rental badge (snippets/gamma-rental-search.liquid). Each group's
+  title, rentals included, uses the label role. Doubled classes outrank Horizon's rules, which load after
+  this file.
 */
 .predictive-search-results__card--product .resource-card__content.resource-card__content .price {
-  font-weight: var(--font-weight-bold, 700);
+  font-family: var(--font-heading--family);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.predictive-search-results__card--product .resource-card__content.resource-card__content :is(.compare-at-price, .unit-price) {
+  color: var(--gamma-color-ink);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-fine-size);
+  font-weight: 400;
+}
+
+.predictive-search-results__card--product .resource-card .resource-card__title {
+  color: var(--gamma-color-coal);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Horizon places the hover image against the card, which the tile pads, so the media box holds it instead. */
+.predictive-search-results__card--product .resource-card__media.resource-card__media {
+  position: relative;
+  background-color: var(--gamma-color-tile);
+}
+
+.predictive-search-results__card--product :is(.resource-card__image, .resource-card__image-placeholder) {
+  --resource-card-aspect-ratio: 1 / 1;
+}
+
+.predictive-search-results__card--product .resource-card__image.resource-card__image {
+  object-fit: contain;
+}
+
+/* A result without an image shows its title in the tile, as the product card does. */
+.predictive-search-results__card--product .resource-card__image-placeholder.resource-card__image-placeholder {
+  background-color: var(--gamma-color-concrete);
+  color: var(--gamma-color-ink);
+  font-family: var(--font-heading--family);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/*
+  Horizon's hover and selection pad, fill and outline the item; the tile or row draws its own state
+  instead. Horizon's nested rule works out to (0,6,0), so this one adds the list and component. A result
+  reached by Tab looks like one selected with the arrow keys; its link's own outline is dropped.
+*/
+predictive-search-component .predictive-search-results__list .predictive-search-results__card--product.predictive-search-results__card--product.predictive-search-results__card--product:is(
+    :hover,
+    [aria-selected='true'].keyboard-focus,
+    :focus-visible,
+    :has(.resource-card__link:focus-visible)
+  ) {
+  padding: 0;
+  margin: 0;
+  outline: none;
+  background-color: transparent;
+}
+
+.predictive-search-results__card--product:is(
+    [aria-selected='true'].keyboard-focus,
+    :focus-visible,
+    :has(.resource-card__link:focus-visible)
+  )
+  .resource-card.resource-card {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-card-focus-offset);
+}
+
+.predictive-search-results__card--product .resource-card__link:focus-visible {
+  outline: none;
+}
+
+.predictive-search-results__card--product .resource-card.resource-card {
+  border-radius: var(--gamma-radius-card);
+  transition: border-color var(--gamma-motion-frame), background-color var(--gamma-motion-frame);
+}
+
+@media screen and (min-width: 750px) {
+  .predictive-search-results__wrapper-products.predictive-search-results__wrapper-products {
+    gap: var(--gamma-grid-gap);
+  }
+
+  .predictive-search-results__card--product .resource-card.resource-card {
+    row-gap: var(--gamma-card-padding);
+    padding: var(--gamma-card-padding);
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
+    border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+    background-color: var(--gamma-color-paper);
+  }
+
+  .predictive-search-results__card--product:is([aria-selected='true'], :has(.resource-card__link:focus-visible))
+    .resource-card.resource-card {
+    border-color: var(--gamma-color-accent);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .predictive-search-results__wrapper-products.predictive-search-results__wrapper-products {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .predictive-search-results__card--product .resource-card.resource-card {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 4px;
+    border-block-end: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
+    border-radius: 0;
+  }
+
+  .predictive-search-results__card--product .resource-card__media.resource-card__media {
+    inline-size: 72px;
+    border: var(--border-width-sm, 1px) solid var(--gamma-color-frame);
+  }
+
+  .predictive-search-results__card--product .resource-card__image-placeholder.resource-card__image-placeholder {
+    padding: 4px;
+    font-size: 0.75rem;
+  }
+
+  .predictive-search-results__card--product .resource-card__content.resource-card__content .price {
+    font-size: 1.125rem;
+  }
+
+  .predictive-search-results__card--product:is([aria-selected='true'], :has(.resource-card__link:focus-visible))
+    .resource-card.resource-card {
+    background-color: var(--gamma-color-concrete);
+  }
+}
+
+@media screen and (min-width: 750px) and (hover: hover) and (pointer: fine) {
+  .predictive-search-results__card--product:hover .resource-card.resource-card {
+    border-color: var(--gamma-color-accent);
+  }
+}
+
+@media screen and (max-width: 749px) and (hover: hover) and (pointer: fine) {
+  .predictive-search-results__card--product:hover .resource-card.resource-card {
+    background-color: var(--gamma-color-concrete);
+  }
+}
+
+@media (forced-colors: active) {
+  .predictive-search-results__card--product .resource-card.resource-card {
+    border-color: CanvasText;
+  }
+}
+
+/* Horizon's dialog lets the Clear button shrink below its text, which clips the start of the word. */
+.predictive-search__reset-button.predictive-search__reset-button {
+  flex-shrink: 0;
 }
 
 .search-modal .predictive-search-results__title.predictive-search-results__title {
@@ -633,14 +822,12 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
 }
 
 /*
-  A price block in the group-heading role (the product page's, which Quick Add copies) and a
-  collection card title in it follow the role's 20px phone size; Horizon's h4 preset stays 24px at
-  every width. The product title takes the section-title role's 26px the same way. The price's tax,
-  unit-price and instalment lines keep body type.
+  A price block in the group-heading role (the product page's, which Quick Add copies) follows the
+  role's phone size; Horizon's h4 preset stays 24px at every width. The product title takes the
+  section-title role's 26px the same way. The price's tax, unit-price and instalment lines keep body type.
 */
 @media screen and (max-width: 749px) {
-  product-price.text-block.h4,
-  .collection-card .text-block.h4 {
+  product-price.text-block.h4 {
     --font-h4--size: var(--gamma-type-group-size);
   }
 
@@ -649,9 +836,15 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
   }
 }
 
+/* A collection card title in the h4 preset takes the group role at every width. */
+.collection-card .text-block.h4 {
+  --font-h4--size: var(--gamma-type-group-size);
+  --font-h4--line-height: 1.15;
+}
+
 /*
-  The role's 1.0 line height leaves Oswald's descenders 0.25em below a collection card title's last
-  line, where Horizon's `.collection-card__inner` clips them.
+  Oswald's descenders reach below a collection card title's last line, where Horizon's
+  `.collection-card__inner` clips them.
 */
 .collection-card .text-block.h4 {
   padding-block-end: calc(var(--padding-block-end, 0px) + 0.25em);
@@ -915,6 +1108,16 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/*
+  Collection and search grids at Horizon's medium card size take columns of at least 280px from 750px.
+  Horizon writes each section's own minimum; other sizes, zoom-out and the organic layout keep theirs.
+*/
+@media screen and (min-width: 750px) {
+  .product-grid.product-grid--grid[data-product-card-size='medium']:not([product-grid-view='zoom-out']) {
+    --product-grid-columns-desktop: repeat(auto-fill, minmax(min(var(--gamma-grid-column-min), 100%), 1fr));
+  }
+}
+
 /* A focused Quick Add draws its own ring, so the card's outline is for the card link and swatches. */
 .gamma-product-card:has(:focus-visible:not(.quick-add__button)) {
   outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
@@ -1136,7 +1339,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   background: var(--gamma-color-concrete);
 }
 
-:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
+:is(theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
   display: inline-grid;
   place-items: center;
   inline-size: var(--gamma-control-height);
@@ -1145,12 +1348,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   border-radius: var(--gamma-radius-card);
   color: var(--gamma-color-coal);
   background-color: var(--gamma-color-tile);
+  box-shadow: none;
   transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
 }
 
-:is(.theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close):hover {
+:is(theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close):hover:not(:active) {
   border-color: var(--gamma-color-coal);
   background-color: var(--gamma-color-concrete);
+  box-shadow: none;
 }
 
 :is(.theme-drawer__close-button, .quick-add-modal__close) svg {
@@ -1185,6 +1390,102 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 /* Horizon dims the other filter summaries while one is hovered; the dimming fades like the caret. */
 .facets__summary {
   transition: opacity var(--animation-speed) var(--animation-easing);
+}
+
+/*
+  Filters and sort are labelled controls: Paper, a Control boundary and bold 17px text, on the desktop bar
+  and in the filter drawer. The phone bar keeps Horizon's text opener and grid density toggle.
+*/
+.facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
+.facets--drawer .sorting-filter__container {
+  gap: var(--gap-xs, 0.5rem);
+  align-items: center;
+  padding-inline: 16px;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-tile);
+  font-family: var(--font-body--family);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold, 700);
+  transition: opacity var(--animation-speed) var(--animation-easing),
+    background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
+}
+
+.facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary:hover,
+.facets--horizontal details[open] > .facets__summary,
+.facets--drawer .sorting-filter__container:hover {
+  border-color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-concrete);
+}
+
+.facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary .icon-caret {
+  --icon-opacity: 1;
+}
+
+/* The drawer's sort row is one framed control: its label, then the native select. */
+.facets--drawer .sorting-filter__container {
+  min-block-size: var(--gamma-buy-control-height);
+  margin-inline: var(--theme-drawer-padding);
+  padding-block: 0;
+}
+
+.facets--drawer .sorting-filter__container .facets__label {
+  font-size: inherit;
+}
+
+.facets--drawer .sorting-filter__container .sorting-filter__select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Framed controls replace the rules between the drawer's and the vertical list's rows. */
+.facets.facets:is(.facets--drawer, .facets--vertical) :is(.facets__item, .sorting-filter)::before {
+  content: none;
+}
+
+:is(.facets--drawer, .facets--vertical) :is(.facets__item, .sorting-filter) {
+  margin-block-end: var(--gap-xs, 0.5rem);
+}
+
+.facets .products-count-wrapper {
+  color: var(--gamma-color-ink);
+}
+
+.facets .facets-remove__pill {
+  border-radius: var(--gamma-radius-card);
+}
+
+@media (forced-colors: active) {
+  .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
+  .facets--drawer .sorting-filter__container {
+    border-color: ButtonText;
+  }
+}
+
+/* Pagination items are 52px squares; the current page is Coal. */
+.pagination.pagination {
+  --pagination-size: var(--gamma-buy-control-height);
+  --pagination-inset: 0px;
+  --pagination-radius: 2;
+}
+
+/* A middle page's nine items are wider than a phone, so they wrap. */
+@media screen and (max-width: 749px) {
+  .pagination .pagination__list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.pagination .pagination__link {
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination .pagination__link:focus-visible {
+  outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+  outline-offset: var(--gamma-focus-offset);
 }
 
 /*
