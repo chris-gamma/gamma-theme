@@ -1,0 +1,107 @@
+# Cart revamp (T39; G28)
+
+Status: draft
+Repository: gamma-theme · Branch: `feature/revamp-cart` from current `dev`. It starts after the product page revamp (T38, `feature/revamp-product-page`) is integrated, as the development plan's order sets.
+
+## Goal
+The cart confirms what the customer is buying and what it earns. In the drawer, the total and « Payer » stay in view however long the cart is; the cart page gives the same lines and a summary plate in the same visual language.
+
+## Requirements
+Values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+
+Drawer (revision G's E)
+1. The drawer is 34rem wide and square, with a 72 px header: the title in the group role at 30 px; the count in a 30 px Coal square with Paper text (its text for assistive technology is the existing cart-count string); the framed 44 px close button with a 20 px cross, as already built.
+2. One scroller holds the lines, then the note, the discount field and the ship-together notice in one framed group. A summary pinned to the foot, on Paper, holds only the total (label Inter 18 px bold; value in the figure role at 30 px), the tax line and the checkout button, « Payer » / "Check out", as the one primary button (56 px, Inter 19 px bold). When a cart-level discount applies, the subtotal and the discount lines sit above the total in the pinned summary, as they do in the summary today, so the total is explained where it shows. The Concrete summary band is gone.
+3. The note, discount and notice each appear once in the drawer, with their IDs unique, and the section re-render keeps working.
+
+Lines (drawer and page)
+4. A line has 20 px block padding on 1 px Frame rules; a 96 px image tile (contained, Paper, 1 px Frame); the title Inter 17 px bold; options and unit price Ink 15 px; the price in the figure role at 22 px; the availability line 15 px; a 52 px quantity stepper; and remove as the existing 44 px bin button named « Retirer {{ title }} » / "Remove {{ title }}". Line notices keep their order under the line: availability, then gift.
+
+Cart page
+5. The page starts with a short design-review mock-up (the lines and the summary plate) and Chris's approval. Then: the same line treatment, and the summary as a plate (Paper, 1 px Frame, 3 px Coal top edge, 28 px padding) beside the lines from 990 px and below them on narrower screens. The page's totals, note, discount and notice render as they do today.
+6. The empty cart keeps its compact notice of menu links (Theme settings, Cart), in the drawer and on the page.
+
+Strings
+7. No new strings; existing keys only (title, count, estimated total, checkout, remove).
+
+States and performance
+8. States handled: mixed in-stock and backordered lines, several notices on one line, discounts and compare-at prices, long French product and option names, more than 50 lines, the note open, the discount's error, the empty cart with and without its menu, the drawer at 320 px, docked at 1440 px (the header's narrow step at 960 px) and at 200% zoom, reduced motion, forced colours. Keyboard order runs from the close button through the lines, note, discount and « Payer ».
+9. Cart render time for the `performance-check` skill's test carts is no slower than `927b82d`; no new requests.
+
+## Acceptance criteria
+- [ ] A1 (R1): the drawer is 34rem and square with the 72 px header, 30 px title, 30 px Coal count square with Paper text and the framed 44 px close button, in both languages.
+- [ ] A2 (R2): the total and « Payer » stay visible while the lines, note and discount scroll, at every width and at 200% zoom. Without a cart-level discount, the summary shows only the total, tax line and Payer, which is 56 px and the only primary button. With a discount code applied, the subtotal and discount lines show above the total, also at 320 px and at 200% zoom.
+- [ ] A3 (R3): the drawer holds one note field, one discount field and one notice with unique IDs; quantity changes, removal, discounts, notes, Quick Add into the cart and the checkout handoff behave as before, with the section re-rendering correctly.
+- [ ] A4 (R4): line sizes, fonts, tile and notice order match the requirement on the drawer and the page; remove is a named 44 px button; the stepper measures 52 px, buttons included.
+- [ ] A5 (R5): the page's mock-up is approved before building; the page's line treatment matches the drawer's and its summary is a plate beside the lines from 990 px and below them under 990 px; totals, note, discount and notice behave as before.
+- [ ] A6 (R6): the empty cart keeps its menu notice, with and without its menu, in the drawer and on the page.
+- [ ] A7 (R7): no string was added or reworded.
+- [ ] A8 (R8): every state listed renders without overflow, clipped text, overlap or Liquid error, and keyboard order is as stated.
+- [ ] A9 (R9): cart render time for the nine-line test cart, a one-line cart and the empty cart is no slower than `927b82d`; the network log shows no new request.
+- [ ] A10 (all): revamp checks 1–10 are reported on the nine-line test cart, a one-line cart and the empty cart, page and drawer, in both languages.
+
+## Out of scope
+- The checkout page and its branding (store data item 12).
+- Cart state, quantity rules, discounts display logic, accelerated checkout and the note field's behaviour.
+- The product page's Quick Add layout, and the header's cart icon beyond what exists.
+- Fixing upstream Horizon behaviour found on the way: it is reported, not worked around.
+
+## Decisions
+- D1: The note, discount and ship-together notice live in the cart summary snippet, not the drawer snippet (G28's text is corrected here): the cart page renders the same summary, so splitting them takes two marked edits, justified because CSS can't reorder them without breaking reading order.
+- D2: The two marked edits:
+  - The cart summary snippet takes a part parameter. It renders one of: the actions (note and discount field) and the notice; the subtotal and discount lines, the totals and the checkout; or everything in today's order when the parameter is absent, so the cart page is unchanged.
+  - The cart drawer snippet renders the two parts, in the scroller and in the pinned summary.
+  - No other Horizon file is edited. The subtotal and discount container stays in the markup when it's empty, because Horizon morphs it.
+- D3: Each part renders once, so the note and discount keep unique IDs and the section re-render keeps working.
+- D4: The 52 px stepper is reached by setting Horizon's own button-size and stepper-width properties locally on the cart's stepper, rather than overriding its inner rules one by one.
+- D5: The drawer's 34rem comes from the drawer width custom property, not a rewritten rule.
+- D6: The page starts with a design-review mock-up because revision G didn't mock it (Building the revamp, "Approval within the build").
+
+## Open decisions
+None.
+
+## Boundaries
+- Follow `AGENTS.md`: "Pre-launch allowance", "Store access", "Branches and commits", "Checks", "Theme rules" and "Tests and documentation". Reports state each store action.
+- Store operations are on Gamma-Dev only, after the identity check (test carts, discount codes and notes there are fine, and creating a discount code is an Admin write allowed under the pre-launch allowance and reported). Primary is not touched by this plan.
+- Impeccable: check `telemetry status` first. Detect, audit, critique, polish, harden and adapt are allowed on the cart. Never run init, shape, extract, document, world, live, hooks, pin, the storage verbs, login, health or telemetry on.
+- No real order or payment submissions: stop at the checkout handoff. Chris's own `shopify theme dev` on port 9292 is never stopped.
+- The two marked edits start with `Gamma:` and are listed, with the Horizon selectors and properties used (the drawer width and button-size properties, the cart actions, totals and checkout containers, the quantity selector), in `README.md`'s "Updating Horizon" section.
+- No JavaScript is added.
+
+## Checks
+- `npm run check:all` passes: Theme Check without errors and only the known Horizon warnings README lists, JavaScript types, unit tests, whitespace.
+- Rendered checks on Gamma-Dev with the `rendered-check` skill on port 9293 (never 9292), in French (`/`) and English (`/en`), at 320, 390, 750, 768, 1024, 1280, 1440 and 1920 px as revamp checks 1–5 require, on the cart page (`/cart`, `/en/cart`) and the drawer, with the nine-line test cart, a one-line cart and the empty cart; the drawer docked at 1440 px and at 200% zoom.
+- Test carts, written by step 1 to `carts.json` in the evidence folder as the `performance-check` skill expects (variant IDs looked up on Gamma-Dev):
+  - `nine`, the nine-line cart: `t9-fixture-two-available` × 2, `t8-fixture-sale-backorder` (backorder and a compare-at price), `s5-proof-special`, `s5-proof-pickup`, a product from the `t5-fixture-gift-kinds` campaign with its gift line, `t8-fixture-swatches`, `stihl-gta-26-battery-pruning-saw-set` (long French title), `gamma-dev-b18-recip` (compare-at price) and `as-2-battery`;
+  - `one`: `as-2-battery`;
+  - `long`: 51 available variants of different products, one each, for the more-than-50-lines state;
+  - the empty cart.
+- An order-level discount code on Gamma-Dev (an amount or percentage off the order) for the valid-code and discount states. The subtotal and discount lines render only for cart-level discounts (`snippets/cart-summary.liquid:14`), so a product-level or shipping code doesn't test R2. Create one if none exists, through Admin or the Shopify connector; the CLI's token can't read discounts.
+- Real input for quantity, removal, note, discount (valid and invalid codes), Quick Add into the cart, and keyboard order with Escape returning focus.
+- Revamp check 6 (theme editor: cart settings save and reload) needs Chris and is reported as not run until he has done it.
+- Revamp check 7: the `performance-check` skill against `927b82d` for cart render time on its test carts and traces at 4× and 6× CPU throttling for the cart page.
+- Revamp check 9: Impeccable's polish, harden and detector on saved snapshots of the drawer and the page in both languages at 390 and 1440 px; findings fixed or recorded with a reason, Gamma Red's and the Brand badges' exceptions and the plan's decisions taking precedence.
+- Captures compared with revision G's `mock/g/after/cart-*.png` for the drawer and with the approved mock-up for the page; `get_change_risk` for `dev..HEAD`.
+- Evidence under `/home/chris/shopify/gamma-scs-handoff/design-review/<date>-<short-commit>-revamp-cart/`; each check reported as passed, failed, blocked or not run with the commit.
+
+## Steps
+1. Confirm the dependencies are integrated; check the Gamma-Dev identity; start `shopify theme dev -e dev` on 9293; write `carts.json` and set up the discount code as Checks lists; capture the drawer and page for the test carts in both languages as the baseline, one of them with the code applied. Then make the cart page mock-up (lines and summary plate) with the `design-review` skill and stop for Chris's approval before building the page. Stop point: nothing else is built until the mock-up is answered. Serves A5.
+2. Markup: the two marked edits and the pinned summary, the framed group in the scroller, with unique IDs checked and the section re-render working. Ends with the drawer behaving as before functionally on the nine-line cart. Serves A2, A3.
+3. Drawer styling: width, header, count, summary band replaced by the pinned Paper summary, Payer. Ends with the drawer checked at 320, 390 and docked 1440 px in both languages. Serves A1, A2.
+4. Lines: tile, type, notices order, 52 px stepper, remove, for the drawer and the page. Ends with the mixed and backordered line states checked in both. Serves A4, A8.
+5. Cart page: the approved mock-up built as the summary plate and layout, the empty cart on both. Ends with the page checked at all widths. Serves A5, A6.
+6. Finishing: the state matrix, revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A7–A10.
+
+## Progress
+Not started.
+
+## References
+- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T39), G28.
+- Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/cart-{fr,en}-{390,1440}.png`.
+- Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t38-t39.md`:
+  - `snippets/cart-summary.liquid`: the subtotal and cart-level discount lines at `:13-42` (rendered only when a cart-level discount applies; the container always stays), `.cart-actions` at `:44-218` (note, discount), the ship-together notice at `:255`, totals at `:226`, checkout at `:258-284`; `blocks/_cart-summary.liquid:36` renders it for the page. The discount button's Gamma mark is at `:158-162`.
+  - `snippets/cart-drawer.liquid`: existing mark at `:117`; the drawer is gated to `settings.cart_type == 'drawer'` and not the cart template; the count badge is `.theme-drawer__badge` (`:81-94`; Horizon sizes it in `snippets/theme-drawer-styles.liquid:117-137`); the close button is already restyled at `assets/gamma-branding.css:1139-1159`; width reads `var(--theme-drawer-width, var(--sidebar-width))`.
+  - Existing Gamma cart rules: Concrete summary band `assets/gamma-branding.css:742-790`, page summary `:746-773`, total label and value `:792-805`, empty cart `:807-840`, stepper `:1093-1098` (52 px outer height; the inner buttons stay 36 px).
+  - Horizon sizes the cart stepper from `--button-size-md` and `--quantity-selector-width` (`snippets/cart-products.liquid:1037-1052`); `--button-size-md` is 36 px (`snippets/theme-styles-variables.liquid:563`).
+  - Strings: `content.cart_title`, `accessibility.cart_count`, `content.cart_estimated_total`, `content.checkout` (« Payer »), `accessibility.remove_item`; availability lines are `snippets/gamma-availability-line.liquid`.
+  - Churn: `snippets/cart-products.liquid` is the highest (28 commits); `snippets/cart-summary.liquid` 16, `snippets/cart-drawer.liquid` 8.

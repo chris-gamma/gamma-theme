@@ -1,0 +1,70 @@
+# Home doors (T52; G36)
+
+Status: draft
+Repository: gamma-theme · Branch: `feature/home-doors` from current `dev`. It starts after the home page revamp (T37, `feature/revamp-home`) is integrated.
+
+## Goal
+A customer who has read the home page's hero can follow a photograph to each of the three: buying, renting and repairing. Chris can change each door's image, words and link in the theme editor.
+
+## Requirements
+Layout values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+
+1. Three doors sit directly under the hero in a row (20 px gap, page width, 40 px above, none below). Each is one link holding a 3:2 image tile, a title, a line and a 22 px arrow. A door to another site (the rental catalogue) opens in a new tab and says so in visually hidden text. The link's name is its title, line and, where it applies, the new-tab note. The door has no heading element (the doors have no section heading, so a heading would skip a level).
+2. Merchant settings per door: image, title, line, "Rental site" checkbox (uses the rental site address for the current language from Theme settings and opens in a new tab; same wording and info as the editorial panel's), and link plus "open in new tab" shown only when "Rental site" is off. Schema labels "Door" / « Porte », "Title" / « Titre », "Line" / « Ligne »; the rest reuse existing keys. Merchants may show one to three doors.
+3. Image: widths 240, 360, 480, 720, 960 and 1200, lazy-loaded, sized for a third of the page from 750 px and 120 px below, `object-fit: cover` around the image's focal point. Without an image the door shows a Concrete 3:2 tile with the Gamma monogram at 8% Coal and no words.
+4. Look from 750 px: Paper card, 1 px Frame, 2 px radius; body 16 by 18 px; title in the group role at 26 px; line in Ink 15 px; arrow at the right. With a fine pointer, hover turns the frame Control, underlines the title (2 px) and moves the arrow 4 px over 160 ms (no movement under reduced motion); keyboard focus is a 2 px Coal outline 2 px out.
+5. Below 750 px the doors stack 12 px apart as rows: 120 px image at least 96 px tall, body 12 by 14 px, title 22 px.
+6. Content in the template, English as the theme default: "Buy" / "Equipment and tools, in store and online." → Tools & equipment collection; "Rent" / "The rental catalogue: call or come to the counter." with "Rental site" on; "Get it repaired" / "Our service shop, with original parts." → Service page. Links to resources are `shopify://` references. Images: the rental panel's photograph on Rent until the shot exists; the other two empty. French, entered on Gamma-Dev: « Acheter » / « Équipement et outils, en magasin et en ligne. »; « Louer » / « Le catalogue de location : appelez ou passez au comptoir. »; « Faire réparer » / « Notre atelier, avec des pièces d’origine. ». French follows Q18: typographic apostrophes and a no-break space before the colon.
+7. States handled: doors with zero, one and three images, one or two doors, an external door; long French lines at 320 px. Keyboard order is hero, search, doors, promotions.
+8. The home template's Liquid render median is no worse than at `927b82d`; CLS from the doors is 0.
+
+## Acceptance criteria
+- [ ] A1 (R1, R2): each door is one link whose accessible name includes its title and line (and the new-tab note for an external one); it has no heading element; the rental door opens the rental site for the current language in a new tab.
+- [ ] A2 (R3, R4, R5): door images, titles, lines and links change from the theme editor with no code change; an empty image shows the monogram tile with no words; at 1440 px the doors are three columns 20 px apart and at 390 px rows with a 120 px image; hover, focus and reduced-motion behaviour are as specified.
+- [ ] A3 (R6): the doors' English and French content matches R6's words, with Q18's typography in French.
+- [ ] A4 (R7): every state listed renders without overflow, clipped text or Liquid error; keyboard order is as stated.
+- [ ] A5 (R8): the home Liquid render median is no worse than `927b82d` (4× and 6× CPU traces); CLS from the doors is 0.
+
+## Out of scope
+- The hero, promotions, products and panels (T37) and the ad band (T53).
+- Shooting or editing photographs; door images beyond the stand-ins in R6.
+
+## Decisions
+- D1: Doors are a Gamma block (`gamma-door`) inside Horizon's `section`, because Horizon's `group` link is an empty overlay anchor with no name and Horizon's `image` block has no 3:2 ratio. G36 allows this when a group can't be one link.
+
+## Open decisions
+None.
+
+## Boundaries
+- Follow `AGENTS.md`: "Pre-launch allowance", "Store access", "Branches and commits", "Checks", "Theme rules" and "Tests and documentation". Reports state each store action.
+- Store operations are on Gamma-Dev only, after the identity check. French door content entered on Gamma-Dev is allowed under the pre-launch allowance and reported. Primary is not touched by this plan.
+- No real contact or newsletter submissions. Chris's own `shopify theme dev` on port 9292 is never stopped.
+- No Horizon file is edited for the doors. `README.md`'s "Updating Horizon" section lists the Horizon selectors and properties used: the section's block container for the doors' stacking rule.
+- Gamma-owned JavaScript: none planned; if any is added, it follows the unit-test rule.
+- Impeccable: check `telemetry status` first. Detect, audit, critique, polish, harden and adapt are allowed on the home page. Never run init, shape, extract, document, world, live, hooks, pin, the storage verbs, login, health or telemetry on.
+
+## Checks
+- `npm run check:all` passes: Theme Check without errors and only the known Horizon warnings README lists, JavaScript types, unit tests, whitespace.
+- Rendered checks on Gamma-Dev with the `rendered-check` skill on port 9293 (never 9292): `/` and `/en`, at 320, 390, 750, 768, 1024, 1280, 1440 and 1920 px, in French and English (no overflow or clipped text, 200% zoom at 1280 and 390 px, keyboard and focus, reduced motion and forced colours, contrast pairs measured), and real input for the doors' hover, focus and keyboard order.
+- The state matrix in R7, each state set up on Gamma-Dev and captured.
+- Revamp check 6 (theme editor: the doors' settings save and reload; adding, removing and reordering doors) needs Chris and is reported as not run until he has done it.
+- Revamp check 7: the `performance-check` skill against `927b82d` for the home template (Liquid render medians; 4× and 6× CPU traces for LCP, CLS, INP, long tasks).
+- Revamp check 9: Impeccable's polish, harden and detector on saved snapshots of the home page in both languages at 390 and 1440 px; findings fixed or recorded with a reason, Gamma Red's and the Brand badges' exceptions and the plan's decisions taking precedence.
+- Design-review captures compared with revision G's `mock/g/after/home-*.png`; `get_change_risk` for `dev..HEAD`.
+- Evidence under `/home/chris/shopify/gamma-scs-handoff/design-review/<date>-<short-commit>-home-doors/`; each check reported as passed, failed, blocked or not run with the commit.
+
+## Steps
+1. Confirm the dependencies are integrated and `dev` is at the expected commit; check the Gamma-Dev identity; start `shopify theme dev -e dev` on 9293; capture the baseline home pages in both languages. Ends with the baseline captured.
+2. Doors: the block, its settings and strings, the three doors in the template with their English and French content. Ends with doors checked with zero, one and three images, an external door and keyboard order. Serves A1–A3.
+3. Finishing: the state matrix, rendered checks, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A4, A5.
+
+## Progress
+Not started.
+
+## References
+- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T52), G36.
+- Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/home-{fr,en}-{390,1440}.png`.
+- Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t37-t40.md`:
+  - `snippets/group.liquid:44-52` (empty overlay anchor); `blocks/image.liquid:1-18` (no 3:2 ratio).
+  - Patterns to copy: `blocks/gamma-editorial-panel.liquid:11-14` (rental site link), `:68-132` styles; `snippets/gamma-promotion-card.liquid:91-98` (`--gamma-monogram` empty art).
+  - Locale keys: `gamma_promotion.new_tab`, `settings.open_new_tab`; the locale files contain `//` comments, so they don't parse as strict JSON.
