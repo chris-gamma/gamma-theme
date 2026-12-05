@@ -1,6 +1,6 @@
 # Trimming the development plan's decisions and questions
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `docs/plan-slim-decisions` from `dev` once `docs/plan-slim-features` ([plan-slim-features.md](plan-slim-features.md)) is integrated
 
 The last of three plans for the development plan, after [plan-agent-setup.md](plan-agent-setup.md) and [plan-slim-features.md](plan-slim-features.md).

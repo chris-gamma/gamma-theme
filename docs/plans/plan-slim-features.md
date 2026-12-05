@@ -3,7 +3,7 @@
 Status: ready
 Repository: gamma-theme · Branch: `docs/plan-slim-features` from `dev` once `docs/plan-agent-setup` ([plan-agent-setup.md](plan-agent-setup.md)) is integrated
 
-The second of three plans for the development plan; [plan-slim-decisions.md](plan-slim-decisions.md) follows it.
+The second of three plans for the development plan; [plan-slim-decisions.done.md](plan-slim-decisions.done.md) follows it.
 
 ## Goal
 `docs/development-plan.md` is 523 KB, most of it implementation records, test logs and planning-era hedges inside the 38 feature sections, with the settled rules buried in them. Each feature should read as its current specification: what it does, how it's accepted and where its verification stands. The full text stays in Git history.
@@ -31,7 +31,7 @@ The second of three plans for the development plan; [plan-slim-decisions.md](pla
 - [ ] A8: `npm run check:all` passes, `git diff --check dev...HEAD` is clean, every `](#…)` link resolves to a heading, and the diff changes only `docs/development-plan.md`, this plan and R10's pointers.
 
 ## Out of scope
-- The decisions and questions tables: [plan-slim-decisions.md](plan-slim-decisions.md).
+- The decisions and questions tables: [plan-slim-decisions.done.md](plan-slim-decisions.done.md).
 - What [plan-agent-setup.md](plan-agent-setup.md) changed: permissions, store tasks, the branch sequence, Releases.
 - Settling open questions, changing statuses or re-verifying anything: this rewrites the record, it doesn't extend it.
 - README.md, AGENTS.md, the skills, the SCS proposals and other repositories. A gap found in README's Horizon dependencies goes in the report as a suggestion.

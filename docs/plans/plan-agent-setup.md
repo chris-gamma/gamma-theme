@@ -3,7 +3,7 @@
 Status: ready
 Repository: gamma-theme · Branch: `docs/plan-agent-setup` from current `dev` (`07a730d` when this was planned, with the revamp completion's plans in place) · Worktree: `/home/chris/shopify/gamma-theme/.claude/worktrees/dev-plan-update-6e6562` (now on `claude/dev-plan-update-6e6562` at `main`, `77e7d1f`; switch to the new branch there)
 
-The first of three plans for the development plan, each on its own branch and integrated before the next starts: this one, then [plan-slim-features.md](plan-slim-features.md), then [plan-slim-decisions.md](plan-slim-decisions.md).
+The first of three plans for the development plan, each on its own branch and integrated before the next starts: this one, then [plan-slim-features.md](plan-slim-features.md), then [plan-slim-decisions.done.md](plan-slim-decisions.done.md).
 
 ## Goal
 `docs/development-plan.md` should be the project-level plan the rewritten AGENTS.md expects: features, acceptance criteria, branch order and status, and decisions, with each branch planned in `docs/plans/` and every operational permission left to AGENTS.md. Today it restates permission rules that the pre-launch allowance overrides, calls its store tasks "sessions", carries a long dated history log and still has decisions that make `dev` a published theme.
@@ -31,7 +31,7 @@ The first of three plans for the development plan, each on its own branch and in
 
 ## Out of scope
 - Rewriting the features into a new shape: [plan-slim-features.md](plan-slim-features.md).
-- Splitting the questions table and trimming the decision log: [plan-slim-decisions.md](plan-slim-decisions.md).
+- Splitting the questions table and trimming the decision log: [plan-slim-decisions.done.md](plan-slim-decisions.done.md).
 - AGENTS.md, README.md, the skills and the Claude Code settings.
 - The SCS proposals in `docs/`, which are background.
 - Other repositories' plans, such as `gamma-campaign-manager`'s `docs/plan.md`.
