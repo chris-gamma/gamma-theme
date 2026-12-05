@@ -10,6 +10,12 @@ Shared by Claude Code (through CLAUDE.md), Codex and Copilot. Working preference
   - Gamma-Dev (development): `gamma-dev-2318.myshopify.com`, shop ID 81927143660.
 - Themes and branches: both stores publish `gamma-theme/live`, which follows the `live` branch through Shopify's GitHub integration; each also has an unpublished `gamma-theme/dev` that follows `dev`. A push to `dev` updates Primary's unpublished theme; a release (moving `live`) changes both published themes; a theme editor save on either store becomes a Shopify commit on `live` that the next release must review. Use an unpublished theme for editor experiments.
 
+## Pre-launch allowance (until the February 2027 soft launch)
+Remove this section at the soft launch; the rules below then apply as written.
+- Until then, this section overrides the approval requirements in "Store access" and "Branches and commits". Agents may, without asking first: push any branch, including `dev` and `main`; integrate into `dev`; run releases, including the push that moves `live`; and run store operations on Gamma-Dev and Primary (theme pushes, previews, publishing, uploads, Admin data changes, fixtures, switching the connector's store).
+- Report each such action in the final summary: what ran, against which store, theme or branch, and the result.
+- Still confirm the store's identity before a store operation. These rules keep applying: every commit and merge is signed; branches are named as below; a force push or history rewrite states its reason in the report; secrets are never printed. Real contact, newsletter, order or payment submissions still need Chris's approval.
+
 ## Scope
 - Make minimal, targeted changes inside this repository. Preserve Gamma's customizations, vendor tags, attribution and [LICENSE.md](LICENSE.md); inspect the code and its history before replacing anything.
 - Decide in this order: Chris's instructions; current Shopify platform behaviour; Horizon's architecture and conventions; Gamma's established conventions; general practice. Name conflicts. The order never justifies unsupported or unsafe changes, or replacing working Gamma behaviour because a newer pattern exists.
@@ -21,7 +27,7 @@ This section governs every store operation, including development and unpublishe
 - Confirm the store first: `shopify store execute -s gamma-dev-2318.myshopify.com -q '{ shop { id } }'` must return Gamma-Dev's shop ID. `shopify.theme.toml`'s default environment is Primary, so theme commands for Gamma-Dev use `-e dev`.
 - The one standing authorization is a rendered check: `shopify theme dev` previewing Gamma-Dev's development theme, after that identity check, with the `rendered-check` skill.
 - Everything else needs Chris's approval for that exact operation: Admin data changes, fixtures, uploads to other themes, publishing, pushes and switching the connector's store.
-- Every Primary operation, read or write, needs explicit approval, and a Gamma-Dev approval never extends to it. Pushing `dev` and moving `live` are Primary operations. In Claude Code a hook blocks commands that target Primary, publish, release or force-push; Chris runs those himself.
+- Every Primary operation, read or write, needs explicit approval, and a Gamma-Dev approval never extends to it. Pushing `dev` and moving `live` are Primary operations.
 - Chris may be running his own `shopify theme dev` on port 9292 against the same development theme: use another port, never stop his process, and say when the development theme holds your files. Switching branches in a checkout that a running `theme dev` watches uploads those files.
 - The Shopify connector may be connected to either store: check `get-shop-info` first and don't switch its store unasked (switching revokes its access). For authorized Admin operations prefer the connector or Shopify CLI to browser automation.
 - `.env` holds the storefront password: load it into commands without printing it.

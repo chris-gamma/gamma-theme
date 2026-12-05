@@ -1,7 +1,6 @@
 ---
 name: horizon-update
 description: Update the theme to a new stable Shopify Horizon release - verify and tag the release, merge it on a chore/horizon-<version> branch, keep the vendor files and English/French locales right, and re-check every Gamma change inside Horizon's files. Use when Chris asks to update or evaluate a Horizon version.
-disable-model-invocation: true
 ---
 
 # Horizon update

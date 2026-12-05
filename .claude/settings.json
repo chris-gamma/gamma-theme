@@ -1,13 +1,5 @@
 {
   "permissions": {
-    "ask": [
-      "Bash(git push *)",
-      "Bash(shopify store execute * --allow-mutations *)",
-      "Bash(shopify theme delete *)",
-      "Bash(shopify theme push *)",
-      "Bash(shopify theme rename *)",
-      "Bash(shopify theme share *)"
-    ],
     "deny": [
       "mcp__024bf15d-babc-4696-b071-9eaa946dbf9c",
       "mcp__30dcb780-79fe-43b9-ac16-da961038db48",
