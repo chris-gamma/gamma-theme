@@ -1,6 +1,7 @@
 ---
 name: integrate
 description: Merge a finished branch into dev the way this repository does it - checks, signed commits, plain commit messages, a no-ff merge commit, the development plan update, then a push only with Chris's approval. Use when Chris asks to integrate, merge or land a branch.
+disable-model-invocation: true
 ---
 
 # Integrate a branch into `dev`
