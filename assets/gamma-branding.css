@@ -358,7 +358,9 @@ p {
   line-height: 1.4;
 }
 
+/* Horizon places the hover image against the card, which the tile pads, so the media box holds it instead. */
 .predictive-search-results__card--product .resource-card__media.resource-card__media {
+  position: relative;
   background-color: var(--gamma-color-tile);
 }
 
