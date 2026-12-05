@@ -135,7 +135,7 @@
   },
   "gamma_rental": {
     "heading": "Équipement à louer",
-    "card_label": "{{ title }}, détails de location",
+    "card_label": "{{ title }}, détails de location (s’ouvre dans un nouvel onglet)",
     "loading": "Recherche en cours…",
     "view_all": "Tout voir",
     "view_all_label": "Tout voir en location",

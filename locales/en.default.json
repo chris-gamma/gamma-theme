@@ -144,7 +144,7 @@
   },
   "gamma_rental": {
     "heading": "Equipment for rent",
-    "card_label": "{{ title }}, rental details",
+    "card_label": "{{ title }}, rental details (opens in a new tab)",
     "loading": "Searching…",
     "view_all": "See all",
     "view_all_label": "See all rental results",
