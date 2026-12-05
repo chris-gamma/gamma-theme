@@ -340,8 +340,9 @@ p {
 /*
   Search dialog: product and rental results share the card's square contained tile and price figure.
   From 750px they are plates with the Coal top edge; on phones, compact rows with a 72px thumbnail.
-  Rentals look the same and carry a rental badge (snippets/gamma-rental-search.liquid). Each group's title, rentals included, uses the label role. Doubled
-  classes outrank Horizon's rules, which load after this file.
+  Rentals look the same and carry a rental badge (snippets/gamma-rental-search.liquid). Each group's
+  title, rentals included, uses the label role. Doubled classes outrank Horizon's rules, which load after
+  this file.
 */
 .predictive-search-results__card--product .resource-card__content.resource-card__content .price {
   font-family: var(--font-heading--family);
@@ -1108,9 +1109,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
-  Collection and search grids at Horizon's medium card size take columns of at least 280px from 750px,
-  four at 1440px. Horizon writes each section's own minimum; other sizes, zoom-out and the organic layout
-  keep theirs.
+  Collection and search grids at Horizon's medium card size take columns of at least 280px from 750px.
+  Horizon writes each section's own minimum; other sizes, zoom-out and the organic layout keep theirs.
 */
 @media screen and (min-width: 750px) {
   .product-grid.product-grid--grid[data-product-card-size='medium']:not([product-grid-view='zoom-out']) {
@@ -1448,16 +1448,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   margin-block-end: var(--gap-xs, 0.5rem);
 }
 
-.facets--horizontal .facets__filters-wrapper {
-  column-gap: var(--gap-xs, 0.5rem);
-}
-
 .facets .products-count-wrapper {
   color: var(--gamma-color-ink);
-}
-
-.facets .facets__panel-content {
-  border-radius: var(--gamma-radius-card);
 }
 
 .facets .facets-remove__pill {
