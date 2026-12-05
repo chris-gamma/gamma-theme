@@ -1411,7 +1411,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /* Framed controls replace the rules between the drawer's and the vertical list's rows. */
-:is(.facets--drawer, .facets--vertical) :is(.facets__item, .sorting-filter)::before {
+.facets.facets:is(.facets--drawer, .facets--vertical) :is(.facets__item, .sorting-filter)::before {
   content: none;
 }
 
