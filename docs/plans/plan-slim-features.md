@@ -73,8 +73,8 @@ Sizes are on `dev` at `07a730d`.
 
 ## Progress
 Base: `dev` at `ee691c5` (the full-text revision the plan names).
-- Done: the shape stated in "From row to branch" (R2); G16.
-- Remaining: steps 3–11.
+- Done: the shape stated in "From row to branch" (R2); G13–G17.
+- Remaining: steps 3, 4 and 6–11.
 
 ## References
 - The shape applied to G16 (8.6 KB today, about 3 KB after): the status line; "Customers plan a visit from the schedule that actually applies, holidays included, and every placement shows the same one."; requirements for the override → dated exception → regular entry precedence with the contact message as fallback, what makes an entry usable, the exception window and overlap order, the 50-entry limit, the table's notice, highlights and layouts, and Q35's closed-day wording, all taken from today's "Local implementation" paragraph; the seven criteria unchanged; one verification note for `feature/store-hours` (27 fixed-instant cases, the 50-entry fallback, both languages and placements at 320–1440 px; open: theme editor, screen readers, Firefox and Safari, DST authoring in Admin, Primary's content); "Prototype: `blocks/hours-table.liquid`, precedence kept, typed access, overlaps and dates redesigned."
