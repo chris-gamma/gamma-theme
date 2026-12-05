@@ -279,28 +279,32 @@ p {
 }
 
 /*
-  Collection cards take the card's frame from their block settings, without the plate's top edge: they lead
-  to a collection rather than sell. The image is contained on Paper inside the card's padding.
+  Collection cards with a border take the card's frame, without the plate's top edge: they lead to a
+  collection rather than sell. The image is contained on Paper inside the card's padding. Horizon always
+  adds `border-style`, so a card whose border is "none" is matched by its style, as Horizon's accordion does.
 */
-.collection-card.border-style:not(.collection-card--image-bg) {
+.collection-card.border-style:not(.collection-card--image-bg, [style*='--border-style: none']) {
   padding: var(--gamma-card-padding);
   background-color: var(--gamma-color-tile);
   transition: border-color var(--gamma-motion-frame);
 }
 
-.collection-card:not(.collection-card--image-bg) .collection-card__image img.resource-image__image {
+.collection-card:not(.collection-card--image-bg, [style*='--border-style: none'])
+  .collection-card__image
+  img.resource-image__image {
   object-fit: contain;
 }
 
-/* A grid of collection cards takes columns of at least 280px from 750px, like the product grid. */
+/* The collection list page's grid takes columns of at least 280px from 750px, like the product grid. */
 @media screen and (min-width: 750px) {
-  .resource-list.resource-list--grid:has(> .resource-list__item > .collection-card) {
+  main[data-template^='list-collections']
+    .resource-list.resource-list--grid:has(> .resource-list__item > .collection-card) {
     grid-template-columns: repeat(auto-fill, minmax(min(var(--gamma-grid-column-min), 100%), 1fr));
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .collection-card.border-style:not(.collection-card--image-bg):hover {
+  .collection-card.border-style:not(.collection-card--image-bg, [style*='--border-style: none']):hover {
     border-color: var(--gamma-color-control);
   }
 }
