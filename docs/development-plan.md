@@ -691,346 +691,221 @@ Cover plural strings at 0, 1, 2 and 1,000 or more; strings with links; strings s
 
 ### G07 — Product information and scoped updates
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03. **Rows:** none; built on `feature/product-information` before the branch table.
 
-#### Purpose
+Customers see what a purchase includes, whether its specifications suit the job, how to use and maintain it and which policies apply, for the option they actually selected. Merchants maintain common information once on the product and supply variant differences only where a bare tool and a kit differ.
 
-Give customers the information needed to judge what they are buying: what is included, whether its specifications suit the job, how to use or maintain it, and which policies apply. A bare tool and a kit can need different information even within one product. Merchants should maintain common information once and supply variant-specific differences where necessary; the displayed information must follow the option the customer actually selects.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Provide eight independently manageable families: included items, technical specifications, Gamma's advice, parts/accessories, manuals/documentation, FAQ, warranty, and returns/exchanges.
-- Present included items as the contents of the selected purchase, keep optional accessories distinct, and provide usable links to the relevant manuals and policy content. Do not imply compatibility or included equipment that the approved content does not establish.
-- Use usable selected-variant content first, then product content. Empty/cleared variant content inherits the product content; an explicit hide override is not currently a requirement.
-- Hide rows with no useful content while retaining meaningful rich text, media and document links. Preserve ordered specification labels/values, units and everything after the first colon.
-- Let merchants control row ordering, headings, icons and initial-open state through appropriate editor components.
-- Update the relevant information when the customer changes an option or combined product, without requiring a full page reload. The content must agree with the selected price and purchase controls while preserving surviving disclosure state and appropriate keyboard focus. Hide previous information while the selection loads. A failed selection restores the previous confirmed variant, picker and information, announces recovery and cancels Add to Cart actions queued against the failed choice; purchasing the restored variant requires a fresh action. Sold-out variants and successfully rendered nonexistent combinations remain native selection states. When restoration is unavailable, show a full-page recovery link.
-
-#### Appearance and placement
-
-Place the eight information families in a disclosure/accordion group beneath the product description within the main product-information area. Use clearly labeled rows, consistent dividers and expand/collapse indicators; allow optional row icons and merchant ordering. The starting composition opens included items and technical specifications and leaves the other rows collapsed, with initial state editable. Show specifications as a readable label/value table and preserve rich-text hierarchy and document links in the other rows. Empty rows leave no empty headings or separators.
-
-Escape translated and merchant-authored headings once in summaries and specification captions. Default dividers are the design language's 12% Coal hairlines (G27, 2026-11-21; Gamma Red until then), with merchant overrides preserved. Titles, icons and content retain their native colours in both open and closed states.
-
-#### Technical-specification table
-
-Render a semantic table inside the specification disclosure, with a visually hidden caption matching its heading and no redundant visible column headings. Use fixed 40% label / 60% value columns, start/top alignment, semibold labels on a subtle foreground-derived 5% tint, regular body-text values, and thin horizontal row separators without an outer frame or vertical gridlines. Use native small vertical and medium inline spacing; below 400px of available table width, reduce inline padding to the extra-small token. Keep both columns on mobile and allow natural/emergency wrapping without clipping, fixed row heights or ordinary horizontal scrolling. Scope these styles to the specification component.
-
-Preserve list order, units and punctuation; render in batches within Liquid’s per-loop limit so longer lists retain every entry. Split at the first colon and retain the entire remainder. Escape both cells and use `th scope="row"` for labels. Nonempty entries without a usable pair span both columns; discard whitespace-only entries. An effectively empty variant list inherits product specifications. Variant updates and recovery retain the disclosure state.
-
-#### Technical requirements and compatibility
-
-Use G02's typed fields and native metafield rendering. Reusable blocks/snippets should isolate content resolution from layout without a speculative general-purpose framework. Use the current `StandardEvents.productSelect` promise/response contract and keep a stable update target even for empty output. Successful selection adds no information-specific request. Native product-context pickers validate responses before applying them and commit product-page URLs after success, preserving unrelated URL/history state. A restored response carries optional `selectionRestored` metadata; queued cart resolution checks this before any fallback. Card swatch rendering retains its native request path. Scope identity and response matching by product, block and owning section/dialog; handle combined listings and clean lifecycle registration.
-
-#### Edge cases and quality
-
-Cover wrong-type/draft/deleted references, whitespace-only markup, image/file-only output, specification rows without delimiters, colon-containing ratios/URLs, unavailable options, rapid A→B→A changes and aborted responses. Independent products and Quick Add must not update one another. If focused content disappears, move focus only within the relevant interaction context and never steal it from another control.
+1. Eight independently configurable rows from G02's typed fields: included items, technical specifications, Gamma's advice, parts and accessories, manuals and documentation, FAQ, warranty, and returns and exchanges. Included items are the contents of the selected purchase, kept distinct from optional accessories; nothing implies compatibility or included equipment the approved content doesn't establish (Q08).
+2. Usable selected-variant content first, then the product's; empty or cleared variant content inherits the product's. There is no hide override.
+3. A row with no useful content leaves no heading or separator, while meaningful rich text, image- or file-only output and document links count as content and whitespace-only markup doesn't. Wrong-type, draft and deleted references render nothing.
+4. The rows sit in a disclosure group below the product description. Merchants set order, headings, icons and initial state; the starting composition opens included items and technical specifications. Titles, icons and content keep their native colours open and closed; headings are escaped once in summaries and captions.
+5. Dividers default to 12% Coal hairlines, with a divider colour setting still overriding them; row titles are 20 px Oswald (G27, decision of 2026-11-21, replacing the earlier Gamma Red default).
+6. Specification table: a semantic table with a visually hidden caption matching its heading, no visible column headings, `th scope="row"` labels, fixed 40/60 columns, start/top alignment, both columns kept on phones, natural wrapping without clipping, fixed heights or horizontal scrolling, and inline padding reduced to the extra-small token below 400 px of table width. Labels are 14 px semibold sentence case on no shading, with 12% Coal rules and a rule above the first row (G27, 2026-11-21). Styles stay scoped to the component.
+7. Specification entries keep their order, units and punctuation; each splits at the first colon and keeps the whole remainder (ratios, URLs); both cells are escaped; an entry without a usable pair spans both columns and a whitespace-only one is dropped. Lists render in batches within Liquid's per-loop limit so no entry is lost. An effectively empty variant list inherits the product's.
+8. An option or combined-product change updates the rows without a reload, through `StandardEvents.productSelect`'s promise and response with a stable update target even when empty, and adds no request of its own. The rows agree with price and purchase controls, hide while the selection loads, and keep surviving disclosure state and focus; if focused content disappears, focus moves only within that interaction context.
+9. Updates are matched by product, block and owning section or dialog: independent products and Quick Add never update one another, and A→B→A changes and aborted responses never show stale content. Pickers validate a response before applying it and update the URL only after success, keeping unrelated history state. Card swatches keep their native request path.
+10. A failed selection restores the last confirmed variant, picker and information, announces the recovery and cancels Add to cart actions queued against the failed choice (a restored response carries `selectionRestored`); buying the restored variant takes a fresh action. Superseded requests and stale failures can't undo a newer selection; sold-out variants and rendered nonexistent combinations stay native states; without a restorable state, a full-page recovery link shows.
 
 #### Acceptance criteria
 
-- [x] Required product/variant definitions and policy dependencies are compatible on both stores; no creation was necessary.
-- [ ] All eight families show the correct variant/product content and translated headings.
+- [x] Required product and variant definitions and policy dependencies are compatible on both stores; no creation was necessary.
+- [ ] All eight families show the correct variant or product content and translated headings.
 - [ ] Empty rows disappear without losing useful content, values or document links.
-- [ ] Native option/product updates cannot display stale or another product's information.
-- [ ] Disclosure/focus behavior, no-JS initial content and editor add/reorder/remove/save work.
-- [ ] The information group, initial-open settings, specification table and rich-text rows render legibly below the description in both languages and at narrow widths.
+- [ ] Native option and product updates can't display stale or another product's information.
+- [ ] Disclosure and focus behaviour, no-JS initial content and editor add, reorder, remove and save work.
+- [ ] The group, initial-open settings, specification table and rich-text rows render legibly below the description in both languages and at narrow widths.
 - [ ] Price, picker, media, purchase controls and native Quick Add remain functional.
-- [ ] Failed selection restores the last confirmed variant and cancels its queued Add actions; stale failures and superseded requests cannot undo a newer selection.
+- [ ] Failed selection restores the last confirmed variant and cancels its queued Add actions; stale failures and superseded requests can't undo a newer selection.
 
-Local implementation (`feature/product-information`, based on `dc0bfe2`): eight configurable typed-information rows, variant/product fallback, scoped native-response updates, responsive 40/60 specification tables and previous-variant recovery are implemented. Both-store definition verification required no writes. Local browser checks use the actual feature modules with simulated native responses; Chromium and Firefox cover responsive English/French layouts, disclosure state, races, isolation, dropdown/combined-product selections, failed-selection recovery, queued-cart cancellation and reconnection. Theme Check retains only the six known Horizon warnings and JavaScript checking passes. WebKit cannot launch because `libicudata.so.74` is unavailable. Approved content/translations, broader real catalog/media/purchase journeys and theme-editor acceptance remain pending; no publication was performed.
+#### Verification
 
-The heading/divider follow-up verifies actual English/French Liquid output through the running development preview in Chromium at 320/375/768/1440px. Checks cover native title colours, Gamma Red dividers, keyboard/reduced-motion behaviour, table alignment, temporary merchant heading/colour overrides and no-JS rendering of the returned HTML. Isolated promise-result checks retain disclosure/focus state and colours on successful/restored responses. These product routes expose no variant picker; French merchant information is still English. Preview privacy/Shop Pay, header section-rendering and recommendation errors limit whole-page acceptance. Follow-up Firefox checks are blocked by the installed Playwright/browser protocol mismatch.
+`feature/product-information` (based on `dc0bfe2`): Chromium and Firefox checks of the actual modules with simulated responses passed for both languages' layouts, disclosure state, races, isolation, dropdown and combined-product selection, failed-selection recovery, queued-cart cancellation and reconnection; both stores' definitions needed no writes. The heading and divider follow-up rendered real English and French Liquid in the development preview at 320–1440 px (colours, keyboard, reduced motion, table alignment, merchant overrides, no-JS output). Open: approved content and translations (French merchant information is still English), real catalog, media and purchase journeys, a product with a variant picker in the rendered preview, and theme-editor acceptance; WebKit couldn't launch and the follow-up's Firefox run was blocked by the browser tooling, and preview errors (privacy, Shop Pay, header section rendering, recommendations) limited whole-page acceptance.
 
-#### Prototype reference
-
-`templates/product.json` embedded eight Liquid renderers inside `accordion-dynamic` and `_accordion-row-dynamic` blocks below the description, with included items/specifications initially open and the other rows collapsed. The campaign checkout used variant fields; `origin/dev` added product fallback. Text-stripping could hide useful markup, specification slicing lost later colon segments, and ordinary variant selection did not refresh custom details. The field families, typed references and automatic relevance are useful design inputs; embedded template logic and stale updates should be reconsidered.
+Prototype: eight Liquid renderers embedded in `templates/product.json`'s `accordion-dynamic` rows below the description, included items and specifications open. The families, typed references and relevance rules are kept; text stripping, colon slicing and the missing variant refresh were redesigned.
 
 ### G08 — Availability and fulfillment information
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03, G07.
+**Priority:** P1. **Status:** Implemented; the pickup increment (T18) integrated into `dev` on 2026-11-23 (`6f2f7da`). **Dependencies:** G02, G03, G07; S5 and Q19 for the pickup increment. **Rows:** T7, T18, T25, T28; the core built on `feature/availability` before the branch table.
 
-#### Purpose
+Customers can tell an item they can order from one that's in stock: a purchasable item may be backordered or need special procurement. Approved explanations appear before purchase while Shopify stays authoritative for order eligibility and per-location pickup availability.
 
-Help customers distinguish an item they can order from an item available from stock. A purchasable item may be backordered or require special procurement, so a simple available/sold-out label cannot communicate the whole fulfillment expectation. Provide approved explanations before purchase while leaving Shopify authoritative for order eligibility and actual pickup-location availability.
+#### Requirements
 
-#### Expected behaviour and functional requirements
+1. One shared resolver serves the product page (selected variant), cards and cart lines (each line's variant, counting all cart units of it). Precedence: unavailable → quantity-limited → tracked stock covering the required quantity → exact product tag `special order` → continue-selling backorder or partial backorder → untracked or service-managed (no claim). Only `inventory_management == 'shopify'` is stock evidence, so untracked inventory never implies a backorder and a tagged item with enough tracked stock shows no delay. A tag never makes an unavailable item purchasable or turns aggregate stock into a pickup-location promise.
+2. Wording follows Q02: shipping for backorders and special orders depends on supplier availability with no lead time; native Shopify quantity messages suffice; no pickup promise; mixed-order wording is G11's. French backorders read « Sur commande » everywhere, with « Cet article n'est pas en stock, mais vous pouvez le commander. » as the notice's sentence; English stays "Backorder" (Q40, replacing Q02's « En rupture de stock »; the remaining strings follow Q44). Messages are brief and the English Canadian (decision of 2026-11-22).
+3. The product notice sits after the option picker and before the purchase controls, in desktop and mobile Quick Add too: a softly highlighted notice in the shared notice shell (T7, 2 px shape) with a status-specific icon, the condition named in text. In-stock and unavailable states add no panel and keep native indicators.
+4. The notice clears while a selection loads and updates only from responses matching section, block, product and variant; mixed options never inherit one option's claim. Quick Add loads the notice scripts so a dialog follows variant changes (T25).
+5. The notice keeps its space while the next variant loads, then eases to its new height over 200 ms ease-out (at once with reduced motion), so purchase controls move once (Q25, T28). Pointer clicks below the notice in that product are ignored from the start of the move until 150 ms after it ends, or for 300 ms with reduced motion; keyboard clicks always go through; a provider-framed checkout button isn't covered (Q27).
+6. Cards make a product-wide delay claim only from complete variant data (at most 250 variants) and show a neutral "Varies" label otherwise, beside native Sale and sold-out; a Badges theme setting turns them off. In the revamp the label leaves the image for a status line of icon and words under the price (F3, G25).
+7. Cart lines show line-specific text visibly tied to their line; any whole-order notice is G11's.
+8. Native per-location pickup is on in the product template and stays after the purchase buttons in its own Concrete panel (G27).
+9. **Pickup increment (T18).** S5 showed that Liquid reports `available`, and `available_without_transfer`, for continue-selling stock at zero or below, so the native "Pickup available … Usually ready in …" line contradicted the notice. The pickup status comes from the same resolver call as the notice, for the selected variant at its minimum quantity (the product page doesn't re-resolve on quantity changes; the cart line does). Each location contributes only its native `pick_up_enabled`, `available` and `pick_up_time`; `inventory_quantity` never says which location holds stock.
+10. Pickup states: `in_stock`, `quantity_limited`, `untracked` or `service_managed` with `available` → native; any token without `available` → native "Pickup currently not available"; `backorder` or `partial_backorder` with `available` → backorder icon and wording, no ready time; `special_order` with `available` → special-order icon and wording, no ready time; `unavailable` → nothing, natively. No in-store stock claim for a backordered or special-order variant; Horizon's "Also sold in store" line stays.
+11. The summary uses the first pickup-enabled location reporting `available`, as Horizon does; the dialog gives each pickup-enabled location its own row; a location with pickup off is omitted and a variant with no pickup location hides the component. With several locations, `in_stock` reflects total stock, so a location holding none can still show the native line (accepted; Gamma has one pickup location, Q19).
+12. `icon-gamma-backorder.svg` or `icon-gamma-special-order.svg` in the notice's accent colour replaces the green check; the summary keeps its two lines, type sizes and "View store information" button; no panel is added.
+13. Pickup wording (Q19; Chris reviews all wording, Q16), using G32's « retrait », under `gamma_availability.pickup` in both locale files with a no-break space before each French colon; Horizon's `content.pickup_*` keep their role. No lead time, pickup date or promise to contact the customer. The backorder French is Q40's; Q19 approved « En rupture de stock » as its lead-in.
 
-- Show selected-variant information on product pages and each actual line variant in carts.
-- Distinguish native unavailable/quantity-limited choices, available untracked items, tracked stock, backorders and special orders using an approved status table.
-- Explain an approved delay beside the affected option or cart line, rather than presenting every purchasable item as immediately in stock. Untracked inventory must not be treated as proof of a backorder, and mixed options must not inherit one option's delay claim.
-- Support the exact product tag `special order` as an input; any different data model needs a deliberate decision.
-- Make card-wide delay claims only with proven complete variant data. Show neutral option guidance when the aggregate is uncertain; retain native sale/sold-out information.
-- Use native per-location pickup information. Include only merchant-approved lead-time and mixed-order shipping wording.
+    | Key | English | French |
+    | --- | --- | --- |
+    | `backorder_html` | Backordered: not yet ready for pickup at <b>{{ location }}</b> | Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b> |
+    | `special_order_html` | Special order: not yet ready for pickup at <b>{{ location }}</b> | En commande spéciale : pas encore prêt pour le retrait à <b>{{ location }}</b> |
+    | `timing` | Pickup timing depends on supplier availability. | Le moment du retrait dépend de la disponibilité chez le fournisseur. |
+    | `backorder_row` | Backordered: pickup timing depends on supplier availability | Sur commande : retrait selon la disponibilité chez le fournisseur |
+    | `special_order_row` | Special order: pickup timing depends on supplier availability | En commande spéciale : retrait selon la disponibilité chez le fournisseur |
 
-#### Appearance and placement
-
-Place an applicable backorder/special-order notice after the option picker and before purchase controls, so the customer sees it before adding the selected option. Use a softly highlighted, rounded notice with a status-specific icon beside explanatory text; the message must identify the condition without relying on color. Use compact status labels/badges on product cards and line-specific text in carts, with any approved whole-order notice in the summary. Ordinary stock or unavailable states do not need an empty warning panel; retain their native indicators and keep pickup information with the native pickup component.
-
-**Revamp.** On cards the availability badge leaves the image for a status line under the price (icon and words; F3, G25), and backordered variants read « Sur commande » everywhere, on cards, cart lines, the product notice and the pickup lines (G32, Q40). Pickup stays after the purchase buttons, in its own Concrete panel (G27). The notice shell takes the 2 px shape.
-
-#### Technical requirements and compatibility
-
-Keep status resolution reusable across PDP, cards and cart while retaining separate presentation needs. Handle the platform's actual management-service, inventory-policy and quantity-rule fields. Use G07's selected-product update requirements and native card/cart response paths. Bound variant aggregation, establish completeness and profile its cost before accepting it for collection grids.
-
-#### Edge cases and quality
-
-Cover negative/zero/positive stock, tracked/untracked/service-managed variants, deny/continue policies, minimum quantities, mixed sold-out/delayed/in-stock choices and partial/high-count arrays. A tag cannot make an unavailable item purchasable or turn aggregate stock into a pickup-location promise. Unconfirmed delivery terms remain a content prerequisite.
+14. `blocks/buy-buttons.liquid` carries Gamma edits: the notice before the purchase controls, and one `gamma-` pickup snippet rendered from the `local-pickup` summary and dialog row. They keep `local-pickup`'s `data-variant-id`, `data-section-id`, `data-block-id` (Horizon 4.5.0) and `ref` and the sibling `theme-drawer.pickup-drawer`, so `assets/local-pickup.js` is unchanged and the wording is server-rendered per selection, including its in-store state when `show_physical_stores` is on.
+15. Native behaviour reported, not changed: the previous variant's pickup line stays until the response arrives while the notice clears at once, and a failed request hides the component.
 
 #### Acceptance criteria
 
-- [ ] The approved status table is satisfied on PDP, cards and actual cart lines.
+- [ ] The approved status table is satisfied on the product page, cards and actual cart lines.
 - [ ] Mixed or incomplete variant data never produces an unsupported product-wide claim.
-- [ ] Product/card/cart updates clear obsolete custom messages and remain isolated by owner.
-- [ ] Multiple pickup locations and native quantity/purchase validation remain correct.
+- [ ] Product, card and cart updates clear obsolete messages and stay isolated by owner.
+- [ ] Multiple pickup locations and native quantity and purchase validation remain correct.
 - [ ] Approved wording is accessible in both languages and adds no invented stock or delivery promise.
-- [ ] Notices appear at the purchase decision point, card labels remain compact and each cart message is visibly associated with the correct line.
-- [ ] Cards show availability as a status line of icon and words that matches the product page's status for the same variant, in both languages.
+- [ ] Notices appear at the purchase decision point, card labels stay compact and each cart message is visibly tied to its line.
+- [ ] Cards show availability as a status line of icon and words matching the product page's status for the same variant, in both languages.
+- [x] Pickup: S5's record shows `available`, `pick_up_enabled` and `pick_up_time` for each fixture, and the state table was confirmed against it before implementation.
+- [ ] Pickup: for each state, the summary and every dialog row show the specified icon and wording in English and French; a backordered or special-order variant shows no green check or ready time; other states render natively.
+- [ ] Pickup: after a variant change on the page, in desktop and mobile Quick Add and across a combined listing, the summary, dialog and notice describe the same variant once settled; rapid changes leave no earlier wording; a failed request hides the component.
+- [ ] Pickup: two locations with different availability show their own row states (not applicable while Gamma has one pickup location; Q19), a location with pickup off is absent, and nothing renders with the block's pickup setting off.
+- [ ] Pickup: status is identifiable without colour, icons are hidden from assistive technology with the status in text, the dialog keeps its focus behaviour, and lines reflow without clipping at 320, 390, 768 and 1440 px and 200% zoom.
+- [ ] Pickup: the wording is Q19's approved version; `npm run check:all` reports no new findings and the English and French keys match.
 
-Local implementation (`feature/availability`, based on `2f8844b`): a shared resolver applies the precedence unavailable → quantity-limited → tracked stock covering the required quantity → exact `special order` tag → continue-selling backorder/partial backorder → untracked/service-managed (no claim). Only `inventory_management == 'shopify'` supplies stock evidence; tagged items with sufficient tracked stock show no delay. Notices render inside buy-buttons before purchase controls (visible in desktop/mobile Quick Add), clear while a selection loads and update only from responses matching section, block, product and variant. Cart lines use all cart units of the variant. Cards show Backorder/Special order only from complete variant data (≤250) and a neutral Varies badge otherwise, beside native Sale; a Badges theme setting can disable them. Native per-location pickup is enabled on the product template. French backorder wording uses “En rupture de stock”, shortened to “En rupture” on card badges, so a purchasable backorder is not confused with the native “Épuisé” sold-out label. Theme Check retains only the six known Horizon warnings and JavaScript checking passes; isolated Chromium/Firefox checks with simulated selection responses cover updates, races, aborts, restoration, failures, mismatches, isolation and owner moves. Liquid rendering, fixtures, pickup locations, responsive/screen-reader, editor and card-performance acceptance need rendering in Shopify, and approved Q02 wording remains pending.
+#### Verification
 
-#### Prototype reference
+`feature/availability` (based on `2f8844b`): isolated Chromium and Firefox checks with simulated responses passed for updates, races, aborts, restoration, failures, mismatches, isolation and owner moves. Open: rendered Liquid with fixtures and pickup locations, responsive and screen-reader checks, the theme editor and card-grid performance. The approved Q02 wording was pending then and has since been settled (Q02, Q40).
 
-`snippets/inventory-status.liquid` fed `blocks/availability-notice.liquid`, card gallery, cart products and cart summary. The product template placed the notice between picker and purchase controls; the block used a pale highlighted panel with distinct backorder/special-order icons beside text. `buy-buttons.liquid` modified pickup wording using aggregate inventory. Untracked items could be labeled backordered, mixed sold-out/delayed products could lose badges, and the cart assumed ship-together policy. The informational overlay is useful; its truth table and operational claims need independent validation.
+T18, merge `6f2f7da` (2026-11-23): rendered on Gamma-Dev in both languages at 320–1440 px and 200% zoom, with variant changes, rapid changes and the dialog's focus and Escape on the product page. Open: Quick Add and combined listings, a service-managed variant, a second pickup location (not applicable, Q19), and whether checkout offers pickup for a backordered variant, checked in G24's checkout journey with the S5 fixtures `s5-proof-pickup` and `s5-proof-special` on Gamma-Dev.
 
-#### Pickup information for backordered and special-order items
+T25 (`d888647`) and T28 (`0a5ccff`), 2026-11-22: Quick Add notices and the eased notice with Q27's tap guard, checked with real input on `t9-fixture-two-available` at 1440 and 390 px.
 
-**Status:** Implemented (T18), integrated into `dev` on 2026-11-23 (`6f2f7da`); rendered on Gamma-Dev in French and English at 320, 390, 768 and 1440 px and at 200% zoom, with variant changes, rapid changes and the dialog's focus and Escape checked on the product page. Quick Add wasn't exercised. **Prerequisite:** S5 (rendered 2026-11-23). **Decision:** Q19 (resolved 2026-11-23). Approved for carry-over on 2026-11-10 as a new increment; the rest of G08, including its Implemented status, is unchanged.
-
-**Purpose.** Stop the native pickup line from contradicting the availability notice. Horizon's `local-pickup` component in `blocks/buy-buttons.liquid` shows a green check, "Pickup available at …" and a ready time whenever a pickup location reports `available`. Shopify documents the Storefront API's `StoreAvailability.available` as true for untracked or oversellable inventory, even at a quantity of zero or less; the Liquid `store_availability` reference says only that the variant "has available inventory at the location". If Liquid behaves as the Storefront API does, which is an inference until S5, a backordered or special-order variant shows G08's notice above a line saying it is ready for pickup.
-
-**Behaviour.** The status comes from the same resolver call as the notice: `snippets/gamma-availability-status.liquid` for the selected variant at its minimum order quantity. As today, the product page doesn't resolve again when the quantity field changes; the cart line does. Each location contributes only its native `pick_up_enabled`, `available` and `pick_up_time`. Liquid exposes no stock per location, and the resolver's `inventory_quantity` is never used to say which location holds stock.
-
-| Resolver token | Location `available` | Pickup summary and dialog row |
-| --- | --- | --- |
-| `in_stock`, `quantity_limited`, `untracked`, `service_managed` | true | Native, unchanged |
-| Any | false | Native "Pickup currently not available", unchanged |
-| `backorder`, `partial_backorder` | true | Backorder icon and wording, no ready time |
-| `special_order` | true | Special-order icon and wording, no ready time |
-| `unavailable` | Any | Native: the component shows nothing |
-
-- The summary uses the first pickup-enabled location that reports `available`, as Horizon does; the dialog gives every pickup-enabled location its own row state. A location with pickup turned off stays omitted, and a variant with no pickup location hides the component.
-- With more than one location, an `in_stock` token reflects total stock, so a location holding none can still show the native ready line. Liquid can't tell them apart, and the output stays native as G08 requires. S5 records how `available` behaves for a variant stocked at one of two locations; a finding there returns to Q19.
-- If S5 shows that Liquid reports `available` as false for a continue-selling variant without stock, the native "not available" line is already truthful and this increment is recorded as not needed.
-
-**S5 result (2026-11-23).** Rendered through `shopify theme dev` on Gamma-Dev's development theme (190789222636) from a copy of `dev` at `5f29c2f` that printed each `store_availability`; the fixtures stock one pickup location, Location Gamma - Montréal (pickup on, physical storefront).
-
-| Fixture variant | Policy and stock | `available` | `available_without_transfer` | Native summary |
-| --- | --- | --- | --- | --- |
-| `s5-proof-tracked-deny-five` | Deny, 5 | true | true | "Pickup available at …", "Usually ready in 4 hours" |
-| `s5-proof-tracked-deny-zero` | Deny, 0 (sold out) | false | false | Nothing: the variant can't be added |
-| `s5-proof-tracked-continue-zero` | Continue, 0 | true | true | "Pickup available at …", "Usually ready in 4 hours" |
-| `s5-proof-tracked-continue-negative` | Continue, −1 | true | true | "Pickup available at …", "Usually ready in 4 hours" |
-| `s5-proof-untracked` | Untracked | No locations listed | — | Component hidden |
-| `s5-proof-pickup-only-five` | Deny, 5 | true | true | "Pickup available at …", "Usually ready in 4 hours" |
-| `s5-proof-special` (`special order`) | Continue, 0 | true | true | "Pickup available at …", "Usually ready in 4 hours" |
-
-`pick_up_enabled` was true and `pick_up_time` was the location's localized text ("Usually ready in 4 hours", « Habituellement prête en 4 heures ») in every row. Liquid behaves as the Storefront API does: continue-selling stock at zero or below reports `available`, and also `available_without_transfer`, so the native line contradicts G08's notice and the increment is needed. The state table stands. Because `available_without_transfer` is also true, an in-store-only location would claim "In stock" for these variants; T18 therefore lists no in-store stock claim for a backordered or special-order variant (Horizon's "Also sold in store" line on a pickup row stays, since it makes no stock claim). A service-managed variant and a second pickup location weren't rendered: Gamma has one pickup location (Q19), and service-managed variants resolve to the native output. Whether checkout offers pickup for a backordered variant can't be reached through the preview and is checked in G24's checkout journey.
-
-**Appearance.** `icon-gamma-backorder.svg` or `icon-gamma-special-order.svg` in the notice's accent colour replaces the green check, and the status is always named in the text. The summary keeps its two lines, type sizes and "View store information" button. No panel is added.
-
-**Wording (Q19, approved 2026-11-23).** Chris reviews all wording (Q16). The French uses G32's term « retrait » in place of the drafts' « ramassage ». The keys sit under `gamma_availability.pickup` in both locale files, with a no-break space before each French colon; Horizon's `content.pickup_*` strings keep their native role.
-
-| Key | English | French |
-| --- | --- | --- |
-| `backorder_html` | Backordered: not yet ready for pickup at <b>{{ location }}</b> | En rupture de stock : pas encore prêt pour le retrait à <b>{{ location }}</b> |
-| `special_order_html` | Special order: not yet ready for pickup at <b>{{ location }}</b> | En commande spéciale : pas encore prêt pour le retrait à <b>{{ location }}</b> |
-| `timing` | Pickup timing depends on supplier availability. | Le moment du retrait dépend de la disponibilité chez le fournisseur. |
-| `backorder_row` | Backordered: pickup timing depends on supplier availability | En rupture de stock : retrait selon la disponibilité chez le fournisseur |
-| `special_order_row` | Special order: pickup timing depends on supplier availability | En commande spéciale : retrait selon la disponibilité chez le fournisseur |
-
-These state a condition, give no lead time or pickup date and make no commitment to contact the customer. The prototype's "Pickup will be available at …" and "we'll let you know" are not carried over: Q02 allows no pickup promise, and the 2026-11-05 G11 decision removed the prototype's pickup claim.
-
-**Technical requirements.** Keep the `local-pickup` element, its `data-variant-id` and `data-section-id`, its `ref` and the sibling `theme-drawer.pickup-drawer` as they are, and since Horizon 4.5.0 also its `data-block-id`, so that `assets/local-pickup.js` needs no change. Since 4.5.0 the script takes the widget from the page the variant picker already rendered and fetches only as a fallback, matches it by block and variant, and adds an in-store state when the block's `show_physical_stores` setting is on; T18 covers that state too. The script listens for `StandardEvents.productSelect` on the closest section or dialog, ignores product cards, otherwise fetches the product URL for the new variant (the new product's URL in a combined listing), aborts a superseded request and morphs both the summary and the portaled drawer from the response. The wording is therefore rendered by Shopify for each selection and never computed from client state. Put the Gamma branch in one `gamma-` snippet rendered from the summary and the dialog row, capture the resolver once per render, and report the edit as a Gamma change to a Horizon file.
-
-**Edge cases.** Cover zero, negative and positive stock under both inventory policies; untracked and service-managed variants; a `special order` product with stock; a minimum quantity above the stock; several pickup locations with one unavailable; pickup turned off everywhere; the block's pickup setting off; long location names in French at 320 px and at 200% zoom; desktop and mobile Quick Add; a combined listing that changes product; rapid option changes; and a failed request, where Horizon hides the component. One native behaviour stays and is reported, not changed: the previous variant's pickup line remains until the response arrives while G08's notice clears at once.
-
-**Acceptance criteria (this increment).**
-
-- [x] S5's record shows what `available`, `pick_up_enabled` and `pick_up_time` return for each fixture, and the state table is confirmed or corrected against it before implementation.
-- [ ] For each row of the state table, the summary and every dialog row show the specified icon and wording in English and French; a backordered or special-order variant shows no green check or ready time, and the other states render as native Horizon does.
-- [ ] After a variant change on the product page, in desktop and mobile Quick Add and across a combined listing, the summary, the dialog and the availability notice describe the same selected variant once the response settles; rapid changes never leave an earlier variant's wording, and a failed request hides the component.
-- [ ] Two pickup locations with different availability each show their own row state (not applicable while Gamma has one pickup location; Q19), a location with pickup turned off is absent, and nothing renders when the block's pickup setting is off.
-- [ ] The status is identifiable without colour, the icons are hidden from assistive technology with the status in text, the dialog keeps its focus behaviour, and the lines reflow without clipping at 320, 390, 768 and 1440 px and at 200% zoom.
-- [ ] The wording is the version approved under Q19; `npm run check:all` reports no new findings and the English and French keys match.
-
-**Prototype reference.** `blocks/buy-buttons.liquid` (`git diff df79657 6bf3a38`) replaced the summary and dialog icon with `assets/icon-backordered.svg` or `icon-special-order.svg` and the text with `content.pickup_available_at_backordered_html`, `pickup_ready_in_backordered` and `pickup_ready_in_special_order`, deciding by the variant's total `inventory_quantity > 0` and the `special order` tag. The status icon and the absence of a ready time are the useful part. Its aggregate test treated untracked variants as backordered and ignored inventory policy and quantity rules, and its wording promised pickup and a follow-up.
+Prototype: `snippets/inventory-status.liquid` fed a pale highlighted notice between picker and purchase controls, card badges and cart output, and `buy-buttons.liquid` swapped pickup icons and text by aggregate stock and the tag. The placement, icons and absence of a ready time are kept; the truth table, which labelled untracked items backordered and ignored policy and quantity rules, and the wording, which promised pickup and a follow-up, were redesigned.
 
 ### G09 — Battery systems and recommendations
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03, G07.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03, G07. **Rows:** none; built on `feature/battery-systems` before the branch table.
 
-#### Purpose
+Customers recognize the battery platform a tool belongs to and can follow it to the range and to relevant accessories, which matters when buying around a battery they already own. The system identity stays distinct from what's included in the purchase and implies no compatibility beyond the merchant's approved relationships.
 
-Help customers recognize the battery platform a tool belongs to and find the associated range and relevant accessories. The system identity is useful purchasing guidance when choosing equipment around an existing battery platform. It must remain distinct from the list of items included in the purchase and must not imply compatibility beyond the merchant-approved product relationships.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Identify the product-owned battery system through its preferred-language icon, readable type and associated collection link, using its name wherever needed for clear identification or fallback.
-- Let customers follow an available system link to explore its associated collection. Identify integrated or other system types according to the approved data, without implying that every product uses a removable interchangeable battery.
-- Provide meaningful text when an image is unavailable, and useful nonlinked content when no destination exists.
-- Present native complementary accessories and related recommendations in approved placements, making optional purchases distinguishable from included equipment and keeping empty sections unobtrusive.
-- Optional extension: expose a directional product-to-kit link from `custom.item_set_link` if approved. It does not imply reciprocity, bundles or shared stock.
-
-#### Appearance and placement
-
-Place a compact battery-system row in the product's title/price group, below the price and before the option picker and purchase controls. Show the system's language-appropriate icon/logo next to readable type text, such as “Interchangeable battery” or “Integrated battery,” using the approved translation. Preserve the artwork's aspect ratio and provide an icon-height control; align the text with the icon and allow long labels to wrap without overlap. Use the system name for identification or an accessible fallback where needed, rather than requiring a redundant second visible heading.
-
-When an associated collection exists, make the icon-and-text presentation a clear, keyboard-accessible link to that range. Without a destination it remains informative, and without an icon it retains useful text. Merchants can position the block within the supported product composition. Complementary accessories and related recommendations belong in separately headed product-card sections after the main product information, rather than inside the battery row.
-
-#### Technical requirements and compatibility
-
-Resolve typed `battery_system` references and use native image/resource rendering. Relevant fields are `name`, `icon_fr`, `icon_en`, `system_type` and `collection`; verify actual validations and translations. Use native recommendation services and components. Product-owned relationships must follow combined-product changes while ordinary option changes retain the owning product's data.
-
-#### Edge cases and quality
-
-Handle missing/draft/wrong-type objects, unusable image references, missing alt text/destinations and empty recommendations. Any approved set link needs behavior for self-references and unavailable destinations; sold-out destinations are not automatically invalid merchandising links. Keep keyboard access and narrow layouts usable.
+1. The `product-battery-system` block renders only an active `battery_system` metaobject from the product's typed `custom.battery_system` reference, using `name`, `icon_fr`, `icon_en`, `system_type` and `collection`. Missing, draft or wrong-type objects render nothing.
+2. It sits in the product header group below the price and before the option picker and purchase controls; merchants can move it within the product composition.
+3. The icon is the language family's, with the other language's as fallback, beside the type text. The two approved `system_type` choices map to English and French theme strings ("Interchangeable battery", "Integrated battery"); other values display as returned. Products aren't implied to use a removable battery when the data says otherwise. Wording is subject to Q08.
+4. Without a usable image, the system name shows beside the type. Artwork keeps its aspect ratio under an icon-height setting (16–64 px, default 30), wide logos are clamped to the column, and long labels wrap beside the icon without overlap.
+5. Icon and text together link to the referenced collection only when it's published and nonempty, with visually hidden "View the range" link text; otherwise the row is informative and unlinked.
+6. No JavaScript: a combined-product change updates the row through the native `<main>` morph, a variant change leaves it alone, and native Quick Add doesn't show it.
+7. A native complementary-products section ("Optional accessories") precedes the related-products section after the main information, both separately headed; Horizon hides an empty or failed complementary result. The related section's catalog fallback is unchanged upstream behaviour.
+8. The directional product-to-kit link from `custom.item_set_link` is an unimplemented optional extension: it would need its own approved scope, self-reference and unavailable-destination handling, and would imply no reciprocity, bundle or shared stock (a sold-out destination isn't automatically invalid).
 
 #### Acceptance criteria
 
 - [ ] Battery content, icons and native collection destinations are correct in both languages.
-- [ ] Missing content has appropriate text/nonlinked/empty behavior.
+- [ ] Missing content has appropriate text, unlinked or empty behaviour.
 - [ ] Native complementary and related recommendations work without misleading empty headings.
 - [ ] Product ownership, Quick Add isolation, accessible links and responsive presentation pass.
-- [ ] The product composition shows the battery icon beside its translated type below the price; configured height, proportional scaling, text fallback and narrow-screen wrapping work without displacing purchase controls.
-- [ ] Any optional set link has separate approved scope and does not imply inventory relationships.
+- [ ] The battery icon shows beside its translated type below the price; configured height, proportional scaling, text fallback and narrow-screen wrapping work without displacing purchase controls.
+- [ ] Any optional set link has separate approved scope and implies no inventory relationship.
 
-Local implementation (`feature/battery-systems`, based on `4b0856e`): a public `product-battery-system` block sits after the price in the product header group. It renders only an active `battery_system` metaobject from a typed `custom.battery_system` reference, selects the language-family icon with the other-language icon as fallback, maps the two approved `system_type` choices to EN/FR theme strings (other values display as returned) and shows the name beside the type when no image is usable. It links to the referenced collection only when it is published and nonempty, with hidden “View the range” link text; otherwise the content is nonlinked. The icon-height range (16–64px, default 30) scales artwork proportionally within the column. No JavaScript is added: combined-product changes use the native `<main>` morph, variant-only changes leave the block untouched, and native Quick Add hides it. A native complementary section (“Optional accessories”) precedes the existing related section; Horizon hides empty or failed complementary results, and its related-results catalog fallback is unchanged upstream behavior. `item_set_link` remains unimplemented. Theme Check retains only the six known Horizon warnings, JavaScript checking passes, EN/FR keys match, and a static Chromium layout harness confirmed wrapping, wide-logo clamping and no overflow at 288/343/768/1440px content widths. Store definition/content checks, French heading and metaobject translations, Search & Discovery complementary setup, rendered Liquid output, combined-listing, Quick Add, editor and screen-reader acceptance need rendering in Shopify; wording remains subject to Q08.
+#### Verification
 
-#### Prototype reference
+`feature/battery-systems` (based on `4b0856e`): English and French keys matched, and a static Chromium layout harness confirmed wrapping, wide-logo clamping and no overflow at 288, 343, 768 and 1440 px content widths. Open: store definitions and content, French headings and metaobject translations, Search & Discovery's complementary setup, rendered Liquid, combined listings, Quick Add, the theme editor and screen readers; wording waits on Q08.
 
-`blocks/product-system-badges.liquid` rendered `custom.battery_system` as a localized icon beside `system_type`, with a collection link wrapping both where available. The icon-height setting defaulted to 30px, with proportional width and small heading-style text. `templates/product.json` placed the block directly after price in the header group, before the campaign banner and variant picker, and placed complementary/related sections after the main information. An earlier `snippets/system-badges.liquid` was superseded by the block. Supporting `item_set_link` data had no runtime consumer, so the directional kit link is an extension rather than established storefront behavior. Improve missing-image/text fallback and responsive constraints instead of treating these styling details as a fixed implementation.
+Prototype: `blocks/product-system-badges.liquid` showed the localized icon beside `system_type` under a collection link, 30 px high, placed after the price, with recommendations after the main information. The placement, icon height and link are kept; the image and text fallback and responsive constraints were redesigned, and `item_set_link` had no consumer.
 
 ### G10 — Localized media and product video
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G03; G02 for approved catalog media.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G03; G02 for approved catalog media. **Rows:** none; built on `feature/localized-media` before the branch table.
 
-#### Purpose
+Customers see illustrations whose embedded text is in their language, alongside shared neutral photography, and product videos they can control and see whole. Text inside an image doesn't change with the theme's language, so artwork needs its own selection rule.
 
-Show customers product illustrations and demonstrations they can understand in their chosen language. Text embedded in an image does not change when theme labels are translated, so language-specific artwork needs its own selection rules while neutral photography can be shared. Product videos also need usable controls and a presentation that preserves important demonstrations or instructions within the frame.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Support neutral media plus decoded terminal `-en`/`_en` and `-fr`/`_fr` filename conventions. Normalize request language families without treating incidental SKU text as a language marker.
-- In each language, show shared neutral media and its matching localized media. A translated caption or alt text does not make opposite-language embedded artwork appropriate; agree the fallback when no eligible media exists.
-- Apply one consistent eligibility decision before featured selection, ratios, slide counts, thumbnails, zoom and model data.
-- Keep selected variants, card hover/swatches, unavailable combinations and product transitions within eligible media. Define a useful neutral/localized fallback and empty-media state.
-- Let customers operate available product-video playback controls, including pause and seeking, without cropping the demonstration to fill a decorative frame. Preserve applicable native audio/fullscreen controls and review privacy-enhanced YouTube behavior across both URL-based and external-product-video rendering.
-
-#### Appearance and placement
-
-Use the native main product gallery beside the product details on larger layouts and its supported mobile arrangement. Keep thumbnails, slide indicators, zoom and variant-associated media visually consistent with the eligible items. Product videos use a contained presentation so the full demonstration remains visible; controls must remain reachable. Collection/search cards keep their native image areas and hover/swatches while selecting language-appropriate media. Desktop grid/slideshow choices and image sizing remain merchant-configurable where supported.
-
-#### Technical requirements and compatibility
-
-Inspect current card/gallery, product media, slideshow, zoom, deferred video and model/XR components together. Prefer native translated content/neutral photography where sufficient; retain explicit language-specific images when their content differs. Preserve IDs, variant associations, player parameters, responsive loading and editor controls. Avoid duplicating native selection or playback controllers.
-
-#### Edge cases and quality
-
-Cover an excluded selected image, only one eligible item, no eligible media, hidden variant images, high media counts, encoded filenames, query strings and missing preview filenames. Region-specific filename aliases remain an explicit future decision. Verify video controls, looping, model payloads, mobile taps, keyboard and zoom. A privacy-enhanced host is not itself proof of consent behavior.
+1. Each media item is classified by its preview filename: query and fragment removed, decoded, lowercased, one extension removed. Only a terminal `-en`/`_en`/`-fr`/`_fr` marker of the other language family excludes it; incidental SKU text isn't a marker, regional language codes normalize to `en`/`fr`, and other languages are unfiltered.
+2. A product with no neutral or matching-language media shows all its media (decision of 2026-11-05). A translated caption or alt text doesn't make opposite-language artwork eligible.
+3. One eligibility decision, made before anything else, drives featured media, ratios, slide counts, thumbnails, zoom and model selection, cards and swatches, transitions, predictive-search cards, sticky and fly-to-cart images and cart thumbnails, in native media order. An excluded variant image follows the native no-image path. The picker drops variant-image swatches marked for the other language.
+4. The filter runs inside Horizon's product gallery, zoom, card gallery, slideshow, deferred media and video files through `snippets/gamma-media-exclusions.liquid`; those edits are checked on each Horizon update.
+5. Product videos use native controls, including pause and seeking, with the player API kept for pausing; gallery videos and posters are contained so the whole demonstration stays visible; video slides don't open zoom on click and carousel dragging ignores the video controls. Embeds use `youtube-nocookie.com` and Vimeo `dnt=1` for both URL-based and external product video; a privacy-enhanced host isn't proof of consent behaviour.
+6. The native gallery layout, desktop grid or slideshow choice, image sizing and editor controls stay merchant-configurable; cards keep native image areas, hover and swatches.
+7. Accepted limitations: regional filename aliases (a future decision) and Shopify's duplicate-name UUID suffix aren't recognized; product videos still start muted after the click; the quick-order list, hotspots, the `_image` product fallback, collection thumbnails built from product images, the featured-product section's ratio and Open Graph and structured-data images aren't filtered.
+8. Suspected upstream issues, reported and not changed: the gallery never passes `first_3d_model`/`selected_product` to `product-media`, so XR model data isn't emitted; single-media and dots thresholds ignore hidden variant media; URL-based video iframes can't be paused programmatically.
 
 #### Acceptance criteria
 
 - [ ] Every media surface uses the same approved eligibility and fallback rules.
-- [ ] Featured media, controls, counts, thumbnails and zoom/model targets agree after selection changes.
-- [ ] Full product-video controls, contain/crop behavior and applicable provider settings work.
-- [ ] Single/empty/high-count cases, both languages, no-JS initial output and editor settings pass.
+- [ ] Featured media, controls, counts, thumbnails and zoom and model targets agree after selection changes.
+- [ ] Full product-video controls, contain/crop behaviour and applicable provider settings work.
+- [ ] Single, empty and high-count cases, both languages, no-JS initial output and editor settings pass.
 - [ ] Native card transitions, playback, image loading and XR capabilities remain functional.
 
-Local implementation (`feature/localized-media`, based on `a64d0fb`): `snippets/gamma-media-exclusions.liquid` classifies each media item by its preview filename (query/fragment removed, decoded, lowercased, one extension removed) and excludes only a terminal `-en`/`_en`/`-fr`/`_fr` marker of the other language family; regional codes normalize to `en`/`fr`, other languages are unfiltered, and a product with no neutral or matching media shows all its media. Regional filename aliases and Shopify's duplicate-name UUID suffix are not recognized. Native product-media order is kept; galleries, zoom, thumbnails, counts and model selection, cards and swatches, transitions, predictive-search cards, sticky/fly-to-cart images and cart thumbnails derive from the eligible list, and an excluded variant image follows the native no-image path. Product videos use native controls with the player API retained for pausing, video slides no longer open zoom on click, carousel dragging ignores native video controls, gallery videos and posters are contained, and embeds use `youtube-nocookie.com` and Vimeo `dnt=1`; product videos still start muted after the click. Quick-order list, hotspot, `_image` product fallback, collection thumbnails built from product images, the featured-product section ratio and Open Graph/structured-data images are not filtered. Theme Check retains only the six known Horizon warnings and JavaScript checking passes; scratch Chromium/Firefox checks with the actual slideshow and deferred-media modules confirm the drag exemption, containment and pause behaviour. Liquid output, `external_video_tag` with the privacy-enhanced URL, high-count lists, real catalog filenames, provider behaviour, mobile seeking, editor and performance acceptance need rendering in Shopify. Suspected upstream issues: the gallery never passes `first_3d_model`/`selected_product` to `product-media`, so XR model data is not emitted; single-media and dots thresholds ignore hidden variant media; URL-based video iframes cannot be paused programmatically.
+#### Verification
 
-#### Prototype reference
+`feature/localized-media` (based on `a64d0fb`): scratch Chromium and Firefox checks with the actual slideshow and deferred-media modules confirmed the drag exemption, containment and pausing. Open: rendered Liquid, `external_video_tag` with the privacy-enhanced URL, high-count lists, real catalog filenames, provider behaviour, mobile seeking, the theme editor and performance.
 
-`snippets/card-gallery.liquid` and `product-media-gallery-content.liquid` filtered preview filenames independently. Underscore recognition, featured insertion and pre-filter counters were inconsistent. `product-media.liquid` enabled controls; `custom.css` applied containment. The `video.liquid` YouTube host change covered URL-based video, while external product video used a separate filter path. The intent should be evaluated across the complete current media pipeline.
+Prototype: `card-gallery.liquid` and `product-media-gallery-content.liquid` filtered preview filenames separately, `product-media.liquid` enabled controls, `custom.css` contained video and `video.liquid` changed the YouTube host for URL-based video only. The intent is kept; inconsistent underscore handling, featured insertion and pre-filter counts were redesigned across the whole media pipeline.
 
 ### G11 — Cart experience
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G04, G06, G08.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G04, G06, G08. **Rows:** none; built on `feature/cart` before the branch table.
 
-#### Purpose
+Customers review the actual items, quantities, costs and fulfillment expectations before checkout, and can leave instructions for staff in the order note. Line-specific availability makes delays clear in mixed orders, without the notes or notices changing the store's fulfillment rules or promising that a request will be accepted.
 
-Give customers a place to review the actual items, quantities, costs and fulfillment expectations before proceeding to checkout. Visible order notes let them pass relevant instructions to staff; line-specific availability information makes delayed items clear in mixed orders. Notes and notices communicate information without independently changing the store's fulfillment rules or promising that a request will be accepted.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Configure a cart-page preference so customers can review the complete summary, a visible/open order note for instructions, the approved installment-message preference and native accelerated checkout where eligible.
-- Support the approved mobile Quick Add preference while keeping native drawer and Quick Add behavior compatible.
-- Present accurate per-line and aggregate fulfillment information from G08, including only approved mixed-order policy.
-- Keep the entered note through supported cart updates and make clear which line a delay affects. Any statement that the whole order ships together requires the merchant's explicit operational approval.
-- Retain discounts, selling plans, quantity rules, line identity, validation/errors and native cart-count announcements.
-- Keep displayed amounts consistent through G06 and preserve supported back/forward behavior.
-
-#### Appearance and placement
-
-Use the native cart page's item list and order summary, with the note area initially visible/open. Show line availability beside the affected item's details; place any approved combined-order explanation near the checkout summary. Preserve the distinction between item prices, adjustments, subtotal and checkout controls. On mobile, allow the native layout to stack while keeping note, errors and actions readable; the preferred page layout does not remove support for the drawer.
-
-**Revamp.** The drawer keeps the total and Payer pinned while the lines, the note, the discount field and the ship-together or delay notice scroll above them (G28).
-
-#### Technical requirements and compatibility
-
-Use current cart settings, sections/snippets and native cart events/response rendering. Preserve upstream queueing, error recovery, note persistence, live regions and checkout actions. Add custom messages within native update boundaries; avoid a second cart state owner or client-calculated totals.
-
-#### Edge cases and quality
-
-Cover empty, single and mixed carts; rapid quantity changes; removal; stock/quantity errors; selling plans; disabled accelerated checkout; network failures and back-forward cache handling. Check drawer and Quick Add even when the configured main journey uses a cart page. Avoid duplicate announcements or lost notes.
+1. The native cart drawer is the default, with the cart page still reachable from the drawer and `/cart`; desktop and mobile Quick Add are on (decision of 2026-11-05). The order note shows open by default, Shop Pay payment options (installments) are hidden in the cart, and accelerated checkout buttons stay where eligible.
+2. Each line shows G08's availability text and Shopify's native `line_item.error_message` beside its details, visibly tied to that line.
+3. Above the checkout actions, a cart with any line resolving to backorder, partial backorder or special order shows a delay notice: shipping time depends on supplier availability. When another line resolves to tracked stock covering its variant's cart units, a ship-together notice replaces it: the order ships together once everything has arrived, and customers who want in-stock items sent separately can say so in the order note, at additional shipping charge (« frais de livraison supplémentaires », Q18); without notes enabled it asks them to contact the store. Untracked and service-managed lines count as neither. A theme setting turns the notice off (Q02; decision of 2026-11-05, without the prototype's pickup claim).
+4. The notices are brief, in Canadian English, keeping Q02's substance (decision of 2026-11-22), and keep « expédier » and « délai d'expédition » in French (Q18); « sur commande » replaces « en rupture de stock » in them once T50 lands (Q44).
+5. Everything is Liquid inside the native cart sections, so native re-rendering, queueing, note persistence, live-region announcements, back/forward restoration, error recovery and checkout handoff stay Horizon's; there's no second cart state and no client-calculated total. Discounts, selling plans, quantity rules and line identity stay native, and amounts follow G06.
+6. Add to cart, Quick Add and discount requests send the current page as `sections_url`, so re-rendered cart sections stay in the shopper's language rather than the default French.
+7. Layout is the native item list and summary, keeping item prices, adjustments, subtotal and checkout controls distinct; phones stack natively with note, errors and actions readable. In the revamp the drawer keeps the total and Payer pinned while lines, note, discount field and the ship-together or delay notice scroll above them (G28).
+8. Suspected upstream issues, reported and not changed: a failed note save is silent, a line removal that fails on the network leaves the row hidden, and a quantity change that fails on the network shows no visible error.
 
 #### Acceptance criteria
 
 - [ ] Approved cart, note, installment, accelerated-button and mobile Quick Add settings work.
 - [ ] Correct line-specific fulfillment messages update with native cart changes.
-- [ ] Discounts, quantities, notes, totals and line identity remain authoritative and consistent.
-- [ ] Empty/error/back-navigation, keyboard and screen-reader cases pass in both languages.
+- [ ] Discounts, quantities, notes, totals and line identity stay authoritative and consistent.
+- [ ] Empty, error and back-navigation, keyboard and screen-reader cases pass in both languages.
 - [ ] Native drawer, Quick Add and accelerated-checkout eligibility remain compatible.
 - [ ] In the drawer the ship-together or delay notice, the note and the discount field scroll with the lines while the total and Payer stay visible.
 
-Local implementation (`feature/cart`, based on `7c8a706`): theme settings keep the native cart drawer, show the order note open by default, hide Shop Pay payment options in the cart, keep accelerated checkout buttons and enable desktop and mobile Quick Add; the cart page remains available from the drawer and `/cart`. Cart lines also show Shopify's native `line_item.error_message` beside the G08 availability text. Above the checkout actions, a cart containing any line that resolves to backorder, partial backorder or special order explains that its shipping time depends on supplier availability; when another line resolves to tracked stock covering its variant's cart units, a ship-together notice replaces it, adding that the order ships together once everything has arrived and that customers who want in-stock items sent separately can say so in the order note, with additional shipping charges (without notes enabled it asks them to contact the store). Untracked and service-managed lines count as neither. A theme setting can disable the notice. All additions are Liquid inside the native cart sections, so native re-rendering, note preservation, announcements, back/forward restoration and checkout handoff are unchanged; no Horizon JavaScript was modified. Theme Check retains only the seven known Horizon warnings and JavaScript checking passes. Add-to-cart, Quick Add and discount requests now pass the current page as `sections_url`, so re-rendered cart sections stay in the shopper's language rather than Shopify's default French. The development preview (Chromium, English and French, 1440px and 375px) confirms the backorder/special-order notices on the product page, card badges, drawer and cart page with real backorder, special-order and in-stock products; the delay-only and ship-together notices and the switch between them on removal; the open note keeping typed text through adds, quantity changes, removal and Back navigation and reaching the checkout form post; native cart-count announcements; language retained after Quick Add and discount requests; the invalid-discount error; accelerated checkout in the drawer; visible mobile Quick Add; and mobile layouts without horizontal scrolling. Checkout itself, `error_message` population, real discounts, selling plans, quantity rules, network failures, screen readers, other browsers, editor settings and the sticky desktop summary remain pending. The preview proxy intermittently redirects storefront and section requests to the password page. Suspected upstream issues: failed note saves are silent, a line removal that fails on the network leaves the row hidden, and a quantity change that fails on the network shows no visible error.
+#### Verification
 
-#### Prototype reference
+`feature/cart` (based on `7c8a706`), in the development preview in Chromium, English and French, at 1440 and 375 px with real backorder, special-order and in-stock products: notices on the product page, cards, drawer and cart page; the delay and ship-together notices and the switch on removal; the note keeping typed text through adds, quantity changes, removal and Back and reaching the checkout post; native cart-count announcements; language kept after Quick Add and discount requests; the invalid-discount error; drawer accelerated checkout; mobile Quick Add; no horizontal scrolling. Open: checkout itself, `error_message` population, real discounts, selling plans, quantity rules, network failures, screen readers, other browsers, editor settings and the sticky desktop summary. The preview proxy intermittently redirected requests to the password page.
 
-`config/settings_data.json` selected cart page, open notes, hidden installments, accelerated buttons and disabled mobile Quick Add. Cart snippets added money/status output and a ship-together notice. `assets/header-actions.js` was an upstream-history cart-announcement backport. Current native announcements replace that event contract; operational copy still needs merchant confirmation.
+Prototype: `config/settings_data.json` chose the cart page, open notes, hidden installments, accelerated buttons and no mobile Quick Add, and cart snippets added a ship-together notice. The open note and accelerated buttons are kept; the drawer, Quick Add and the notice wording were decided again, and native announcements replace the `header-actions.js` backport.
 
 ### G12 — Collection layouts and filters
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G03, G04, G06, G08, G09, G10.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G03, G04, G06, G08, G09, G10. **Rows:** none; built on `feature/collections` before the branch table.
 
-#### Purpose
+Customers narrow a collection with choices that can change the result. A collection already limited to one brand, product type or power source doesn't ask them to choose it again, while keeping the filters, descriptions and product controls that still matter.
 
-Help customers narrow the products in a collection using choices that can meaningfully change the result. A collection already restricted to one brand, product type or power source does not need to ask customers to select that same attribute again. Specialized layouts should remove that redundant step while retaining the useful filters, descriptions and product controls for each collection context.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Support a general collection layout and brand, type, power-source, brand/type and brand/power-source variants.
-- Establish the intended fixed attributes through collection/template setup. For example, an approved single-brand view omits its redundant vendor control while retaining filters for relevant differences between its products; a general view retains the applicable choices.
-- Hide the redundant vendor filter in brand views, product-type filter in type views and power-source filter in power-source views; combined views apply the corresponding pair.
-- Keep desktop and drawer filter choices consistent, including active-filter removal and direct filtered URLs.
-- Preserve merchant collection/template assignments, descriptions, card settings, sorting, density and pagination/infinite scroll.
-- Share layouts where requirements are equivalent without erasing meaningful differences.
-
-#### Appearance and placement
-
-Use native collection headings/descriptions, a responsive product-card grid and the supported desktop/mobile filter surfaces. The specialized variants share this visual structure; their distinguishing behavior is the appropriate filter set and authored collection content. Removing redundant controls must close the resulting space cleanly. Cards retain image, title, price, applicable badges and purchase controls, with consistent spacing across filtered and later-page results.
-
-**Revamp.** The grid's columns are at least 280 px wide (four at 1440 px) with 20 px gaps, 12 px on phones, and the filter and sort controls are labelled 52 px controls (G26). The templates, filters and counts keep this feature's behaviour.
-
-#### Technical requirements and compatibility
-
-Build on `sections/main-collection.liquid`, `blocks/filters.liquid`, native cards and `snippets/product-grid.liquid`. Prefer a narrowly scoped parameter/configuration decision over selectors tied to incidental markup or translated labels. Preserve native facet counts, responses, accessibility links, pagination and G06 amount contracts.
-
-#### Edge cases and quality
-
-Cover empty collections/results, active hidden parameters, clear-all, later pages, back navigation and data whose labels differ between languages. Hiding a redundant control must not strand an active filter. Verify native swatches/Quick Add, G08 availability and G10 media together on mobile and desktop.
+1. Six collection contexts: the default `collection.json` and `collection.brand-collection`, `type-collection`, `power-source-collection`, `brand-type-collection` and `brand-pwrsrc-collection`, which copy it and differ only in their Filters block settings. The names and parameters match Primary's published templates, so existing assignments keep working (decision of 2026-11-05).
+2. Three Filters block settings (hide brand/vendor, product type, power source) remove `filter.p.vendor`, `filter.p.product_type` and `filter.v.t.shopify.power-source` by `param_name`, so translated labels and markup don't matter; brand views hide vendor, type views product type, power-source views power source, and combined views the pair. `filter.p.m.custom.battery_system` and other filters stay.
+3. A fixed filter is removed only while it has no active value: a URL-applied value stays visible, removable and preserved by later submissions, so nothing is stranded. One filter list feeds the counts, the horizontal bar, the overflow and mobile drawer and the removal pills, so they stay consistent; removed controls close up their space.
+4. Back and Forward re-render the facets section when filter or sort state differs from what's rendered (`assets/gamma-facets-history.js`; page-only changes are left alone), because Horizon 4.4.0 pushes history entries but only restores scroll. The workaround is removed when Horizon fixes it (decision of 2026-11-05).
+5. Native headings, descriptions, cards, sorting, density, pagination and infinite scroll, facet counts and responses stay as they are; G06 amounts, G08 badges, G10 media, swatches and Quick Add render inside the same section request for filtering, sorting and later pages.
+6. In the revamp, grid columns are at least 280 px wide (four at 1440 px) with 20 px gaps, 12 px on phones, and filter and sort are labelled 52 px controls (G26); the templates, filters and counts keep this behaviour.
 
 #### Acceptance criteria
 
 - [ ] All six collection contexts expose the intended controls and approved content.
 - [ ] Direct filtered URLs, removal, sorting and later-page navigation remain usable.
-- [ ] Desktop/drawer behavior, counts and state remain consistent after asynchronous updates.
-- [ ] Native product cards, language URLs, keyboard and responsive behavior pass.
+- [ ] Desktop and drawer behaviour, counts and state stay consistent after asynchronous updates.
+- [ ] Native product cards, language URLs, keyboard and responsive behaviour pass.
 
-Local implementation (`feature/collections`, based on `8eac4da`): three Filters block settings (hide brand/vendor, product type and power source) remove `filter.p.vendor`, `filter.p.product_type` and `filter.v.t.shopify.power-source` by `param_name` from the single filter list that the counts, horizontal bar, overflow/mobile drawer and removal pills share, but only while the filter has no active value, so a URL-applied fixed attribute stays visible, removable and preserved by later submissions. `collection.json` is unchanged; `collection.brand-collection`, `type-collection`, `power-source-collection`, `brand-type-collection` and `brand-pwrsrc-collection` copy it and differ only in those settings. These names and parameters match the published Primary theme's templates; a read-only Primary check found no collection assigned to an alternate template yet, and its storefront exposes exactly these vendor, product-type and power-source parameters with French labels, plus `filter.p.m.custom.battery_system` (not hidden by any context) and product-type values that differ between English and French. No card, section, snippet or CSS changes were needed: G06 filter/price output, G08 badges, G10 media, swatches and Quick Add render inside the same section request for filtering, sorting and later pages. `assets/gamma-facets-history.js` re-renders the facets section on Back/Forward when filter or sort state differs from the rendered state (page-only changes are left alone); Horizon 4.4.0 pushes history entries but only restores scroll, which a harness using Horizon's actual facets, section-renderer and scroll-container modules confirmed. Theme Check retains only the seven known Horizon warnings, JavaScript checking passes, EN/FR schema keys match, and an unpublished Gamma-Dev theme upload accepted the settings and templates. The Gamma-Dev development preview (Chromium) rendered all six templates via `?view=` in English and French without Liquid errors. Gamma-Dev exposes only availability and price filters, so the omission rule was exercised by temporarily pointing one setting at `filter.v.availability` (reverted, uncommitted): at 1440px and 375px the inactive filter was absent from the bar and drawer, a URL-applied value showed its filter, pill, count bubble and active Clear all, survived sorting, disappeared when unchecked, and Back/Forward restored the matching results. Infinite scroll loaded all 51 products of a specialized template across three pages with localized links, prices and G08 badges; filtering after scrolling, exact EN/FR price-filter bounds, empty and zero-result states, the search page, 320/375/768/1440px reflow without horizontal scrolling and keyboard open/Escape/focus return for panels and the drawer passed; specialized and default response times were comparable. Testing via `?view=` loses the parameter after the first filter change because Horizon rebuilds the URL from the form; assigned templates are unaffected. Pending: real vendor, product-type and power-source filters on a store where they are enabled, editor persistence and collection assignment, screen readers, swatch and hover-image cards (no Gamma-Dev fixtures), other browsers and French collection content.
+#### Verification
 
-#### Prototype reference
+`feature/collections` (based on `8eac4da`): an unpublished Gamma-Dev theme accepted the settings and templates, and the development preview rendered all six templates through `?view=` in both languages. Gamma-Dev exposes only availability and price filters, so the omission rule was exercised by temporarily pointing a setting at `filter.v.availability` (reverted): inactive omission, URL-applied visibility, pills, counts, Clear all, sorting, unchecking and Back/Forward passed at 1440 and 375 px, as did infinite scroll across three pages, filtering after scrolling, price bounds in both languages, empty and zero-result states, the search page, 320–1440 px reflow and keyboard focus for panels and the drawer; specialized and default templates responded comparably. Under `?view=`, Horizon drops the parameter after the first filter change; assigned templates are unaffected. A read-only Primary check found no collection assigned to an alternate template yet, and product-type values that differ between English and French. Open: real vendor, product-type and power-source filters on a store that enables them, editor persistence and collection assignment, screen readers, swatch and hover-image cards (no Gamma-Dev fixtures), other browsers and French collection content.
 
-`templates/collection.json` and five specialized collection templates used native section/card trees. Their `custom_css` hid vendor, product-type or power-source facets, sometimes in pairs. The files establish genuine filter differences and content assignments, not a separate collection query engine. Current filter markup and merchant settings should determine the final integration.
+Prototype: `templates/collection.json` and five specialized templates hid vendor, product-type or power-source facets with `custom_css`. The template names, assignments and filter differences are kept; hiding moved to settings keyed on filter parameters.
 
 ## Phase 4 — Search and rental discovery
 
