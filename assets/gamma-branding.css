@@ -811,14 +811,15 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
   }
 }
 
-/* A collection card title in the h4 preset takes the group role's 22px at every width. */
+/* A collection card title in the h4 preset takes the group role at every width. */
 .collection-card .text-block.h4 {
   --font-h4--size: var(--gamma-type-group-size);
+  --font-h4--line-height: 1.15;
 }
 
 /*
-  The role's 1.0 line height leaves Oswald's descenders 0.25em below a collection card title's last
-  line, where Horizon's `.collection-card__inner` clips them.
+  Oswald's descenders reach below a collection card title's last line, where Horizon's
+  `.collection-card__inner` clips them.
 */
 .collection-card .text-block.h4 {
   padding-block-end: calc(var(--padding-block-end, 0px) + 0.25em);
