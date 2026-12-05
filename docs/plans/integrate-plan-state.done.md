@@ -1,6 +1,6 @@
 # Integrate skill and the plan's current state
 
-Status: ready
+Status: done
 Repository: gamma-theme · Branch: `chore/integrate-plan-state` from current `dev` (`ae06408`, with `docs/plan-agent-setup` merged)
 
 ## Goal

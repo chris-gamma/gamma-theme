@@ -1,6 +1,6 @@
 # Header search field only with the inline menu (T43)
 
-Status: draft
+Status: ready
 Repository: gamma-theme · Branch: `fix/header-search-overlap` from `dev` at `4e6c37f` (built: one commit, `2a5d105`; never pushed; worktree `../gamma-theme-header-search-overlap`)
 
 ## Goal
