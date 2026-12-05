@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dembrandt": {
+      "type": "stdio",
+      "command": "dembrandt",
+      "args": ["mcp"]
+    }
+  }
+}
