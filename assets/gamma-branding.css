@@ -52,6 +52,7 @@
 
 /* Horizon emits its root variables after this stylesheet. */
 :root:root {
+  --style-border-radius-xs: var(--gamma-radius-card);
   --style-border-radius-sm: var(--gamma-radius-card);
   --style-border-radius-md: var(--gamma-radius-card);
   --style-border-radius-lg: var(--gamma-radius-card);
