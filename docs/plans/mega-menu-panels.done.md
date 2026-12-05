@@ -1,6 +1,6 @@
 # Mega menu panels: pointer path and panel height (T44)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/mega-menu-panels` from current `dev`. It starts after the header search fix (T43) and collections and search (T36) are integrated, as the development plan's order sets.
 
 ## Goal
