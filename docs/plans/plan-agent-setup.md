@@ -67,7 +67,10 @@ AGENTS.md applies, including its pre-launch allowance. Documentation only: no st
 6. Run the checks and scans, and read the diff (A7, A8).
 
 ## Progress
-Not started.
+- Done: steps 1–6. "Implementation approach" opens with "From row to branch"; the boundaries section refers to `AGENTS.md`; the store tasks are renamed; the dated narrative under "Branch sequence" is a current-state paragraph, with the integration records moved into the T rows and the verification facts into G19, G30, G32 and the release sections; the guard list is row T55. The features and the revamp's store data no longer carry per-item permission gates or call work sessions. Releases opens with its current state and points to README and the `release` skill; the decisions of 2026-11-10 and 2026-11-21 on `dev` are marked superseded.
+- Checks: `npm run check:all` passes with README's seven Horizon warnings and 31 tests, with `.theme-check.yml` keeping Theme Check out of `node_modules`. `git diff --check dev...HEAD` is clean. The ID sets match apart from T55, and every `](#…)` link resolves.
+- Review: an independent review against this plan found four small gaps, now fixed: T34's and T35's check results, the first release's check failure, the current state's claim about Primary checks, and a stale cutover sentence. It also noted that the `integrate` skill still points to the removed "State on …" paragraph, which is outside this plan.
+- Remaining: none.
 
 ## References
 - AGENTS.md on `dev` (`f0cfded`), especially "Pre-launch allowance", "Store access", "Branches and commits" and "Checks".
