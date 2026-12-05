@@ -1,6 +1,6 @@
 ---
 name: integrate
-description: Merge a finished branch into dev the way this repository does it - checks, signed commits, plain commit messages, a no-ff merge commit, the development plan update, then a push only with Chris's approval. Use when Chris asks to integrate, merge or land a branch.
+description: Merge a finished branch into dev the way this repository does it - checks, signed commits, plain commit messages, a no-ff merge commit, the development plan update, removing the branch's worktree, then a push only with Chris's approval. Use when Chris asks to integrate, merge or land a branch.
 ---
 
 # Integrate a branch into `dev`
@@ -94,7 +94,24 @@ development plan" commit when the branch isn't a row: set its Status to `done`, 
 `git mv docs/plans/<work-area>.md docs/plans/<work-area>.done.md`, and update every link to it
 (`git grep -l '<work-area>.md'`).
 
-## 6. Push
+## 6. Worktree
+
+If the branch is checked out in a worktree, remove it once the merge and the plan commit are on `dev`,
+unless it's still needed:
+
+```sh
+git worktree list                                  # the branch's worktree
+git -C <worktree> status --short                   # no output
+git worktree remove <worktree>
+```
+
+Keep it, and say why, when it holds uncommitted or untracked work, it's locked, a preview runs from it
+(`.agents/skills/rendered-check/scripts/preview.sh status` in the worktree), another session is working in
+it, or a branch still to come builds on it. Never `--force`: if `git worktree remove` refuses, report the
+reason. The branch stays (AGENTS.md); only the worktree's ignored files, such as `node_modules` or an
+`.env` link, go with it. Report the path removed or kept.
+
+## 7. Push
 
 Use step 4's evidence: reused if the tree matched, rerun if it didn't. Step 5 changes only the plan. Then
 ask Chris to approve the push, naming both refs. A push to `dev`
