@@ -1449,6 +1449,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   --pagination-radius: 2;
 }
 
+/* A middle page's nine items are wider than a phone, so they wrap. */
+@media screen and (max-width: 749px) {
+  .pagination .pagination__list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
 .pagination .pagination__link {
   font-size: 1.0625rem;
   font-variant-numeric: tabular-nums;
