@@ -1,0 +1,124 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "Bash(shopify store execute * --allow-mutations *)",
+      "Bash(shopify theme delete *)",
+      "Bash(shopify theme push *)",
+      "Bash(shopify theme rename *)",
+      "Bash(shopify theme share *)"
+    ],
+    "deny": [
+      "mcp__024bf15d-babc-4696-b071-9eaa946dbf9c",
+      "mcp__30dcb780-79fe-43b9-ac16-da961038db48",
+      "mcp__4d7aa1be-8087-4f52-aca1-d0b1e923ef28",
+      "mcp__c5b8d323-bb12-4fa9-a293-8c2abf5bf6a0",
+      "mcp__cd34dd81-f0ca-4ae1-862c-6f88226b1cff",
+      "mcp__claude_ai_CKAN",
+      "mcp__claude_ai_Gmail",
+      "mcp__claude_ai_Microsoft_365",
+      "mcp__claude_ai_Neon",
+      "mcp__claude_ai_Todoist"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-check.sh\"",
+            "timeout": 300,
+            "statusMessage": "Running the repository checks"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
+          }
+        ]
+      }
+    ]
+  },
+  "skillOverrides": {
+    "algorithmic-color-palette": "on",
+    "app-shell": "on",
+    "authentic-product-representation": "on",
+    "brand-visual-language": "on",
+    "button-states": "on",
+    "clone-website": "on",
+    "color-mode-and-theme": "on",
+    "component-family-consistency": "on",
+    "coordinated-data-views": "on",
+    "data-display-and-selection": "on",
+    "dembrandt": "on",
+    "domain-expert-configuration": "on",
+    "elevation-and-depth": "on",
+    "extract-design": "on",
+    "form-design": "on",
+    "generate-ui-from-brand": "on",
+    "gestalt-ui-organisation": "on",
+    "global-toolbar-controls": "on",
+    "information-architecture": "on",
+    "layout-paradigms-and-consistency": "on",
+    "loading-states-and-perceived-performance": "on",
+    "marketing-vs-product-system": "on",
+    "micro-interactions": "on",
+    "modal-and-overlay-patterns": "on",
+    "modular-scale-typography": "on",
+    "motion-and-storytelling": "on",
+    "nielsen-usability-heuristics": "on",
+    "notifications-and-recovery": "on",
+    "operational-expert-tool-ui": "on",
+    "performance-and-web-vitals": "on",
+    "real-world-metaphors": "on",
+    "repeated-component-alignment": "on",
+    "responsive-paradigms": "on",
+    "scroll-areas": "on",
+    "semantic-html-and-seo": "on",
+    "sizing-units": "on",
+    "status-colors-and-errors": "on",
+    "sticky-and-fixed-elements": "on",
+    "surface-separation": "on",
+    "tab-navigation": "on",
+    "ui-context-and-scope": "on",
+    "ui-density": "on",
+    "user-flows-and-guided-paths": "on",
+    "visual-emphasis-and-hierarchy": "on",
+    "wcag-accessibility": "on",
+    "impeccable": "on"
+  },
+  "enabledPlugins": {
+    "shopify-plugin@synced": true
+  }
+}
