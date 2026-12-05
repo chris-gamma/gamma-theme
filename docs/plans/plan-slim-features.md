@@ -74,7 +74,7 @@ Sizes are on `dev` at `07a730d`.
 ## Progress
 Base: `dev` at `ee691c5` (the full-text revision the plan names); `dev` hadn't moved by the final checks, so nothing needed carrying in.
 - Done: all steps. Every feature has the shape, the project-level sections are trimmed, the row plans point at the new subsections, and the independent review's findings are fixed.
-- Notes: features still above 6 KB carry data contracts, approved design values or required measurements (G04, G08, G18–G20, G25, G30 and G32 most). No acceptance criterion was merged or split.
+- Notes: features still above 6 KB carry data contracts, approved design values or required measurements (G04, G08, G18–G20, G25, G30 and G32 most). No acceptance criterion was merged or split. G24–G38 never had a prototype, so the shape's "Prototype:" line applies only where a feature had one.
 - Remaining: integration, with any plan changes that reach `dev` first carried into the reshaped text (D3).
 
 ## References

@@ -618,6 +618,7 @@ Customers can tell an item they can order from one that's in stock: a purchasabl
 
 14. `blocks/buy-buttons.liquid` carries Gamma edits: the notice before the purchase controls, and one `gamma-` pickup snippet rendered from the `local-pickup` summary and dialog row. They keep `local-pickup`'s `data-variant-id`, `data-section-id`, `data-block-id` (Horizon 4.5.0) and `ref` and the sibling `theme-drawer.pickup-drawer`, so `assets/local-pickup.js` is unchanged and the wording is server-rendered per selection, including its in-store state when `show_physical_stores` is on.
 15. Native behaviour reported, not changed: the previous variant's pickup line stays until the response arrives while the notice clears at once, and a failed request hides the component.
+16. Edge cases to cover: zero, negative and positive stock under both inventory policies; a minimum quantity above the stock; and long location names in French at 320 px and at 200% zoom.
 
 #### Acceptance criteria
 
@@ -661,6 +662,7 @@ Customers recognize the battery platform a tool belongs to and can follow it to 
 6. No JavaScript: a combined-product change updates the row through the native `<main>` morph, a variant change leaves it alone, and native Quick Add doesn't show it.
 7. A native complementary-products section ("Optional accessories") precedes the related-products section after the main information, both separately headed; Horizon hides an empty or failed complementary result. The related section's catalog fallback is unchanged upstream behaviour.
 8. The directional product-to-kit link from `custom.item_set_link` is an unimplemented optional extension: it would need its own approved scope, self-reference and unavailable-destination handling, and would imply no reciprocity, bundle or shared stock (a sold-out destination isn't automatically invalid).
+9. Edge cases to cover: missing alt text.
 
 #### Acceptance criteria
 
@@ -693,6 +695,7 @@ Customers see illustrations whose embedded text is in their language, alongside 
 6. The native gallery layout, desktop grid or slideshow choice, image sizing and editor controls stay merchant-configurable; cards keep native image areas, hover and swatches.
 7. Not handled: regional filename aliases (a future decision) and Shopify's duplicate-name UUID suffix aren't recognized; product videos still start muted after the click; the quick-order list, hotspots, the `_image` product fallback, collection thumbnails built from product images, the featured-product section's ratio and Open Graph and structured-data images aren't filtered.
 8. Suspected upstream issues, reported and not changed: the gallery never passes `first_3d_model`/`selected_product` to `product-media`, so XR model data isn't emitted; single-media and dots thresholds ignore hidden variant media; URL-based video iframes can't be paused programmatically.
+9. Edge cases to cover: hidden variant images, missing preview filenames, and video looping, model payloads, mobile taps, keyboard and zoom.
 
 #### Acceptance criteria
 
@@ -724,6 +727,8 @@ Customers review the actual items, quantities, costs and fulfillment expectation
 6. Add to cart, Quick Add and discount requests send the current page as `sections_url`, so re-rendered cart sections stay in the shopper's language rather than the default French.
 7. Layout is the native item list and summary, keeping item prices, adjustments, subtotal and checkout controls distinct; phones stack natively with note, errors and actions readable. In the revamp the drawer keeps the total and Payer pinned while lines, note, discount field and the ship-together or delay notice scroll above them (G28).
 8. Suspected upstream issues, reported and not changed: a failed note save is silent, a line removal that fails on the network leaves the row hidden, and a quantity change that fails on the network shows no visible error.
+9. No cart update duplicates an announcement or loses the note.
+10. Edge cases to cover: rapid quantity changes and disabled accelerated checkout; the drawer and Quick Add are checked even when the configured main journey uses the cart page.
 
 #### Acceptance criteria
 
@@ -785,6 +790,7 @@ Customers who know what they want start searching straight from the home page. T
 5. `#loadEmptyState()` in `assets/predictive-search.js` carries a Gamma change: it loads the empty state at once and skips it when a query is present, because Horizon 4.4.0's debounced reset cleared a returning visitor's typed query about 100 ms after initialization. Remove it once Horizon stops clearing the query.
 6. Native issues recorded and left unchanged: the Clear button's 100 ms debounce can drop characters typed right after it; a failed predictive request leaves the previous results and count without an error; superseded requests aren't aborted at the network level; the combobox doesn't expose the highlighted result to screen readers (no `aria-activedescendant`, static `aria-expanded`, non-option listbox children) and Tab moves the highlight; the dialog has unused `on:click`/`on:keydown` handlers. A confirmed upstream defect is reported, and fixed only with authorization.
 7. **Revamp.** The hero field becomes B's: 56 px, 2 px Coal border and 2 px radius, Inter 17 px, its instruction in Ink below (G29). The block gains a header variant (G30): typing there opens the header's search dialog with the query, as here, and the form submits to the search page without scripts. On the home page the header keeps its icon.
+8. Edge cases to cover: a fresh first open, recently viewed state, and editor disconnect and reconnect.
 
 #### Acceptance criteria
 
@@ -821,6 +827,7 @@ Customers find equipment before deciding whether to rent or buy. The rental cata
 8. Zero matches hide the group; while rental results show, native search's no-results block is hidden; a failure shows a short message with a rental search link.
 9. The search page shows `gamma-rental-search-link` after the search header: a server-rendered link to the rental search for the terms (decoded from `search.terms` before `url_encode`), or to the rental site without terms.
 10. A narrow Gamma change in `assets/predictive-search.js` makes Enter follow the highlighted item before Horizon's single-result shortcut (Horizon 4.4.0 opened the only native result even with a suggestion or rental card highlighted). Remove it once Horizon gives the highlighted item precedence.
+11. Edge cases to cover: invalid JSON and missing images.
 
 #### Acceptance criteria
 
@@ -857,6 +864,8 @@ Customers understand the business, reach the right department and see the servic
 8. **Leaf-blower chart** (T15; deferred and optional for launch, decision 2026-11-06). The page `using-gas-leaf-blowers-in-montreal`, « Règlements sur les souffleurs à feuilles à Montréal et environs » / "Leaf-blower bylaws in and around Montréal", uses `page.leaf-blower-chart` with a short intro as its body. It renders a `blower_bylaw_chart` entry: an as-of date and three ordered lists of `blower_bylaw` entries (19 Montréal boroughs, 14 other island cities, 11 off-island municipalities; L'Île-Dorval is left out). The lists give group and order, so there's no `group` or `intro` field; entries are English with French translations. Layout: the « À savoir » / "Good to know" fine print (as-of date in bold, the recheck advice, not legal advice, the power-tools line), links to the groups, then from 990 px one table per group (Municipality, Gas, Allowed season, four hour columns, Rule with an asterisk on power-tool rows, Bylaw linked in a new tab with the fine muted, and notes) and below 990 px a disclosure per municipality with its gas status under the name. Hours and fines format per language (« 7 h à 19 h », "7 a.m.–7 p.m.", « 1 000 $ »). All 44 rows link their bylaw; the research is rechecked before each spring and fall. It's authored content, not a comparison tool.
 9. Upstream behaviour recorded and left unchanged: Horizon's menu block names its `nav` only when the heading is blank; footer utilities don't wrap at 200% text; the contact form's email error reference, fixed input IDs and placeholder-only visible labels; sign-up messages aren't scoped to one block.
 10. **Revamp.** The home page becomes B's split hero with the doors (G36) and ad bands (G37) under it (G29). The footer becomes the spec plate at page scale: Concrete between a 3 px Coal top line and a Coal closing strip, the store's contact, map and hours first, no logo and no empty band (G30, Q42). English text on French pages is translation content under [Store data and content for the revamp](#store-data-and-content-for-the-revamp).
+11. Headings, landmarks, telephone and email links, no-JS output and zoom stay usable.
+12. Edge cases to cover: missing documents, empty page content, unavailable images, long department details, invalid form input and unpublished resources.
 
 #### Acceptance criteria
 
@@ -929,6 +938,7 @@ Customers find the store and start directions in their preferred service, with t
 8. Static images are previews without uMap's buttons, uploaded to Primary and Gamma-Dev before launch acceptance (Q03, S10); today's `carte-statique-*` screenshots are provisional. `scripts/generate-map-previews.mjs` (see the README) reads the Map blocks of the theme named after the repository and branch, read-only, and saves a 3× lossless PNG of each map at its block's largest box size in `docs/map_previews/`; the block draws it at that size, centred, so narrower boxes crop it as they crop the live map.
 9. Accepted limitations: OSM's standard tiles have no high-density version, so previews and the live map show enlarged zoom-14 tiles on 2× and 3× screens; uMap's ? control expands on hover only; without a static image, a map that loads automatically moves the content below it; where the footer column is under 180 px (about 129 px at 1024 px) the map takes the column's width; at 160 px (320 px at 200%) the footer's existing groups are 16 px wider than the viewport with or without maps.
 10. **Revamp.** The map sits in a framed 2 px tile on the contact page and in the footer, and Itinéraire is also in the store-links menu (G34). The brief's per-range preview test is T42, below the cut line; today's previews are on Gamma-Dev and reach Primary as a content step.
+11. An iframe load event proves a document loaded, not that every remote tile or marker succeeded.
 
 #### Acceptance criteria
 
@@ -970,6 +980,7 @@ Every promotional surface reads one description of a campaign: its offers, who q
 14. Bounded or suppressed: list ceilings of 5 campaigns per collection, 12 offers and 8 groups, at most 12 group references per campaign across its offers (G22 blocks saving above it; lookups suppress such a campaign), 50 product collections, and a per-call budget of 30 campaign references, 8 campaigns, 50 offer references and 200 group references. Exceeding any suppresses the whole lookup; each list reserves its ceiling before loading and counts its real length after. The cart shares one lookup across its lines (Q05, decision of 2026-11-10).
 15. Verified Liquid limits: 50 iterations per loop, 250 entries per paginated page, 1,000 entries per metaobject type per render, 20 handle lookups; `product.collections` excludes collections not on the Online Store but includes `seo.hidden` ones. Past 1,000 unique entries of a type, a list iterates as empty without any error, so a list whose `size` is positive but which yields nothing must suppress. Reading `size` or `count` doesn't load entries. The index paginates by 250 and never re-fetches by handle.
 16. Deleted variants drop out of variant lists (an emptied list blanks the field and the group is invalid); an unpublished companion collection reads as blank (invalid group); Shopify omits Draft and deleted list references and rejects a list that names an entry twice. French images and URLs are translations of the same fields (P-TR passed).
+17. Edge cases to cover: ambiguous manufacturer lists and missing French.
 
 #### Acceptance criteria
 
@@ -1021,6 +1032,7 @@ Customers browse promotions and understand offers a price badge can't explain. A
 22. **Stage 4, offer anatomy.** The red "Voir les offres" / "See the offers" button, the only red primary in view, leads to the overview (or the only offer) from 750 px and is hidden on phones, where the overview follows the hero. Overview rows (icon, label, title, at least 72 px) jump to their offer and focus follows. Each offer has a label chip with an icon from its `benefit` (gift, price tag or information; no chip without a label) and a facts list (`dl`) beside the notice from 990 px, above it below: the offer's own period when it differs, a backordered gift, a limited quantity and the group's conditions. An offer's only group gives its gift to the notice (each published reward's linked image, then the label once, with a quantity above one) and its conditions to the facts; with several groups each names its gift beside it. Every notice has an icon; the in-store notice has a store icon, a lead-in and a secondary contact button. A minimum quantity on a non-gift offer doesn't say "for each gift". Touch targets are at least 44 px on phones.
 23. **Stage 5, states and callout.** The state views above use the shared shell with an information icon; ended pages show no prices or cards. The empty index shows a notice and Horizon's "continue shopping" button. The callout is one compact `aside` (« Promotions en cours » / "Current promotions") with a price-tag icon and one flowing line per campaign: badge, underlined title, last day; under 110 px at 390 px with one campaign, and gone when its last campaign ends on a loaded page.
 24. **Revamp.** Promotion cards take the product card's frame (G25) on the index, campaign pages and home page, Brand badges the 2 px shape; the pages otherwise take the new tokens, with their own refinements in T41.
+25. Edge cases to cover: empty collections, overlapping offers, ambiguous manufacturer items and missing French artwork.
 
 #### Acceptance criteria
 
@@ -1056,7 +1068,7 @@ Explain a relevant offer while the customer decides, and again beside the qualif
 
 1. A notice says only what a customer needs at a glance and links to the offer's conditions on its campaign page (a stable `#offer-{id}` anchor whose scroll margin stops the offer's top rule just below the header). The supply, backorder-delay, limited-quantity and gift-model statements and the campaign's title stay on the campaign page; a notice never says "while supplies last" (decision 2026-11-11; Q12 must confirm the stated quantity and delay may be left there).
 2. **Product page.** The `gamma-promotion-notices` theme block sits in the product header after the battery-system row and before the option picker; its setting shows one to three notices, default two. It shows live offers for the displayed product and selected variant, each with its last day (no time) and the conditions link, and hides each at the record's `hide_at`. Offers resolve through G18's `gamma-promotion-lookup`; records are reached by position, their IDs confirmed, and the limit applied after resolution.
-3. **Gift notices** carry the theme's lead label ("Free item:" / « Cadeau : », or "Free item, to be confirmed:" / « Cadeau à confirmer : » for staff-confirmed conditions), the gift and its quantity, the quantity or companion condition when the group has one, and "(backordered)" / « (en rupture) » when the gift is backordered. Recommended wording, under legal review (Q12): "Free item: {gift}" / « Cadeau : {gift} »; "Free item: {gift}, with 2 eligible items" / « Cadeau : {gift}, à l’achat de 2 articles admissibles »; "Free item, to be confirmed: {gift} (backordered)" / « Cadeau à confirmer : {gift} (en rupture) ».
+3. **Gift notices** carry the theme's lead label ("Free item:" / « Cadeau : », or "Free item, to be confirmed:" / « Cadeau à confirmer : » for staff-confirmed conditions), the gift and its quantity, the quantity or companion condition when the group has one, and "(backordered)" / « (en rupture) » when the gift is backordered (T50 changes the French to « (sur commande) » under Q44). Recommended wording, under legal review (Q12): "Free item: {gift}" / « Cadeau : {gift} »; "Free item: {gift}, with 2 eligible items" / « Cadeau : {gift}, à l’achat de 2 articles admissibles »; "Free item, to be confirmed: {gift} (backordered)" / « Cadeau à confirmer : {gift} (en rupture) ».
 4. **Other notices** lead with the offer's title, then only how it's received when that takes an action or happens elsewhere (automatic at checkout, a code, a manufacturer claim, in store, contact) and any quantity or companion condition.
 5. **Cart.** Under each qualifying line, the gift notice shows when the whole cart meets the group's conditions: entitlements are the qualifying units divided by the minimum quantity, limited by the companion units when a companion set exists, times the gift quantity, capped by the per-order limit. A line in both sets counts as qualifying only. The first participating line gets the full notice with the gift icon; the others get "Compte pour l’offre de cadeau : …" / "counts toward" without an icon. Until the cart proves the gift, the notice states the condition.
 6. One companion unit counts toward one offer only: when groups sharing a companion collection need more of its units than the cart holds, their notices say "to be confirmed" (T33). Whether this matches the manufacturers' terms is open (Q23).
@@ -1069,6 +1081,7 @@ Explain a relevant offer while the customer decides, and again beside the qualif
 13. **Appearance.** Product notices use the shared shell: an icon for the kind of offer in Gamma Red, a bold first line naming the benefit, then the last day and the conditions link on one 12 px line under 14 px text; quieter than the G08 notice (less padding, smaller icon, tighter rows); no sponsor badge, chip, struck price or percentage; they never move the purchase controls, and long French copy reflows. In the cart the gift notice is the shell's inline line inside the line's details right after the G08 line, its conditions link at 12 px and underlined (the line variant sets the underline because Horizon's cart removes it from links in a line's details). No cart-wide summary, nothing beside G11's ship-together notice, and wording consistent with it.
 14. **Revamp.** The notices keep their content, order and behaviour in the 2 px shell (G25).
 15. **Performance.** Proposed targets: the product-page lookup adds at most 10% to the median server render; cart notices add at most 10% to a 10-line cart. The cost lies in Shopify's resolution of variant lists and entries (about 1 ms the first time a variant-limited group's list is read), at roughly 2 to 3 ms per offer and group: one gift campaign of four offers adds 26% to a 10-line cart (64–68.5 ms to 85–86 ms), a second of eight offers 45–54%, and at the 8-campaign limit (200 entries) the cart renders in 303.5–345 ms, about five times the unlinked render. A product page reaches 10% at about five offers (14.4 ms lookup, 9.7%, with three campaigns and five offers; 25% with two campaigns of twelve offers). The targets and the worst-case limit are open (Q22).
+16. Edge cases to cover: a product in two offers, ECHO tier kits as variants, ambiguous kits, variable rewards, offers paused on loaded pages, and backordered qualifying products alongside G11's notice.
 
 #### Acceptance criteria
 
