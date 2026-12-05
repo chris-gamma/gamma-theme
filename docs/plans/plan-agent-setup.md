@@ -67,8 +67,8 @@ AGENTS.md applies, including its pre-launch allowance. Documentation only: no st
 6. Run the checks and scans, and read the diff (A7, A8).
 
 ## Progress
-- Done: steps 1–3. "Implementation approach" opens with "From row to branch"; the boundaries section refers to `AGENTS.md`; the store tasks are renamed; the dated narrative under "Branch sequence" is a current-state paragraph, with the integration records moved into the T rows and the verification facts into G19, G30, G32 and the release sections; the guard list is row T55.
-- Remaining: steps 4–6.
+- Done: steps 1–4. "Implementation approach" opens with "From row to branch"; the boundaries section refers to `AGENTS.md`; the store tasks are renamed; the dated narrative under "Branch sequence" is a current-state paragraph, with the integration records moved into the T rows and the verification facts into G19, G30, G32 and the release sections; the guard list is row T55. The features and the revamp's store data no longer carry per-item permission gates or call work sessions.
+- Remaining: steps 5–6.
 
 ## References
 - AGENTS.md on `dev` (`f0cfded`), especially "Pre-launch allowance", "Store access", "Branches and commits" and "Checks".
