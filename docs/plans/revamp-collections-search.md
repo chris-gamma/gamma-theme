@@ -75,7 +75,10 @@ AGENTS.md applies, including its pre-launch allowance. The session starts in the
 5. The full checks (A11), the finishing passes, and the development plan: G26's status, "Verification" and acceptance, G14's text, Q46's deviations recorded in G26, the T36 row.
 
 ## Progress
-Steps 1–4 done: rebased onto `dev` at `6d25681`; R1–R12 fixed; the Gamma-Dev collection and the setting in place. A1–A10 and A12 pass (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-e52b924-collections-search/`). Remaining: step 5.
+Steps 1–4 done: rebased onto `dev` at `6d25681`; R1–R12 fixed; the Gamma-Dev collection and the setting in place. A1–A10 and A12 pass (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-e52b924-collections-search/`).
+
+Step 5 in progress. Done: G14's and G26's requirement text; revamp check 1 (204 captures, both languages, all eight widths, no overflow; the clipping the log flags is the integrated card's image placeholder titles and Horizon's known cases), 200% zoom at 1440 and 768 px, the four dialog states and G14's change, shorten, clear and close cases, the interaction list (filters, sort, infinite scroll with rows aligned after the append, back navigation, Quick Add, swatches, localized media) and the edge cases; check 7's Liquid medians against `927b82d` (collection 234 against 203 ms, the difference in `dev`'s header since the baseline, the collection section 135 against 127 ms; search 188 against 200 ms); check 8.
+Remaining: revamp checks 2 (200% at 1280 and 390 px), 3 (keyboard-only pass), 4 (reduced motion, forced colours), 5 (contrast of the new pairs: rental badge, pagination, collection list frame), 7's CPU-throttled traces on a collection, 9 (Impeccable polish, harden and detector on saved snapshots: run against the live preview, the detector times out); G26's verification and status, the T36 row, and 6 (theme editor, Chris).
 
 Notes:
 - Gamma-Dev's primary language is English, so its `produits-populaires` collection is titled "Popular products" with « Produits populaires » as the French translation; on Primary the base title is the French one.
