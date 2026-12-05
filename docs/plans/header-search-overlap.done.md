@@ -1,6 +1,6 @@
 # Header search field only with the inline menu (T43)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/header-search-overlap` from `dev` at `4e6c37f` (rebased onto `dev` at `cdabf34`; never pushed; checked out in the worktree `.claude/worktrees/header-search-overlap`)
 
 ## Goal
@@ -47,7 +47,7 @@ AGENTS.md applies, including its pre-launch allowance. The session starts in the
 3. Record the result in the development plan: G30's "Verification" and the T43 row.
 
 ## Progress
-Done: the rule change and README's header paragraph (`e6eccff`, rebased from `2a5d105`); the help text (`7e16d3c`); the branch rebased onto `dev` at `cdabf34`; A1–A3 and A5 on `7e16d3c`; the development plan's T43 row, G13 note and G30 verification. A4 confirmed by Chris. Remaining: review and integration.
+Done: the rule change and README's header paragraph (`e6eccff`, rebased from `2a5d105`); the help text (`7e16d3c`); the branch rebased onto `dev` at `cdabf34`; A1–A3 and A5 on `7e16d3c`; the development plan's T43 row, G13 note and G30 verification. A4 confirmed by Chris; reviewed, and integrated into `dev` by `403b8be`.
 
 Notes:
 - A3 read as the field and icon state. The first painted frames are partial because the page streams in (the touch header shows only the menu button, the pointer header only part of the menu), so no first frame holds the whole final header. Across every frame of the four traces the touch layout never shows the field and the pointer layout never shows the icon, and the field paints at its final place the first time it shows. Chris accepted this reading.
