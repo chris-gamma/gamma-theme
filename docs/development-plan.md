@@ -1592,77 +1592,51 @@ T13 (integrated 2026-11-27): `assets/gamma-page-content.css` on every page and p
 
 ### G33 — Store status row
 
-**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03, G16, G25. Gate 2 feature F1. G34 supplies its store-link cells.
+**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03, G16, G25; G34 supplies its store-link cells. Gate 2 feature F1. **Rows:** T35; T49 fixes its font-swap shift.
 
-#### Purpose
+Every page answers "are they open today, how do I call, how do I get there" before anything else, for customers who phone or visit. The row also carries one short announcement that never displaces those facts.
 
-Answer "are they open today, how do I call, how do I get there" on every page before anything else, for the customers who phone or visit, and carry one short announcement without ever displacing those facts.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- One row above the header on every page, left to right: today's hours with a clock icon, the phone, the store links (G34) from 750 px, a flexible space, the announcement, and the language control.
-- Today's hours come from the entry G16 selects (override, exception or regular hours) for today's weekday in the shop's time zone: "Ouvert aujourd'hui 7 h à 17 h" / "Open today 7 AM to 5 PM", or « Fermé aujourd'hui » / "Closed today" when the day's value is exactly « Fermé » / "Closed" (Q35). Liquid renders the day, and a cached page keeps it until Shopify renders the page again, as G16 records for the hours tables, so the row and the tables always show the same entry. The day's value is shown as authored (English values are authored as "7 AM to 5 PM", a content rule (Q35)). Without a usable entry the cell shows G16's contact fallback as a link to the store information page.
-- The phone is the store's phone from Settings > Store details (`shop.phone`), shown as entered, "Appelez-nous (514) 481-5631" / "Call us (514) 481-5631", as a `tel:` link.
-- The language control is Shopify's localization form with one button naming the other language ("English" / "Français").
-- The announcement, all section settings: text (one line, translatable), a "highlight" checkbox, a link and a link label (translatable). There is one announcement and no rotation. What shows, in order of precedence (Q38): while the entry G16 selects has its holiday notice turned on, that notice's text, as plain text, as a highlighted announcement linked to the store information page (G30's page picker) with « Voir les heures » / "See the hours", even when the merchant's own announcement is set; otherwise the merchant's announcement, when its text is set; otherwise nothing.
-- The row is always one line. When its content doesn't fit, it compacts one step at a time, only as far as needed: (1) "Aujourd'hui 7 h à 17 h" / "Today 7 AM to 5 PM"; (2) the number without "Appelez-nous"; (3) "EN" / "FR"; (4) Itinéraire to its icon; (5) the clock with "7 h à 17 h" / "7 AM to 5 PM", or "Fermé" / "Closed"; (6) the phone to its icon. Only then is the announcement cut with an ellipsis. Hidden words stay in the accessibility tree, and icon cells carry their full text as a tooltip. The announcement stays on the right and never replaces the hours.
-- A cut announcement becomes a disclosure button (`aria-expanded`) that opens across the whole bar, edge to edge, its text on the page margin. Its link becomes a separate 44 px icon button at the right, an arrow for this store's pages or the new-tab icon (with a hidden "(nouvel onglet)" / "(new tab)") for another site, named by the link label, because an announcement may be anything (a launch coupon code, for one). Escape (focus returns to the button), a second activation, a click or tap elsewhere, or tabbing out closes it. Nothing re-measures the row while it is open. Hover doesn't open it: only tap, click, Enter or Space (Q36).
-- An announcement that fits is plain text, or a link when it has one.
-- Under 750 px the store links leave the row for the foot of the phone menu (G35); from 750 px they are in the row only.
-
-#### Appearance and placement
-
-Coal, 40 px tall (44 px on phones), Inter 14 px Paper text (13 px on phones). Cells are sized to their content with 14 px each side (12 px on phones) and a 1 px rule of Paper at 24% between them; the first and last cells sit on the page margin; icon cells and the language control are at least 44 px wide; icons are 16 px. The hours are regular weight; the store links and language 600. The announcement is Paper at 82%; a highlighted one is the single Signal Yellow cell with bold Coal text and no rule. The open announcement covers the row in Coal, or Signal Yellow when highlighted. Focus is a 2 px Paper outline inset by 4 px (Coal on Signal Yellow).
-
-#### Technical requirements and compatibility
-
-- A `gamma-status-row` section in the header group, placed in `sections/header-group.json` in place of Horizon's announcement section, which stays in the theme unused; its welcome placeholder goes with it. The store-links cells render G34's snippet.
-- `assets/gamma-status-row.js`, a custom element owning the compaction and the disclosure. Compaction depends on the rendered width of merchant and translated text, so neither Liquid nor CSS can choose the steps exactly. CSS container queries set the default step for each width range from the widths measured in both languages, so on a typical load the script changes nothing; the script corrects the step only when the content differs, watching the row's width only, re-fitting after fonts load and on `shopify:section:load`. Moving cells sideways counts as layout shift, so the correction must happen before first paint or not move anything measurable. It exports the step choice (given a fits test) with unit tests in `tests/gamma-status-row.test.mjs`.
-- Without scripts the row shows the full forms, CSS hides "Appelez-nous" and the long hours label below fixed container widths, and the announcement is cut with an ellipsis.
-- No Horizon file is edited.
-
-#### Edge cases and quality
-
-Closed today; a holiday override; no hours entry; no phone; no store menu; a long French announcement; a highlighted announcement with an external link; 320 px and 200% zoom (every step taken and the announcement cut); forced colours; screen readers reading the compacted cells; the theme editor changing the text; the phone menu opened while the announcement is open.
+1. One row above the header on every page, left to right: today's hours with a clock icon, the phone, the store links (G34) from 750 px, a flexible space, the announcement, and the language control. Under 750 px the store links move to the foot of the phone menu (G35) and aren't in the row.
+2. Today's hours are today's weekday (shop time zone) from the entry G16 selects, shown as authored: "Ouvert aujourd'hui 7 h à 17 h" / "Open today 7 AM to 5 PM", or « Fermé aujourd'hui » / "Closed today" when the value is exactly « Fermé » / "Closed", trimmed and case-insensitive (Q35). Liquid renders the day; a cached page keeps it until Shopify renders it again, with no overnight correction (decision of 2026-12-01), so the row and the hours tables always show the same entry. Without a usable entry the cell is G16's contact fallback, « Voir nos heures » / "See our hours", linking to the store information page set on the section (G30's page picker; Q53).
+3. The phone is `shop.phone` (Settings > Store details) as entered, "Appelez-nous (514) 481-5631" / "Call us (514) 481-5631", as a `tel:` link.
+4. The language control is Shopify's localization form with one button naming the other language ("English" / "Français").
+5. **Announcement.** Section settings: text (one line, translatable), a highlight checkbox, a link and a link label (translatable). One announcement, no rotation. Precedence (Q38): while the entry G16 selects has its holiday notice on, that notice's text as plain text, highlighted and linked to the store information page with « Voir les heures » / "See the hours", even over the merchant's announcement; otherwise the merchant's announcement when its text is set; otherwise nothing. An announcement that fits is plain text, or a link when it has one.
+6. **One line.** When the content doesn't fit, the row compacts one step at a time, only as far as needed: (1) "Aujourd'hui 7 h à 17 h" / "Today 7 AM to 5 PM"; (2) the number without "Appelez-nous"; (3) "EN" / "FR"; (4) Itinéraire to its icon; (5) the clock with "7 h à 17 h" / "7 AM to 5 PM", or "Fermé" / "Closed"; (6) the phone to its icon. Only then is the announcement cut with an ellipsis; it stays on the right and never replaces the hours. Hidden words stay in the accessibility tree and icon cells carry their full text as a tooltip. A cut announcement may shrink to a few letters at 320 px (accepted, Q53).
+7. **Cut announcement.** It becomes a disclosure button (`aria-expanded`) that opens across the whole bar, edge to edge, its text on the page margin. Its link becomes a separate 44 px icon button at the right, named by the link label: an arrow for this store's pages, or the new-tab icon with hidden "(nouvel onglet)" / "(new tab)" for another site, since an announcement may be anything (a launch coupon code, say). Only tap, click, Enter or Space open it; hover doesn't (Q36). Escape (focus returns to the button), a second activation, a click or tap elsewhere or tabbing out closes it. Nothing re-measures the row while it's open.
+8. **Look.** Coal, 40 px tall (44 px on phones), Inter 14 px Paper text (13 px on phones). Cells fit their content with 14 px each side (12 px on phones) and a 1 px Paper 24% rule between them; the first and last cells sit on the page margin; icon cells and the language control are at least 44 px wide; icons 16 px. Hours regular weight; store links and language 600. The announcement is Paper 82%; a highlighted one is the single Signal Yellow cell with bold Coal text and no rule. The open announcement covers the row in Coal, or Signal Yellow when highlighted. Focus is a 2 px Paper outline inset 4 px (Coal on Signal Yellow).
+9. A `gamma-status-row` section in `sections/header-group.json` replaces Horizon's announcement section and its welcome placeholder; Horizon's section stays in the theme unused. No Horizon file is edited.
+10. Compaction depends on the rendered width of merchant and translated text, so `assets/gamma-status-row.js` (a custom element) owns it and the disclosure. Container queries set the default step per width range from widths measured in both languages, so a typical load changes nothing; the script corrects the step only when the content differs, watching only the row's width and re-fitting after fonts load and on `shopify:section:load`. A correction happens before first paint or moves nothing measurable. The step choice (given a fits test) is exported and unit-tested.
+11. Without scripts the row shows the full forms, CSS hides "Appelez-nous" and the long hours label below fixed container widths, and the announcement is cut with an ellipsis.
+12. Holds for: closed today, a holiday override, no hours entry, no phone, no store menu, a long French announcement, a highlighted announcement with an external link, 320 px and 200% zoom (every step taken and the announcement cut), forced colours, screen readers on compacted cells, the theme editor changing the text, and the phone menu opened while the announcement is open.
 
 #### Acceptance criteria
 
-- [ ] At every width from 320 to 1920 px, in both languages, with no announcement, a short one, a long one and a highlighted one with an internal and an external link, the row is one line of the stated height with its ends on the page margin, and the steps apply in order and only as needed (the step at each width recorded).
+- [ ] From 320 to 1920 px, in both languages, with no, a short, a long and a highlighted announcement with an internal and an external link, the row is one line of the stated height with its ends on the page margin, and the steps apply in order and only as needed (the step at each width recorded).
 - [ ] The hours show today's value of the entry G16 selects, verbatim, the same entry as the hours tables, and the closed form on a closed day.
 - [ ] Layout shift attributed to the row is 0 at the eight test widths in both languages, on a cold load and after fonts load.
 - [ ] The cut announcement opens and closes by tap, click, Enter and Space; Escape returns focus to it; tabbing out or clicking elsewhere closes it; `aria-expanded` follows; its link button is named by the label and marks a new tab.
 - [ ] The accessibility tree gives every compacted cell its full text (a screen-reader pass when one is available); icon cells are at least 44 px.
-- [ ] The unit tests for the step choice pass, and the revamp checks pass on the home page, a product page and the contact page.
+- [ ] The step-choice unit tests pass, and the revamp checks pass on the home page, a product page and the contact page.
 
-#### Built so far
+#### Verification
 
-T35 (`feature/revamp-header`; rendered on Gamma-Dev's development theme on 2026-12-02): `sections/gamma-status-row.liquid` in place of Horizon's announcement section in `sections/header-group.json`, with the announcement settings and the holiday notice's precedence, and a page setting for the store information page; `assets/gamma-status-row.js` with the step choice and its unit tests. Rendered in French and English from 320 to 1920 px as one line of 44 or 40 px with no overflow; a long highlighted announcement is cut at 390 and 1024 px after step 6 and opens and closes by click, a second click, Enter, Space, Escape (focus stays on it) and a click elsewhere, with its link button at the row's end; it fits whole at 1440 px. With Gamma-Dev's store phone entered, the review of 2026-12-04 on `4e6c37f` rendered the row with the phone cell at 320, 360, 390, 430, 750, 768, 1024, 1280, 1440 and 1920 px in both languages: one line of 44 px below 750 px and 40 px from 750 px, no overflow and no announcement cut, and the script left the container-query step in place every time. Steps in French: 5 at 320–390 px, 2 at 430 px, 5 at 750 and 768 px, none from 1024 px; in English: 6 at 320 px, 5 at 360 px, 3 at 390 px, 2 at 430 px, 4 at 750 and 768 px, none from 1024 px. Cold loads attribute small shifts to the row when Inter replaces the fallback font (0.035 with the header at 750 px in English), against this feature's criterion of 0; T49 fixes it. With the header, it adds 6–11 ms of Liquid per page over the `927b82d` baseline on two of three measured pages, over the 3 ms budget: the hours lookup now runs for the row and for the footer's table, and the store links load their pages to recognise the contact template. Chris accepted that cost on 2026-12-03; it is measured again on Primary's data before launch.
+T35, merged by `0f9a408`; reviewed on `4e6c37f` (2026-12-04) with Gamma-Dev's store phone entered. At 320, 360, 390, 430, 750, 768, 1024, 1280, 1440 and 1920 px in both languages the row is one line, 44 px below 750 px and 40 px from it, with no overflow, and the script kept the container-query step every time. Steps in French: 5 at 320–390 px, 2 at 430, 5 at 750 and 768, none from 1024; in English: 6 at 320, 5 at 360, 3 at 390, 2 at 430, 4 at 750 and 768, none from 1024. A long highlighted test announcement is cut at 390 and 1024 px after step 6 and opens and closes by click, second click, Enter, Space, Escape (focus stays on it) and a click elsewhere, with its link button at the row's end; it fits whole at 1440 px. Open: cold loads attribute small shifts to the row when Inter replaces the fallback font (0.035 with the header at 750 px in English), fixed by T49; the remaining criteria and the revamp checks. Accepted cost: with the header it adds 6–11 ms of Liquid per page over the `927b82d` baseline on two of three measured pages, over the 3 ms budget (the hours lookup runs for the row and the footer table, and the store links load their pages to recognise the contact template); Chris accepted it on 2026-12-03, to be measured again on Primary's data before launch.
 
 ### G34 — Store-links menu
 
-**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03. G33 and G35 render it.
+**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03; G33 and G35 render it. **Rows:** T35.
 
-#### Purpose
+The store's own pages stay out of the equipment menu but one click away: in the status row on wider screens and at the foot of the phone menu.
 
-Keep the store's own pages out of the equipment menu while keeping them one click away: in the status row on wider screens and at the foot of the phone menu.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- A second Admin menu, "Le magasin" / "The store", holds the store links (Itinéraire, À propos, Nous joindre; values under [Store data and content](#store-data-and-content-for-the-revamp)). Theme settings name it with G03's language counterpart settings, so menu edits in Admin need no code change.
-- `snippets/gamma-store-links.liquid` renders its top-level links in two forms: status-row cells (G33) from 750 px, and the phone menu's Concrete group (G35) below 750 px, which starts with "Appelez-nous" and the number because the open menu covers the status row.
-- Icons follow the link, not its handle: a link to another site is the map pin with the new-tab icon and a hidden "(nouvel onglet)" and opens in a new tab (the store menu's only external link is directions; another one would need its own icon rule); a page using the `contact` template is the envelope; any other link is the information icon.
-
-#### Appearance and placement
-
-In the row: cells as G33. In the phone menu: a Concrete group 24 px below the menu, 2 by 16 px padding, 48 px rows of Inter 15 px bold Coal with 18 px icons (14 px for the new-tab mark), rules of Coal at 16% between rows, no heading.
-
-#### Technical requirements and compatibility
-
-No hardcoded handles or URLs; the menu, its translations and destinations are Admin content. The row shows up to three store links; the content step keeps the menu at three.
-
-#### Edge cases and quality
-
-No menu chosen (nothing renders), a fourth link, nested links (ignored), long French labels, and a missing phone (the call row is omitted).
+1. A second Admin menu, "Le magasin" / "The store", holds the store links (Itinéraire, À propos, Nous joindre; values under [Store data and content](#store-data-and-content-for-the-revamp)). Theme settings > Store links names it, with G03's language counterpart settings, so menu edits in Admin need no code change. No handles or URLs are hardcoded; the menu, its translations and destinations are Admin content. On Gamma-Dev the menu is `le-magasin` (S9 item 2), titled "The store" because English is that store's primary language, with « Le magasin » and the link titles as French translations (approved as built, Q53). Itinéraire uses Google's directions URL (Q53).
+2. `snippets/gamma-store-links.liquid` renders the top-level links in two forms: status-row cells (G33) from 750 px, and below 750 px the phone menu's Concrete group (G35), which starts with "Appelez-nous" and the number because the open menu covers the status row. Without a phone the call row is omitted.
+3. Icons follow the link, not its handle: a link to another site is the map pin with the new-tab icon and hidden "(nouvel onglet)", and opens in a new tab (directions is the menu's only external link; another would need its own icon rule); a page using the `contact` template is the envelope; any other link is the information icon.
+4. The row shows up to three store links, and the content keeps the menu at three. No menu chosen renders nothing; a fourth link, nested links (ignored) and long French labels hold.
+5. In the row, cells look as in G33. In the phone menu: a Concrete group 24 px below the menu, 2 by 16 px padding, 48 px rows of Inter 15 px bold Coal with 18 px icons (14 px for the new-tab mark), Coal 16% rules between rows, no heading.
 
 #### Acceptance criteria
 
@@ -1670,35 +1644,24 @@ No menu chosen (nothing renders), a fourth link, nested links (ignored), long Fr
 - [ ] The main menu holds only the six equipment items, with no store links.
 - [ ] Icons and the new-tab note follow each link's type.
 
-#### Built so far
+#### Verification
 
-T35 (`feature/revamp-header`): `snippets/gamma-store-links.liquid` and Theme settings > Store links (with the language counterparts); on Gamma-Dev the `le-magasin` menu (S9 item 2). Gamma-Dev's primary language is English, so the menu is titled "The store" with « Le magasin » and the link titles as French translations. Both placements render in both languages with the icons by link type.
+T35, merged by `0f9a408`: both placements render in both languages with the icons by link type, from Gamma-Dev's `le-magasin` menu. The criteria aren't checked yet.
 
 ### G35 — Phone menu
 
-**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03, G25, G34.
+**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03, G25, G34. **Rows:** T35.
 
-#### Purpose
+Phones and touch tablets get the same menu in the new design language. The counter stays reachable while the menu covers the status row.
 
-Give phones and touch tablets the same menu in the new language, with the counter still reachable while the menu covers the status row.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Horizon's drawer, with the six-item menu and its submenus (G03's language resolution), stays on any touch device at every width, tablets included.
-- Below 750 px its foot holds the store group (G34) with the call row first; touch tablets from 750 px keep the store links in their status row.
-- A framed language control (the native localization select) closes the menu.
-
-#### Appearance and placement
-
-Paper, with no thick top rule. The close button is a framed 44 px square with a 20 px Coal cross; top-level items are Oswald 22 px on 54 px rows over 1 px Frame rules, with a 44 px caret target holding a 16 px chevron. A submenu has a bar with framed 44 px back and close buttons and its title in the group role at 20 px; its group headings sit on a 1 px Coal rule, and child links are full-width 44 px rows of Inter 15 px on Frame rules, with none after the last. The language select is 44 px with a 1 px Control border, 2 px radius and its own chevron.
-
-#### Technical requirements and compatibility
-
-Scoped CSS on `header-drawer` and the header menu block's drawer settings first; the store group through one marked render of G34's snippet in `snippets/header-drawer.liquid`, justified because the drawer has no slot for extra content. Horizon's drawer script, focus handling and `setHeaderMenuStyle()` are unchanged.
-
-#### Edge cases and quality
-
-Long French labels at 320 px, three-level menus, 200% zoom, a touch laptop at 1440 px, the drawer opened from a stuck header, and Escape.
+1. Horizon's drawer, with the six-item menu and its submenus (G03's language resolution), stays on any touch device at every width, tablets included.
+2. Below 750 px its foot holds the store group (G34) with the call row first; from 750 px the group is hidden and touch tablets keep the store links in their status row (Q53).
+3. A framed language control, the native localization select, closes the menu. The header's own language selector is off and the drawer keeps its select through one marked line in `snippets/header-drawer.liquid` (Q53).
+4. Look: Paper, with no thick top rule. The close button is a framed 44 px square with a 20 px Coal cross; top-level items are Oswald 22 px on 54 px rows over 1 px Frame rules, with a 44 px caret target holding a 16 px chevron. A submenu has a bar with framed 44 px back and close buttons and its title in the group role at 20 px; its group headings sit on a 1 px Coal rule, and child links are full-width 44 px rows of Inter 15 px on Frame rules, with none after the last. The language select is 44 px with a 1 px Control border, 2 px radius and its own chevron.
+5. Built from scoped CSS on `header-drawer` and the header menu block's drawer settings; the store group comes from one marked render of G34's snippet in `snippets/header-drawer.liquid`, since the drawer has no slot for extra content. Horizon's drawer script, focus handling and `setHeaderMenuStyle()` are unchanged.
+6. Holds for long French labels at 320 px, three-level menus, 200% zoom, a touch laptop at 1440 px, the drawer opened from a stuck header, and Escape.
 
 #### Acceptance criteria
 
@@ -1706,35 +1669,25 @@ Long French labels at 320 px, three-level menus, 200% zoom, a touch laptop at 14
 - [ ] The store group shows below 750 px only, call row first; the language control switches language.
 - [ ] Opening, submenus, back, close, Escape and focus containment behave as before; the revamp checks pass at 320, 390, 768 and 1024 px with touch.
 
-#### Built so far
+#### Verification
 
-T35 (`feature/revamp-header`): scoped CSS on the drawer and the marked store-links render. Measured at 390 px with touch: top rows 54 px in the group role at 22 px, child rows 44 px spanning the drawer, close and back framed 44 px squares on the 16 px margin, the store group inset on the margin below 750 px, the language select 44 px and framed. The review of 2026-12-04 on `4e6c37f` ran the behaviour checks at 320, 390, 768, 1024 and 1440 px with touch: the drawer opens, submenus open and go back, focus stays inside, and Escape and the close button close it, with every target at least 44 px and the top rows 54 px; the store group shows below 750 px only. After Escape or close, focus goes to the page rather than the menu button, which is Horizon's behaviour (`assets/header-drawer.js:111-142`). Open: a physical touch laptop and the revamp checks.
+T35, merged by `0f9a408`; reviewed on `4e6c37f` (2026-12-04) at 320, 390, 768, 1024 and 1440 px with touch: the drawer opens, submenus open and go back, focus stays inside, Escape and the close button close it, every target is at least 44 px with top rows 54 px, and the store group shows below 750 px only. Upstream behaviour, not changed: after Escape or close, focus goes to the page rather than the menu button (`assets/header-drawer.js:111-142`). Open: a physical touch laptop and the revamp checks.
 
 ### G36 — Home doors
 
-**Priority:** P3. **Status:** Planned (T52). **Dependencies:** G15, G25. Gate 2 feature F5.
+**Priority:** P3. **Status:** Planned (T52). **Dependencies:** G15, G25. Gate 2 feature F5. **Rows:** T52 ([home-doors.md](plans/home-doors.md)).
 
-#### Purpose
+The home page shows at its front door the three things Gamma does, buy, rent and repair, as photographs a customer can follow.
 
-Show at the front door the three things Gamma does, buy, rent and repair, as photographs a customer can follow.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Under the hero, three doors: Acheter, Louer and Faire réparer by default. Each is one link holding its image (3:2), title, one line and an arrow; merchants set every image, title, line and link, and may show one to three doors.
-- A door to another site (the rental catalogue) opens in a new tab and says so in hidden text; the Louer door's default destination is the rental site address for the current language from Theme settings.
-- A door without an image shows the empty state: a Concrete 3:2 tile with the Gamma monogram at 8% Coal and no words.
-
-#### Appearance and placement
-
-Three columns 20 px apart within the page margins, 40 px below the hero; each a Paper card with a 1 px Frame and 2 px radius, the image filling its 3:2 tile from its Admin focal point, the body 16 by 18 px with the title in the group role at 26 px, the line in Ink 15 px and a 22 px arrow at the right. With a fine pointer, hovering darkens the frame to Control, underlines the title (2 px) and moves the arrow 4 px over 160 ms; focus is a 2 px Coal outline 2 px out. On phones the doors stack 12 px apart as rows with a 120 px image (at least 96 px tall), 12 by 14 px body and a 22 px title.
-
-#### Technical requirements and compatibility
-
-Prefer Horizon's `section` and its blocks: if a `group` can be one link containing its image and text with the frame from settings, use it; otherwise add a `gamma-door` theme block inside Horizon's `section`, which keeps the three-column layout and gap in section settings. Images use `image_tag` with widths and `sizes` for a third of the page and 120 px on phones, lazy-loaded below the hero.
-
-#### Edge cases and quality
-
-Missing images, long French lines, one or two doors, an external link, 200% zoom and the theme editor.
+1. Under the hero, one to three doors, by default Acheter, Louer and Faire réparer. Each is one link holding its 3:2 image, title, one line and an arrow, named by its title; merchants set every image, title, line and link in the theme editor.
+2. A door to another site (the rental catalogue) opens in a new tab and says so in hidden text. The Louer door's default destination is the rental site address for the current language from Theme settings.
+3. A door without an image shows the empty state: a Concrete 3:2 tile with the Gamma monogram at 8% Coal and no words. On Primary at the soft launch, doors without shots 2 and 4 show it, and Louer uses an existing rental photo (Q38).
+4. Prefer Horizon's `section` and its blocks: if a `group` can be one link containing its image and text with the frame from settings, use it; otherwise add a `gamma-door` theme block inside Horizon's `section`, which keeps the three-column layout and gap in section settings.
+5. Look: three columns 20 px apart within the page margins, 40 px below the hero; each a Paper card with a 1 px Frame and 2 px radius, the image filling its tile from its Admin focal point, the body 16 by 18 px with the title in the group role at 26 px, the line in Ink 15 px and a 22 px arrow at the right. With a fine pointer, hover darkens the frame to Control, underlines the title (2 px) and moves the arrow 4 px over 160 ms; focus is a 2 px Coal outline 2 px out. On phones the doors stack 12 px apart as rows with a 120 px image (at least 96 px tall), a 12 by 14 px body and a 22 px title.
+6. Images use `image_tag` with widths and `sizes` for a third of the page and 120 px on phones, lazy-loaded below the hero.
+7. Holds for missing images, long French lines, one or two doors, an external link, 200% zoom and the theme editor.
 
 #### Acceptance criteria
 
@@ -1742,39 +1695,33 @@ Missing images, long French lines, one or two doors, an external link, 200% zoom
 - [ ] Each door is a single link with a name that includes its title (and the new-tab note where it applies).
 - [ ] The revamp checks pass on the home page with zero, one and three images.
 
+#### Verification
+
+Not built yet (T52).
+
 ### G37 — Ad band
 
-**Priority:** P3. **Status:** Planned (T53). **Dependencies:** G25; G19 for Brand badges.
+**Priority:** P3. **Status:** Planned (T53). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.md](plans/ad-band.md)).
 
-#### Purpose
+Chris can place any number of distinct ads on any page, each set on its art like a printed plate, within the design language. Each band is independent of every other.
 
-Let Chris place any number of distinct, unique ads on any page, each set on its art like a printed plate, within the design language.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- A `gamma-ad-band` section usable on every template and in every section group except the header group, any number of times, each instance independent: its styles come from its own settings through custom properties on its element, never from another instance or a page-specific selector.
-- Content blocks in any order: an ad heading (`gamma-ad-heading`), Horizon's `text` block and Horizon's `button` block (label, link, primary or secondary style).
-- The ad heading block: the heading, its role (display, or the page, section or group heading roles), the display size step (S, M or L), the semantic level (`h2` by default), a Brand reference (the `brand` metaobject) with a toggle for its badge, a category line with its toggle. When the badge or category shows, the heading's accessible name includes them.
-- Section settings:
-  - **Art:** a desktop image and a phone image (falling back to the desktop image), each cropped around a focal point set on the ad itself (horizontal and vertical position, 0–100%, for desktop and for phones), defaulting to the focal point set on the image in Admin, or colour only with no art.
-  - **Stage:** height or ratio for desktop (small, medium, large, 16:9 or 21:9; medium is the mock's `clamp(420px, 34vw, 520px)`, small `clamp(320px, 26vw, 420px)` and large `clamp(520px, 42vw, 640px)` (Q51)) and for phones (4:5, 1:1 or 3:4; default 4:5); the background colour behind the art (default Concrete); the content inset for desktop (16–80 px, default 40) and phones (12–40 px, default 20).
-  - **Copy:** position on a 3 × 3 grid for desktop and for phones (default bottom left); text alignment (follow the position, start, centre or end); text width (16–40 rem, default 34); text colour.
-  - **Backing:** a colour with opacity for desktop and another for phones, each off when empty, using Shopify's `color` setting with `alpha: true` (as Horizon's overlay colour does), so no separate opacity setting is needed; padding for each (default 28 px desktop, 20 px phones).
-  - **Frame:** the plate frame with its 3 px Coal top line, on by default.
-  - **Foot strip:** on or off; two facts (label and text, translatable) and a third cell with a label (default "Conseils" / "Advice") and the store's phone from `shop.phone`; empty facts aren't rendered.
-  - **Spacing:** padding above and below (Horizon's spacing settings).
-
-#### Appearance and placement
-
-Within the page margins. The plate's stage fills with the art and the copy is set on it as if printed: the kicker (Brand badge and category, Inter 15 px semibold), the heading (display role by default, model codes at the chosen step), text 17 px within 36ch, and a button with an 18 px arrow. The foot strip is Coal with cells like the status row: labels Paper 74% at 13 px, values Paper 15 px semibold, 14 by 40 px cells with Paper 24% rules; below 990 px the cells stack as rows with the value at the end. The mock's address parameter `?gm_ad=<position>,<light|dark>,<s|m|l>,<phone position>,<backing>,<phone backing>` shows the settings (backing such as `coal@80`).
-
-#### Technical requirements and compatibility
-
-Horizon's `hero` and `media-with-content` sections can't carry this: they have one alignment for every width, no phone position, an overlay over the whole stage rather than a backing behind the copy, and no frame or foot strip; Horizon's `section` adds a background image and border but no phone image or position. So the ad is a new section that reuses Horizon's `text` and `button` blocks and renders `snippets/gamma-ad-plate.liquid`. A theme block isn't needed now; if an ad is later wanted inside another section's grid, a block can render the same snippet. The art uses `<picture>` with the phone source below 750 px, `image_tag` widths and `sizes` for the page width, `object-position` from the image's focal point, eager loading only when the section is among the first two on the page. No script.
-
-#### Edge cases and quality
-
-Busy or light art without backing (text contrast measured on the actual art at each width; below 4.5:1 the backing is required and recorded as a content rule), colour only, no blocks, a heading only, two instances on one page with different settings, the band in the footer group, long French copy at 320 px, 200% zoom and the theme editor.
+1. A `gamma-ad-band` section usable on every template and in every section group except the header group, any number of times. Each instance takes its styles from its own settings through custom properties on its element, never from another instance or a page-specific selector. Chris places bands in the theme editor; Primary gets none until an ad's product, copy and photograph exist (Q38, Q51).
+2. Its only blocks, in any order: an ad heading (`gamma-ad-heading`), Horizon's `text` block and Horizon's `button` block (label, link, primary or secondary style).
+3. The ad heading block: the heading, its role (display, or the page, section or group heading roles), the display size step (S, M or L), the semantic level (`h2` by default), a Brand reference (the `brand` metaobject) with a toggle for its badge, and a category line with its toggle. When the badge or category shows, the heading's accessible name includes them.
+4. **Art:** a desktop image and a phone image (falling back to the desktop image), each cropped around a focal point set on the ad (horizontal and vertical position, 0–100%, for desktop and for phones), defaulting to the image's Admin focal point; or colour only, with no art.
+5. **Stage:** height or ratio for desktop (small `clamp(320px, 26vw, 420px)`, medium `clamp(420px, 34vw, 520px)` as mocked, large `clamp(520px, 42vw, 640px)` (Q51), 16:9 or 21:9) and for phones (4:5, 1:1 or 3:4; default 4:5); the background colour behind the art (default Concrete); the content inset for desktop (16–80 px, default 40) and phones (12–40 px, default 20).
+6. **Copy:** position on a 3 × 3 grid for desktop and for phones (default bottom left); text alignment (follow the position, start, centre or end); text width (16–40 rem, default 34); text colour.
+7. **Backing:** a colour with opacity for desktop and another for phones, each off when empty, using Shopify's `color` setting with `alpha: true` (as Horizon's overlay colour does), so there's no separate opacity setting; padding for each (default 28 px desktop, 20 px phones).
+8. **Frame:** the plate frame with its 3 px Coal top line, on by default.
+9. **Foot strip:** on or off; two facts (label and text, translatable) and a third cell with a label (default "Conseils" / "Advice") and the store's phone from `shop.phone`; empty facts aren't rendered.
+10. **Spacing:** padding above and below (Horizon's spacing settings).
+11. Look: within the page margins, the stage filled with the art and the copy set on it as if printed: the kicker (Brand badge and category, Inter 15 px semibold), the heading (display role by default, model codes at the chosen step), text 17 px within 36ch, and a button with an 18 px arrow. The foot strip is Coal with cells like the status row: labels Paper 74% at 13 px, values Paper 15 px semibold, 14 by 40 px cells with Paper 24% rules; below 990 px the cells stack as rows with the value at the end. The mock's address parameter `?gm_ad=<position>,<light|dark>,<s|m|l>,<phone position>,<backing>,<phone backing>` shows the settings (backing such as `coal@80`).
+12. A new section, because Horizon's `hero` and `media-with-content` have one alignment for every width, no phone position, an overlay over the whole stage rather than a backing behind the copy, and no frame or foot strip, and Horizon's `section` has no phone image or position. It reuses Horizon's `text` and `button` blocks and renders `snippets/gamma-ad-plate.liquid`; a block can render the same snippet if an ad is later wanted inside another section's grid. No script.
+13. The art is a `<picture>` with the phone source below 750 px, `image_tag` widths and `sizes` for the page width, `object-position` from the focal point, and eager loading only when the section is among the first two on the page.
+14. Text contrast is measured on the actual art at each width; where it's below 4.5:1 without backing, backing is required and recorded as a content rule.
+15. Holds for busy or light art without backing, colour only, no blocks, a heading only, two instances on one page with different settings, the band in the footer group, long French copy at 320 px, 200% zoom and the theme editor.
 
 #### Acceptance criteria
 
@@ -1783,38 +1730,34 @@ Busy or light art without backing (text contrast measured on the actual art at e
 - [ ] With backing on, text against the backing measures at least 4.5:1; the heading's accessible name includes the brand and category when shown.
 - [ ] The revamp checks pass with the art present, colour only, and the foot strip on and off.
 
+#### Verification
+
+Not built yet (T53).
+
 ### G38 — Hours table
 
-**Priority:** P3. **Status:** Planned (T40). **Dependencies:** G16, G25.
+**Priority:** P3. **Status:** Planned (T40). **Dependencies:** G16, G25. **Rows:** T40 ([revamp-footer.md](plans/revamp-footer.md)).
 
-#### Purpose
+The week's hours on the contact page and in the footer take the status row's design language, so the schedule reads as one fact wherever it appears. Only the presentation changes.
 
-Show the week's hours in the contact page and the footer in the same language as the status row, so the schedule reads as one fact wherever it appears.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- G16's selection, seven values, holiday notice and highlighted days stay as they are; only the table's presentation changes, and one style serves the contact page and the footer.
-- The caption is a heading in the group role (Oswald 1.375rem, 22 px, at 1.15) on a 1 px Coal rule, with 10 px between the text and the rule and 6 px below it: the same box as the footer's menu headings, so their rules line up. No letter-spaced capitals label.
-- Rows are Inter 16 px at 1.3 with 9 px above and below, on 1 px Frame rules; days are left-aligned and hours right-aligned in tabular figures, both in Coal.
-- The holiday notice sits in the notice shell above the rows; highlighted days are bold, with no reliance on colour.
-- The table sits on Paper on the contact page and on the footer's Concrete (Q42), with the same Frame rules on both.
-
-#### Appearance and placement
-
-As the footer on the revision G page (version 7) and `mock/g/h/foot-after-*.png` show it. The compact layout keeps all seven values readable; the contact page's placement follows the same style without a separate mock-up.
-
-#### Technical requirements and compatibility
-
-Change `blocks/gamma-store-hours.liquid`'s styles and the shared tokens; selection logic (`snippets/gamma-store-hours-entry.liquid`) is untouched.
-
-#### Edge cases and quality
-
-Long French closure text, a holiday override, the contact fallback, 320 px and 200% zoom.
+1. G16's selection, seven values, holiday notice and highlighted days stay as they are, and selection (`snippets/gamma-store-hours-entry.liquid`) is untouched; `blocks/gamma-store-hours.liquid`'s styles and the shared tokens change, and one style serves the contact page and the footer.
+2. The caption is a heading in the group role (Oswald 1.375rem, 22 px, at 1.15) on a 1 px Coal rule, with 10 px between the text and the rule and 6 px below it: the same box as the footer's menu headings, so their rules line up. No letter-spaced capitals label.
+3. Rows are Inter 16 px at 1.3 with 9 px above and below, on 1 px Frame rules; days are left-aligned and hours right-aligned in tabular figures, both in Coal.
+4. The holiday notice sits in the notice shell above the rows; highlighted days are bold, not marked by colour alone.
+5. The table sits on Paper on the contact page and on the footer's Concrete (Q42), with the same Frame rules on both.
+6. The footer follows the revision G page (version 7) and `mock/g/h/foot-after-*.png`, approved under Q42; the compact layout keeps all seven values readable, and the contact page follows the same style without a separate mock-up.
+7. Holds for long French closure text, a holiday override, the contact fallback, 320 px and 200% zoom.
 
 #### Acceptance criteria
 
 - [ ] Both placements render the same entry as the status row in both languages, in the one style above, with every pair measured; in the footer from 1280 px the caption's rule lines up with the menu headings' rules.
 - [ ] The revamp checks pass on the contact page and the footer.
+
+#### Verification
+
+Not built yet (T40).
 
 ### Store data and content for the revamp
 
