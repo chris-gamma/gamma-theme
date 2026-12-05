@@ -1,6 +1,6 @@
 # Mega menu panels: pointer path and panel height (T44)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `fix/mega-menu-panels` from current `dev`. It starts after the header search fix (T43) and collections and search (T36) are integrated, as the development plan's order sets.
 
 ## Goal
@@ -18,16 +18,16 @@ This branch fixes both, so the panels behave as approved before the home page (T
 2. **Panel height (G30).** A panel that scrolls fits inside the window at the top of the page: its bottom edge and padding are visible, and every link reached by Tab is fully visible with its focus ring. After the status row has scrolled away, a panel may be shorter than the window allows.
 
 ## Acceptance criteria
-- [ ] A1 (R1): a straight path is traced in 16 ms steps from every first-line item that has a panel down to 40 px below the header.
+- [x] A1 (R1): a straight path is traced in 16 ms steps from every first-line item that has a panel down to 40 px below the header.
   - It runs at 768, 990, 1024, 1100 and 1180 px in both languages, and at 1280 px in French, where the menu has two lines.
   - Today those items are « Outils et équipement » / "Tools & equipment" and « Pièces et accessoires » / "Parts & accessories".
   - Each path ends with that item's panel open and no other item entered.
   - One-line straight paths still pass at 1280 px in English and at 1366 and 1440 px in both languages.
-- [ ] A2 (R1): at 1024 px in both languages and at 1280 px in French:
+- [x] A2 (R1): at 1024 px in both languages and at 1280 px in French:
   - with the Tools panel open, a second-line item partly under its item opens once the pointer reaches its uncovered part;
   - with no panel open, every second-line item opens on hover.
-- [ ] A3 (R1): hover, click, Enter, Escape and focus return on the panels are unchanged at 1024 and 1440 px in both languages.
-- [ ] A4 (R2): at the top of the page at 1024×768, 1366×768 and 1440×900, in French and English:
+- [x] A3 (R1): hover, click, Enter, Escape and focus return on the panels are unchanged at 1024 and 1440 px in both languages.
+- [x] A4 (R2): at the top of the page at 1024×768, 1366×768 and 1440×900, in French and English:
   - the Tools and Parts panels' bottom edges are inside the window when scrolled to their end;
   - Tab from the open item's submenu button reaches every link (50 in Tools and 45 in Parts today), each fully inside the window with its ring;
   - the measured panel heights are recorded in G30.
@@ -60,8 +60,10 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Finish. Run `npm run check:all` and the polish pass, then update G30's record in the development plan (A5).
 
 ## Progress
-- Step 1 done: the open item's safety box sits above the second line and stays while its panel is open. A1 passed on all 37 paths (two-line paths at 768–1280 px failed before); A2 passed in every case. Call: the strip also keeps its panel when the pointer stops in it, as R1 asks, so a click there follows the open item's link rather than the item beneath; if that's wrong, the box can show only while the pointer moves, as Horizon does.
-- Remaining: step 2 (panel cap), step 3 (A3, A4, checks, polish, G30's record).
+- Steps 1–3 done; checks rerun on the final tree. Evidence (probe scripts, before and after results) is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-14b607b-mega-menu-panels/`.
+- A1: 37 of 37 paths passed; every two-line path failed on the base. A2: 15 of 15 cases passed. A3: the skill's `menu-test.mjs megamenu` matched the base except panel heights; its panel pick takes the tallest element, which is now the inner `.mega-menu`, so its `scrolls` and `fitsViewport` fields for capped panels read that element, not the scroller. A4: heights recorded in G30; 50 and 45 links reached at each size with no ring outside the window. A5: `npm run check:all` passed with the seven known Horizon warnings and 31 tests. Revamp check 3 (keyboard) passed for the panels; polish found nothing further in scope.
+- Call: the open item's strip keeps its panel even when the pointer rests there, as R1 asks, so a click in the strip follows the open item's link rather than the item beneath. If that's wrong, the box can show only while the pointer moves, as Horizon does.
+- Call: the cap alone left focus rings 3–5 px past the window, because Tab scrolls a link flush to the panel's edge; the panel's scroll padding is the ring's width plus offset. Cost if wrong: 5 px less of the panel shows above a focused link.
 
 ## References
 - Review evidence is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`:
