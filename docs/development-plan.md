@@ -279,26 +279,18 @@ G02 has no branch of its own: its acceptance is recorded as each feature's data 
 
 ### G01 — Horizon foundation and development compatibility
 
-**Priority:** P0. **Status:** Established. **Dependencies:** Current modified `dev` branch.
+**Priority:** P0. **Status:** Established. **Dependencies:** Current modified `dev` branch. **Rows:** none; Horizon updates run on `chore/horizon-<version>` branches.
 
-#### Purpose
+Gamma's features stay compatible with the purchasing, editing and accessibility capabilities Horizon already supplies. Merchants can change layouts and settings without custom behaviour breaking, and Horizon updates stay practical to evaluate and integrate.
 
-Keep Gamma's custom features compatible with the purchasing, editing and accessibility capabilities that Horizon already supplies. Merchants must be able to change layouts and settings without custom behavior breaking, and future Horizon updates must remain practical to evaluate and integrate.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Customers retain native rendering, product/cart interactions, account controls, localization and disclosures as Gamma features are added. Merchants retain the corresponding editor controls and supported alternative layouts.
-- Keep each custom change bounded and identifiable against the vendor baseline.
-- Maintain the existing local checks, dependency lockfile, development exclusions and English/French locale selection.
-- Preserve merchant settings, licenses, upstream authorship and vendor documents during subsequent development and authorized upstream updates.
-
-#### Technical requirements and compatibility
-
-Follow the repository's buildless architecture and existing `package.json` commands. Use the current dependency pins and project configuration as the source of truth. Reproduce and report suspected native defects against the actual receiving baseline; obtain explicit authorization for any upstream fix or workaround. Incorporate useful development improvements only when justified by implemented code and permitted by repository guidance.
-
-#### Edge cases and quality
-
-Account for native behavior used outside the preferred storefront configuration, such as cart drawers, Quick Add and alternate editor layouts. Configuration choices must not conceal regressions in those capabilities. Keep known upstream diagnostics visible.
+1. Customers keep Horizon's native rendering, product and cart interactions, account controls, localization and disclosures as Gamma features are added; merchants keep the matching editor controls and alternative layouts. Native behaviour used outside the preferred configuration (cart drawer, Quick Add, alternate editor layouts) keeps working, and no configuration choice hides a regression in it.
+2. Each custom change is bounded and identifiable against the vendor baseline. The buildless architecture, the existing `package.json` commands, the dependency pins and the project configuration are the source of truth; the local checks, lockfile, development exclusions and English/French locale selection are maintained.
+3. Merchant settings, licences, upstream authorship and vendor documents survive development and Horizon updates. An update follows the `horizon-update` skill: a tagged vendor commit, `README-horizon.md`, `LICENSE-horizon.md` and `release-notes-horizon.md` identical to the release, only the four English and French locale files, and French for every new key in the Q18 terms.
+4. A suspected native defect is reproduced against the receiving baseline and reported; an upstream fix or workaround needs explicit authorization. Known upstream diagnostics stay visible: the seven Horizon warnings listed in `README.md`.
+5. Development improvements come in only when implemented code justifies them and repository guidance allows them.
+6. Gamma changes in `assets/variant-picker.js`, `blocks/buy-buttons.liquid`, `snippets/quick-add.liquid` and `config/settings_schema.json` are checked at every update, and Horizon's Quick Add fallback section (`sections/section-rendering-quick-add.liquid`) must keep the section and block IDs that Gamma's selection recovery and availability notice match on. Gamma's product template has every part Quick Add needs, so the fallback isn't used.
 
 #### Acceptance criteria
 
@@ -307,42 +299,31 @@ Account for native behavior used outside the preferred storefront configuration,
 - [ ] No feature unnecessarily replaces native purchase, localization or editor behavior.
 - [ ] Authorized upstream updates preserve Gamma requirements and vendor notices.
 
-Horizon 4.4.0 update (`chore/horizon-4.4.0`, merged in `5d50e45` and recorded in `7c8a706`, 2026-11-05): the vendor commit `b2b74b0` is tagged `vendor/horizon-v4.4.0`; `README-horizon.md`, `LICENSE-horizon.md` and `release-notes-horizon.md` are identical to its `README.md`, `LICENSE.md` and `release-notes.md`; `locales/` keeps only the four English and French files; and `npm run check:all` reports the seven known Horizon warnings listed in `README.md` (rechecked after the SCS integration on 2026-11-12). Features implemented since then were verified on 4.4.0; rendered regression of the update as a whole belongs to G24.
+#### Verification
 
-Horizon 4.5.0 update (`chore/horizon-4.5.0`, merged in `60ce1fa`, 2026-11-22), the first run of the `horizon-update` skill: the vendor commit `51b31c9` (Theme Store 4.5.0, 2026-11-10) is tagged `vendor/horizon-v4.5.0`; the merge had one conflict, in `locales/fr.schema.json`, besides the deleted locales; the vendor documents match the release; `locales/` keeps the four English and French files, every new key has French, and the new French strings use the decided Q18 terms (blogue, retrait). Horizon's new in-store strings say “magasin” for the premises, as Chris decided for them on 2026-11-22. `npm run check:all` reports the seven known warnings. Every Gamma change in the four files both sides edited (`assets/variant-picker.js`, `blocks/buy-buttons.liquid`, `snippets/quick-add.liquid`, `config/settings_schema.json`) survives, and the Quick Add fallback section (`sections/section-rendering-quick-add.liquid`) keeps the section and block IDs that Gamma's selection recovery and availability notice match on; Gamma's product template has every part Quick Add needs, so the fallback isn't used. Rendered before and after on Gamma-Dev in French and English at 320, 390, 768 and 1440 px (15 pages) with Quick Add, a variant-limited campaign card, swatches, a filter, the search dialog, cart notices, the product variant change and store hours: no regression. One behaviour change comes from Horizon: after a variant change, the pickup line now keeps the server's hidden state, so a variant with no pickup location no longer shows “Pickup currently not available”. Not covered: the theme editor, Firefox, 200% zoom, opening the contact map and arrow keys in the search dialog. 4.5.0's Buy buttons setting `show_physical_stores` (on by default, not set in `templates/product.json`) lists physical stores whose stock needs no transfer as “In stock at …”, without regard to G08's status; no Gamma-Dev location showed it.
+Horizon 4.4.0 (`chore/horizon-4.4.0`, merged in `5d50e45`, recorded in `7c8a706`, 2026-11-05): vendor commit `b2b74b0` tagged `vendor/horizon-v4.4.0`; vendor documents identical to the release; four locale files kept; `npm run check:all` reports the seven known warnings (rechecked after the SCS integration on 2026-11-12). Features implemented since were verified on 4.4.0; rendered regression of the update as a whole belongs to G24.
 
-#### Prototype reference
+Horizon 4.5.0 (`chore/horizon-4.5.0`, merged in `60ce1fa`, 2026-11-22), the first run of the `horizon-update` skill: vendor commit `51b31c9` (Theme Store 4.5.0) tagged `vendor/horizon-v4.5.0`; one conflict, in `locales/fr.schema.json`; new French strings use the Q18 terms, with “magasin” for the premises in Horizon's new in-store strings (Chris, 2026-11-22); the seven known warnings; every Gamma change in the four files both sides edited survives. Rendered before and after on Gamma-Dev in French and English at 320–1440 px (15 pages, Quick Add, a variant-limited campaign card, swatches, a filter, the search dialog, cart notices, a variant change, store hours): no regression. From Horizon: after a variant change the pickup line keeps the server's hidden state, so a variant with no pickup location no longer shows “Pickup currently not available”. Open: the theme editor, Firefox, 200% zoom, opening the contact map and arrow keys in the search dialog; and 4.5.0's Buy buttons setting `show_physical_stores` (on by default, not set in `templates/product.json`), which lists physical stores whose stock needs no transfer as “In stock at …” without regard to G08's status (no Gamma-Dev location showed it).
 
-The prototype used Horizon 3.4.0 with project settings, definition exporters and extensive development guidance. Its partial upstream backports included uncalled helper snippets. Relevant locations are `package.json`, `.theme-check.yml`, `.shopifyignore`, `shopify.theme.toml` and `scripts/shopify/`. Current native implementations and project conventions are more appropriate than copying that support structure. Historical environment labels did not reliably identify actual theme roles.
+Prototype: Horizon 3.4.0 with project settings, definition exporters and long development guidance (`package.json`, `.theme-check.yml`, `.shopifyignore`, `shopify.theme.toml`, `scripts/shopify/`), and partial upstream backports with uncalled helper snippets; current native implementations and project conventions replace that support structure, and its environment labels didn't reliably identify theme roles.
 
 ### G02 — Content, data and merchant configuration
 
-**Priority:** P0. **Status:** Planned. **Dependencies:** G01.
+**Priority:** P0. **Status:** Planned. **Dependencies:** G01. **Rows:** none; its acceptance is recorded as each feature's data contract is verified and reconciled in G24, and a gap found there becomes a branch for the owning feature.
 
-#### Purpose
+Staff maintain reusable business and product information in Shopify's normal content tools, with clear ownership of each value, and shared advice and policies don't need a separate copy for every variant or placement. Dependent features get reliable definitions, references and translations before they present that information.
 
-Let staff maintain reusable business and product information in Shopify's normal content tools, with clear ownership of each value. Shared advice and policies should not require separate, potentially contradictory copies for every variant or placement; option-specific information must still be expressible where it differs. Dependent features need reliable definitions, references and translations before they can present that information accurately.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Identify the approved sources for product/variant details, policies, battery systems, menus, media, authored pages, hours, campaigns and app settings.
-- Define which information is shared at product or business level and which may vary by option, language or placement. A merchant should be able to update the appropriate source without editing Liquid or maintaining unrelated copies.
-- Record required fields, reference targets, publication/access requirements, translations and template assignments before enabling dependent behavior.
-- Distinguish absent data from empty or deliberately cleared content. Each consumer must have a documented fallback.
-- Preserve exact identifiers and typed relationships. Review any additive definition changes before populating data; do not change existing ownership or types incidentally.
-- Treat catalog identifiers and offsets as supporting data. Catalog import, PoR synchronization and quantity automation are optional projects, not assumed theme services.
-
-#### Technical requirements and compatibility
-
-The planned product-information interface uses namespace `custom` on products and variants: five rich-text families (`included_in_the_set`, `gamma_s_advice`, `spare_parts_accessories`, `manuals_documentation`, `frequently_asked_questions`), `technical_specifications` as `list.single_line_text_field`, and typed `warranty_policy`/`return_exchange_policy` references. Product-owned relationships include `battery_system` and the optional `item_set_link` product reference. Verify actual definitions, validations and values before implementation.
-
-G07 schema verification (2026-11-04): all eight `custom` metafields exist with the required types on both `PRODUCT` and `PRODUCTVARIANT` in Gamma-Dev (`gid://shopify/Shop/81927143660`, `gamma-dev-2318.myshopify.com`) and Primary (`gid://shopify/Shop/74939334829`, reported permanent domain `d2e135-ff.myshopify.com`; historical alias `location-gamma.myshopify.com`). Both stores have compatible `warranty_policy` and `return_exchange_policy` metaobject definitions, required fields, public storefront access, merchant editing, publishable/translation capabilities and references restricted to their own definition IDs. No definitions or values needed creation or modification. Content, translations, active policy entries and other G02 contracts remain separate prerequisites.
-
-Public campaign, offer, hours and policy content should remain manageable through suitable Shopify content tools. Native references, translatability and storefront access should be researched before selecting new data structures. Campaign content uses G18's merchant-owned definitions, administered through the G22 app; campaign eligibility uses collections with app-maintained back-links rather than a product membership projection.
-
-#### Edge cases and quality
-
-Cover draft/deleted/inaccessible references, incorrect types, missing translations, unavailable files and incomplete exports. A cached definition or populated CSV column is insufficient evidence of current store readiness. Keep private identifiers, supplier costs and operational records out of public outputs.
+1. Product and variant details, policies, battery systems, menus, media, authored pages, hours, campaigns and app settings each have an identified approved source in Shopify's content tools; a merchant updates that source without editing Liquid or keeping unrelated copies.
+2. Shared advice and policies are owned at product or business level; option-specific information stays expressible where it differs, by option, language or placement.
+3. Before dependent behaviour is enabled, its required fields, reference targets, publication and storefront access, translations and template assignments are recorded and checked against the store. A cached definition (such as `.shopify/metafields.json`) or a populated CSV column isn't evidence of store readiness.
+4. Absent data is distinguished from empty or deliberately cleared content, and each consumer has a documented fallback, covering draft, deleted or inaccessible references, wrong types, missing translations, unavailable files and incomplete exports.
+5. Exact identifiers and typed relationships are preserved. An additive definition change is reviewed before data is populated; existing ownership and types don't change incidentally. A new data structure is chosen only after checking native references, translatability and storefront access.
+6. Product information interface, namespace `custom` on products and variants: five rich-text families (`included_in_the_set`, `gamma_s_advice`, `spare_parts_accessories`, `manuals_documentation`, `frequently_asked_questions`), `technical_specifications` as `list.single_line_text_field`, and typed `warranty_policy` and `return_exchange_policy` metaobject references. Product-owned relationships: `battery_system` and the optional `item_set_link` product reference.
+7. Catalog identifiers and offsets (`por_key`, `inventory_offset`) are supporting data. Catalog import, PoR synchronization and quantity automation are optional projects, not theme services.
+8. Public campaign, offer, hours and policy content stays manageable in Shopify's content tools. Campaign content uses G18's merchant-owned definitions, administered through the G22 app; campaign eligibility uses collections with app-maintained back-links, not a product membership projection.
+9. Private identifiers, supplier costs and operational records stay out of public output.
 
 #### Acceptance criteria
 
@@ -351,42 +332,30 @@ Cover draft/deleted/inaccessible references, incorrect types, missing translatio
 - [ ] Any approved new fields have definitions, population instructions and demonstrated consumers.
 - [ ] Empty, invalid and unavailable data produces the specified safe presentation.
 
-#### Prototype reference
+#### Verification
 
-Definitions are recorded under `docs/metaobjects/`; the eight information families appear in `templates/product.json`. `origin/dev` adds product fallback to variant fields. `.shopify/metafields.json` is cached schema evidence rather than authoritative store state. `por_key`, `inventory_offset` and `item_set_link` appear in supporting data, but the prototype runtime did not consume them. Definition export scripts provide useful field/reference evidence without establishing current values or publication readiness.
+No branch of its own. G07's schema check (2026-11-04) found all eight `custom` metafields with the required types on `PRODUCT` and `PRODUCTVARIANT` on Gamma-Dev and Primary, and compatible `warranty_policy` and `return_exchange_policy` definitions on both (required fields, public storefront access, merchant editing, publishable and translatable, references restricted to their own definition); nothing needed creating or changing. Open: content, translations, active policy entries and the other contracts.
+
+Prototype: definitions under `docs/metaobjects/`, the eight information families in `templates/product.json` and product fallback to variant fields on `origin/dev`; `por_key`, `inventory_offset` and `item_set_link` sat in supporting data unused, and its export scripts give field and reference evidence, not current values or publication readiness.
 
 ## Phase 2 — Shared storefront presentation
 
 ### G03 — French and English navigation
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G01; G02 for menus, destinations and translations.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G01; G02 for menus, destinations and translations. **Rows:** none; built in `2eb212e` and `60be37a` before the branch table.
 
-#### Purpose
+Customers reach the French or English destination for their language, including services and documents outside Shopify. Translate & Adapt can translate a custom menu link's text but not its destination: Shopify's [translatable resource specification](https://shopify.dev/docs/api/admin-graphql/latest/enums/TranslatableResourceType#valid-values-LINK) exposes only a link's `title`, so language-specific menus fill that gap while native links keep Shopify's localized routing.
 
-Send customers to the appropriate French or English destination, including services and documents outside Shopify. Translate & Adapt can translate a custom menu link's text, but not its destination URL (`href`): Shopify's [translatable resource specification](https://shopify.dev/docs/api/admin-graphql/latest/enums/TranslatableResourceType#valid-values-LINK) exposes only `title` for a link. Translating a rental link's label therefore does not make it lead to the French rental site or document. Language-specific menu destinations address that gap while native Shopify product, collection and page links continue to use Shopify's localized routing.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Support French and English across the header, mobile drawer, navigation bar and footer. Both the visible label and the destination must be appropriate to the selected language wherever approved counterparts exist.
-- Prefer one translated menu when native resource links or genuinely shared external destinations satisfy the requirement. Support language-specific menus when external URLs or menu structure differ; translating labels alone is insufficient for those cases.
-- Let merchants maintain the English and French external destinations through supported menu/configuration tools. Use approved counterpart URLs rather than deriving them by replacing words, domains or path prefixes.
-- Select only a usable counterpart; otherwise retain the merchant's configured menu. Apply language-family handling consistently, including French regional codes. A fallback keeps navigation usable but does not satisfy acceptance for a missing required French destination.
-- Preserve nested links, ordering, active/current states, native resource destinations and supported language-switch context.
-- Keep theme/editor translations complete, with interpolation and plural forms intact.
-
-#### Appearance and placement
-
-Keep the header's primary links, nested menus and mobile drawer in their native navigation roles. Footer menus remain grouped under their merchant-managed headings. Language-specific menu selection changes content and destinations within these components; it must preserve their hierarchy, active-link treatment, disclosure controls and usable spacing for longer French labels. Keep language and country controls recognizable as distinct controls.
-
-**Revamp.** The main menu holds six equipment items (Promotions, Outils et équipement, Pièces et accessoires, Location, Équipement d'occasion, Service) with grouped panels, and the store links move to their own menu (G34), shown in the status row and the phone menu; the menus' content is under [Store data and content for the revamp](#store-data-and-content-for-the-revamp). The language selector leaves the header for the status row (G33) and the phone menu (G35), still as Shopify's localization form. The counterpart resolution applies to the store-links menu as well.
-
-#### Technical requirements and compatibility
-
-Inspect `blocks/_header-menu.liquid`, `blocks/menu.liquid`, header/drawer components and `snippets/localization-form.liquid`. Use native localization forms and Shopify resource links, including translated resource handles; the custom-link limitation does not justify rewriting native URLs. If convention-based counterpart selection is appropriate, centralize it and recognize only established terminal suffixes or explicit configuration. Preserve normal editor menu selection and native account/country controls.
-
-#### Edge cases and quality
-
-Missing/empty counterparts, unrelated configured menus, external links, long French labels and nested mobile navigation need explicit coverage. Avoid path-prefix manipulation. Native links/forms should remain useful without JavaScript; custom enhancements must preserve focus and accessible names.
+1. In the header, mobile drawer, navigation bar and footer, both the label and the destination suit the selected language wherever an approved counterpart exists.
+2. Native product, collection and page links use Shopify's localized routing and translated handles and are never rewritten. One translated menu serves both languages when its links are native or genuinely shared; a language-specific menu is used when external URLs or the structure differ, since translating labels alone isn't enough.
+3. Each menu placement has optional English and French menu overrides (`menu_en`, `menu_fr`) maintained in the editor. One shared selection takes the override for the storefront language's family (so `fr` and `fr-CA` behave alike) when it exists and has links, and otherwise the configured menu. The fallback keeps navigation usable but doesn't satisfy acceptance for a missing required French destination.
+4. Counterpart URLs are the approved ones, never derived by replacing words, domains or path prefixes.
+5. Nested links, ordering, active and current states, disclosure controls and supported language-switch context are preserved, with usable spacing for longer French labels. Editor menu selection and native account and country controls are unchanged, and language and country controls stay recognizably distinct.
+6. Native links and forms work without JavaScript; any enhancement keeps focus and accessible names. Theme and editor translations are complete, with interpolation and plural forms intact.
+7. Covered: missing or empty counterparts, unrelated configured menus, external links, long French labels and nested mobile navigation.
+8. **Revamp.** The main menu holds six equipment items (Promotions, Outils et équipement, Pièces et accessoires, Location, Équipement d'occasion, Service) with grouped panels, and the store links move to their own menu (G34), shown in the status row and the phone menu; the menus' content is under [Store data and content for the revamp](#store-data-and-content-for-the-revamp). The language selector leaves the header for the status row (G33) and the phone menu (G35), still as Shopify's localization form. The same counterpart selection applies to the store-links menu.
 
 #### Acceptance criteria
 
@@ -398,38 +367,32 @@ Missing/empty counterparts, unrelated configured menus, external links, long Fre
 - [ ] Keyboard, no-JS and editor-selection checks pass without affecting native account/country controls.
 - [ ] The six-item main menu and the store-links menu resolve their French and English labels and destinations in the header, mega menu, status row and phone menu.
 
-Local implementation (`2eb212e`, `60be37a`): shared bilingual menu selection, merchant overrides/fallback and shell menu configuration are present. Approved destinations, live localized routing and desktop/mobile/editor acceptance remain pending.
+#### Verification
 
-#### Prototype reference
+`2eb212e` and `60be37a` (before the branch table): shared bilingual menu selection, merchant overrides with fallback and the shell menu configuration are in place. Open: approved destinations, live localized routing, and desktop, mobile and editor acceptance.
 
-`blocks/_header-menu.liquid` selected `main-menu-fr`; `blocks/menu.liquid` mapped terminal `-en`/`_en` handles to French counterparts. Header and generic-menu handling differed for `fr-CA`, and a global header override could disregard another configured menu. The counterpart/fallback concept is useful; a shared resolver and native translated menus should be evaluated for the final design.
+Prototype: `blocks/_header-menu.liquid` selected `main-menu-fr` and `blocks/menu.liquid` mapped terminal `-en`/`_en` handles to French counterparts, handling `fr-CA` differently and letting a global header override disregard another configured menu; the counterpart and fallback idea is kept, as one shared selection with explicit overrides.
 
 ### G04 — Gamma branding
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03. **Rows:** T19 (prototype carry-overs), T21 (logo offset); the earlier work in `5da60b7`, `173b51d` and `2f8844b`, before the branch table.
 
-#### Purpose
+The storefront is recognizably Location Gamma across browsing, purchasing and business-information pages: approved logos, typography and colours form one identity that stays legible in normal, inverse and sticky layouts. Brand styling never gets in the way of using the store.
 
-Make the storefront recognizable as Location Gamma across browsing, purchasing and business-information pages. The approved logos, typography and colors should communicate one identity while remaining legible in normal, inverse and sticky layouts; brand styling must support practical use of the store.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Apply approved primary/inverse logos, favicon, Inter/Oswald typography and Gamma palette to appropriate native roles. Use the artwork suitable for each background so customers can identify the business in every supported header/footer state.
-- Provide responsive logo sizing, clear menu emphasis, useful spacing, component corners and readable product text wrapping.
-- Let merchants manage supported appearance choices through normal theme settings and usable presets. Inverse/sticky states and missing-artwork fallbacks must remain coherent.
-- Use accessible foreground/background combinations in default, hover, focus and disabled states.
-
-#### Appearance and placement
-
-Use the approved Gamma logo in the header and the inverse artwork where the background requires it; use the approved favicon for browser identity. Apply Inter/Oswald and the palette through consistent heading, body, accent, button and link roles. Menu emphasis, product-name wrapping, corners and spacing should form one coherent storefront style. Final sizes and color-role pairings require rendered review, including inverse/sticky headers, rather than arbitrary positioning offsets.
-
-#### Technical requirements and compatibility
-
-Use Horizon 4.4 palette, font and image settings before adding CSS. Inspect existing role mappings and font-loading behavior; do not treat older color-scheme IDs as current interfaces. Scope necessary styling to the relevant component and preserve native fluid sizing. Confirm artwork availability and usage rights through G02.
-
-#### Edge cases and quality
-
-Test logo/tagline readability, transparent/inverse backgrounds, French accents/emphasis, long labels, narrow headers and zoom. Exact logo dimensions and detailed spacing remain design decisions to be validated through rendered review, rather than copied pixel values.
+1. Approved primary and inverse logos, favicon, Inter and Oswald and the Gamma palette are applied through Horizon's palette, font and image settings before any CSS, in consistent heading, body, accent, button and link roles; each background gets the artwork that keeps the business identifiable, and missing artwork falls back coherently. Older colour-scheme IDs aren't current interfaces. Artwork availability and usage rights come through G02.
+2. Logo sizing, menu emphasis, spacing, corners and product-title wrapping form one style, settled by rendered review rather than copied pixel values or positional patches; necessary styling is scoped to its component and keeps native fluid sizing.
+3. Text and controls meet the contrast targets in default, hover, focus and disabled states. Primary buttons and sale badges use primary Gamma Red through the native colour settings.
+4. Merchants manage appearance through normal theme settings and presets; inverse and sticky states stay coherent. Covered: logo and tagline readability, transparent and inverse backgrounds, French accents, long labels, narrow headers and zoom.
+5. **Logo offset (T21).** Theme settings > Logo and favicon has `gamma_logo_offset` (−5 to 5% of the logo's width, step 0.1, default 0; Gamma sets 2.5), which puts the first M of GAMMA on the page centre and the home hero's seam: the artwork's M sits 2.518% of its width left of centre. `snippets/gamma-tokens.liquid` writes it only when it isn't 0 and a logo image is set, as a `translate` of the header logo link, so the focus ring and hit area move with the artwork. It applies only where Horizon centres the logo (the header's centre column, the drawer layout and phones), never to a logo placed on the left; with the logo on the left from 750 px (G30), that means phones.
+6. **Prototype carry-overs (T19; Q20, Q21).** Six appearance choices from the prototype theme, each a theme or template setting. The revamp supersedes a, b, c and e as stated in each item; d stays inside the card's 1:1 tile, and f stays. With the header solid and the footer without a logo, no revamp surface uses the inverse artwork.
+7. **a. Announcement bar.** A `signal` palette role (`#F6C700`) in `color_palette`'s default and current values is the announcement section's `background_color` in `sections/header-group.json`; Horizon's `snippets/contrast-override.liquid` then gives the page text colour (black, 13.09:1). Gamma Red is never used on the yellow (2.65:1). The block is in the label role (Inter Bold 12 px, `case: uppercase`) with Horizon's loose letter spacing (0.03em, accepted for the role's 0.08em, with no CSS on the bar), 12 px padding and Horizon's `speed` of 5. One short line with a link and no conditions (G21); the block's link covers the line and is named by its text, inline links stay underlined, and the focus ring reaches 3:1 on the yellow. One block at a time: `assets/announcement-bar.js` has no pause control, doesn't suspend on keyboard focus and ignores reduced motion (upstream, WCAG 2.2.2), so a second block waits for a separately authorized pause. With no announcement the section is disabled, not left as an empty band. Revamp: the bar becomes the Coal status row (G33), with Signal Yellow kept for a highlighted announcement.
+8. **b. Transparent home header.** `enable_transparent_header_home`, `home_inverse_logo` and Paper `text_color_transparent_home`, on the `index` template only; with the sticky header it's `not-sticky` (transparent at the top, the normal Paper header once stuck and while a menu is hovered or open). The hero's overlay is 60% `#121212` (from 40%) in `templates/index.json`. Legibility is measured against the pixels behind each element by G13's method (text 4.5:1, icons and focus ring 3:1); a shortfall is fixed in the hero's image or overlay, not header CSS. The drawer, menus and search dialog open on their own surfaces in normal colours, and other templates keep the normal header. Composition rule: while the setting is on, the home template starts with the hero or a section whose media has an overlay of at least 60% `#121212` (Paper text over a Paper section is 1.00:1); turn it off before removing or moving the hero. Revamp: the transparent header is off and the overlay goes with the split hero (G29).
+9. **c. Product-page price.** The header price block in `templates/product.json` takes `type_preset: h4` (24 px), with one scoped rule in `assets/gamma-branding.css` setting it at 20 px below 750 px and the tax, unit-price and instalment lines in body type (Inter 14 px, line height 1.6), because Horizon's `snippets/typography-style.liquid` emits a block's font and size only for the `custom` preset and scales only presets of 48 px and up. Quick Add copies the block (`assets/quick-add.js`); card prices are out of scope. The current price leads, the compare-at price is secondary, G06 formatting is unchanged, and a variant change doesn't shift the purchase controls. Revamp: the figure role at 40 px (G27), replacing Q21.
+10. **d. Card hover zoom.** `card_hover_effect: subtle-zoom`: Horizon's `snippets/card-hover-effect-styles.liquid` scales product and collection card image tiles by 1.5% and predictive-search result cards whole (rental results included), only under a fine pointer without reduced motion; keyboard focus keeps its ring. Variant-limited campaign cards (G19) zoom with the native card; campaign index and rental cards don't move. Artwork is never cropped and G10's hover image keeps swapping.
+11. **e. Input boundary.** Full Gamma Red (the palette's `brand` role, 4.25:1 on Paper) through `palette_input_border`; the prototype's 60% tint (2.59:1) is never used. Red dividers appear only where a component has a colour setting (G07's accordion, G15's policy rows), and the 12% Coal section hairlines stay. Secondary buttons keep Horizon's native hover, pressed and focus colours, with no scoped hover rule and no `brand_accessible` (Q20). An invalid field is identified by its message, icon and `aria-invalid` where Horizon provides them, never by border colour, the focus ring stays distinct from the boundary, and the boundary stays off while any listed field (contact, newsletter, password, cart note, discount, search) signals an error by colour alone. Variant option borders are out of scope. Revamp: fields take the Control grey `#6b6e74` (5.1:1), and secondary buttons keep a Gamma Red border (Q26).
+12. **f. Password-page logo.** The logo block's `pixel_height` is 120 in `templates/password.json`, fitting a 320 px viewport inside the gutters and at 200% zoom; a custom mobile width only if it didn't.
 
 #### Acceptance criteria
 
@@ -437,112 +400,40 @@ Test logo/tagline readability, transparent/inverse backgrounds, French accents/e
 - [ ] No overlap, clipping or arbitrary positioning is needed at representative widths and zoom.
 - [ ] Text, controls and focus states meet the agreed accessibility requirements.
 - [ ] Merchant settings/presets and native font delivery continue to work.
-
-Local implementation (`5da60b7`, `173b51d`, `2f8844b`): Gamma artwork references, native font/palette settings, header/footer configuration and scoped title wrapping are present; primary buttons and sale badges use primary Gamma Red through the native colour settings. Artwork availability and rendered accessibility/editor acceptance remain pending.
-
-#### Prototype reference
-
-`config/settings_data.json` configured Gamma logos, 60px header logos, fonts, colors and component preferences. `assets/custom.css`, `sections/header.liquid` and `_header-menu.liquid` added spacing, a 5.55px centering offset, text wrapping and menu emphasis. These locations explain the visual intent; positional patches and low-contrast color pairings need reconsideration rather than direct adoption.
-
-#### Prototype appearance carry-overs
-
-**Status:** Implemented (T19, `feature/branding-carryover`; rendered on Gamma-Dev, with the open items named under the acceptance criteria). **Decisions:** Q20, Q21 (resolved 2026-11-12). Six appearance choices from the prototype theme, which was Primary's published theme until `gamma-theme/dev` replaced it, were approved for carry-over on 2026-11-10. G04's Implemented status describes the earlier work; this increment is tracked by the criteria below. Each item is a theme-setting or template-setting change unless stated. Because they change shared components, each has its own rendered before-and-after review in French and English at 320, 390, 768 and 1440 px, with 200% zoom where text or controls change. The mechanisms below were read from the Horizon 4.4.0 source in this repository; rendered behaviour is unverified until that review.
-
-**Revamp.** The revamp supersedes items a, b, c and e. The Signal Yellow announcement bar becomes the Coal status row (G33), with Signal Yellow kept for a highlighted announcement; the transparent home header goes off and the hero's overlay goes with the split hero (G29); the product price takes the figure role at 40 px (G27), replacing Q21; and field boundaries take the Control grey `#6b6e74` instead of Gamma Red, while secondary buttons keep their Gamma Red border (Q26). Item d's subtle zoom stays inside the card's 1:1 tile, and item f stays. The logo sits on the left from 750 px (G30), so the optical offset applies only where Horizon still centres it, on phones; with the header solid and the footer without a logo, no revamp surface uses the inverse artwork. The records below describe the November build.
-
-**a. Signal Yellow announcement bar.** The store-wide announcement should stand apart from the header and the page, as it did in the prototype.
-
-- Horizon 4.4.0 has no colour schemes. `sections/header-announcements.liquid` has a native `background_color` setting, and `snippets/contrast-override.liquid` then uses the page text colour when it reaches 4.5:1 against that background. Add a `signal` role (`#F6C700`) to the `color_palette` setting's default and current values, as G04 added `brand` and `brand_accessible`, and point the section's `background_color` at it in `sections/header-group.json`. No CSS is needed.
-- Text is the page text colour: `#000000` on `#F6C700` computes to 13.1:1 (the prototype's 81% black to 9.5:1). Gamma Red is never used on the yellow (2.65:1).
-- Set the announcement block in the label role (Inter Bold, 12 px, `case: uppercase`), with 12 px block padding. G21's content rule stands: one short line with a link and no conditions; the prototype's launch-sale text isn't carried over.
-- Links: the block's `link` covers the whole line and is named by the announcement text; inline rich-text links stay underlined in the text colour. The focus ring must reach 3:1 against the yellow.
-- Rotation happens only with more than one announcement block. Horizon then advances every `speed` seconds (Horizon's 5), suspends while the pointer is over the bar or the tab is hidden and offers previous and next buttons, but `assets/announcement-bar.js` has no pause control, doesn't suspend on keyboard focus and doesn't check the reduced-motion preference. That is an upstream limitation for auto-updating content (WCAG 2.2.2). Gamma publishes one announcement at a time, so nothing rotates; a second block isn't added until a pause mechanism is separately authorized.
-- Edge cases: a long French line wrapping at 320 px and at 200% zoom, the bar with no announcement (the section is disabled, not left as an empty band), and the divider beneath it.
-
-**b. Transparent header on the home page.** The home hero runs behind the header until the visitor scrolls.
-
-- Settings in `sections/header.liquid`: `enable_transparent_header_home`, `home_inverse_logo` and `text_color_transparent_home` set to Paper. The prototype's `home_color_scheme` and `color_scheme_transparent` don't exist in 4.4.0. The state applies only to the `index` template. With the sticky header it is `not-sticky`: transparent at the top of the page, the normal Paper header once stuck, and normal row colours while a menu link is hovered or a menu is open. `layout/theme.liquid` offsets the first section when it must not sit under the header.
-- Legibility is measured against the actual pixels behind each element over both G13 hero images, by G13's method: logo, menu links, language selector and action icons, text at 4.5:1 or better and icons and the focus ring at 3:1 or better. A shortfall is corrected through the hero's image or overlay settings, not header CSS; if it can't pass, the setting stays off and the result is reported.
-- The announcement bar stays in normal flow above the header, which overlays the hero only. The change to the stuck state moves no hero content. The mobile drawer, menus and search dialog open on their own surfaces with normal colours. G13's search field and the hero heading stay clear of the header at 320 px and at 200% zoom.
-- Edge cases: the hero removed or moved from first position in the theme editor, the bar disabled, long French menu labels, and keyboard focus moving through the transparent header.
-- Composition rule (verified by T19): while the transparent header is on, the home template starts with the hero, or with another section whose media carries an overlay of at least 60% `#121212`. The header's text is Paper, so over a Paper section it measures 1.00:1; Horizon offsets that section so nothing is hidden beneath the header, but the menu, language selector and icons can't be seen. Turn `enable_transparent_header_home` off before removing the hero or moving it from first place.
-
-**c. Larger product-page price.** The price carries more emphasis than body text; the title is unchanged.
-
-- `snippets/typography-style.liquid` emits a block's `font` and `font_size` only for the `custom` preset, in Horizon 3.4.0 as in 4.4.0. The prototype's price block (`type_preset: h3`, accent font, `1.5rem`) therefore rendered as a heading 3, Oswald Medium at 32 px and the same size as the title; its font and size values never applied.
-- Set the header price block in `templates/product.json` to the group-heading role (`type_preset: h4`, 24 px, and 20 px on phones through one scoped rule in `assets/gamma-branding.css`, because Horizon scales only presets of 48 px and up), as decided under Q21 on 2026-11-12. G06 formatting is unchanged, and the hierarchy holds: the current price leads, the compare-at price is visibly secondary, and the unit price, volume pricing, tax and instalment lines stay in body sizes.
-- Quick Add copies the product page's own price block (`assets/quick-add.js`), so it changes with it. Product cards and recommendation cards have their own price blocks and are out of scope.
-- Edge cases: a sale price with compare-at and unit price in French format at 320 px, a price range, volume pricing, and the price updating on a variant change without shifting the purchase controls.
-
-**d. Subtle zoom on card hover.** Set `card_hover_effect` to `subtle-zoom` (Theme settings, Animations).
-
-- `snippets/card-hover-effect-styles.liquid` scales the image tile of product cards (`.card-gallery`, `.product-card__image`) and collection cards (`.collection-card__image`) by 1.5%, and scales predictive-search result cards whole, including the rental results that `assets/gamma-rental-search.js` builds. It applies only inside `@media (any-pointer: fine) and (prefers-reduced-motion: no-preference)`, so touch-only devices and reduced-motion visitors get no movement, and keyboard focus keeps its focus ring as the cue.
-- It reaches every native product card: collections, search, recommendations, the home featured collection and campaign product grids. Variant-limited campaign products also use the native card (G19), so they zoom with it and need no rule of their own. Campaign index cards and rental cards (`snippets/gamma-promotion-card.liquid`, `gamma-rental-card.liquid`) carry none of the targeted classes and don't move.
-- The tile itself is scaled, so artwork shown whole is never cropped. G10's hover image swap keeps working with the zoom, and a zoomed tile isn't clipped by a carousel or grid edge and doesn't cover a neighbouring card's text.
-
-**e. Gamma Red input boundary.** In the prototype the default scheme's general border and the secondary scheme's border and input border were Gamma Red at 60% (`#ee262299`), and secondary buttons hovered to Gamma Red text and border on white. Variant option borders weren't red and are out of scope, and the red secondary hover isn't carried over (Q20).
-
-- Horizon 4.4.0 has one global input palette (`palette_input_border`, now `#333333`), no setting for the general border (`--color-border` is the page text colour in `snippets/color-palette.liquid`) and no hover settings: hover colours are computed by `snippets/util-palette-hover-shift.liquid`. No theme code reads `brand_accessible` yet.
-- Contrast: Gamma Red at 60% on Paper is about `#f57d7a`, 2.59:1, below the 3:1 that WCAG 1.4.11 requires of an input boundary; full Gamma Red is 4.25:1. The approved brand exception covers the primary colour, not tints. Decided under Q20 (2026-11-12): full Gamma Red (the palette's `brand` role) for the input boundary through `palette_input_border`, the tint nowhere, and red dividers only where a component has a colour setting (G07's accordion and G15's policy rows already use full Gamma Red); the design language's 12% Coal section hairlines stay.
-- Secondary buttons keep Horizon's native hover, pressed and focus colours (Q20, 2026-11-12). No scoped hover rule is added, and nothing in this item reads `brand_accessible`.
-- A red boundary must not read as an error. On the contact, newsletter, password, cart note, discount and search fields, an invalid state is identified by its message and icon and by `aria-invalid` with a described-by message where Horizon provides them (the newsletter block does), never by border colour. T19 records each field's native error presentation; a field that signals an error by colour alone is reported as an upstream finding, and the red boundary isn't enabled while one remains. The focus ring stays distinguishable from the boundary.
-
-**f. Password-page logo.** Set the logo block's `pixel_height` to 120 in `templates/password.json` (24 at present). `custom_mobile_size` is off, so check the size that results on phones: the logo fits a 320 px viewport inside the page gutters and at 200% zoom, with a custom mobile width enabled only if it doesn't. Verify that the primary artwork is sharp at that size and that it reads against the password page's background.
-
-**Acceptance criteria (this increment).**
-
-- [ ] The announcement bar renders on `#F6C700` with text at 4.5:1 or better, in the label role's face, size, weight and case with the block's loose letter spacing (0.03em, the most Horizon's block offers), in both languages; one announcement shows with no rotation; once the real announcement and its link are set, that link is reachable by keyboard, named by the announcement text and shows a focus ring at 3:1 or better against the yellow (measured on that link), and a screen reader confirms its name.
+- [ ] The announcement bar renders on `#F6C700` with text at 4.5:1 or better, in the label role's face, size, weight and case with the block's loose letter spacing (0.03em), in both languages; one announcement shows with no rotation; once the real announcement and its link are set, that link is reachable by keyboard, named by the announcement text and shows a focus ring at 3:1 or better against the yellow (measured on that link), and a screen reader confirms its name.
 - [x] On the home page in both languages at the four widths, every transparent-header element meets the measured thresholds over both hero images; the header becomes the normal Paper header when stuck without moving hero content; the announcement bar, drawer, menus and search dialog are unaffected; other templates keep the normal header.
 - [x] With the hero removed or reordered in the theme editor, the header stays legible and nothing is hidden beneath it, or the limitation is recorded as a composition rule for the home template.
 - [x] The product-page price renders in the role approved under Q21 on the page and in Quick Add; compare-at, unit-price, volume-pricing and tax lines keep their order and G06 format; no line overflows at 320 px or at 200% zoom, and a variant change doesn't shift the purchase controls.
 - [x] With a fine pointer, native product and collection cards zoom on hover on collection, search, recommendation, home and campaign surfaces, including cards that show a qualifying variant; with reduced motion or touch nothing moves; no artwork is cropped and G10's hover image still swaps.
 - [x] Input boundaries measure 3:1 or better against their background in the form approved under Q20; each listed field's invalid state is identifiable without colour; secondary buttons keep Horizon's native hover, pressed and focus colours.
 - [x] The password-page logo renders at 120 px on desktop and fits the viewport at 320 px and at 200% zoom in both languages.
-- [ ] Every setting survives a theme-editor save and reload; the before-and-after review is recorded for each item; `npm run check:all` reports no new findings.
+- [ ] Every carry-over setting survives a theme-editor save and reload; the before-and-after review is recorded for each item; `npm run check:all` reports no new findings.
 
-Local implementation (`feature/branding-carryover`, stacked on T7's `feature/design-foundation`; one commit per item: `0285485`, `aaa585c`, `69eee9d`, `7d64216`, `4940c49`, `3da95c1`). Every item is a setting: a `signal` role (`#F6C700`) in the palette's default and current values with the announcement section's background and padding and its block's type in `sections/header-group.json`; the header's `enable_transparent_header_home`, `home_inverse_logo` and Paper `text_color_transparent_home`, with the hero's overlay raised from 40% to 60% in `templates/index.json`; `type_preset: h4` on the product header's price block; `card_hover_effect: subtle-zoom`; `palette_input_border` on the palette's `brand` role; and the password logo's `pixel_height` of 120. Item c also adds one scoped rule to `assets/gamma-branding.css`; no Liquid or JavaScript changed. Theme Check reports the seven known Horizon warnings; JavaScript checking and whitespace checks pass.
+#### Verification
 
-Rendered on Gamma-Dev (2026-11-12, `shopify theme dev` on development theme 190121214188, shop 81927143660), before at `c513b50` and after at `a8a6ed8`, in French and English at 320, 390, 768 and 1440 px and at 200% zoom, on the home page, a collection, two product pages, the contact page, search, a campaign page, the password page and the cart; no Liquid errors, and the same views overflow before and after (all at 200% zoom of a 320 or 390 px viewport).
+`5da60b7`, `173b51d`, `2f8844b` (before the branch table): artwork references, native font and palette settings, header and footer configuration and scoped title wrapping. Open: artwork availability, rendered accessibility and editor acceptance.
 
-- **a.** The bar is `#F6C700` with black text at 13.09:1, Inter Bold 12 px in capitals with 12 px padding, 37 px tall, with one slide, no arrows and no rotation script. The block offers only tight, normal and loose letter spacing, so it has 0.03em where the label role has 0.08em. A long French line wraps without clipping (three lines at 390 px, four at 320 px). No link is configured, so the link was measured by adding Horizon's own link markup in the browser: it takes keyboard focus, is named by the announcement text and shows a black 1 px ring at 13.09:1 on the yellow. The text is still the untranslated placeholder "Welcome to our store", which is content setup. Corrections (2026-11-12): the section's `speed` stays Horizon's 5, since the carried-over 7 does nothing with one announcement, and its padding goes from 15 to the prototype's 12 px; the 0.03em letter spacing is accepted, with no CSS on Horizon's bar. The criterion stays open until the real announcement and its link are set in Admin, that link is measured and a screen reader is run: the ring above was measured on markup added in the browser.
-- **b.** Each element's colour was compared with every pixel behind it, from a capture of the page with the header's content hidden. Over the original 40% overlay 49 elements failed, the worst at 2.61:1 (Paper over the sky in the first image). At 60% none fails in either language at the four widths or at 200% zoom: text, icons and the inverse logo measure 4.88:1 or better, which is also what a pure white pixel under the overlay gives, so it holds for any image; swapping the two images and disabling the bar gave the same result. The header is the Paper header with black links once stuck, the hero heading doesn't move, and the heading stays 24 px or more below the header at 320 and 390 px (it touches it at 200% zoom of 320 px). The drawer, a hovered menu and the search dialog open on Paper with normal colours, and collection, product, page, campaign and search templates keep the normal header. Accepted (2026-11-12): the transparent header and the 60% overlay, which darkens the hero, stay; on phones the logo link fills the header row, so the top edge of its focus ring falls on the announcement bar at 1.6:1, while the other three edges measure 4.88:1 or better. Horizon also pulls the hero up by the bar's height, so its top 37 px sit behind the bar.
-- **c.** The price is Oswald Medium 24 px on the page and in Quick Add, with the struck compare-at price beside it at 80% opacity; its block is 49 px tall before and after a variant change, so it doesn't move the purchase controls (they move only when the promotion notices above them change). Horizon's `h4` preset is 24 px at every width, because it scales only presets of 48 px and up, and the tax and instalment lines inherited the preset's face (Oswald 14 px with a line height of 1, from Inter 11.9 px). One scoped rule in `assets/gamma-branding.css` (decided 2026-11-12) sets the price at 20 px below 750 px and the tax, unit-price and instalment lines in body type, Inter 14 px with a 1.6 line height, at every width, as Horizon already does for its volume-pricing note. Rendered after it in both languages: the price and compare-at price are Oswald 20 px at 320 and 390 px and 24 px at 1440 px and in Quick Add; the block is 53 px tall on phones and 57 px at 1440 px (49 px before) and keeps its height through a variant change; nothing overflows at 200% zoom of 320 and 390 px. No fixture has a unit price or volume pricing.
-- **d.** With a fine pointer the image tile scales by 1.5% over 0.25 s on collection, search, home, recommendation and campaign cards (those showing a qualifying variant included), on collection-list cards and on predictive-search results, rental results among them; campaign index cards and rental cards don't move; with reduced motion, or without a fine pointer, nothing moves; the second image still swaps in on hover; keyboard focus keeps its ring without zoom. Accepted as upstream (2026-11-12): Horizon's card clips its own content, so the zoomed tile loses 1.9 px on its left, right and top edges, which trims an image that fills the tile. Headless Chromium reports no fine pointer, so these runs set one through Blink settings.
-- **e.** The contact, newsletter, password-page, cart-note, discount and search fields have a 1 px Gamma Red boundary at 4.25:1 on their white fill (12.63:1 before, in `#333333`). None changes colour when invalid: an invalid e-mail keeps the same boundary and is reported by the browser's message, and after submission Horizon shows a message with an icon and sets `aria-invalid` with a described-by reference on the contact, newsletter and password fields, and a `role="alert"` message with an icon for a rejected discount code; the cart note and search field have no invalid state. No form was submitted. The focus ring is a black 1 px outline at a 2 px offset, apart from the boundary. Secondary buttons are unchanged. The setting also reaches Horizon's quantity selectors and the collection price-filter fields. Found and not caused by this change: on the password page the newsletter field's focus outline is white on Paper, so it can't be seen, and the header's language selector shows no focus indicator on any template; both are upstream Horizon behaviour, reported and not changed.
-- **f.** The logo is 401.9 by 120.1 px at 1440 and 768 px, 358 px wide at 390 px, 288 by 86 px at 320 px and 128 px wide at 200% zoom of 320 px, inside the 16 px gutters each time; it is the SVG artwork on Paper.
+T19 (`feature/branding-carryover`, stacked on T7's branch, integrated 2026-11-13 in `3da95c1`): rendered on Gamma-Dev before (`c513b50`) and after (`a8a6ed8`), corrections rendered again, in French and English at 320–1440 px and 200% zoom on eight page types; no Liquid errors or new overflow; Theme Check shows the seven known warnings. a: one slide, no rotation, long French lines wrap; a link added in the browser took focus with a ring at 13.09:1. b: at 60% every element measures 4.88:1 or better, what a white pixel under the overlay gives, so it holds for any image (at 40% 49 failed). c: steady block height through a variant change; no fixture has a unit price or volume pricing. e: no field changes colour when invalid; the setting also reaches quantity selectors and price-filter fields. Accepted: the 0.03em letter spacing; the transparent header and 60% overlay; on phones the top edge of the logo link's focus ring falls on the announcement bar at 1.6:1 (the other edges 4.88:1 or better); Horizon pulls the hero up by the bar's height, so its top 37 px sit behind the bar, and the hero heading, 24 px or more below the header at 320 and 390 px, touches it at 200% zoom of 320 px; the zoomed card tile loses 1.9 px on three edges to Horizon's card clipping (upstream). Upstream, reported and not changed: the password page's newsletter focus outline is white on Paper, and the header's language selector has no focus indicator. Open: the real announcement and link (the bar still shows the untranslated placeholder "Welcome to our store") with its ring measured and a screen reader run; the theme editor (settings surviving save and reload, the new palette role in the colour picker); screen readers, non-Chromium browsers, touch devices and form submissions. Evidence: `gamma-scs-handoff/design-review/2026-11-12-a8a6ed8-branding-carryover/` and `2026-11-12-5f8689f-design-stack-corrections/`.
 
-Not covered: the theme editor (every setting surviving a save and reload, and the palette's new role in the colour picker), screen readers, browsers other than Chromium, real touch devices, and form submissions. This review ran at the original commits (`c513b50` to `a8a6ed8`); the branch was rewritten on 2026-11-12 with the corrections above, which were rendered again. Evidence is outside this repository in `gamma-scs-handoff/design-review/2026-11-12-a8a6ed8-branding-carryover/` and `2026-11-12-5f8689f-design-stack-corrections/`.
+T21 (`feature/logo-seam-alignment`, integrated 2026-11-13 in `230bfbd`): on home (transparent header) and contact pages in French and English at 320–1920 px, top and stuck, the M is within 0.04 px of the seam or page centre, except at 768 px in French (−4.27 px): between 750 and about 800 px in French and 777 px in English Horizon gives the header's right column more than its share, recorded and not corrected. At 0 nothing is written; with the logo on the left nothing applies from 750 px. Open: the setting's English and French label and help text are drafts awaiting approval. Evidence: `gamma-scs-handoff/design-review/2026-11-12-6135ab6-logo-seam/`.
 
-**Logo optical offset** (T21, `feature/logo-seam-alignment`, `230bfbd`, decided 2026-11-12). The prototype nudged the header logo link 5.55 px right from 749 px so that the first M of GAMMA sat over the seam of the home hero's two images. Measured on Gamma-Dev, the logo image is centred on the page and on the seam, and the M is left of it by a constant 2.518% of the logo's width, the asymmetry of the artwork (both logo files: the M spans 36.001–53.237 of a 93.970-wide drawing): 5.06 px at 201 px, 3.37 px at 134 px and 2.82 px at 320 px, where the logo narrows to 112 px; a scrollbar moves the seam and the logo together. Theme settings > Logo and favicon gains `gamma_logo_offset` (−5 to 5% of the logo's width, step 0.1, default 0; Gamma sets 2.5). `snippets/gamma-tokens.liquid` writes it, only when it isn't 0 and a logo image is set, as a `translate` of the header logo link by that share of the image's rendered width, so the focus ring and hit area move with the artwork and the image never crosses the ring; it applies where Horizon centres the logo: the header's centre column from 750 px, the drawer layout and phones, never a logo placed on the left. Rendered on the home page (transparent header) and the contact page in French and English at 320, 390, 768, 990, 1440 and 1920 px, at the top and stuck: the M is within 0.04 px of the seam or the page centre everywhere except at 768 px in French (−4.27 px), where Horizon gives the header's right column (language selector and three icons, 227.7 px) more than its share and moves the logo left; between 750 and about 800 px in French and 777 px in English this is Horizon's layout and is recorded, not corrected. With the setting at 0 nothing is written; with the logo set to the left (a temporary change, reverted) nothing applies from 750 px, while phones still centre the logo and keep the offset. The setting's English and French label and help text are drafts for approval. Evidence: `gamma-scs-handoff/design-review/2026-11-12-6135ab6-logo-seam/`.
-
-**Prototype reference.** `sections/header-group.json` (the announcement section on `scheme-3`, `case: uppercase`, `speed: 7`, padding 12/12; the header's `enable_transparent_header_home`, `home_color_scheme: inverse`, `color_scheme_transparent: scheme-6`), `templates/product.json` (the header price block), `config/settings_data.json` (`card_hover_effect: subtle-zoom`; `color_schemes` `scheme-1` and `scheme-2`) and `templates/password.json` (`pixel_height: 120`), all at `6bf3a38`. The brand guidelines list Signal Yellow `#F6C700` for alerts and low stock; only the announcement bar is approved here. The settings show the intent; colour-scheme IDs, the 60% tint on inputs and the price block's ineffective font values aren't carried over.
+Prototype: `config/settings_data.json` set Gamma logos at 60 px, fonts, colours and component preferences, and `assets/custom.css`, `sections/header.liquid` and `_header-menu.liquid` added spacing, a 5.55 px centring offset, wrapping and menu emphasis; at `6bf3a38` its announcement, transparent header, price block, hover zoom, scheme borders and password logo gave the carry-overs, while colour-scheme IDs, the 60% input tint, low-contrast pairings, positional patches and the price block's ineffective font values weren't carried over. The brand guidelines' Signal Yellow for alerts and low stock is approved only for the announcement bar.
 
 ### G05 — Native privacy presentation
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G03, G04.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G03, G04. **Rows:** none; built in `d74e409` before the branch table.
 
-#### Purpose
+Customers control permitted data processing through Shopify's native privacy choices, presented in Gamma's style without losing any choice. Maps and attribution act on the permission actually recorded, so the storefront never gives conflicting signals about what a customer allowed.
 
-Give customers understandable control over permitted data processing through Shopify's native privacy choices. Branded presentation must leave those choices usable, and external map or attribution behavior must agree with the permission actually recorded so the storefront does not give conflicting signals about what a customer has allowed.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Present accept, decline, preferences and close actions with clear labels and usable prominence, preserving native choice and regional behavior.
-- Retain native consent persistence, preference review and withdrawal.
-- Apply Gamma typography, colors and visible focus with graceful fallback when native markup changes.
-- Define which recorded permissions, if any, govern each map and attribution operation, and what withdrawal stops or clears. A customer must be able to continue ordinary shopping after declining an optional integration. Additional analytics requires a separate confirmed requirement.
-
-#### Appearance and placement
-
-Style the native privacy banner and preferences surface with Gamma typography, readable colors and visible button/focus states. Keep the native placement and responsive interaction unless a supported configuration deliberately changes them. All available choices must fit and remain distinguishable in French and English; branded styling must not hide or visually bury decline or preference controls.
-
-#### Technical requirements and compatibility
-
-Research Shopify's current Customer Privacy API and actual supplied banner markup. Prefer supported configuration; scope any stylesheet hooks narrowly and leave native handlers in charge. Theme styling does not establish policy content or legal approval. G17 and G23 must consume the agreed permission contract rather than introduce independent consent systems.
-
-#### Edge cases and quality
-
-Cover first visit, previously recorded choices, denied permission, withdrawal, unavailable API/hooks, long French labels and zoom. Missing styling hooks should leave native functionality intact. Verify processing behavior through actual requests where an external integration is involved.
+1. Shopify is the consent authority. Banner copy, translations, regions, colours and placement are managed in Customer privacy settings and supported translation tools; theme styling establishes neither permission nor policy approval.
+2. Accept, decline, preferences and close are clearly labelled, usably prominent and distinguishable in French and English; styling never hides or buries decline or preferences. Native placement, regional behaviour, persistence, preference review and withdrawal are kept.
+3. `assets/gamma-privacy.css` scopes Gamma typography, control shape, wrapping and visible focus to Shopify's `#shopify-pc__banner` and `#shopify-pc__prefs__dialog` roots; Shopify keeps colours, placement, markup and handlers. If the hooks stop matching, native presentation still works; recheck them after platform changes.
+4. Reopening uses the `#shopifyReshowConsentBanner` link Shopify injects into the policy list; no custom control or JavaScript.
+5. Consumers use the [Customer Privacy API](https://shopify.dev/docs/api/customer-privacy) directly: reuse an available API or load `consent-tracking-api` version `0.2` through `Shopify.loadFeatures`, then read `preferencesProcessingAllowed()`, `analyticsProcessingAllowed()`, `marketingAllowed()` and `saleOfDataAllowed()` after readiness and again on `visitorConsentCollected` (subscribing alone gives no initial state). A missing method or API or a failed load is unavailable permission, never a grant. No consumer reads or changes Shopify's consent cookies, infers permission from the banner's visibility or adds another consent store.
+6. Each integration's permission mapping, persistence, withdrawal cleanup and request verification belong to it: G17's maps follow Q03; Shopify classifies attribution as marketing, and G23 verifies the selected app's permission and revocation behaviour. These don't gate G05. A customer who declines an optional integration keeps shopping normally; more analytics needs its own confirmed requirement.
+7. Covered: first visit, a previously recorded choice, denied permission, withdrawal, unavailable API or hooks, long French labels and zoom; an external integration's processing is verified through its actual requests.
 
 #### Acceptance criteria
 
@@ -551,51 +442,29 @@ Cover first visit, previously recorded choices, denied permission, withdrawal, u
 - [ ] Layout, contrast and focus remain usable on narrow screens and at zoom.
 - [ ] Dependent integrations respect the approved permission and revocation behavior.
 
-Local implementation (`d74e409`): scoped native privacy typography, control shape, wrapping and focus styling is loaded. The interface handoff is documented below; live choices, persistence, reopening, withdrawal and responsive/keyboard acceptance remain pending.
+#### Verification
 
-#### Prototype reference
+`d74e409` (before the branch table): the scoped typography, control shape, wrapping and focus styling is loaded. Open: live choices, persistence, reopening, withdrawal, and responsive and keyboard acceptance.
 
-`assets/custom.css` styled Shopify privacy controls but hid the banner decline button. Historical `f80ccf12:layout/theme.liquid` loaded Clarity after privacy permission; that injection was absent from the active prototype layout. The useful reference is branded native presentation, not hidden choices or an assumed analytics requirement.
-
-#### Native interface handoff and implementation boundary
-
-Shopify remains the consent authority. Banner copy, translations, regions, colors and placement are managed through Customer privacy settings and supported translation tools; theme styling does not establish permission or policy approval.
-
-Consumers use the [Customer Privacy API](https://shopify.dev/docs/api/customer-privacy) directly: reuse an available API or load `consent-tracking-api` version `0.2` through `Shopify.loadFeatures`, then read `preferencesProcessingAllowed()`, `analyticsProcessingAllowed()`, `marketingAllowed()` and `saleOfDataAllowed()`. Read initial state after readiness and re-read on `visitorConsentCollected`; subscribing alone does not supply initial state. Missing methods/APIs or failed loads are unavailable permission, never a grant. Do not inspect or modify Shopify consent cookies, infer permission from banner visibility, or add another consent store.
-
-G05 owns native presentation, choices, persistence, reopening and this interface handoff. `assets/gamma-privacy.css` scopes theme typography, control shape, wrapping and focus to the inspected native `#shopify-pc__banner` and `#shopify-pc__prefs__dialog` roots. Shopify retains colors, placement, markup and handlers. The supplied native interface injects a `#shopifyReshowConsentBanner` link into the policy list, so no custom reopening control or JavaScript is needed. Recheck these hooks after platform changes; unmatched CSS must leave native presentation functional. No map, attribution or additional analytics implementation belongs to this branch.
-
-Operation-specific permission mapping, persistence, withdrawal cleanup and request verification belong to G17/G23. G17 records its map behaviour under Q03. Shopify classifies attribution under marketing; G23 must verify the selected app's actual permission and revocation behavior. Those future integration decisions and tests do not gate G05's native presentation acceptance.
+Prototype: `assets/custom.css` styled Shopify's privacy controls but hid the banner's decline button, and an earlier layout (`f80ccf12:layout/theme.liquid`) loaded Clarity after privacy permission; the branded native presentation is kept, not hidden choices or an assumed analytics requirement.
 
 ### G06 — Bilingual CAD presentation
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G02, G03. **Rows:** none; built on `feature/money-formatting` before the branch table.
 
-#### Purpose
+English- and French-speaking customers read CAD prices in familiar notation without misreading decimal or thousands separators. Language changes the presentation, never the amount owed, and initial Liquid output and later updates agree.
 
-Let English- and French-speaking customers read CAD prices in familiar notation without misinterpreting decimal or thousands separators. Language affects presentation, not the amount owed. Store money-format settings alone do not establish that every surface is correct in both languages, particularly where initial Liquid output and later updates use different renderers.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Provide consistent CAD presentation for selected/range/compare-at prices, cards/search, unit/tier/per-item prices, cart lines/discounts/totals and gift-card remaining balance.
-- Use the approved English and French conventions consistently, for example English `$1,234.56` and French `1 234,56 $` when the currency code is hidden. Currency-code visibility remains a separate merchant setting; exact spacing and rounding must agree with the chosen supported format.
-- Respect existing currency-code visibility settings and actual presentment currency. Use supported native formatting for other currencies.
-- Preserve native price labels, measurement units, quantity/tier selection and asynchronous updates.
-- Keep filter inputs, bounds, parsing and requests internally consistent; localize visible summaries separately where needed.
-- A customer who changes language, selects an option or updates a cart must see the same authoritative amount in the appropriate notation. A gift-card holder must see what remains available to spend, including after partial use.
-- Keep Open Graph and other machine values numeric/invariant while preserving native structured data.
-
-#### Appearance and placement
-
-Format amounts in their existing price, card, search, filter, cart and gift-card positions. Preserve the native hierarchy between current price, compare-at price, discounts, unit/tier information and totals; locale formatting must not flatten those distinctions. Keep the currency symbol/code attached to its amount and allow long price ranges to wrap without clipping or overlapping controls.
-
-#### Technical requirements and compatibility
-
-Begin by measuring native output under the approved merchant money format and locale settings. Use a focused shared display layer only for demonstrated gaps. Inspect the current price, cart, facet, quantity, volume and gift-card renderers; maintain their expected units and escaping. Currency comes from the authoritative price/cart/gift-card context, not an assumed CAD label or country selector alone.
-
-#### Edge cases and quality
-
-Cover zero, one cent, whole amounts, thousands, large values, absent inputs, code visibility, gift-card partial balance, empty filter bounds and rapid section updates. Reproduce and report a suspected native metadata/facet issue; any upstream fix or workaround follows G01's authorization requirement. No display helper may calculate checkout discounts or totals.
+1. Covered surfaces: selected, range and compare-at prices, cards and search, unit, tier and per-item prices, cart lines, discounts and totals, and a gift card's remaining balance.
+2. CAD shows two decimal places with U+00A0 spacing: English `$1,234.56`, French `1 234,56 $` when the currency code is hidden. Code visibility stays the merchant's setting; the currency comes from the authoritative price, cart or gift-card context, not an assumed CAD label or the country selector; other currencies use native formatting.
+3. One shared Liquid and JavaScript display layer covers only demonstrated gaps in native output under the merchant's money format, and keeps each renderer's units and escaping. After a language change, option selection or cart update the customer sees the same authoritative amount in their notation.
+4. Native price labels, measurement units, quantity and tier selection, asynchronous updates and the hierarchy between current, compare-at, discount, unit and tier prices and totals are preserved. The symbol or code stays attached to its amount; long ranges wrap without clipping or overlapping controls.
+5. Filter inputs, bounds, parsing and requests stay unchanged and internally consistent; visible summaries are localized separately.
+6. A gift card shows what remains to spend, including after partial use.
+7. Machine values and native structured data stay numeric and invariant. The Open Graph amount keeps Horizon's inherited display format, by explicit scope decision.
+8. No display helper calculates checkout discounts or totals. A suspected native metadata or facet defect is reproduced and reported under G01's authorization rule.
+9. Covered: zero, one cent, whole amounts, thousands, large values, absent inputs, code visibility, partial gift-card balance, empty filter bounds and rapid section updates.
 
 #### Acceptance criteria
 
@@ -605,70 +474,55 @@ Cover zero, one cent, whole amounts, thousands, large values, absent inputs, cod
 - [ ] Gift cards show the remaining balance; machine metadata and structured amounts remain valid.
 - [ ] Applicable non-CAD behavior and native tier/unit-price functions remain intact.
 
-Local verification (`feature/money-formatting`, based on `5add767`): shared Liquid/JavaScript CAD output uses two decimal places and U+00A0 spacing. Local renderer checks cover formatter parity, consumers, price-break JSON, native fallback routing and unchanged filter inputs; a Chromium harness covers English/French summaries, wrapping, keyboard focus and 320/375/768/1440px widths. `npm run check:all` passes with the six known Horizon warnings. Store-backed product/cart/editor/gift-card and cross-browser acceptance remains pending; the inherited Open Graph display-format amount is unchanged by explicit scope decision.
+#### Verification
 
-#### Prototype reference
+`feature/money-formatting` (based on `5add767`): local renderer checks covered formatter parity, consumers, price-break JSON, native fallback routing and unchanged filter inputs, and a Chromium harness covered English and French summaries, wrapping, keyboard focus and 320/375/768/1440 px; `npm run check:all` passed with the six Horizon warnings known then. Open: store-backed product, cart, editor and gift-card acceptance, and other browsers. Accepted: the Open Graph display-format amount.
 
-`snippets/qc-money.liquid` used native French money output and an English CAD string transformation. Callers include price/cart/filter/quantity/volume snippets, buy buttons and `templates/gift_card.liquid`. The gift-card template output a raw balance, `meta-tags.liquid` used display text for an amount, and a facet fallback mixed cents with major-unit input. A shared display concern is valid; string assumptions and numeric-contract changes are not suitable production defaults.
+Prototype: `snippets/qc-money.liquid` used native French money output and an English string transformation for price, cart, filter, quantity, volume, buy-button and gift-card callers; the shared display concern is kept, while its string assumptions, raw gift-card balance, display text in `meta-tags.liquid` and a facet fallback mixing cents with major units aren't.
 
 ### G32 — Quebec French storefront and checkout wording
 
-**Priority:** P1. **Status:** Implemented; the checkout overrides aren't yet seen in a French checkout. **Dependencies:** G03; the approved French terms of G08, G11 and G13–G19; Q18. **Branch:** T17, then T32 for the checkout keys.
+**Priority:** P1. **Status:** Implemented; the checkout overrides aren't yet seen in a French checkout. **Dependencies:** G03; the approved French terms of G08, G11 and G13–G19; Q18. **Rows:** T17, then T32 for the checkout keys; T50 for the remaining backorder wording.
 
-#### Purpose
+Customers reading French meet the vocabulary Quebec retailers use (rabais, livraison, retrait, courriel) from the storefront through checkout. Horizon's French is written for international French, and both the prototype's 101 revised strings and its checkout overrides were lost when the theme was rebuilt on Horizon 4.x and `gamma-theme/dev` became Primary's published theme.
 
-Customers reading French should meet the vocabulary Quebec retailers use (rabais, livraison, retrait, courriel) from the storefront through checkout. Horizon's French file is written for international French. The prototype had revised 101 of its strings, and that revision was lost when the theme was rebuilt on Horizon 4.x; the French checkout overrides made on the prototype theme were lost in the same way when `gamma-theme/dev` became Primary's published theme.
+#### Requirements
 
-#### Expected behaviour and functional requirements
-
-- Maintain one approved glossary (Q18) and apply it to every Horizon string in `locales/fr.json`: the prototype's revisions that still apply, and the strings Horizon added or changed between 3.4.0 and 4.4.0 (30 added and 7 changed, among them the fourteen `…_with_fees…` cart lines, `actions.log_in`, `actions.log_out` and `gift_cards.issued.how_to_use_gift_card`).
+1. One approved glossary (Q18) applies to every Horizon string in `locales/fr.json`, including the strings Horizon added or changed between 3.4.0 and 4.4.0 (30 added and 7 changed, among them the fourteen `…_with_fees…` cart lines, `actions.log_in`, `actions.log_out` and `gift_cards.issued.how_to_use_gift_card`), to Gamma's own French and to `locales/fr.schema.json`:
 
 | Horizon's French | Gamma's Quebec French | Notes |
 | --- | --- | --- |
-| réduction, code de réduction | réduction, code de réduction | Decided on 2026-11-22 from the OQLF review (GDT « réduction »); Gamma's own text uses it too |
-| Promotion (sale badge), prix promotionnel | Rabais, prix en rabais | “Promotion” stays the word for SCS campaigns; “Prix avant rabais” for the compare-at price. Decided on 2026-11-22 |
-| expédition, frais d’expédition | livraison, frais de livraison | The charge and the method; Gamma's approved notices keep “expédier” and “délai d’expédition” for the act of shipping. Decided on 2026-11-22 |
-| retrait | retrait (« Retrait possible ») | Decided on 2026-11-22 from the OQLF review; the GDT gives « retrait en magasin » and « ramassage en magasin » as equals. Supplies the term for G08's pickup increment |
-| e-mail | courriel | Applied on 2026-11-22 |
-| blog, article de blog | blogue, article de blogue | Applied on 2026-11-22 |
-| se connecter, se déconnecter | se connecter, se déconnecter | Decided on 2026-11-22 from the OQLF review (GDT « ouverture de session ») |
+| réduction, code de réduction | réduction, code de réduction | OQLF review (GDT « réduction »); Gamma's own text uses it too |
+| Promotion (sale badge), prix promotionnel | Rabais, prix en rabais | “Promotion” stays the word for SCS campaigns; “Prix avant rabais” for the compare-at price |
+| expédition, frais d’expédition | livraison, frais de livraison | The charge and the method; Gamma's approved notices keep “expédier” and “délai d’expédition” for the act of shipping |
+| retrait | retrait (« Retrait possible ») | OQLF review; the GDT gives « retrait en magasin » and « ramassage en magasin » as equals. The term for G08's pickup increment |
+| e-mail | courriel | |
+| blog, article de blog | blogue, article de blogue | |
+| se connecter, se déconnecter | se connecter, se déconnecter | OQLF review (GDT « ouverture de session ») |
 | s’inscrire (account) | créer un compte | “S’inscrire” stays for the newsletter button |
 | soumettre | envoyer | |
-| boutique (the premises) | magasin | “Boutique” stays for the online store. Applied to Horizon 4.5.0's in-store strings on 2026-11-22 |
+| boutique (the premises) | magasin | “Boutique” stays for the online store; also Horizon 4.5.0's in-store strings |
 | informations | renseignements (store), détails (product) | |
-| frais de douane | droits de douane | Applied on 2026-11-22 |
+| frais de douane | droits de douane | |
 | conditions générales | modalités | |
 | tarification basée sur la quantité | tarification dégressive | |
 | afficher (view actions) | voir | |
 
-- Exclusions: `blocks.sold_out`, `content.product_badge_sold_out` and `products.product.sold_out` keep “Épuisé”, because the prototype's “Rupture de stock” would collide with G08's “En rupture de stock” for a purchasable backorder. No sentence approved under Q02 changes without Chris's approval. Where 4.4.0 changed a string the prototype had revised, 4.4.0's text is the starting point (`actions.remove` is now “Retirer”, so the prototype's “Tout supprimer” isn't re-applied).
-- Gamma's own French strings follow the same glossary. A conflict is listed for Chris, not edited. G11's cart notices say “frais de livraison supplémentaires” (Chris, 2026-11-22). Listed and left for the campaign wording review (Q12, Q16): “Soumettez votre réclamation”, the “Conditions de l’offre” labels and “prix promotionnels” on campaign pages.
-- Version the approved French checkout overrides as `shopify.*` keys in `locales/fr.json`, so that every theme published from this repository carries them. Keep only keys whose approved text differs from Shopify's default (S6). English gets none unless S6 finds one on Primary.
-- Horizon's English strings are unchanged; their storefront text has no US-only spelling. Gamma's English is Canadian (“to” and “until” in date ranges, not “through”) and, like its French, brief (decision of 2026-11-22). `locales/fr.schema.json` follows the same terms and spacing (applied on 2026-11-22). Merchant content, menus, metaobjects and notifications are translated in Admin (G02), not in the theme.
-- Progress on 2026-11-22: `fix/french-oqlf-wording` brought `locales/fr.json` and `locales/fr.schema.json` in line with the OQLF, each change checked on the Vitrine linguistique (the list of old and new text with its sources is kept outside this repository). Spacing: a no-break space before a colon, `%` and `$`, inside guillemets, between a number and its unit and as the thousands separator; no space before `?`, `!` and `;`; the single “…” character. Terms: courriel, blogue, droits de douane, réduction, “État du stock”, “Prix courant”, balayer (a QR code), “Zoom arrière”, retrait, “au moment du paiement” throughout, and pastille for the editor's badges; Kit is “Trousse” and Set “Ensemble”, and “Web” keeps its capital. Gamma-Dev's French merchant translations (collections, menus, pages, metaobjects, delivery methods) were corrected to the same terms in Admin. T17 (`feature/quebec-french-wording`) applied the rest on 2026-11-22, approved by Chris from the list of 78 keys with their old and new text (kept outside this repository): 64 Horizon keys in `locales/fr.json` (livraison in the 33 shipping lines, Rabais, envoyer, renseignements sur le magasin, détails du produit, modalités, tarification dégressive, voir, and 14 of the prototype's revisions that still apply, such as “À partir de {{ price }}”), and 14 of Gamma's keys shortened in English and French at Chris's request (the three cart notices, now 87–320 characters instead of 275–396, keeping Q02's substance and saying that the whole order ships together and that separate shipping costs extra; the gift, unavailable-promotion and redemption lines; the hours fallback; “Until … inclusive” and “to … inclusive” in English date ranges, matching the French “inclusivement”). The prototype's revisions left out are those the decided terms replace (code promo, ramassage, ouvrir une session) and those that lengthen tight labels. A script confirmed the same keys, order, interpolation names, HTML and plural categories. `AGENTS.md` and the `horizon-update` skill carry the review step for `fr.json` at Horizon updates. Still open: the checkout overrides, because Shopify's default French for the eight keys from `c8a6f67` hasn't been read (the Admin theme content editor shows the default language; the preview can't reach checkout on the password-protected store, and the CLI's access to Gamma-Dev has no draft-order scope for an invoice checkout); under the livraison decision the prototype's “transféré à l’expédition” would read “transféré à la livraison”.
-
-**Revamp wording.** « Sur commande » replaces the French backorder wording everywhere (Q40): « En rupture » on cards (`gamma_availability.backorder.badge`); « En rupture de stock » on cart lines and as the product notice's lead-in (`gamma_availability.backorder.label`); the notice's sentence becomes « Cet article n'est pas en stock, mais vous pouvez le commander. » (`gamma_availability.backorder.message`); and the pickup lines become « Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b> » and « Sur commande : retrait selon la disponibilité chez le fournisseur » (`gamma_availability.pickup.backorder_html`, `pickup.backorder_row`). English stays "Backorder". Horizon's own `inventory_out_of_stock` string is unchanged. New status-row, store-link, menu, door and ad strings follow the glossary and spacing (« Appelez-nous », « Itinéraire », « Ouvert aujourd'hui 7 h à 17 h », « (nouvel onglet) »).
-
-#### Appearance and placement
-
-No layout changes. The longer French labels (“Retrait possible à …”, “Se connecter”, “À partir de …”, “Tarification dégressive offerte”) must fit their controls in the header, cart totals, pickup line and buttons at 320 px and at 200% zoom.
-
-#### Technical requirements and compatibility
-
-- Shopify's storefront locale file documentation states that checkout and system strings are Shopify's own, under the reserved `shopify` and `customer_accounts` top-level keys, that such a key in a theme locale file overrides the default and that removing it restores the default. Prototype commit `c8a6f67` shows the language editor writing these keys into the theme's `locales/fr.json`. S6 (2026-11-10, read-only) found that Primary's published theme was then `gamma-theme/dev` (`190128586925`), with no `shopify.*` or `customer_accounts.*` key in either storefront locale file, and that the prototype theme (`152420548781`) was unpublished. Overrides therefore belong to one theme, and Primary's French checkout then showed Shopify's defaults.
-- Not settled by the documentation: which surfaces besides checkout read the keys (Shopify lists customer accounts as a separate category and applies only some edits to Shop Pay).
-- Shopify's default French for the eight keys from `c8a6f67` (T32, 2026-11-27): read through the Admin API (`translatableResources` of type `ONLINE_STORE_THEME_LOCALE_CONTENT` with `translations(locale: "fr")`) on Gamma-Dev's published theme, which then had no `shopify.*` key, and matching Translate & Adapt. Four keys equal it and need no override: `local_pickup.stock_details.in_stock` (“En stock”) and the three `split_delivery.delivery_updated_toast` lines (“Votre livraison a été mise à jour. …”). Shopify has “{{count}} article a été déplacé vers l’expédition” and “{{count}} article a été retiré” (with their plurals) for the other four; T32 restores the prototype's “transféré à l’expédition” and “élément supprimé” with the typographic apostrophe, and changes `split_delivery.items_moved_to_shipping_toast` from Shopify's “transférés vers l’expédition” to “transférés à l’expédition” to match (Chris, 2026-11-27).
-- The glossary on the checkout's normal path (Chris, 2026-11-27): Shopify's French checkout says “collecte”, “e-mail”, “expédition” for the method and charge, “boutique” for the premises and “code promo” where the glossary has retrait, courriel, livraison, magasin and réduction. Overrides cover only the screens a Gamma order passes through (contact, delivery and pickup, payment, order summary, review, policy links, field errors and the thank-you and order status pages): 156 keys, approved by Chris and added to `locales/fr.json` on 2026-11-27, with the list kept outside this repository. Rare states, features Gamma doesn't use and customer accounts keep Shopify's French. Each override is a key Shopify can rename without warning, so the set is read again against Shopify's keys before the Primary cutover and in G24.
-- On 2026-11-27 Gamma-Dev's published theme carried all 161 checkout overrides (Admin API). No French checkout has rendered them yet: in the 0.1.0 preview on Primary the storefront's verification page and then its password form stopped the headless browser, and only the English checkout was reached.
-- Text that the theme can't override (notifications, shipping and pickup texts, policies and the other Admin surfaces) follows the same glossary through S8, the last store task before launch.
-- Theme Check's `MatchingTranslations` skips `shopify.` and `customer_accounts.` paths (theme-tools source), so French-only override keys shouldn't raise findings; T17 confirms with `npm run check:all`.
-- Edit values only. Key names, `{{ interpolation }}` names, HTML tags and attributes and plural categories stay exactly as they are. French spacing follows Q18: a no-break space before a colon and inside guillemets, and no space before `?`, `!` and `;`. Six Horizon strings put a no-break space before `?`, `!` or `;`, and sixteen of Gamma's own strings have a breaking space before a colon; both are corrected here.
-- `locales/fr.json` is a vendor file carrying Gamma edits. At each Horizon update, compare the incoming file with the previous vendor copy, re-apply the glossary to new and changed keys, and keep Gamma's text where Horizon's source string didn't change. T17 adds this step to the locale review in `AGENTS.md`.
-- Other branches add `gamma_*` keys to the same file. T17 changes only Horizon keys, the spacing of existing Gamma strings and `shopify.*` keys, and is rebased when another branch lands first.
-
-#### Edge cases and quality
-
-Cover plural strings at 0, 1, 2 and 1,000 or more; strings with links; strings seen only in error states (discount code, quantity maximum, forms); screen-reader-only labels; the gift-card and password pages; Quick Add and the cart drawer; a term that appears in both the theme and checkout, where Shopify's own checkout wording may differ; and an override key that Shopify later renames, which would silently stop applying.
+2. Further OQLF terms (each checked on the Vitrine linguistique): “État du stock”, “Prix courant”, balayer (a QR code), “Zoom arrière”, “au moment du paiement” throughout, pastille for the editor's badges, Kit “Trousse” and Set “Ensemble”; “Web” keeps its capital.
+3. Spacing (Q18): a no-break space before a colon, `%` and `$`, inside guillemets, between a number and its unit and as the thousands separator; no space before `?`, `!` and `;`; the single “…” character.
+4. Exclusions: `blocks.sold_out`, `content.product_badge_sold_out` and `products.product.sold_out` keep “Épuisé”, since the prototype's “Rupture de stock” would collide with the backorder wording. No sentence approved under Q02 changes without Chris's approval. Where 4.4.0 changed a string the prototype had revised, 4.4.0's text is the starting point (`actions.remove` is “Retirer”, so “Tout supprimer” isn't re-applied); the prototype's code promo, ramassage and ouvrir une session, and revisions that lengthen tight labels, aren't re-applied.
+5. A conflict in Gamma's own French is listed for Chris, not edited. G11's cart notices say “frais de livraison supplémentaires”. Left for the campaign wording review (Q12, Q16): “Soumettez votre réclamation”, the “Conditions de l’offre” labels and “prix promotionnels” on campaign pages.
+6. Horizon's English is unchanged and has no US-only spelling in storefront text. Gamma's English is Canadian (“to” and “until” in date ranges, not “through”) and, like its French, brief. Merchant content, menus, metaobjects and notifications are translated in Admin (G02), not in the theme.
+7. Edits change values only: key names, `{{ interpolation }}` names, HTML tags and attributes and plural categories stay exactly as they are.
+8. Longer French labels (“Retrait possible à …”, “Se connecter”, “À partir de …”, “Tarification dégressive offerte”) fit their controls in the header, cart totals, pickup line and buttons at 320 px and 200% zoom, with no layout change.
+9. `locales/fr.json` is a vendor file with Gamma edits: at each Horizon update the incoming file is compared with the previous vendor copy, the glossary applied to new and changed keys, and Gamma's text kept where Horizon's source didn't change (`AGENTS.md` and the `horizon-update` skill).
+10. **Checkout overrides.** Shopify's checkout and system strings live under the reserved `shopify` and `customer_accounts` keys; a key in a theme locale file overrides the default for that theme only, and removing it restores the default. Approved French overrides are versioned as `shopify.*` keys in `locales/fr.json`, only where the approved text differs from Shopify's default (Q18, S6); English gets none unless S6 finds one on Primary. Theme Check's `MatchingTranslations` skips `shopify.` and `customer_accounts.` paths, so French-only keys raise no finding.
+11. Of the eight keys from `c8a6f67`, `local_pickup.stock_details.in_stock` (“En stock”) and the three `split_delivery.delivery_updated_toast` lines equal Shopify's default and get no override. The others restore the prototype's “transféré à l’expédition” and “élément supprimé” (with plurals, typographic apostrophe) against Shopify's “déplacé vers l’expédition” and “retiré”, and `split_delivery.items_moved_to_shipping_toast` reads “transférés à l’expédition” (Chris, 2026-11-27).
+12. On the checkout's normal path (contact, delivery and pickup, payment, order summary, review, policy links, field errors, thank-you and order status pages), overrides replace Shopify's “collecte”, “e-mail”, “expédition” (method and charge), “boutique” (premises) and “code promo” with retrait, courriel, livraison, magasin and réduction: 156 keys approved by Chris, the list kept outside this repository. Rare states, unused features and customer accounts keep Shopify's French. Shopify can rename a key without warning, so the set is read again against Shopify's keys before the Primary cutover and in G24.
+13. Still undecided by Shopify's documentation: which surfaces besides checkout read the keys (customer accounts are a separate category, and only some edits apply to Shop Pay).
+14. Text the theme can't override (notifications, shipping and pickup texts, policies and other Admin surfaces) follows the glossary through S8, the last store task before launch.
+15. Covered: plurals at 0, 1, 2 and 1,000 or more; strings with links; error-only strings (discount code, quantity maximum, forms); screen-reader-only labels; gift-card and password pages; Quick Add and the cart drawer; a term in both theme and checkout; an override key Shopify renames.
+16. **Revamp wording (Q40).** « Sur commande » is the French backorder wording everywhere, replacing « En rupture » on cards (`gamma_availability.backorder.badge`) and « En rupture de stock » on cart lines and as the product notice's lead-in (`gamma_availability.backorder.label`); the notice's sentence is « Cet article n'est pas en stock, mais vous pouvez le commander. » (`gamma_availability.backorder.message`), and the pickup lines are « Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b> » and « Sur commande : retrait selon la disponibilité chez le fournisseur » (`gamma_availability.pickup.backorder_html`, `pickup.backorder_row`). English stays "Backorder"; Horizon's `inventory_out_of_stock` is unchanged. The remaining nine backorder strings follow Q44 (T50). New status-row, store-link, menu, door and ad strings follow the glossary and spacing (« Appelez-nous », « Itinéraire », « Ouvert aujourd'hui 7 h à 17 h », « (nouvel onglet) »).
 
 #### Acceptance criteria
 
@@ -683,9 +537,17 @@ Cover plural strings at 0, 1, 2 and 1,000 or more; strings with links; strings s
 - [ ] `AGENTS.md` carries the glossary step for Horizon updates.
 - [ ] « Sur commande » is the only French backorder wording on cards, cart lines, the product notice and the pickup lines, and the revamp's new strings follow the glossary.
 
-#### Prototype reference
+#### Verification
 
-`locales/fr.json`: compare Horizon 3.4.0 at `df79657` with `origin/dev` at `c8a6f67`. The prototype revised 101 Horizon strings. At this plan's base, 5 survive (`blocks.email_signup.label` and `.placeholder`, `blocks.contact_form.email`, `actions.continue_shopping`, `content.pagination.nav_label`), `accessibility.open_hotspot` no longer exists and 95 differ. `c8a6f67` ("Update from Shopify for theme gamma-shopify-theme/dev", 2026-11-05) also added `shopify.checkout.local_pickup.stock_details.in_stock` (“En stock”) and seven `shopify.checkout.split_delivery.delivery_updated_toast.*` messages; the audit (`location-gamma-audit/CURRENT_STATE.md`, 2026-10-29) found that theme published on Primary; it has since been unpublished (S6). English wasn't revised. The vocabulary is the reference; the sold-out wording, a breaking space before a colon in `content.price_filter_html` and “Tout supprimer” aren't carried over.
+`fix/french-oqlf-wording` (2026-11-22): `locales/fr.json` and `locales/fr.schema.json` brought in line with the OQLF, each change checked on the Vitrine linguistique (the list with sources is kept outside this repository); Gamma-Dev's French merchant translations (collections, menus, pages, metaobjects, delivery methods) corrected to the same terms in Admin.
+
+T17 (`feature/quebec-french-wording`, integrated 2026-11-23 in `7466d43`): 78 keys approved by Chris from a list with old and new text: 64 Horizon keys (livraison in the 33 shipping lines, Rabais, envoyer, renseignements sur le magasin, détails du produit, modalités, tarification dégressive, voir, and 14 prototype revisions that still apply, such as “À partir de {{ price }}”) and 14 of Gamma's keys shortened in English and French (the three cart notices, now 87–320 characters, keeping Q02's substance and saying the whole order ships together and separate shipping costs extra; the gift, unavailable-promotion and redemption lines; the hours fallback; “Until … inclusive” and “to … inclusive”, matching the French “inclusivement”). Six Horizon strings with a no-break space before `?`, `!` or `;` and sixteen Gamma strings with a breaking space before a colon were corrected. A script confirmed the same keys, order, interpolation names, HTML and plural categories. Open: the rendered French pages check.
+
+T32 (`feature/french-checkout-overrides`, integrated 2026-11-27 in `dceb263`): Shopify's default French for the eight keys was read through the Admin API (`translatableResources` of type `ONLINE_STORE_THEME_LOCALE_CONTENT`, `translations(locale: "fr")`) on Gamma-Dev's published theme, matching Translate & Adapt; S6 (2026-11-10) had found no `shopify.*` or `customer_accounts.*` key on Primary's published theme. Gamma-Dev's published theme then carried all 161 overrides. Open: no French checkout has rendered them; in the 0.1.0 preview on Primary the verification page and password form stopped the headless browser and only the English checkout was reached. The Gamma-Dev and Primary checkout checks, the key re-read before cutover and S8 remain.
+
+T50 (`fix/backorder-wording`): not yet integrated.
+
+Prototype: `locales/fr.json` at `c8a6f67` (`origin/dev`) against Horizon 3.4.0 at `df79657` revised 101 strings and added the eight checkout keys, on the theme then published on Primary (since unpublished, S6); at this plan's base 5 survive (`blocks.email_signup.label` and `.placeholder`, `blocks.contact_form.email`, `actions.continue_shopping`, `content.pagination.nav_label`), `accessibility.open_hotspot` is gone and 95 differ. The vocabulary is kept; its sold-out wording, the breaking space before a colon in `content.price_filter_html` and “Tout supprimer” aren't.
 
 ## Phase 3 — Products and purchasing
 
