@@ -21,9 +21,10 @@ nvm_bin="$HOME/.local/share/nvm/v$(tr -d '[:space:]v' < .nvmrc 2>/dev/null)/bin"
 [ -d "$nvm_bin" ] && PATH="$nvm_bin:$PATH"
 report=""
 export SHOPIFY_CLI_NO_ANALYTICS=1
-tc=$(shopify theme check --no-input --output json --fail-level error 2>&1)
+tc=$(npx --no-install shopify theme check --no-input --output json --fail-level error 2>&1)
 if [ $? -ne 0 ]; then
-  errors=$(jq -r --arg root "$PWD/" 'select(.issues?) | .issues[] | select(.severity == "error") | "\(.filePath | ltrimstr($root)):\(.startRow) \(.check): \(.message)"' <<<"$tc" 2>/dev/null | head -n 20)
+  # The JSON is one line; skip anything else the CLI prints around it, such as agent hints.
+  errors=$(jq -Rr --arg root "$PWD/" 'fromjson? | select(.issues?) | .issues[] | select(.severity == "error") | "\(.filePath | ltrimstr($root)):\(.startRow) \(.check): \(.message)"' <<<"$tc" 2>/dev/null | head -n 20)
   report+=$'Theme Check errors (npm run check:json for all of them):\n'"${errors:-$(head -c 1500 <<<"$tc")}"$'\n\n'
 fi
 if ! out=$(npm run --silent check:js 2>&1); then report+=$'JavaScript types (npm run check:js):\n'"$(tail -n 20 <<<"$out")"$'\n\n'; fi

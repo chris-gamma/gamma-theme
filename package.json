@@ -17,7 +17,7 @@
     "check:all": "npm run check && npm run check:js && npm test && git diff --check && git diff --cached --check"
   },
   "devDependencies": {
-    "@shopify/cli": "5.0.0",
+    "@shopify/cli": "^5.0.0",
     "typescript": "6.0.3"
   }
 }

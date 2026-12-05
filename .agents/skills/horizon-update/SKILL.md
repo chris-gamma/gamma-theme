@@ -76,8 +76,8 @@ git grep -n 'Gamma:' -- sections blocks snippets assets layout templates config
   conditions to re-test (the variant-limited campaign card, search notices, card image frame and zoom,
   the full-width phone grid, collection card title clipping, cart line text size, stylesheet order and
   the aliased Horizon variables in `assets/gamma-branding.css`).
-- `npm run check:all`: compare Theme Check with the known warnings listed in `README.md`. Update that list
-  only for warnings that come from Horizon itself, and say which.
+- `npm run check:all`: compare Theme Check with the new Horizon release checked the same way (the
+  command in `README.md`, with its tag updated). Warnings Horizon has too are upstream; report any other.
 - Rendered check (the `rendered-check` skill) of every template type in both languages at the four
   widths, before (on `dev`) and after, plus the interactions Gamma changes: Quick Add, swatches, filters,
   search dialog, cart notices, campaign pages, maps and store hours. Test the theme editor too, or report
