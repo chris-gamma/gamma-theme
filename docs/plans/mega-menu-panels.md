@@ -12,7 +12,7 @@ This branch fixes both, so the panels behave as approved before the home page (T
 
 ## Requirements
 1. **Pointer path (G30).** With the two-line menu, moving the pointer straight down from any first-line item that has a panel reaches that panel. It doesn't open or close on another item on the way, whatever lies on the second line beneath it.
-   - While that panel is open, the strip under its item belongs to it. A second-line item partly beneath opens, after the usual hover-intent delay, once the pointer is on a part of it outside that strip, or after the first panel has closed.
+   - While the pointer moves down the strip under the open item, the strip belongs to that item. Once the pointer rests, the item under it takes hover as usual (Horizon's safety box timing): a second-line item partly beneath opens after the usual hover-intent delay, and a click there lands on it.
    - With no panel open, every second-line item opens on hover as before.
    - Hover intent, click, Enter, Escape and focus return behave as before.
 2. **Panel height (G30).** A panel that scrolls fits inside the window at the top of the page: its bottom edge and padding are visible, and every link reached by Tab is fully visible with its focus ring. After the status row has scrolled away, a panel may be shorter than the window allows.
@@ -24,7 +24,7 @@ This branch fixes both, so the panels behave as approved before the home page (T
   - Each path ends with that item's panel open and no other item entered.
   - One-line straight paths still pass at 1280 px in English and at 1366 and 1440 px in both languages.
 - [x] A2 (R1): at 1024 px in both languages and at 1280 px in French:
-  - with the Tools panel open, a second-line item partly under its item opens once the pointer reaches its uncovered part;
+  - with the Tools panel open, a second-line item partly under its item opens once the pointer reaches its uncovered part, or rests on its covered part, where a click lands on it;
   - with no panel open, every second-line item opens on hover.
 - [x] A3 (R1): hover, click, Enter, Escape and focus return on the panels are unchanged at 1024 and 1440 px in both languages.
 - [x] A4 (R2): at the top of the page at 1024×768, 1366×768 and 1440×900, in French and English:
@@ -39,7 +39,7 @@ This branch fixes both, so the panels behave as approved before the home page (T
 
 ## Decisions
 - D1: Both fixes are scoped Gamma CSS, with no script change. The evidence points to stacking order and a height calculation in Gamma's own rules; confirm the cause before fixing.
-- D2: A second-line item partly under an open item's path waits until the pointer leaves that path. The path exists to reach the panel, and the item stays reachable by its uncovered part, by click and by keyboard.
+- D2: The safety box covers the second line only while the pointer moves, as Horizon times it. A box that held the strip at rest sent a click on the visible part of the item beneath to the open item's link, with that item still looking unselected (Chris, 2026-12-05).
 
 ## Open decisions
 None.
