@@ -46,7 +46,7 @@ git diff dev...<branch> -- .agents | grep -nE '^\+.*\b([GTQ][0-9]{1,2}|S[1-6])\b
   and with the inputs that could change one (`package-lock.json`, the Node and Shopify CLI versions, the
   Theme Check config). Evidence for a different tree, or for the same tree with different inputs, isn't
   evidence for this merge.
-- `npm run check:all` passes, with only the known Horizon warnings listed in `README.md`.
+- `npm run check:all` passes, with only the known Horizon warnings (`README.md` shows how to find them).
 - Storefront changes have rendered evidence (the `rendered-check` skill), and shared, user-facing or
   hard-to-reverse changes have had an independent review. Report anything not run.
 - A visual change also carries the results of the `design-review` skill's finishing steps (`polish`,

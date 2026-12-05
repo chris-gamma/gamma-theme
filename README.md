@@ -6,7 +6,7 @@ It keeps Horizon's core storefront features and adds Gamma's customizations, wit
 
 ## Getting started
 
-Use Node 24.22.2 (see `.nvmrc`) and npm 11.19.1. From the repository root, install the pinned tools:
+Use Node 24.23.0 (see `.nvmrc`) and npm 11.21.3. From the repository root, install the pinned tools:
 
 ```sh
 npm ci --ignore-scripts
@@ -45,7 +45,14 @@ This runs Theme Check, JavaScript type checking, the unit tests and whitespace c
 
 Unit tests in `tests/` cover exported functions in Gamma's JavaScript that don't render. `tests/setup.mjs` lets Node load modules from `assets/`: `@theme/*` imports resolve to the stubs in `tests/stubs/`, and custom element registration does nothing. Node has no DOM, so the tests stub what they need, such as `fetch`.
 
-Horizon 4.5.0 has seven known warnings: one `ExcessiveSettingsCount` in `sections/header.liquid`, one `LiquidComplexity` in `snippets/product-media-gallery-content.liquid` and five `UnusedDocParam` in `snippets/divider.liquid`. Gamma's localized media filtering raises that snippet's complexity from 125 to 130. Anything else is new.
+The known Horizon warnings are the ones Theme Check also reports on Horizon's own release. They change with the Shopify CLI version, so check that release with the same CLI; a warning Horizon doesn't have is new:
+
+```sh
+dir=$(mktemp -d) && git archive vendor/horizon-v4.5.0 | tar -x -C "$dir"
+npx shopify theme check --no-input --path "$dir"
+```
+
+Gamma's localized media filtering raises the complexity of `snippets/product-media-gallery-content.liquid` from Horizon's 125 to 130.
 
 Local checks don't replace testing in the storefront and theme editor. Confirm the target store and theme before any upload or deployment; `shopify theme dev` uploads a development theme.
 
