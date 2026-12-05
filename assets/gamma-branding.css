@@ -389,13 +389,14 @@ p {
 
 /*
   Horizon's hover and selection pad, fill and outline the item; the tile or row draws its own state
-  instead. Horizon's nested rule works out to (0,6,0), so this one adds the list and component.
+  instead. Horizon's nested rule works out to (0,6,0), so this one adds the list and component. A result
+  reached by Tab looks like one selected with the arrow keys; its link's own outline is dropped.
 */
 predictive-search-component .predictive-search-results__list .predictive-search-results__card--product.predictive-search-results__card--product.predictive-search-results__card--product:is(
     :hover,
     [aria-selected='true'].keyboard-focus,
     :focus-visible,
-    :has(.resource-card:focus-visible)
+    :has(.resource-card__link:focus-visible)
   ) {
   padding: 0;
   margin: 0;
@@ -403,10 +404,18 @@ predictive-search-component .predictive-search-results__list .predictive-search-
   background-color: transparent;
 }
 
-.predictive-search-results__card--product:is([aria-selected='true'].keyboard-focus, :focus-visible, :has(.resource-card:focus-visible))
+.predictive-search-results__card--product:is(
+    [aria-selected='true'].keyboard-focus,
+    :focus-visible,
+    :has(.resource-card__link:focus-visible)
+  )
   .resource-card.resource-card {
   outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
   outline-offset: var(--gamma-card-focus-offset);
+}
+
+.predictive-search-results__card--product .resource-card__link:focus-visible {
+  outline: none;
 }
 
 .predictive-search-results__card--product .resource-card.resource-card {
@@ -427,7 +436,8 @@ predictive-search-component .predictive-search-results__list .predictive-search-
     background-color: var(--gamma-color-paper);
   }
 
-  .predictive-search-results__card--product:is(:hover, [aria-selected='true']) .resource-card.resource-card {
+  .predictive-search-results__card--product:is([aria-selected='true'], :has(.resource-card__link:focus-visible))
+    .resource-card.resource-card {
     border-color: var(--gamma-color-accent);
   }
 }
@@ -462,7 +472,20 @@ predictive-search-component .predictive-search-results__list .predictive-search-
     font-size: 1.125rem;
   }
 
-  .predictive-search-results__card--product:is(:hover, [aria-selected='true']) .resource-card.resource-card {
+  .predictive-search-results__card--product:is([aria-selected='true'], :has(.resource-card__link:focus-visible))
+    .resource-card.resource-card {
+    background-color: var(--gamma-color-concrete);
+  }
+}
+
+@media screen and (min-width: 750px) and (hover: hover) and (pointer: fine) {
+  .predictive-search-results__card--product:hover .resource-card.resource-card {
+    border-color: var(--gamma-color-accent);
+  }
+}
+
+@media screen and (max-width: 749px) and (hover: hover) and (pointer: fine) {
+  .predictive-search-results__card--product:hover .resource-card.resource-card {
     background-color: var(--gamma-color-concrete);
   }
 }
