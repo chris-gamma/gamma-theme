@@ -67,8 +67,9 @@ AGENTS.md applies, including its pre-launch allowance. Documentation only: no st
 6. Run the checks and scans, and read the diff (A7, A8).
 
 ## Progress
-- Done: steps 1–4. "Implementation approach" opens with "From row to branch"; the boundaries section refers to `AGENTS.md`; the store tasks are renamed; the dated narrative under "Branch sequence" is a current-state paragraph, with the integration records moved into the T rows and the verification facts into G19, G30, G32 and the release sections; the guard list is row T55. The features and the revamp's store data no longer carry per-item permission gates or call work sessions.
-- Remaining: steps 5–6.
+- Done: steps 1–6. "Implementation approach" opens with "From row to branch"; the boundaries section refers to `AGENTS.md`; the store tasks are renamed; the dated narrative under "Branch sequence" is a current-state paragraph, with the integration records moved into the T rows and the verification facts into G19, G30, G32 and the release sections; the guard list is row T55. The features and the revamp's store data no longer carry per-item permission gates or call work sessions. Releases opens with its current state and points to README and the `release` skill; the decisions of 2026-11-10 and 2026-11-21 on `dev` are marked superseded.
+- Checks: `npm run check:all` passes with 31 tests; Theme Check reports README's seven Horizon warnings plus three `UndefinedObject` warnings from `node_modules/@shopify/cli` templates, which it inspects because nothing excludes `node_modules`. `git diff --check dev...HEAD` is clean. The ID sets match apart from T55, and every `](#…)` link resolves.
+- Remaining: review.
 
 ## References
 - AGENTS.md on `dev` (`f0cfded`), especially "Pre-launch allowance", "Store access", "Branches and commits" and "Checks".
