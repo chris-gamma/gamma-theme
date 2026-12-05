@@ -89,6 +89,11 @@ on `dev` as "Update development plan":
 Another branch is recorded there only when it changes a feature's status or a decision. Cite commits by
 their short hashes in backticks.
 
+If the branch has a plan in `docs/plans/`, mark it done in the same commit, or in its own "Update
+development plan" commit when the branch isn't a row: set its Status to `done`, rename it with
+`git mv docs/plans/<work-area>.md docs/plans/<work-area>.done.md`, and update every link to it
+(`git grep -l '<work-area>.md'`).
+
 ## 6. Push
 
 Use step 4's evidence: reused if the tree matched, rerun if it didn't. Step 5 changes only the plan. Then
