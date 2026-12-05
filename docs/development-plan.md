@@ -165,7 +165,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 6. Promotions and integrations | G22 | Campaign administration app | P2 | G02, G18; the app's server checks (S3) | In progress in the app repository (A1) |
 | 6. Promotions and integrations | G23 | UTM and referral integration | P2 | G02, G05, G11 | Not applicable (Q10) |
 | 7. Storefront design language | G25 | Design language foundation | P3 | G04, G08, G19 | Implemented; revamp foundation integrated (T34) |
-| 7. Storefront design language | G26 | Collections, search and the collection list | P3 | G12, G14, G25 | Implemented; revamp in review (T36) |
+| 7. Storefront design language | G26 | Collections, search and the collection list | P3 | G12, G14, G25 | Implemented; revamp integrated (T36) |
 | 7. Storefront design language | G27 | Product page | P3 | G07, G08, G09, G10, G20, G25 | Implemented; revamp planned (T38) |
 | 7. Storefront design language | G28 | Cart | P3 | G11, G20, G25 | Implemented; revamp planned (T39) |
 | 7. Storefront design language | G29 | Home page | P3 | G13, G15, G19, G25, G36, G37 | Implemented; revamp planned (T37) |
@@ -243,7 +243,7 @@ The remaining work is divided into the branches below. Each is one reviewable in
 | T33 | `feature/promotion-editor-preview` | G19, G22: in the theme editor only, a paused campaign renders its page in full, as at its start when that's still ahead, under a "Paused: preview only" notice, so the campaign app can preview it (Plan B, since P-PRE failed). Only the offers that are public show, financial claims keep every existing gate, and the public view, index and product notices are unchanged. Also G20: one companion unit counts toward one offer only, so when cart groups sharing a companion collection need more of its units than the cart holds, their gift notices say "to be confirmed" instead of earned | G19, G20; the campaign app's preview and companion rules | Before the app's A4; integrated into `dev` on 2026-11-30 (`c540e6e`) |
 | T34 | `feature/revamp-foundation` | G25: tokens, settings, type, colour, radius, controls, notices, badges, the section heading, the product and promotion cards with the status line, specification line and Horizon's Quick Add restyled, "Sur commande" | Current `dev` | Soft launch; integrated 2026-12-02 (`abea271`); the theme editor check is open; its fixes are T45, T50 and T51 |
 | T35 | `feature/revamp-header` | G33, G34, G35 and G30's header and mega menu: the status row, the store-links menu, the header row and search field (G13's header variant), the two-line menu, the mega menu with whole groups balanced over three columns at render and the rental note, the phone menu; S9's menus and collections | T34 (stacked until T34 is integrated) | Soft launch; integrated 2026-12-03 (`0f9a408`); its fixes are T43, T44 and T47–T49 |
-| T36 | `feature/revamp-collections-search` | G26: collection header, filters and sort, grid, pagination, the collection list, the search dialog and page | T34 | Soft launch; fixed and checked to `f7749fc` (24 commits, not pushed or integrated); in review; the theme editor check remains |
+| T36 | `feature/revamp-collections-search` | G26: collection header, filters and sort, grid, pagination, the collection list, the search dialog and page | T34 | Soft launch; integrated 2026-12-05 (`e4f11db`) |
 | T37 | `feature/revamp-home` | G29: the split hero, promotions band, products and editorial panels | T34, T35 | Soft launch; 2027-01-04 to 2027-01-12 |
 | T38 | `feature/revamp-product-page` | G27: Concrete page, buy box plate, key specifications, gallery, full-width details with Gamma's advice, recommendations, Quick Add and the sticky bar | T34 | Soft launch; 2027-01-04 to 2027-01-15 |
 | T39 | `feature/revamp-cart` | G28: the drawer and the cart page | T34 | Soft launch; 2027-01-11 to 2027-01-15 |
@@ -1233,7 +1233,7 @@ What remains of the revamp is one plan per branch under `docs/plans/` ([From row
 **Order.** One branch at a time, in this order:
 
 1. T43, the header search field only with the inline menu: [header-search-overlap.done.md](plans/header-search-overlap.done.md).
-2. T36, collections and search: [revamp-collections-search.md](plans/revamp-collections-search.md) (Q46, Q47).
+2. T36, collections and search: [revamp-collections-search.done.md](plans/revamp-collections-search.done.md) (Q46, Q47).
 3. T44, the mega menu panels' pointer path and height: [mega-menu-panels.md](plans/mega-menu-panels.md).
 4. T47, the menu on two lines from 750 px: [header-menu-two-lines.md](plans/header-menu-two-lines.md) (Q53).
 5. T48, menu links to the rental site in a new tab: [menu-rental-new-tab.md](plans/menu-rental-new-tab.md) (Q52).
@@ -1305,7 +1305,7 @@ Review on `4e6c37f`: « Sur commande » rendered on cards, cart lines, the produ
 
 ### G26 — Collections, search and the collection list
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T8); revamp built, fixed and checked on `feature/revamp-collections-search` (T36) to `f7749fc`, in review and not yet integrated; the theme editor check remains. **Dependencies:** G12, G14, G25 (the revamped card). **Rows:** T8, T36.
+**Priority:** P3. **Status:** Implemented for the original rendering (T8); revamp built on `feature/revamp-collections-search` (T36) and integrated into `dev` on 2026-12-05 by the merge `e4f11db`. **Dependencies:** G12, G14, G25 (the revamped card). **Rows:** T8, T36.
 
 Most shopping happens on collection and search pages. Their headers, filters and grids carry the new system around the new card, and search shows the same equipment the same way.
 
@@ -1333,7 +1333,7 @@ Most shopping happens on collection and search pages. Their headers, filters and
 
 `feature/design-collections` (T8), merged as `e45a9d8`: the original rendering; its image ring and `adapt` ratio are superseded by G25's card. Fixtures kept on Gamma-Dev: `t8-fixture-swatches`, `t8-fixture-localized-media`, `t8-fixture-sale-backorder`, the `t8-fixture-cards` and `t8-fixture-hidden` collections, and the `shopify--color-pattern` entries `t8-fixture-rouge`, `-noir` and `-jaune`.
 
-`feature/revamp-collections-search` (T36), checked on `f7749fc`: rebased onto `dev` at `6d25681`, with the review's fixes and Q47's empty-state collection; not pushed or integrated. Passed: the rendered sweep in both languages at eight widths, 200% zoom at 1440, 1280, 768 and 390 px, the interaction list and edge cases, the keyboard pass with Escape returning focus, reduced motion, forced colours and increased contrast for this branch's surfaces, contrast (rental badge and pagination 18.9:1, the list's frame 1.36:1 at rest as a decorative edge and 5.1:1 on hover), Liquid medians against `927b82d`, `npm run check:all` (seven known Horizon warnings, 31 tests) and Impeccable's polish, harden and detector with nothing to fix. Recorded: at 195 CSS px the list's French titles break mid-word; Horizon's dialog, result and card-arrow animations ignore reduced motion; Horizon's primary buttons lose their shape in forced colours. Blocked: the 4× and 6× traces, because fresh headless loads of any Gamma-Dev page, this branch's theme and the published `dev` theme alike, intermittently stall about 90 s before first paint in this environment. Open: the theme editor check. Details in [revamp-collections-search.md](plans/revamp-collections-search.md).
+`feature/revamp-collections-search` (T36), checked on `f7749fc` and integrated as `e4f11db`, whose tree is the branch's final `b121ba5` (`npm run check:all` passed again there, seven known Horizon warnings, 31 tests). Passed: the rendered sweep in both languages at eight widths, 200% zoom at 1440, 1280, 768 and 390 px, the interaction list and edge cases, the keyboard pass with Escape returning focus, reduced motion, forced colours and increased contrast for this branch's surfaces, contrast (rental badge and pagination 18.9:1, the list's frame 1.36:1 at rest as a decorative edge and 5.1:1 on hover), Liquid medians against `927b82d`, `npm run check:all` (seven known Horizon warnings, 31 tests) and Impeccable's polish, harden and detector with nothing to fix. Recorded: at 195 CSS px the list's French titles break mid-word; Horizon's dialog, result and card-arrow animations ignore reduced motion; Horizon's primary buttons lose their shape in forced colours. Blocked: the 4× and 6× traces, because fresh headless loads of any Gamma-Dev page, this branch's theme and the published `dev` theme alike, intermittently stall about 90 s before first paint in this environment; accepted. The theme editor check passed (Chris). The drawer close-button fix reaches the cart and pickup drawers; the chat drawer has no theme close button, since Inbox draws its own. Details in [revamp-collections-search.done.md](plans/revamp-collections-search.done.md).
 
 ### G27 — Product page
 
