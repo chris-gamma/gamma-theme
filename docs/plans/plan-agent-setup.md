@@ -67,7 +67,8 @@ AGENTS.md applies, including its pre-launch allowance. Documentation only: no st
 6. Run the checks and scans, and read the diff (A7, A8).
 
 ## Progress
-Not started.
+- Done: steps 1–2. "Implementation approach" now opens with "From row to branch"; the boundaries section refers to `AGENTS.md`; the guard list waits for step 3's row.
+- Remaining: steps 3–6.
 
 ## References
 - AGENTS.md on `dev` (`f0cfded`), especially "Pre-launch allowance", "Store access", "Branches and commits" and "Checks".

@@ -112,33 +112,23 @@ Shared values live in `assets/gamma-branding.css` as `--gamma-*` tokens, with th
 
 Use supported Shopify app integrations and native services where appropriate. External failures must leave unaffected shopping functions usable. Validate external destinations, avoid unnecessary data transmission and respect the approved privacy behavior.
 
-Store authentication, previews/uploads, synchronization, configuration writes, installations, test transactions and publication require explicit authorization. Before any authorized store operation, verify the store identity, theme ID and actual role. Names such as `dev` are not identity or safety evidence.
+Store operations, pushes, integration into `dev` and releases follow `AGENTS.md`: "Store access" and "Branches and commits", with its pre-launch allowance until the soft launch. Before any store operation, verify the store identity, theme ID and actual role; names such as `dev` are not identity or safety evidence.
 
-Until the soft launch in February 2027, the pre-launch allowance in AGENTS.md lifts these authorization requirements for agents. Before the soft launch, remove that section and restore the guards set aside with it: the Claude Code store guard, the Codex forbidden and prompt rules, the ask rules for pushes and store writes, the removal of the `--allow-mutations` pre-approval, and manual-only `integrate` and `horizon-update` skills (and `integrate` in `gamma-campaign-manager`).
-
-The SCS campaign administration app (G22) is, with the WordPress rental catalogue, one of Gamma's two self-operated services. It runs on the existing VPS that hosts the WordPress rental catalogue, isolated from WordPress, and must never be a runtime dependency of the storefront, cart or checkout: published campaigns, notices, prices and discounts are Shopify data. Its deployment, store installation, scopes and server configuration require the same explicit authorization as other store and external-service operations.
+The SCS campaign administration app (G22) is, with the WordPress rental catalogue, one of Gamma's two self-operated services. It runs on the existing VPS that hosts the WordPress rental catalogue, isolated from WordPress, and must never be a runtime dependency of the storefront, cart or checkout: published campaigns, notices, prices and discounts are Shopify data. Its deployment and server configuration on the VPS need Chris's approval, which the pre-launch allowance doesn't cover; its store installation and scopes are store operations like any other.
 
 ## Implementation approach
 
-For each feature:
+This plan holds the features with their requirements and acceptance criteria, the branch order and status, the open questions and the decisions. How a branch is planned, committed and integrated is in `AGENTS.md`, "Branches and commits".
 
-1. Start with its purpose, functional requirements and acceptance criteria. Resolve only the decisions that block the next coherent increment.
-2. Inspect the current theme architecture and relevant native implementations, including callers, response markup and editor configuration.
-3. Research current official Shopify documentation and applicable Horizon conventions. Use available Shopify Dev MCP, Shopify tooling, Context7 or official documentation as appropriate; verify capabilities rather than assuming a tool or connection exists.
-4. Select an implementation suited to the current platform and theme. Prefer native functionality, straightforward architecture and a small upstream integration surface.
-5. Define the affected content contracts, component boundaries and verification cases before changing shared behavior. Keep choices proportionate to the feature; a general framework is not a prerequisite.
+### From row to branch
+
+Each row under [Branch sequence](#branch-sequence) gets a plan at `docs/plans/<branch name without its type prefix>.md`, such as [header-search-overlap.md](plans/header-search-overlap.md) for `fix/header-search-overlap`. The plan takes its requirements and acceptance criteria from the features its row serves, and settles the open questions the row depends on before it's ready. After integration the row records the merge, the feature gets a short verification note (the revision, the checks run and any accepted limitation), and the plan file stays in `docs/plans/`.
 
 ### Prototype reference
 
-The feature-specific reference subsections describe historical implementations in `/home/chris/shopify/gamma-shopify-theme-old`. Paths in those subsections are relative to that repository unless another source is named. The principal source is `sales-campaign-system` at `6bf3a3815ff6a7a5bbd2e5b3d2a93a9c0abe11f6`; where stated, `origin/dev` at `fee1b1401f9854351639ff58a7f51fdbc14462a6` supplies additional behavior. They are technical references, not prescribed solutions.
-
-6. Evaluate the corresponding implementation against the functional requirements, current documentation and native architecture.
-7. Reuse or adapt a sound approach when it remains suitable, particularly when no clearly better alternative is established. A different implementation is not inherently an improvement.
-8. Where an approach is useful but limited, refine it for correctness, maintainability and production use. Do not carry incidental defects or obsolete upstream components into the design.
+The feature-specific reference subsections describe historical implementations in `/home/chris/shopify/gamma-shopify-theme-old`. Paths in those subsections are relative to that repository unless another source is named. The principal source is `sales-campaign-system` at `6bf3a3815ff6a7a5bbd2e5b3d2a93a9c0abe11f6`; where stated, `origin/dev` at `fee1b1401f9854351639ff58a7f51fdbc14462a6` supplies additional behavior. They are a reference, not an authority: a sound approach can be reused where it still suits, a different one isn't an improvement in itself, and incidental defects and obsolete upstream components aren't carried over.
 
 ### Verification and implementation references
-
-9. Verify the completed feature against its acceptance criteria, affected native behavior and connected workflows. Update its status only to the level established by the evidence.
 
 Useful starting points are Shopify's [theme architecture](https://shopify.dev/docs/storefronts/themes/architecture), [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates), [theme blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks), [Section Rendering API](https://shopify.dev/docs/api/ajax/section-rendering), [localization](https://shopify.dev/docs/storefronts/themes/markets/multiple-currencies-languages) and [performance guidance](https://shopify.dev/docs/storefronts/themes/best-practices/performance). Consult the relevant detailed documentation when the feature is developed.
 
@@ -1626,9 +1616,9 @@ These rules apply to every revamp row.
 
 ### Completing the revamp
 
-The review of 2026-12-04 (on `dev` at `4e6c37f`; evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`) checked the integrated foundation and header, rendered the collections and search branch and the header search fix from their worktrees, and turned what remains of the revamp into one plan per branch under `docs/plans/`. Each plan holds its requirements, acceptance criteria, checks and steps; the features below keep theirs, and each plan's last step records its result here.
+The review of 2026-12-04 (on `dev` at `4e6c37f`; evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`) checked the integrated foundation and header, rendered the collections and search branch and the header search fix from their worktrees, and turned what remains of the revamp into one plan per branch under `docs/plans/` ([From row to branch](#from-row-to-branch)).
 
-**Order.** One branch at a time, integrated when Chris asks, in this order:
+**Order.** One branch at a time, in this order:
 
 1. T43, the header search field only with the inline menu: [header-search-overlap.md](plans/header-search-overlap.md).
 2. T36, collections and search: [revamp-collections-search.md](plans/revamp-collections-search.md) (Q46, Q47).
@@ -2323,15 +2313,15 @@ Include combined product changes, incomplete data, cached pages, overlapping pro
 
 A feature is complete when its functional requirements, applicable appearance/placement requirements and acceptance criteria are satisfied, its required content/setup is ready, affected native regressions have been checked, and blocking decisions are resolved. Code presence, a successful static check or a mock alone is insufficient for platform-dependent acceptance. Verification reduces risk; it does not guarantee a bug-free implementation.
 
-Use existing local commands, including `npm run check:all` and `npm run check:json` when structured Theme Check output is useful. Review all diagnostics and keep known upstream warnings visible. Follow the current locked-install procedure in `README.md` when installation is authorized. Use focused automated checks for meaningful complex contracts such as money units, lifecycle, membership, status precedence, cancellation and response identity; this plan does not prescribe a large testing framework or additional infrastructure.
+Installation and the local checks are in `AGENTS.md`, "Checks". Beyond them, use focused automated checks for meaningful complex contracts such as money units, lifecycle, membership, status precedence, cancellation and response identity; this plan does not prescribe a large testing framework or additional infrastructure.
 
-Rendered verification is required for actual Shopify data/access, editor persistence, native section updates, localized routing, form/payment behavior and third-party integration boundaries. Use approved isolated sessions and test resources; real customer messages/orders are not verification fixtures. Store operations, uploads, configuration changes and publication remain separately authorized.
+Actual Shopify data and access, editor persistence, native section updates, localized routing, form and payment behaviour and third-party integration boundaries need rendering in Shopify, with test resources; real customer messages and orders are not verification fixtures.
 
 ### Progress tracking
 
 Maintain the feature-index status and the acceptance checkboxes in each specification. Use **Planned**, **In progress**, **Implemented**, **Blocked** or **Complete**; **Established** identifies the initial G01 foundation. **Implemented** means the local implementation exists but required external/rendered acceptance remains open. Record a blocked criterion and its prerequisite rather than treating unrelated work as blocked.
 
-Keep feature IDs stable. When an implementation is accepted, add a short verification note within that feature identifying the relevant revision, checks performed and any accepted limitation. Detailed investigation evidence and large reports belong outside the theme repository; this plan needs only enough information to maintain the requirements and current acceptance state.
+Keep feature IDs stable. Verification notes follow [From row to branch](#from-row-to-branch). Detailed investigation evidence and large reports belong outside the theme repository; this plan needs only enough information to maintain the requirements and current acceptance state.
 
 Record material changes to required behavior, data contracts or architecture in the decision table below. Update the affected specification and dependency/index entries together. Routine implementation choices that do not change requirements do not need a decision record.
 
