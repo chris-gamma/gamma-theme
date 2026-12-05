@@ -75,10 +75,19 @@ the merge result and report the new results, including the review.
 
 ## 5. Development plan
 
-If the branch is a row in `docs/development-plan.md`, update that row's state and the "State on …"
-paragraph (what was integrated, the branch's last commit and the merge), and commit it on `dev` as
-"Update development plan". Another branch is recorded there only when it changes a feature's status or a
-decision. Cite commits by their short hashes in backticks.
+If the branch is a row in `docs/development-plan.md`, record it there ("From row to branch") and commit
+on `dev` as "Update development plan":
+
+- The row's state records the integration into `dev` and the merge commit, as the integrated rows do.
+- Each feature the row serves gets a short verification note, or has its note updated: the revision the
+  checks ran on (step 3's, or step 4's rerun), the checks run with their results, and any accepted
+  limitation.
+- The "Current state" paragraph under "Branch sequence" is updated in place where the merge changes it:
+  what the themes carry, which store tasks have run, which checks are still open. Replace what's out of
+  date; don't add dated entries.
+
+Another branch is recorded there only when it changes a feature's status or a decision. Cite commits by
+their short hashes in backticks.
 
 ## 6. Push
 
