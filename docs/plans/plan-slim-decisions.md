@@ -49,10 +49,10 @@ AGENTS.md applies, including its pre-launch allowance. Documentation only: no st
 3. Run the checks and write the report (A3's list).
 
 ## Progress
-Steps 1–3 done; waiting on the independent review (A4).
+Steps 1–3 done. The independent review (A4) found two gaps, both fixed: G07 cited the removed 2026-11-21 product-page row, now kept for G07's dividers and specification labels, and the 2026-11-12 review row had dropped the 24 px offer overview titles.
 
 - The questions split into eight open (Q01, Q06, Q08, Q12, Q13, Q22, Q23, Q34) and 45 settled. Q06 moved to open because its retention and offer-order defaults still await approval; Q18 is settled, since only Shopify's default French was outstanding and T32 applied the overrides. Q23's question now says what the cart does since T33.
-- The decision log went from 52 rows to 36. Removed as restating a settled question: the maps row (2026-11-08, Q03 and G17), Q20/Q21 (2026-11-12), Q26 (2026-11-22), the pickup row (2026-11-23, Q19 and G08), the release convention and Q17 rows (2026-11-27, Q17 and Q28–Q30) and the ruleset row (2026-11-30, Q32). Removed as superseded: Horizon 4.3.0 (2026-11-04, by 2026-11-05), MariaDB (2026-11-08, by 2026-11-28), the variant-limited card and campaign presentation row (2026-11-09, by 2026-11-11 and Q15/G19), `dev` as Primary's published theme (2026-11-10 and 2026-11-21, by 2026-11-30), and the original rendering's product page, cards, home, header and footer (2026-11-21, 2026-11-22, 2026-11-23, by the 2026-12-01 gate 2 row and G25–G30). The 2026-12-01 answers row keeps only what Q35–Q41 don't hold.
+- The decision log went from 52 rows to 37. Removed as restating a settled question: the maps row (2026-11-08, Q03 and G17), Q20/Q21 (2026-11-12), Q26 (2026-11-22), the pickup row (2026-11-23, Q19 and G08), the release convention and Q17 rows (2026-11-27, Q17 and Q28–Q30) and the ruleset row (2026-11-30, Q32). Removed as superseded: Horizon 4.3.0 (2026-11-04, by 2026-11-05), MariaDB (2026-11-08, by 2026-11-28), the variant-limited card and campaign presentation row (2026-11-09, by 2026-11-11 and Q15/G19), `dev` as Primary's published theme (2026-11-10 and 2026-11-21, by 2026-11-30), and the original rendering's product page (apart from G07's rows), cards, home, header and footer (2026-11-21, 2026-11-22, 2026-11-23, by the 2026-12-01 gate 2 row and G25–G30). The 2026-12-01 answers row keeps only what Q35–Q41 don't hold.
 - `main`'s ruleset note moved from the 2026-11-27 releases row into Q28's answer, the only place left that held it.
 
 ## References
