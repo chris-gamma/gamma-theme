@@ -1990,6 +1990,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   outline-offset: 2px;
 }
 
+/* On two lines, the open item's way down to its panel crosses the second line, whose items paint
+   above Horizon's safety box. The box goes above them and stays while the panel is open, so the
+   strip under the item belongs to it; an item partly beneath opens from its uncovered part. */
+.menu-list .gamma-menu-rows .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__link::after {
+  display: block;
+  z-index: 1;
+}
+
 /* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the
    header before they scroll (Horizon stops at 80%). */
 .menu-list .gamma-menu-rows .menu-list__submenu {

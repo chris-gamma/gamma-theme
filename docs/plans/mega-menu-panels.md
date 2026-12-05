@@ -1,6 +1,6 @@
 # Mega menu panels: pointer path and panel height (T44)
 
-Status: draft
+Status: ready
 Repository: gamma-theme · Branch: `fix/mega-menu-panels` from current `dev`. It starts after the header search fix (T43) and collections and search (T36) are integrated, as the development plan's order sets.
 
 ## Goal
@@ -60,7 +60,8 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Finish. Run `npm run check:all` and the polish pass, then update G30's record in the development plan (A5).
 
 ## Progress
-Not started.
+- Step 1 done: the open item's safety box sits above the second line and stays while its panel is open. A1 passed on all 37 paths (two-line paths at 768–1280 px failed before); A2 passed in every case. Call: the strip also keeps its panel when the pointer stops in it, as R1 asks, so a click there follows the open item's link rather than the item beneath; if that's wrong, the box can show only while the pointer moves, as Horizon does.
+- Remaining: step 2 (panel cap), step 3 (A3, A4, checks, polish, G30's record).
 
 ## References
 - Review evidence is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`:
