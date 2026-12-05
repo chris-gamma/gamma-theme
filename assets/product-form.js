@@ -622,6 +622,7 @@ class ProductFormComponent extends Component {
         quantity: item.quantity,
       })),
       sections: cartItemComponentsSectionIds.join(','),
+      // Gamma: render sections for the current page, as for a single add.
       sections_url: window.location.pathname,
     };
 
@@ -934,6 +935,7 @@ class ProductFormComponent extends Component {
       // Fetch and update cart quantity for the new variant
       this.#refreshCart().then((cart) => this.#updateCartQuantity(cart));
     } catch (error) {
+      // Gamma: a superseded or recovered selection is expected; log anything else.
       if (error?.name !== 'AbortError' && error?.name !== 'ProductSelectionError') {
         console.warn('[product-form] Product selection failed:', error);
       }
@@ -1002,6 +1004,7 @@ class ProductFormComponent extends Component {
 
     if (item.pendingVariantChange) {
       try {
+        // Gamma: a selection the variant picker restored or couldn't recover resolves no variant.
         const result = /** @type {{detail?: {resource?: any, html?: Document | Element, selectionRestored?: boolean}}} */ (
           await item.pendingVariantChange
         );

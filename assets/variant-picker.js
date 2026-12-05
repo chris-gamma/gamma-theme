@@ -10,6 +10,7 @@ import { ProductSelectEvent } from '@shopify/events';
  * @property {HTMLElement} [overflowList] - The overflow list element.
  */
 
+// Gamma: the last selection the server confirmed, kept to restore the picker when a later one fails.
 /**
  * @typedef {Object} ConfirmedSelection
  * @property {Document} html
@@ -39,6 +40,7 @@ export default class VariantPicker extends Component {
   /** @type {HTMLInputElement[][]} */
   #radios = [];
 
+  // Gamma: selection recovery state.
   #selectionGeneration = 0;
   #selectionPending = false;
   #restoreOnReconnect = false;
@@ -49,6 +51,7 @@ export default class VariantPicker extends Component {
 
   connectedCallback() {
     super.connectedCallback();
+    // Gamma: start the option state afresh when the picker reconnects.
     this.#radios = [];
     this.#checkedIndices = [];
     const fieldsets = /** @type {HTMLFieldSetElement[]} */ (this.refs.fieldsets || []);
@@ -63,8 +66,10 @@ export default class VariantPicker extends Component {
       }
     });
 
+    // Gamma: a stored handler, so disconnectedCallback can remove it.
     this.addEventListener('change', this.#handleChange);
     this.#resizeObserver.observe(this);
+    // Gamma: restore a selection interrupted by a disconnect, and record the rendered one to recover to.
     if (this.#restoreOnReconnect && this.#confirmedSelection?.resource) {
       this.#restoreConfirmedPicker(this.#confirmedSelection);
     }
@@ -81,6 +86,7 @@ export default class VariantPicker extends Component {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    // Gamma: stop listening and cancel a pending selection, restoring it if the picker reconnects.
     this.removeEventListener('change', this.#handleChange);
     this.#selectionGeneration++;
     this.#restoreOnReconnect = this.#selectionPending;
@@ -89,6 +95,7 @@ export default class VariantPicker extends Component {
     this.#resizeObserver.disconnect();
   }
 
+  // Gamma: product pages and Quick Add recover from a failed selection; product cards keep Horizon's behaviour.
   /** @param {Event} event */
   #handleChange = (event) => this.variantChanged(event);
 
@@ -144,6 +151,7 @@ export default class VariantPicker extends Component {
       url.pathname = newUrl;
     }
 
+    // Gamma: fetch once the URL is built, so a recoverable selection updates it only after the server confirms.
     this.fetchUpdatedSection(this.buildRequestUrl(selectedOption), {
       morphElementSelector,
       detail: { optionValueId, variantId, connectedProductUrl },
@@ -354,6 +362,7 @@ export default class VariantPicker extends Component {
    * @param {{ optionValueId?: string, variantId?: string, connectedProductUrl?: string }} [options.detail] - Synchronous product select event detail.
    */
   fetchUpdatedSection(requestUrl, { morphElementSelector, detail = {}, selectionUrl } = {}) {
+    // Gamma: recoverable pickers use the selection recovery below; #fetchNativeSection is Horizon's original body.
     if (this.#supportsRecovery) {
       this.#fetchRecoverableSelection(requestUrl, { morphElementSelector, detail, selectionUrl });
       return;
@@ -361,6 +370,8 @@ export default class VariantPicker extends Component {
     this.#fetchNativeSection(requestUrl, { morphElementSelector, detail });
   }
 
+  // Gamma: selection recovery, through #syncRadioState. A failed or mismatched response restores the last
+  // confirmed selection and shows a status message from the picker snippet.
   /** @param {Document} html @param {boolean} [allowNewTemplate] @returns {ConfirmedSelection | undefined} */
   #readSelection(html, allowNewTemplate = false) {
     const pickers = Array.from(html.querySelectorAll('variant-picker'));
