@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Customized Location Gamma Shopify theme based on Horizon.",
-  "packageManager": "npm@11.19.1",
+  "packageManager": "npm@11.21.3",
   "engines": {
     "node": ">=22.15.0",
     "npm": ">=10"

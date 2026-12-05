@@ -6,7 +6,7 @@ It keeps Horizon's core storefront features and adds Gamma's customizations, wit
 
 ## Getting started
 
-Use Node 24.22.2 (see `.nvmrc`) and npm 11.19.1. From the repository root, install the pinned tools:
+Use Node 24.23.0 (see `.nvmrc`) and npm 11.21.3. From the repository root, install the pinned tools:
 
 ```sh
 npm ci --ignore-scripts
