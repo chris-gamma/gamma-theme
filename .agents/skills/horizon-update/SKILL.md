@@ -87,9 +87,9 @@ git grep -n 'Gamma:' -- sections blocks snippets assets layout templates config
   including the approved contrast exceptions). A new failure that comes from Horizon is an upstream
   finding to report, not something to patch.
 - For new Horizon Liquid, schema or block features the update brings in, check them against current
-  Shopify documentation (`shopify-plugin:shopify-liquid`) before deciding whether a Gamma change is still
-  needed, and use `repowise` `get_why` and `get_risk` for the history and co-changing files of each marker
-  you re-check.
+  Shopify documentation (shopify.dev or the Shopify connector's documentation search) before deciding
+  whether a Gamma change is still needed, and use `repowise` `get_why` and `get_risk` for the history and
+  co-changing files of each marker you re-check.
 
 ## 4. Finish
 

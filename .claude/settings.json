@@ -111,6 +111,6 @@
     "impeccable": "on"
   },
   "enabledPlugins": {
-    "shopify-plugin@synced": true
+    "liquid-lsp@claude-plugins-official": true
   }
 }
