@@ -31,7 +31,7 @@ This branch fixes both, so the panels behave as approved before the home page (T
   - the Tools and Parts panels' bottom edges are inside the window when scrolled to their end;
   - Tab from the open item's submenu button reaches every link (50 in Tools and 45 in Parts today), each fully inside the window with its ring;
   - the measured panel heights are recorded in G30.
-- [ ] A5: `npm run check:all` passes.
+- [x] A5: `npm run check:all` passes.
 
 ## Out of scope
 - Diagonal pointer paths, which close the panel because Horizon's safety box is only as wide as the link; reported upstream.
@@ -40,6 +40,7 @@ This branch fixes both, so the panels behave as approved before the home page (T
 ## Decisions
 - D1: Both fixes are scoped Gamma CSS, with no script change. The evidence points to stacking order and a height calculation in Gamma's own rules; confirm the cause before fixing.
 - D2: The safety box covers the second line only while the pointer moves, as Horizon times it. A box that held the strip at rest sent a click on the visible part of the item beneath to the open item's link, with that item still looking unselected (Chris, 2026-12-05).
+- D3: The cap is the window less `--header-height` and the status row's 40 px, not `--header-group-height`: Horizon's resize observer in `assets/header.js` sums only the entries that changed, so a header-only height change (such as the font swap re-wrapping the menu) drops the status row from that variable. The Horizon behaviour is reported, not changed (Chris, 2026-12-05).
 
 ## Open decisions
 None.
@@ -60,10 +61,10 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Finish. Run `npm run check:all` and the polish pass, then update G30's record in the development plan (A5).
 
 ## Progress
-- Steps 1–3 done; checks rerun on the final tree. Evidence (probe scripts, before and after results) is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-14b607b-mega-menu-panels/`.
-- A1: 37 of 37 paths passed; every two-line path failed on the base. A2: 15 of 15 cases passed. A3: the skill's `menu-test.mjs megamenu` matched the base except panel heights; its panel pick takes the tallest element, which is now the inner `.mega-menu`, so its `scrolls` and `fitsViewport` fields for capped panels read that element, not the scroller. A4: heights recorded in G30; 50 and 45 links reached at each size with no ring outside the window. A5: `npm run check:all` passed with the seven known Horizon warnings and 31 tests. Revamp check 3 (keyboard) passed for the panels; polish found nothing further in scope.
-- Call: the open item's strip keeps its panel even when the pointer rests there, as R1 asks, so a click in the strip follows the open item's link rather than the item beneath. If that's wrong, the box can show only while the pointer moves, as Horizon does.
-- Call: the cap alone left focus rings 3–5 px past the window, because Tab scrolls a link flush to the panel's edge; the panel's scroll padding is the ring's width plus offset. Cost if wrong: 5 px less of the panel shows above a focused link.
+- Steps 1–3 done, and the review's findings handled (D2 and D3 are Chris's calls on two of them). Checks rerun on the final tree. Evidence (probe scripts, before, after and final results) is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-14b607b-mega-menu-panels/`, with the final run in `final/`.
+- A1: 37 of 37 paths in each of four runs, steps paced to 16 ms with pointer gaps up to 73 ms; every two-line path failed on the base. A2: 21 of 21 cases, including resting on the covered part and clicking it. A3: the skill's `menu-test.mjs megamenu` matched the base on hover and close timing and the keyboard sequence; first-line link clicks navigate as before. A pointer click on the hidden submenu button lands on the link on the base too, so it's unchanged and reported, not fixed. A4: heights recorded in G30; 50 and 45 links reached at each size with no ring outside the window; panels still fit after a header-only height change. A5: `npm run check:all` passed. Revamp check 3 (keyboard) passed for the panels; polish found nothing further in scope.
+- Call: Tab scrolls a link flush to the panel's edge, so the panel's scroll padding is the focus ring's width plus offset. Cost if wrong: 5 px less of the panel shows above a focused link.
+- The skill's `menu-test.mjs` picks the tallest panel element, which for a capped panel is the inner `.mega-menu`, so its `scrolls` and `fitsViewport` fields read the content, not the scroller.
 
 ## References
 - Review evidence is in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`:
@@ -71,7 +72,7 @@ AGENTS.md applies, including its pre-launch allowance.
   - `mega2/mega2.json`, `mega2/panel-*.png`, `mega2/kbd-panel.json`, `probes2.log` and `probes3.log`;
   - the scripts `probe.mjs` and `mega5.mjs`.
 - Pointer path cause: the safety box is the active link's `::after` (`blocks/_header-menu.liquid:365-376`, sized by `assets/header-menu.js:225-233`); the second line's list items paint above it.
-- Panel cap: `assets/gamma-branding.css:1700-1702` subtracts `--header-height`, which leaves out the status row. Horizon keeps `--header-group-height` equal to the row plus the header (`assets/utilities.js:836-856`, `:892`).
+- Panel cap: `assets/gamma-branding.css:1700-1702` subtracts `--header-height`, which leaves out the status row. `--header-group-height` is the row plus the header at load (`assets/utilities.js:836-856`, `:892`), but `assets/header.js:284-297` resets it to the sum of only the changed entries (D3).
 - Measured on `4e6c37f`:
   - panels ended 39–40 px past the window at 1024×900, 1280×900, 1366×768 and 1440×900;
   - focused links at the panel's foot sat 1–4 px below the window.

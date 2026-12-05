@@ -2006,7 +2006,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .header-menu .gamma-menu-rows .menu-list__submenu-inner {
-  max-height: calc(100dvh - var(--header-group-height, var(--header-height)));
+  /* The status row above the header is 40 px wherever the panels show. */
+  max-height: calc(100dvh - var(--header-height) - 40px);
   /* A link scrolled into view by Tab keeps its focus ring inside the panel. */
   scroll-padding-block: calc(var(--gamma-focus-width) + var(--gamma-focus-offset));
 }
