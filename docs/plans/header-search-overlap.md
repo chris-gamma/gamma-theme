@@ -44,7 +44,7 @@ AGENTS.md applies, including its pre-launch allowance. Rendered checks run on Ga
 ## Steps
 1. Update the setting's help text in both schema locale files (A4, A5).
 2. Rebase onto current `dev` if it has moved (the branch was never pushed), re-run `npm run check:all` and the rendered checks, including A3 (A1–A3, A5).
-3. Record the result in the development plan: G30's "Built so far" and the T43 row.
+3. Record the result in the development plan: G30's "Verification" and the T43 row.
 
 ## Progress
 Done: the rule change and README's header paragraph (`2a5d105`); A1 and A2 rendered. Remaining: steps 1–3.
