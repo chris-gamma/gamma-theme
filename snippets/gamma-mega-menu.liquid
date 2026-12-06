@@ -11,6 +11,8 @@
   @param {link} parent_link - The top-level link whose groups the panel shows.
   @param {string} [note_collection_url] - URL of the collection in Theme settings > Header whose panel shows the note.
   @param {string} [store_page_url] - URL of the store information page for the note's « Heures et adresse » link.
+  @param {string} [rental_fr] - French rental site address without its trailing slash, nil when blank; links to it open a new tab.
+  @param {string} [rental_en] - English rental site address without its trailing slash, nil when blank; links to it open a new tab.
 {%- enddoc -%}
 
 {%- liquid
@@ -109,6 +111,12 @@
         {%- for group in groups -%}
           {%- assign group_index = forloop.index0 -%}
           {%- if columns[group_index] == column_key -%}
+            {%- liquid
+              assign rental_group = false
+              if group.url contains rental_fr or group.url contains rental_en
+                assign rental_group = true
+              endif
+            -%}
             <div class="gamma-mega__group{% if group.links == blank %} gamma-mega__group--single{% endif %}">
               <a
                 href="{{ group.url }}"
@@ -116,17 +124,33 @@
                 {% if group.current %}
                   aria-current="page"
                 {% endif %}
+                {% if rental_group %}
+                  target="_blank"
+                  rel="noopener"
+                {% endif %}
               >
-                {{- group.title -}}
-                {%- if group.links == blank -%}
-                  <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
-                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                {%- if rental_group -%}
+                  <span>
+                    {%- render 'gamma-menu-external', label: group.title -%}
                   </span>
+                {%- else -%}
+                  {{- group.title -}}
+                  {%- if group.links == blank -%}
+                    <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
+                      {{- 'icon-arrow.svg' | inline_asset_content -}}
+                    </span>
+                  {%- endif -%}
                 {%- endif -%}
               </a>
               {%- if group.links != blank -%}
                 <ul class="list-unstyled gamma-mega__links" role="list">
                   {%- for child in group.links -%}
+                    {%- liquid
+                      assign rental_child = false
+                      if child.url contains rental_fr or child.url contains rental_en
+                        assign rental_child = true
+                      endif
+                    -%}
                     <li>
                       <a
                         href="{{ child.url }}"
@@ -134,15 +158,29 @@
                         {% if child.current %}
                           aria-current="page"
                         {% endif %}
+                        {% if rental_child %}
+                          target="_blank"
+                          rel="noopener"
+                        {% endif %}
                       >
                         {{- child.title -}}
+                        {%- if rental_child -%}
+                          <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
+                        {%- endif -%}
                       </a>
                     </li>
                   {%- endfor -%}
                   <li class="gamma-mega__all">
-                    <a href="{{ group.url }}" class="mega-menu__link gamma-mega__link gamma-mega__all-link">
+                    <a
+                      href="{{ group.url }}"
+                      class="mega-menu__link gamma-mega__link gamma-mega__all-link"
+                      {% if rental_group %}
+                        target="_blank"
+                        rel="noopener"
+                      {% endif %}
+                    >
                       {{- 'gamma_mega.see_all' | t -}}
-                      <span class="visually-hidden">: {{ group.title }}</span>
+                      <span class="visually-hidden">: {{ group.title }}{% if rental_group %} {{ 'gamma_store.new_tab' | t }}{% endif %}</span>
                       <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
                       </span>
@@ -370,6 +408,10 @@
     inline-size: 18px;
     block-size: 18px;
     flex: none;
+  }
+
+  .gamma-mega__heading .gamma-menu-external {
+    --gamma-menu-external-scale: 1.25;
   }
 
   .gamma-mega__note-figures {
