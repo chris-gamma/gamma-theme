@@ -52,11 +52,14 @@
       data-hydration-key="header-drawer-mobile"
       {{ block.shopify_attributes }}
     >
+      {%- # Gamma: the phone menu gets the rental addresses. -%}
       {% render 'header-drawer',
         linklist: menu,
         data_header_drawer_type: 'mobile-drawer',
         block: block,
-        section: section
+        section: section,
+        gamma_rental_fr: gamma_rental_fr,
+        gamma_rental_en: gamma_rental_en
       %}
     </div>
 
