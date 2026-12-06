@@ -1,6 +1,6 @@
 # Header menu: one underline that follows the pointer (T57)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `fix/menu-underline-hover` from current `dev`. The two-line menu (T47) is integrated.
 Verified against: `dev` at `34c2cf0`.
 Open decisions: None.
@@ -25,13 +25,13 @@ Not reproduced: once at 1024 px, a straight move down from Outils et équipement
 5. Unchanged: the bar's position, colour, grow transition and reduced-motion rule; the panels' pointer path (T44) and two-line layout (T47); Horizon's link colours; the phone menu.
 
 ## Acceptance criteria
-- [ ] A1 (R1, R2): `path.mjs` at 1024 and 1440 px, French and English, logs at most one item with the 2 px bar after every move: gliding right from Promotions along the first line, left from Service along the second, and from each panel-less item to its neighbours. No item without a panel ever shows a safety box.
-- [ ] A2 (R1): the mega menu panels' pointer path still passes: `probe.mjs` (`pointerPath`) and `mega5.mjs` at 768 and 1024 px in both languages, plus a straight move down from each first-line item with a panel into its panel, with the second-line item below never taking the menu (`down.mjs` extended to every such item and five repeats).
-- [ ] A3 (R3): pressing a menu link and releasing off it, then hovering another item, shows one 2 px bar (`focus.mjs`); Tab through the menu shows the 2 px bar on the focused item and the ring on a focused disclosure button; Enter opens and Escape closes and returns focus, in both languages at 1024 px.
-- [ ] A4 (R4): on `/pages/promotions` and `/en/pages/promotions`, the current item shows a 1 px bar at rest, 2 px when hovered, and 1 px beside another item's 2 px bar while that one is hovered or open; captures at 768 and 1440 px.
-- [ ] A5 (R5): `menu-test.mjs megamenu` passes at 1024, 1280 and 1440 px; reduced motion shows no transition on the bar.
+- [x] A1 (R1, R2): `path.mjs` at 1024 and 1440 px, French and English, logs at most one item with the 2 px bar after every move: gliding right from Promotions along the first line, left from Service along the second, and from each panel-less item to its neighbours. No item without a panel ever shows a safety box.
+- [x] A2 (R1): the mega menu panels' pointer path still passes: `probe.mjs` (`pointerPath`) and `mega5.mjs` at 768 and 1024 px in both languages, plus a straight move down from each first-line item with a panel into its panel, with the second-line item below never taking the menu (`down.mjs` extended to every such item and five repeats).
+- [x] A3 (R3): pressing a menu link and releasing off it, then hovering another item, shows one 2 px bar (`focus.mjs`); Tab through the menu shows the 2 px bar on the focused item and the ring on a focused disclosure button; Enter opens and Escape closes and returns focus, in both languages at 1024 px.
+- [x] A4 (R4): on `/pages/promotions` and `/en/pages/promotions`, the current item shows a 1 px bar at rest, 2 px when hovered, and 1 px beside another item's 2 px bar while that one is hovered or open; captures at 768 and 1440 px.
+- [x] A5 (R5): `menu-test.mjs megamenu` passes at 1024, 1280 and 1440 px; reduced motion shows no transition on the bar.
 - [ ] A6: the A1 run in Playwright's WebKit at 1024 px, French. If WebKit can't run here, record it as not run.
-- [ ] A7: `npm run check:all` passes.
+- [x] A7: `npm run check:all` passes.
 
 ## Out of scope
 - Horizon's other safety-box limits (the box only as wide as the link, recorded under Horizon behaviour in the development plan) and its link colour rules, which still use `:focus-within`.
@@ -60,7 +60,8 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Progress
 - Done: step 1 (failures confirmed on `dev`: Service holds the bar gliding to Location; a press on Pièces released off it leaves a second bar; the current item's bar matches hover). Step 2: panel-less items have no box; A1 and A2 pass. Step 3: the bar follows Horizon's active item (`aria-expanded`, which Horizon also sets on the link of an item without a panel), hover only while no item is active, and `:focus-visible`; the current section is 1 px. A1, A3, A4 and A5 pass.
-- Remaining: step 4 (A6, A7, the development plan).
+- Step 4: A7 passes on `fed7eff`; G30's record is updated. A6 not run: Playwright has no WebKit here (only Chromium), and installing it wasn't part of the plan. The T57 row changes to integrated in the commit that records the integration.
+- Remaining: review, A6 if WebKit is installed, integration.
 - Notes: evidence and the probes written for this branch (`path-all.mjs`, `down-all.mjs`, `ppath.mjs`, `mega5-768-1024.mjs`, `focus-current.mjs`, `a4-shots.mjs`, `reduce.mjs`) are in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-db45181-menu-underline-hover/`. `probe.mjs` needs a settle step before its first `pointerPath` (`paths-settled.json`): without it the first path fails on `dev` too. Its diagonal paths fail the same way on `dev` (Horizon's link-wide box, out of scope). A4's captures come from `a4-shots.mjs` rather than `shoot.mjs`, which can't hover with real input. `menu-test.mjs megamenu` gives the same results on `dev` and the branch.
 
 ## References
