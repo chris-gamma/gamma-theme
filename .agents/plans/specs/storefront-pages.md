@@ -1,0 +1,219 @@
+# Storefront pages
+
+The revamp of the collection, search, product, cart, home and business-information pages, with the home doors and the ad band.
+
+## G26 — Collections, search and the collection list
+
+**Priority:** P3. **Status:** Implemented for the original rendering (T8); revamp built on `feature/revamp-collections-search` (T36) and integrated into `dev` on 2026-12-05 by the merge `e4f11db`. **Dependencies:** G12, G14, G25 (the revamped card). **Rows:** T8, T36.
+
+Most shopping happens on collection and search pages. Their headers, filters and grids carry the new system around the new card, and search shows the same equipment the same way.
+
+### Requirements
+
+1. The look follows [Visual design language](design-language.md#visual-design-language) and E's collection area in revision G (`mock/g/after/collection-*.png`), in B's shape. The search dialog and page weren't mocked: a short mock-up for Chris precedes their build.
+2. Collection header (`blocks/gamma-collection-header.liquid`): the title as the page's `h1` in the page-title role with `all_products_count` beside it (Inter 17 px Ink, tabular) over the 1 px Frame rule, and the description as a lede of 18 px within 66ch. The filter bar's live count keeps its announcement.
+3. Filters and sort: labelled 52 px controls (Inter 17 px bold, Paper, 1 px Control border, 2 px radius) on the desktop bar and in the phone filter drawer; on phones the bar keeps Horizon's text opener and grid-density toggle, as revision G shows; facet panels at 2 px; the result count in Ink. Horizon's dimming of the other filter summaries stays (Q46).
+4. Grid: through Horizon's product-grid custom properties, cards fill columns of at least 280 px from 750 px (four at 1440 px), 20 px apart, and two columns 12 px apart on phones from the page margin; the 280 px minimum applies to the medium card size only (Q46). Pagination items are 52 px squares, wrapping onto centred rows on phones. Pagination, the zoomed-out grid, filters (G12), browser history and G14 stay native.
+5. The collection list frames its collection cards without the plate's top edge (Q46): 1 px Frame from the palette, 2 px radius, Paper, a Control hover with a fine pointer, square contained images, four columns of at least 280 px from 750 px, and titles in the group role (line height 1.15) at every width. Collection cards whose border is "none", and "Collection list" sections on other pages, keep Horizon's look and their own Columns setting. `sections/main-collection-list.liquid` skips hidden eligibility collections before Horizon's limit (marked edit).
+6. Search dialog and page: product results use the card's 1:1 contained tile and type roles, at the dialog's smaller type (Q46: titles 15 px Coal, prices 20 px and 18 px on phones, the placeholder 16 and 12 px), as plates from 750 px and 72 px-thumbnail rows below; rental results take the same plate with G14's rental badge; a result reached by Tab looks like the arrow-key selection, and hover styles apply only with a fine pointer; the rental link stays a secondary button; empty and failed states are compact notices; the search page heading is its `h1`. G14's behaviour, toggle and request rules are unchanged. Search changes stay in the files already marked (`snippets/resource-card.liquid`, `sections/predictive-search.liquid`, `blocks/_search-input.liquid`, `snippets/gamma-rental-search.liquid`, `assets/gamma-rental-search.js`, `sections/search-header.liquid`); no new Horizon file is touched.
+7. When nothing matches, the search page shows a curated collection, « Produits populaires » / "Popular products", named in Theme settings as Horizon's empty-state collection, which the dialog's opening list also uses. Primary needs it created with the same handle and Chris's products; until then Horizon falls back to today's list (Q47).
+8. Also approved as built (Q46): T34's drawer close-button fix carried on this branch, curly quotes in five Horizon English strings, and the Clear button's `flex-shrink: 0`.
+9. The campaign callout keeps the compact notice. Campaign card images take the grid's sizes and load lazily (marked in `snippets/card-gallery.liquid`).
+10. Edge cases: missing images, long French titles, active filters, later pages and infinite scroll, the brand, type and power-source templates, an empty collection, filtered to nothing, no search results, the rental service unavailable, and two columns at 320 px.
+
+### Acceptance criteria
+
+- [x] Collection headers, filters, sort, count, grid gaps and pagination render as specified on the six collection templates in both languages; four columns at 1440 px and two at 390 px.
+- [x] The collection list, search dialog and search page use the revamped tiles and roles; rental results and their states keep G14's behaviour.
+- [x] Filters, sorting, pagination, infinite scroll, Quick Add, swatches and localized media work as before.
+- [ ] The revamp checks pass on two collections with filters applied, the collection list, the search page with and without results and four dialog states.
+
+### Verification
+
+`feature/design-collections` (T8), merged as `e45a9d8`: the original rendering; its image ring and `adapt` ratio are superseded by G25's card. Fixtures kept on Gamma-Dev: `t8-fixture-swatches`, `t8-fixture-localized-media`, `t8-fixture-sale-backorder`, the `t8-fixture-cards` and `t8-fixture-hidden` collections, and the `shopify--color-pattern` entries `t8-fixture-rouge`, `-noir` and `-jaune`.
+
+`feature/revamp-collections-search` (T36), checked on `f7749fc` and integrated as `e4f11db`, whose tree is the branch's final `b121ba5` (`npm run check:all` passed again there, seven known Horizon warnings, 31 tests). Passed: the rendered sweep in both languages at eight widths, 200% zoom at 1440, 1280, 768 and 390 px, the interaction list and edge cases, the keyboard pass with Escape returning focus, reduced motion, forced colours and increased contrast for this branch's surfaces, contrast (rental badge and pagination 18.9:1, the list's frame 1.36:1 at rest as a decorative edge and 5.1:1 on hover), Liquid medians against `927b82d`, `npm run check:all` (seven known Horizon warnings, 31 tests) and Impeccable's polish, harden and detector with nothing to fix. Recorded: at 195 CSS px the list's French titles break mid-word; Horizon's dialog, result and card-arrow animations ignore reduced motion; Horizon's primary buttons lose their shape in forced colours. Blocked: the 4× and 6× traces, because fresh headless loads of any Gamma-Dev page, this branch's theme and the published `dev` theme alike, intermittently stall about 90 s before first paint in this environment; accepted. The theme editor check passed (Chris). The drawer close-button fix reaches the cart and pickup drawers; the chat drawer has no theme close button, since Inbox draws its own. Details in [revamp-collections-search.done.md](../revamp-collections-search.done.md).
+
+## G27 — Product page
+
+**Priority:** P3. **Status:** Implemented for the original rendering (T9, T25, T26, T28); revamp planned (T38). **Dependencies:** G07, G08, G09, G10, G20, G25. **Rows:** T9, T25, T26, T28, T38.
+
+The product page is where a purchase is decided. It reads as the equipment's data plate: brand, title, price and the key specifications first, then the choices and the purchase, with the full details and Gamma's advice below at reading width.
+
+### Requirements
+
+1. The look is B's product area in revision G (`mock/g/after/product-*.png`, `product-set-*.png`). The page sits on Concrete (the product-information and recommendation sections' background setting); the buy box, gallery tiles, description, Gamma's advice, the information rows and recommendation cards are Paper.
+2. The buy box is a plate (28 px padding, 20 by 16 px on phones) taking the plate's 3 px top edge as its frame, in this order: the brand line (the vendor, Horizon's `text` block with a dynamic source), the title (page-title role, 32–40 px), the price in the figure role at 40 px with its tax line (replacing Q21's 24/20 px), the battery-system row (G09), promotion notices (G20), key specifications (F2), the option picker, the availability notice (G08), quantity and Add to cart, the dynamic checkout button (secondary, also in Quick Add on phones), and pickup in its own Concrete panel.
+3. The availability notice keeps its space while a variant loads, then eases to its new height, so the purchase controls move at most once per variant change (Q25, T28).
+4. **Key specifications (F2).** A `gamma-key-specs` theme block in the product details group shows the first four rows of the selected variant's `custom.technical_specifications` (the product's when the variant has none), in the merchant's order, reading it through the same parsing as `snippets/gamma-product-information-content.liquid` (shared, not copied). Caption "Caractéristiques principales" / "Key specifications"; labels in the label role, values in the figure role, a second value for the same label as Ink 14 px after the first. "Toutes les caractéristiques" / "All specifications" opens the full table below and moves focus to it; without scripts it's an in-page link. The link script belongs to the block, with unit tests for its non-rendering logic. It follows variant changes and renders nothing when the list is empty.
+5. Gallery: the first image full width, then thumbnails five across 8 px apart, each in a Paper tile with a 1 px Frame, images contained, through the gallery's own layout settings. Horizon's carousel is used between 750 and 989 px and on phones, in a Paper tile; the marked edit in `snippets/product-media-gallery-content.liquid` for the tablet carousel stays.
+6. **Full-width details (F11).** Under the buy box and gallery: the description card (title 28 px, reading text) and, beside it from 990 px at 7:5 and below it on narrower screens, Gamma's advice as a plate of its own, always open at every width (a presentation without a disclosure), with the remaining information rows (G07) in one Paper card under it. They move into Horizon's dynamic `@theme` blocks after the product-information grid (`snippets/product-information-content.liquid`) as section blocks, so no second section is needed. Rows keep G07's families, order, variant updates and initial states (the first row draws no rule against its card's frame); the specification table is closed by default. "Open by default" stays a block setting, which `accordion-custom` re-applies when the viewport changes.
+7. `assets/product-information-accordion.js` finds its owner through the `product-component` of its own section rather than the enclosing one, with a unit test for the owner lookup, and keeps rejecting cards and other products.
+8. Recommendations: section headings on the thin rule, Paper cards on Concrete.
+9. Quick Add's dialog shows the same buy box styling and loads the availability and promotion notice scripts. It loses the description and information rows in the desktop dialog and the key specifications on phones, where Horizon keeps only the title, price, picker and form (Q49). The sticky add-to-cart bar uses the figure role for its price and the primary button.
+10. No Horizon file is newly edited; the buy box, gallery and sticky bar selectors go in `README.md`.
+11. Edge cases: no battery system, no promotions, no availability notice, two promotion notices with a backorder notice, no specifications, fewer than four or duplicated labels, long French titles, labels and values, sold-out and special-order variants, a single image, video and 3D media, Quick Add, combined listings, and the sticky bar over the footer.
+
+### Acceptance criteria
+
+- [ ] The buy box order and spacing hold for every combination of battery row, promotion notices, key specifications and availability notice; the purchase controls move at most once per variant change (Q25, T28).
+- [ ] Key specifications follow variant changes on the page and in Quick Add, and the link opens and focuses the full table; without scripts it jumps to the table.
+- [ ] The description, Gamma's advice and information rows sit full width below the buy box; rows update on variant change and keep their open state.
+- [ ] Price, media, availability, pickup and promotion updates behave as before on the page and in Quick Add.
+- [ ] The revamp checks pass on seven products (the fixtures and the review's products), in both languages.
+
+### Verification
+
+T9, T25, T26 and T28, merged into `dev` (T9 as `286a4d8`, T26 as `ebcef59`, T28 as `0a5ccff`): the original rendering, which the revamp replaces. Fixtures kept on Gamma-Dev: `t9-fixture-two-available` and the complementary-products metafield on `stihl-gta-40-battery-pruning-saw-set`. Accepted limitation: Gamma-Dev can't make combined listings (its plan refuses them), so they can't be checked there.
+
+The revamp (T38) is planned: [revamp-product-page.md](../revamp-product-page.md).
+
+## G28 — Cart
+
+**Priority:** P3. **Status:** Implemented for the original rendering (T10, T29); revamp planned (T39). **Dependencies:** G11, G20, G25. **Rows:** T10, T29, T39.
+
+The cart confirms what the customer is buying and what it earns. In the drawer, the total and Payer stay in view however long the cart is.
+
+### Requirements
+
+1. The drawer is E's in revision G (`mock/g/after/cart-*.png`), in Coal and square corners with E's first-line spacing: 34rem wide; a 72 px header with the title in the group role at 30 px, the count in a 30 px Coal square with Paper text, and a framed 44 px close button with a 20 px cross.
+2. Lines: 20 px vertical padding on 1 px Frame rules; a 96 px image tile (contained, Paper, 1 px Frame); the title Inter 17 px bold; options and unit price Ink 15 px; the price in the figure role at 22 px; the availability line at 15 px, label only ("Sur commande"); a 52 px quantity stepper; remove as a 44 px bin icon button named "Retirer" / "Remove". Line notices stay in fixed order under their line: availability, then gift. Line images keep their ratio on the cart page.
+3. One scroller in the drawer: the lines, then the note, the discount field and the ship-together notice in one framed group, then a summary pinned to the foot holding the total (label Inter 18 px bold, value in the figure role at 30 px), the tax line and Payer as the one primary button (56 px, Inter 19 px bold). With a cart-level discount, the subtotal and discount lines sit above the total. The pinned Paper summary replaces the original Concrete summary band.
+4. Cart page: the same line and summary treatment, the summary as a plate beside the lines from 990 px and below them on narrower screens. The page wasn't mocked in revision G: a short mock-up precedes its build. The empty cart keeps its compact notice of menu links (Theme settings > Cart: `gamma_empty_cart_menu`, `_en`, `_fr`).
+5. The discount button is secondary. Native cart sections, section re-rendering, quantity rules, discount display, the note field and accelerated checkout stay; no new cart state.
+6. `snippets/cart-summary.liquid` (`.cart-actions` at `:44-218`, the notice at `:255`), rendered by both drawer and page, takes a marked `part` parameter rendering either the actions and notice or the totals and checkout (everything when absent, so the cart page is unchanged), and `snippets/cart-drawer.liquid` renders the two parts in the scroller and the pinned summary. These two marked edits are justified because CSS can't reorder them without breaking reading order; everything else is scoped CSS and the existing marks in `snippets/cart-products.liquid` and `snippets/cart-summary.liquid`.
+7. Edge cases: mixed in-stock and backordered lines, several notices on one line, discounts and compare-at prices, long French product and option names, more than 50 lines, the note open, the empty cart with and without its menu, the drawer at 320 px and docked at 1440 px.
+
+### Acceptance criteria
+
+- [ ] In the drawer the total and Payer stay visible while the lines, note and discount scroll, at every width and at 200% zoom.
+- [ ] Line notices keep their order under their line; remove is a named 44 px button; the stepper is 52 px.
+- [ ] Quantity changes, removal, discounts, notes, Quick Add into the cart and the checkout handoff behave as before.
+- [ ] The revamp checks pass on the nine-line test cart, a one-line cart and the empty cart, page and drawer.
+
+### Verification
+
+`feature/design-cart` (T10, `6c40706`) and `feature/design-controls` (T29, `152ed8a`): the original rendering, which the revamp replaces in place.
+
+The revamp (T39) is planned: [revamp-cart.md](../revamp-cart.md).
+
+## G29 — Home page
+
+**Priority:** P3. **Status:** Implemented for the original rendering (T11); revamp planned (T37). **Dependencies:** G13, G15, G19, G25, G36, G37. **Rows:** T11, T37.
+
+Within one screen the home page says that Location Gamma sells, rents and repairs equipment, offers search, and leads to each of the three; then it shows what's current.
+
+### Requirements
+
+1. The look is B's home with revision G's notes (`mock/g/after/home-*.png`): section headings on the thin rule, one card system and one gap.
+2. Default order: the hero, the doors (G36), current promotions, products and the editorial panels; sections stay merchant-ordered. Ad bands (G37) go where Chris places them in the theme editor once their content exists; Primary gets none until its product, copy and photograph exist (Q38).
+3. **Hero (B).** A new Gamma section (Q48) replacing the `hero` section on the home template and keeping the heading and search blocks' IDs: the heading (the page's `h1`, display role, within 15ch) and the `gamma-search-entry` block (G13: 56 px, 2 px Coal border, Inter 17 px, its instruction in Ink 13 px) on Paper at the left, the photograph at the right, at least 520 px tall; on phones the text first and the photograph after at 4:3. Its image is the LCP element, not lazy-loaded or faded, with `fetchpriority`. A missing image leaves Concrete under the heading. (Horizon's `media-with-content` stacks media first on phones and lacks the height, ratio and `fetchpriority`.) The 60% hero overlay goes with the old hero.
+4. The header is solid on the home page: `enable_transparent_header_home` stays off (`sections/header-group.json`), and the header's `gamma_home_heading` setting (marked in `sections/header.liquid`) stays off on the home page so the hero's heading is the `h1`.
+5. Promotions (`sections/gamma-promotion-home.liquid`): the Concrete band with the section heading ("Promotions en cours", its count and "Tout voir"), then G25's framed promotion cards in the product grid's columns, 20 px apart; on phones the carousel shows two cards from the page margin, 12 px apart. A single campaign takes the feature card; the section disappears when none is live. It keeps its campaign-level reads, lifecycle, index ordering, expiry guard (`assets/gamma-hide-at.js`) and enumeration limits.
+6. Products: the section heading with count and "Tout voir", then cards.
+7. Editorial panels (`blocks/gamma-editorial-panel.liquid` in Horizon's `section`): two framed panels (1 px Frame, 2 px) 20 px apart on Paper, each with 16:9 media, heading, lede and one secondary button (the rental button uses the rental site settings); panel labels only where they inform.
+8. Home text stays merchant content translated in Admin (G15).
+9. Edge cases: no live campaign, one campaign, campaigns without artwork, long French headings, a missing hero image, the hero moved or removed, a slow or unavailable rental service, and the theme editor's reordering.
+
+### Acceptance criteria
+
+- [ ] The hero, doors, promotions, products and panels render in the approved order and roles in both languages, with no ad band in the template until its content exists (Q38); the header shows its search icon, not a second field, on the home page.
+- [ ] The promotions section shows only live campaigns in the index's order, hides expired ones on loaded pages and disappears when none is live.
+- [ ] The hero's image is the page's LCP element and isn't lazy-loaded or faded; LCP on the home page isn't slower than at `927b82d`.
+- [ ] The revamp checks pass on the French and English home pages.
+
+### Verification
+
+`feature/design-home` (T11, `6ec0787`): the original rendering, whose promotions section, editorial panels and section heading block the revamp keeps.
+
+The revamp (T37) is planned: [revamp-home.md](../revamp-home.md), with its hero LCP measured after the font preload (T49).
+
+## G31 — Business-information pages
+
+**Priority:** P3. **Status:** Implemented for the original rendering (T13); revamp planned (T54). **Dependencies:** G15, G16, G17, G25, G38. **Rows:** T13, T54.
+
+About, contact, service, warranty, FAQ, policy and rental-terms pages build trust and answer practical questions. They read like the rest of the revamped storefront.
+
+### Requirements
+
+1. Revision G didn't mock these pages: a short mock-up of the contact page and one long-text page precedes the build.
+2. Page titles in the page-title role; prose in the reading role (17 px at 1.65 within 64ch); body headings by level in the section and group roles, with `h4`–`h6` in bold body text; fine print as before.
+3. Contact page: the details and hours (G38) as a plate, departments as framed cards, the map (G17) in a framed tile, and the form with one primary button.
+4. Tables follow the specification table: labels in the label role, values in body text, 1 px Frame rules, no shading; T13's phone layout stays.
+5. One disclosure style (`snippets/gamma-disclosure-row.liquid`) for FAQ, warranty and policy rows and the product information rows: group-role titles at 20 px on Frame rules, 44 px or taller.
+6. The leaf-blower comparison page keeps its authored content in the new roles.
+7. Page bodies stay merchant content; styles apply to the rich-text output and existing blocks through `assets/gamma-page-content.css` (loaded on every page and policy) and `assets/gamma-branding.css`, changing the original panel and disclosure rules in place. No Horizon file is edited.
+8. Edge cases: long tables on phones, pages without a lede, documents in one language, a holiday-hours notice, maps off, an empty FAQ topic.
+
+### Acceptance criteria
+
+- [ ] About, contact, service, warranty, policy, rental-terms and FAQ pages share the title, prose, heading, table, disclosure and plate treatments.
+- [ ] Hours, map, directions and the contact form behave as before.
+- [ ] The revamp checks pass on those pages.
+
+### Verification
+
+`feature/design-business-pages` (T13, `dea3530`): the original rendering, with 32 approved FAQ entries on Gamma-Dev and Primary.
+
+The revamp (T54) is planned after T40: [revamp-business-pages.md](../revamp-business-pages.md).
+
+## G36 — Home doors
+
+**Priority:** P3. **Status:** Planned (T52). **Dependencies:** G15, G25. Gate 2 feature F5. **Rows:** T52 ([home-doors.md](../home-doors.md)).
+
+The home page shows at its front door the three things Gamma does, buy, rent and repair, as photographs a customer can follow.
+
+### Requirements
+
+1. Under the hero, one to three doors, by default Acheter, Louer and Faire réparer. Each is one link holding its 3:2 image, title, one line and an arrow, named by its title; merchants set every image, title, line and link in the theme editor.
+2. A door to another site (the rental catalogue) opens in a new tab and says so in hidden text. The Louer door's default destination is the rental site address for the current language from Theme settings.
+3. A door without an image shows the empty state: a Concrete 3:2 tile with the Gamma monogram at 8% Coal and no words. On Primary at the soft launch, doors without shots 2 and 4 show it, and Louer uses an existing rental photo (Q38).
+4. Prefer Horizon's `section` and its blocks: if a `group` can be one link containing its image and text with the frame from settings, use it; otherwise add a `gamma-door` theme block inside Horizon's `section`, which keeps the three-column layout and gap in section settings.
+5. Look: three columns 20 px apart within the page margins, 40 px below the hero; each a Paper card with a 1 px Frame and 2 px radius, the image filling its tile from its Admin focal point, the body 16 by 18 px with the title in the group role at 26 px, the line in Ink 15 px and a 22 px arrow at the right. With a fine pointer, hover darkens the frame to Control, underlines the title (2 px) and moves the arrow 4 px over 160 ms; focus is a 2 px Coal outline 2 px out. On phones the doors stack 12 px apart as rows with a 120 px image (at least 96 px tall), a 12 by 14 px body and a 22 px title.
+6. Images use `image_tag` with widths and `sizes` for a third of the page and 120 px on phones, lazy-loaded below the hero.
+7. Holds for missing images, long French lines, one or two doors, an external link, 200% zoom and the theme editor.
+
+### Acceptance criteria
+
+- [ ] Images, titles, lines and links change from the theme editor with no code change; empty images show the monogram state.
+- [ ] Each door is a single link with a name that includes its title (and the new-tab note where it applies).
+- [ ] The revamp checks pass on the home page with zero, one and three images.
+
+### Verification
+
+Not built yet (T52).
+
+## G37 — Ad band
+
+**Priority:** P3. **Status:** Planned (T53). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.md](../ad-band.md)).
+
+Chris can place any number of distinct ads on any page, each set on its art like a printed plate, within the design language. Each band is independent of every other.
+
+### Requirements
+
+1. A `gamma-ad-band` section usable on every template and in every section group except the header group, any number of times. Each instance takes its styles from its own settings through custom properties on its element, never from another instance or a page-specific selector. Chris places bands in the theme editor; Primary gets none until an ad's product, copy and photograph exist (Q38, Q51).
+2. Its only blocks, in any order: an ad heading (`gamma-ad-heading`), Horizon's `text` block and Horizon's `button` block (label, link, primary or secondary style).
+3. The ad heading block: the heading, its role (display, or the page, section or group heading roles), the display size step (S, M or L), the semantic level (`h2` by default), a Brand reference (the `brand` metaobject) with a toggle for its badge, and a category line with its toggle. When the badge or category shows, the heading's accessible name includes them.
+4. **Art:** a desktop image and a phone image (falling back to the desktop image), each cropped around a focal point set on the ad (horizontal and vertical position, 0–100%, for desktop and for phones), defaulting to the image's Admin focal point; or colour only, with no art.
+5. **Stage:** height or ratio for desktop (small `clamp(320px, 26vw, 420px)`, medium `clamp(420px, 34vw, 520px)` as mocked, large `clamp(520px, 42vw, 640px)` (Q51), 16:9 or 21:9) and for phones (4:5, 1:1 or 3:4; default 4:5); the background colour behind the art (default Concrete); the content inset for desktop (16–80 px, default 40) and phones (12–40 px, default 20).
+6. **Copy:** position on a 3 × 3 grid for desktop and for phones (default bottom left); text alignment (follow the position, start, centre or end); text width (16–40 rem, default 34); text colour.
+7. **Backing:** a colour with opacity for desktop and another for phones, each off when empty, using Shopify's `color` setting with `alpha: true` (as Horizon's overlay colour does), so there's no separate opacity setting; padding for each (default 28 px desktop, 20 px phones).
+8. **Frame:** the plate frame with its 3 px Coal top line, on by default.
+9. **Foot strip:** on or off; two facts (label and text, translatable) and a third cell with a label (default "Conseils" / "Advice") and the store's phone from `shop.phone`; empty facts aren't rendered.
+10. **Spacing:** padding above and below (Horizon's spacing settings).
+11. Look: within the page margins, the stage filled with the art and the copy set on it as if printed: the kicker (Brand badge and category, Inter 15 px semibold), the heading (display role by default, model codes at the chosen step), text 17 px within 36ch, and a button with an 18 px arrow. The foot strip is Coal with cells like the status row: labels Paper 74% at 13 px, values Paper 15 px semibold, 14 by 40 px cells with Paper 24% rules; below 990 px the cells stack as rows with the value at the end. The mock's address parameter `?gm_ad=<position>,<light|dark>,<s|m|l>,<phone position>,<backing>,<phone backing>` shows the settings (backing such as `coal@80`).
+12. A new section, because Horizon's `hero` and `media-with-content` have one alignment for every width, no phone position, an overlay over the whole stage rather than a backing behind the copy, and no frame or foot strip, and Horizon's `section` has no phone image or position. It reuses Horizon's `text` and `button` blocks and renders `snippets/gamma-ad-plate.liquid`; a block can render the same snippet if an ad is later wanted inside another section's grid. No script.
+13. The art is a `<picture>` with the phone source below 750 px, `image_tag` widths and `sizes` for the page width, `object-position` from the focal point, and eager loading only when the section is among the first two on the page.
+14. Text contrast is measured on the actual art at each width; where it's below 4.5:1 without backing, backing is required and recorded as a content rule.
+15. Holds for busy or light art without backing, colour only, no blocks, a heading only, two instances on one page with different settings, the band in the footer group, long French copy at 320 px, 200% zoom and the theme editor.
+
+### Acceptance criteria
+
+- [ ] Two instances on one page, and one in a section group, render independently with different settings in both languages.
+- [ ] Every setting above changes the rendering as specified at desktop and phone widths; positions and backings apply separately per device.
+- [ ] With backing on, text against the backing measures at least 4.5:1; the heading's accessible name includes the brand and category when shown.
+- [ ] The revamp checks pass with the art present, colour only, and the foot strip on and off.
+
+### Verification
+
+Not built yet (T53).

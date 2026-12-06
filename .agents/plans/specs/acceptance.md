@@ -31,7 +31,7 @@ Customers must be able to complete whole journeys with consistent information ac
 - [ ] Performance and metadata meet agreed requirements, and available/unavailable verification is reported accurately.
 - [ ] Required visual hierarchies and responsive layouts are verified with real content, including long French labels, missing artwork, zoom and dynamically replaced output.
 - [ ] The visual design language is applied consistently across campaign, product, cart, collection, search, home, navigation and business-information surfaces, and every shared-component change has its recorded review.
-- [ ] The revamp's surfaces pass [the revamp checks](overview.md#building-the-revamp) on the candidate tree, and no template is slower than at `927b82d` beyond run-to-run noise.
+- [ ] The revamp's surfaces pass [the revamp checks](design-language.md#building-the-revamp) on the candidate tree, and no template is slower than at `927b82d` beyond run-to-run noise.
 - [ ] SCS scenarios — dealer-gift offers (STIHL battery, ECHO tiers, multiple gifts, conditional tool-plus-battery and two-unit offers, backordered gift, incomplete carts), mixed and multiple offers, expiry and pause, real automatic and code discounts, scheduled price changes and rollback, rental and product-free campaigns, English and French — pass on Gamma-Dev with actual Shopify behaviour.
 - [ ] App and VPS outage, restart and backup-restore drills leave storefront, cart and checkout unaffected.
 - [ ] Pickup information agrees with the availability notice for in-stock, backordered, special-order, untracked and sold-out variants after variant changes on the product page and in Quick Add, in both languages (G08).
