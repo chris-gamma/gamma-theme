@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/home-doors` from current `dev`. It starts after the home page revamp (T37, `feature/revamp-home`) is integrated.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G36 (Home doors)
+Specs: `specs/storefront-pages.md`: G36 (Home doors)
 
 ## Goal
 A customer who has read the home page's hero can follow a photograph to each of the three: buying, renting and repairing. Chris can change each door's image, words and link in the theme editor.
 
 ## Requirements
-Layout values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Layout values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 1. Three doors sit directly under the hero in a row (20 px gap, page width, 40 px above, none below). Each is one link holding a 3:2 image tile, a title, a line and a 22 px arrow. A door to another site (the rental catalogue) opens in a new tab and says so in visually hidden text. The link's name is its title, line and, where it applies, the new-tab note. The door has no heading element (the doors have no section heading, so a heading would skip a level).
 2. Merchant settings per door: image, title, line, "Rental site" checkbox (uses the rental site address for the current language from Theme settings and opens in a new tab; same wording and info as the editorial panel's), and link plus "open in new tab" shown only when "Rental site" is off. Schema labels "Door" / « Porte », "Title" / « Titre », "Line" / « Ligne »; the rest reuse existing keys. Merchants may show one to three doors.
@@ -67,7 +67,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T52), G36.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T52); `specs/storefront-pages.md`: G36.
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/home-{fr,en}-{390,1440}.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t37-t40.md`:
   - `snippets/group.liquid:44-52` (empty overlay anchor); `blocks/image.liquid:1-18` (no 3:2 ratio).

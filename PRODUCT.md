@@ -50,7 +50,7 @@ Location Gamma is a family-owned rental and equipment dealer founded in 1983 in 
 - Gamma Red `#EE2622` is fixed. Other brand colours from the *Gamma Brand Display Guidelines v1.0* are available and may be adjusted.
 - Typefaces are Oswald and Inter, final.
 - Logos: primary, white, white frameless, black and the monogram forms from the brand package.
-- The design language is the "Spec sheet": a page reads like a well-set equipment specification sheet, with a label, a title, the facts, then the equipment. Its approved rules and decisions are in `docs/development-plan.md` ("Visual design language"), which wins where this file or `DESIGN.md` disagree.
+- The design language is the "Spec sheet": a page reads like a well-set equipment specification sheet, with a label, a title, the facts, then the equipment. Its approved rules and decisions are in `.agents/plans/specs/design-language.md` ("Visual design language"), which wins where this file or `DESIGN.md` disagree.
 - Brand rules in `AGENTS.md`: Gamma Red's contrast exception above fine print, the Brand badge colour rule, primary buttons through native colour settings.
 - Voice: plain, direct and helpful, like the people at the counter. Quebec French that reads as written here, not translated.
 

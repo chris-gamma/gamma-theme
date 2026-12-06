@@ -3,7 +3,7 @@
 Status: draft
 Repository: gamma-theme · Branch: `fix/header-font-swap` from current `dev`. It starts after the menu rental links (T48, `feature/menu-rental-new-tab`) are integrated, and lands before the home page (T37), whose LCP check needs it.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G30 (Header, mega menu and footer), G33 (Store status row)
+Specs: `specs/header-footer.md`: G30 (Header, mega menu and footer), G33 (Store status row)
 
 ## Goal
 On a cold load the status row and the header move when the body font arrives, against G30's and G33's criteria. The review of 2026-12-04 measured 0.035 at 750 px in English. This branch preloads the body font so nothing in the row or header moves.
@@ -40,7 +40,7 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Steps
 1. Add the preload; run A1, then A2. Add the bold face only if A1 requires it.
-2. Finish. Run `npm run check:all`, then update G30's and G33's records in the development plan (A3).
+2. Finish. Run `npm run check:all`, then update G30's and G33's records in `specs/header-footer.md` (A3).
 
 ## Progress
 Not started.

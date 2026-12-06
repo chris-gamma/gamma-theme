@@ -3,7 +3,7 @@
 Status: draft
 Repository: gamma-theme · Branch: `fix/product-card-presets` from current `dev`. It starts after the backorder wording fix (T50, `fix/backorder-wording`) is integrated.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G25 (Design language foundation)
+Specs: `specs/design-language.md`: G25 (Design language foundation)
 
 ## Goal
 Product list and product recommendations sections added in the theme editor give their cards no plate and no status line, unlike the same sections already placed in the templates. This branch makes a newly added section show the revamped card (G25), before the home page (T37) is built from these sections.
@@ -41,7 +41,7 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Steps
 1. Edit the four presets and README's entry; run A1.
-2. Finish. Run `npm run check:all`, then update G25's record in the development plan, with A2 listed for Chris (A3).
+2. Finish. Run `npm run check:all`, then update G25's record in `specs/design-language.md`, with A2 listed for Chris (A3).
 
 ## Progress
 Not started.

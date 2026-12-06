@@ -6,7 +6,7 @@ description: Plan a visual change to the storefront before building it - inspect
 # Design review
 
 AGENTS.md sets the rules this follows: the approved brand rules (Gamma Red and its contrast exceptions,
-Brand badges), the visual design language in `docs/development-plan.md`, and the campaign pages as the
+Brand badges), the visual design language in `.agents/plans/specs/design-language.md`, and the campaign pages as the
 reference for the theme's visual standard. Routine details inside an approved direction don't need a
 review; new designs and departures do.
 
@@ -55,8 +55,8 @@ Pick lenses by what the change touches; they inform the options and the review, 
 
 ## 1. Brief
 
-- Read the feature's section in the development plan: purpose, requirements, edge cases and acceptance
-  criteria, plus the visual design language and any open question it depends on.
+- Read the feature's spec in `.agents/plans/specs/`: purpose, requirements, edge cases and acceptance
+  criteria, plus the visual design language and any open question it depends on in the decisions log.
 - Find where the component renders and how it is configured: templates, section and block settings,
   snippets, and the Horizon CSS that styles it (`rg`/`grep` the class names). List every surface.
 
@@ -123,5 +123,5 @@ Don't implement a new direction before he approves it.
 - Finish with `impeccable polish`, and `harden` for long French text, empty and error states; run the
   detector once on the result. For a shared or consequential change, a second `critique` against the
   baseline's is the independent review.
-- Record the approved decisions in the development plan (the feature's design decisions and the decision
-  log) and integrate with the `integrate` skill when Chris asks.
+- Record the approved decisions in the feature's spec (its design decisions) and the decisions log
+  (`.agents/plans/decisions.md`), then integrate with the `integrate` skill when Chris asks.

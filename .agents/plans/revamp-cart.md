@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-cart` from current `dev`. It starts after the product page revamp (T38, `feature/revamp-product-page`) is integrated, as the [roadmap](roadmap.md) sets.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G28 (Cart)
+Specs: `specs/storefront-pages.md`: G28 (Cart)
 
 ## Goal
 The cart confirms what the customer is buying and what it earns. In the drawer, the total and « Payer » stay in view however long the cart is; the cart page gives the same lines and a summary plate in the same visual language.
 
 ## Requirements
-Values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 Drawer (revision G's E)
 1. The drawer is 34rem wide and square, with a 72 px header: the title in the group role at 30 px; the count in a 30 px Coal square with Paper text (its text for assistive technology is the existing cart-count string); the framed 44 px close button with a 20 px cross, as already built.
@@ -101,7 +101,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T39), G28.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T39); `specs/storefront-pages.md`: G28.
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/cart-{fr,en}-{390,1440}.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t38-t39.md`:
   - `snippets/cart-summary.liquid`: the subtotal and cart-level discount lines at `:13-42` (rendered only when a cart-level discount applies; the container always stays), `.cart-actions` at `:44-218` (note, discount), the ship-together notice at `:255`, totals at `:226`, checkout at `:258-284`; `blocks/_cart-summary.liquid:36` renders it for the page. The discount button's Gamma mark is at `:158-162`.

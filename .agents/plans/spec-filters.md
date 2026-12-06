@@ -3,7 +3,7 @@
 Status: ready
 Repository: gamma-theme · Branch: `feature/spec-filters` from current `dev`. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
 Verified against: `dev` at `3158dff` (when written)
-Specs: `docs/development-plan.md`: G39 (Typed specifications and filters)
+Specs: `specs/products.md`: G39 (Typed specifications and filters)
 
 ## Goal
 Customers narrow a collection or search by the facts that decide a purchase: gas or battery, the battery system, engine size, tool only or set, on sale, and the fit of chains and bars. The same facts, stored once as typed data, show in the specification table and the key specifications in both languages, so nothing is entered twice.
@@ -116,7 +116,7 @@ None.
 2. Definitions, metaobject entries with French, and Search & Discovery filters on Gamma-Dev, per R5–R8. Ends with A1 and the filter list visible on a collection.
 3. Data: the reference and fixture products filled and their duplicate text entries removed. Ends with A7.
 4. Theme: the typed rows, strings and formatting in the specification table, shared for T38. Ends with A5, A6 and A8.
-5. Finishing: rendered and filter checks, performance, G39's verification and status and T56's row in the development plan, `README.md` if the table's data contract is described there. Ends with `npm run check:all` passing on the final tree and all results recorded.
+5. Finishing: rendered and filter checks, performance, G39's verification and status in `specs/products.md` and T56's row in the roadmap, `README.md` if the table's data contract is described there. Ends with `npm run check:all` passing on the final tree and all results recorded.
 
 ## Progress
 Not started.
@@ -125,7 +125,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: G39, S11, Q54–Q56, G02 (requirement 6), G07 (requirements 6–8), G09, G12, G27, F2, F4 and Q37, store data item 9.
+- `specs/products.md`: G39, G07 (requirements 6–8), G09, G12; `specs/foundation.md`: G02 (requirement 6); `specs/storefront-pages.md`: G27; `specs/design-language.md`: F2 and F4 (the gate 2 features), store data item 9; `decisions.md`: Q54–Q56, Q37; the roadmap: S11.
 - Product page revamp plan: [revamp-product-page.md](revamp-product-page.md) (key specifications, R5–R8).
 - Shopify: [Storefront filtering](https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering), [the `filter` object](https://shopify.dev/docs/api/liquid/objects/filter), [Search & Discovery filters](https://help.shopify.com/en/manual/online-store/search-and-discovery/filters).
 - Reference product: `stihl-gta-26-battery-pruning-saw-set` on Gamma-Dev.

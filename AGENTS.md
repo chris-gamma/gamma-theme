@@ -4,7 +4,7 @@ Shared by Claude Code (through CLAUDE.md), Codex and Copilot. Working preference
 
 ## Project
 - Location Gamma's Shopify storefront: a customized Horizon theme, bilingual (French at `/`, English at `/en`; never assume `/fr`). Soft launch February 2027, grand opening April 2027.
-- The roadmap in [.agents/plans/roadmap.md](.agents/plans/roadmap.md) holds the order and status of work, and [docs/development-plan.md](docs/development-plan.md) holds features, acceptance criteria and decisions; follow its approved decisions. A plan for a single work area goes in `.agents/plans/<work-area>.md`.
+- `.agents/plans/` holds the [roadmap](.agents/plans/roadmap.md) (the order and status of work), the [specs](.agents/plans/specs/overview.md) (features and their acceptance criteria), the [decisions log](.agents/plans/decisions.md) and one plan per branch, `.agents/plans/<work-area>.md`; follow the decisions log's approved decisions.
 - Stores:
   - Primary (production): `location-gamma.myshopify.com`, permanent domain `d2e135-ff.myshopify.com`, shop ID 74939334829. Password-protected until launch.
   - Gamma-Dev (development): `gamma-dev-2318.myshopify.com`, shop ID 81927143660.
@@ -71,7 +71,7 @@ Use the `horizon-update` skill. Evaluate a verified stable release on `chore/hor
 ## Tests and documentation
 - Exported functions in Gamma's own JavaScript (`assets/gamma-*.js`) that don't render have unit tests in `tests/<asset name>.test.mjs` (Node's test runner, `npm test`). Before adding such a function or changing what one does, write or update a test that fails without the change, then make it pass. `tests/setup.mjs` maps `@theme/*` to `tests/stubs/`: add a stub there when a tested module imports another Horizon module, and a missing browser global in `tests/setup.mjs` when every test needs it. Other tests, DOM libraries and test dependencies need approval; Horizon's own files get no tests.
 - Create other documentation, tests, fixtures, reports, examples or scripts only when asked, and don't materially expand existing ones; suggest them instead. No progress logs or session reports.
-- Outside `docs/development-plan.md`, `.agents/plans/` and the agent files, write briefly in a plain developer's voice and leave out plan IDs (G26, T8, Q17, S1), reviews, approvals, decision dates, measurements, store or session details and "now/previously" history. Plans never name models, effort levels, agents or sessions.
+- Outside `.agents/plans/` and the agent files, write briefly in a plain developer's voice and leave out plan IDs (G26, T8, Q17, S1), reviews, approvals, decision dates, measurements, store or session details and "now/previously" history. Plans never name models, effort levels, agents or sessions.
 
 ## Repowise
 Repowise keeps a local, model-free index of this checkout in `.repowise/` (MCP server `repowise`; CLI `repowise ask|search|context|risk|why|health|dead-code`); a linked worktree reads its main checkout's index. Ask it first for where/how/why questions, `get_risk` before changing a shared snippet, asset or Horizon file, and `get_change_risk` for `dev..HEAD` before review. Its graph doesn't follow Liquid (`render`, `section`, `content_for`, `asset_url`), so a dead-code finding never proves a theme file unused: find Liquid dependents with a search. `repowise generate`, a model provider, `repowise publish` and the hosted service need Chris's approval. In Codex, check that the local MCP config points at this checkout.

@@ -7,7 +7,7 @@ description: Measure the storefront cost of a theme change on Gamma-Dev - Liquid
 
 Measure before and after; one number on its own doesn't say anything. Serve the baseline with
 `PREVIEW_PATH` from a `git archive` copy and the branch from the checkout (the `rendered-check` skill
-starts both previews). The development plan holds the performance targets and open questions.
+starts both previews). The specs hold the performance targets, and the decisions log the open questions.
 
 ## Liquid render time
 

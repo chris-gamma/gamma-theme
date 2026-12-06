@@ -3,7 +3,7 @@
 Status: draft
 Repository: gamma-theme · Branch: `fix/quick-add-collapsed-label` from current `dev`. It starts after the header font fix (T49, `fix/header-font-swap`) is integrated.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G25 (Design language foundation)
+Specs: `specs/design-language.md`: G25 (Design language foundation)
 
 ## Goal
 The review of the integrated foundation revamp (T34, G25) on 2026-12-04 found that the product card's collapsed Quick Add button shows a 1 px sliver of its label at its inside right edge. This branch makes the collapsed button show only its icon, before the home page (T37) is built on the card.
@@ -40,7 +40,7 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Steps
 1. Correct the collapsed width; run A1 and A2.
-2. Finish. Run `npm run check:all`, then update G25's record in the development plan (A3).
+2. Finish. Run `npm run check:all`, then update G25's record in `specs/design-language.md` (A3).
 
 ## Progress
 Not started.

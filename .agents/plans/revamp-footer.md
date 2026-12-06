@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-footer` from current `dev`. It starts after the cart revamp (T39, `feature/revamp-cart`) is integrated. The business pages (T54, `feature/revamp-business-pages`) follow it.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G30 (Header, mega menu and footer), G38 (Hours table)
+Specs: `specs/header-footer.md`: G30 (Header, mega menu and footer), G38 (Hours table)
 
 ## Goal
 Every page closes with the store's own facts in the revamped language: a Concrete footer opened by the plates' Coal line and closed by a Coal strip, with the hours table reading the same wherever it appears.
 
 ## Requirements
-Values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 Footer surface and settings (G30)
 1. The footer is Concrete with Coal text and padding 56 px above and 40 px below, opened by a 3 px Coal line and closed by a Coal utilities strip (Paper text) with 14 px above and below; copyright and policy links are 13 px. There is no logo and no "Visit us" heading: both are removed, not hidden. Every other block keeps its ID, so Admin translations of the contact text, headings and labels keep applying.
@@ -92,7 +92,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T40), G30 (footer), G38, store data items 10 and 11, Q42.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T40), store data items 10 and 11; `specs/header-footer.md`: G30 (footer), G38; `decisions.md`: Q42.
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/h/foot-after-{fr}-{390,1024,1440}.png`, `foot-before-fr-1440.png`, and the revision G page version 7.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t37-t40.md`:
   - `sections/footer-group.json`: the footer is Charcoal (`color1`, `#333333`) with three top-level groups (visit, menus, lower band) and a logo; the `visit_heading` block is at `:210-234` and the `gamma_logo` block at `:109-117`.
