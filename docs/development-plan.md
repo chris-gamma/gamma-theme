@@ -153,6 +153,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 3. Products and purchasing | G10 | Localized media and product video | P1 | G03; G02 for content | Implemented |
 | 3. Products and purchasing | G11 | Cart experience | P1 | G04, G06, G08 | Implemented |
 | 3. Products and purchasing | G12 | Collection layouts and filters | P1 | G03, G04, G06, G08, G09, G10 | Implemented |
+| 3. Products and purchasing | G39 | Typed specifications and filters | P1 | G02, G07, G09, G12 | Planned (T56) |
 | 4. Search and rental discovery | G13 | Home search entry | P1 | G03, G06 | Implemented |
 | 4. Search and rental discovery | G14 | Rental search integration | P1 | G02, G05, G13 | Implemented |
 | 5. Business content and location | G15 | Home, footer and information pages | P2 | G02, G03, G04, G07, G09, G10, G13 | Implemented |
@@ -205,6 +206,7 @@ The remaining work is divided into the branches below. Each is one reviewable in
 | S8 | French outside the theme | Last, after T30 and the Primary cutover, on Primary: every customer-facing Shopify text the theme can't override, brought to G32's glossary in Admin, mostly through Translate & Adapt. Notification templates (order confirmation, shipping, ready for pickup, abandoned checkout, account, gift card), shipping and delivery (rate and pickup names, pickup instructions and ready times, local delivery, and the names the DG rate service returns per language), payment method names and instructions, policies, the cookie banner, store metadata, packing slips, discount titles shown in cart and checkout, and text from apps (the campaign app, Shopify Email, Forms). Surfaces Shopify doesn't translate, or translates only in part (Shop Pay and the Shop app), are recorded with what customers see | Launch |
 | S9 | Revamp store data on Gamma-Dev | The Gamma-Dev content steps under [Store data and content for the revamp](#store-data-and-content-for-the-revamp), run with the branch that needs each one (the store identity check first). Items 1–5 ran with T35 on 2026-12-02 and 2026-12-03, with the French Tools link pointed at its collection and the store phone set in Admin | Rendered checks of T34–T41 |
 | S10 | Revamp store data on Primary | The same steps on Primary, run with the release that carries the revamp (additive steps before it, the main menu right after publication): menus, collections, translations, the store phone, the announcement, doors and ad content, map previews and checkout branding | The revamp release |
+| S11 | Typed specifications on Primary | G39's definitions, metaobject entries with their French, Search & Discovery filters and filter translations on Primary, then the catalogue's typed facts filled by product type following G39's population guide, with the duplicate text entries removed | Filters on the storefront; T56 doesn't need it (empty typed facts render nothing) |
 
 **Theme track (this repository).**
 
@@ -245,7 +247,7 @@ The remaining work is divided into the branches below. Each is one reviewable in
 | T35 | `feature/revamp-header` | G33, G34, G35 and G30's header and mega menu: the status row, the store-links menu, the header row and search field (G13's header variant), the two-line menu, the mega menu with whole groups balanced over three columns at render and the rental note, the phone menu; S9's menus and collections | T34 (stacked until T34 is integrated) | Soft launch; integrated 2026-12-03 (`0f9a408`); its fixes are T43, T44 and T47–T49 |
 | T36 | `feature/revamp-collections-search` | G26: collection header, filters and sort, grid, pagination, the collection list, the search dialog and page | T34 | Soft launch; integrated 2026-12-05 (`e4f11db`) |
 | T37 | `feature/revamp-home` | G29: the split hero, promotions band, products and editorial panels | T34, T35 | Soft launch; 2027-01-04 to 2027-01-12 |
-| T38 | `feature/revamp-product-page` | G27: Concrete page, buy box plate, key specifications, gallery, full-width details with Gamma's advice, recommendations, Quick Add and the sticky bar | T34 | Soft launch; 2027-01-04 to 2027-01-15 |
+| T38 | `feature/revamp-product-page` | G27: Concrete page, buy box plate, key specifications, gallery, full-width details with Gamma's advice, recommendations, Quick Add and the sticky bar | T34, T56 | Soft launch; 2027-01-04 to 2027-01-15 |
 | T39 | `feature/revamp-cart` | G28: the drawer and the cart page | T34 | Soft launch; 2027-01-11 to 2027-01-15 |
 | T40 | `feature/revamp-footer` | G30's footer (the approved spec-plate footer) and G38: the footer and the hours table | T34, T35 | Soft launch; 2027-01-13 to 2027-01-22 |
 | T41 | `feature/revamp-campaigns-templates` | G19's index, campaign pages and callouts beyond the cards, the blog and article, 404, password and gift card templates | T34 | Below the cut line; 2027-01-18 to 2027-01-22 if time allows, otherwise before the grand opening |
@@ -263,6 +265,7 @@ The remaining work is divided into the branches below. Each is one reviewable in
 | T53 | `feature/ad-band` | G37: the ad band section, placed by Chris in the theme editor (Q51) | T34 | Soft launch; after T52, within T37's dates |
 | T54 | `feature/revamp-business-pages` | G31: the contact page and the business pages | T40 | Soft launch; after T40, within its dates |
 | T55 | `chore/launch-guards` | `AGENTS.md`'s pre-launch allowance removed and the guards it set aside restored: the Claude Code store guard, the Codex forbidden and prompt rules, the ask rules for pushes and store writes, the removal of the `--allow-mutations` pre-approval, and manual-only `integrate` and `horizon-update` skills (and `integrate` in `gamma-campaign-manager`) | None | At the soft launch |
+| T56 | `feature/spec-filters` | G39: typed specification fields and Search & Discovery filters on Gamma-Dev, typed rows in the specification table shared with T38's key specifications | Current `dev` | Soft launch; after T53, before T38 |
 | T57 | `fix/menu-underline-hover` | G30: one menu bar that follows the pointer, keyboard focus and the open panel, with the current section as a 1 px marker (Q57, Q58) | T47 | Soft launch; integrated 2026-12-05 (`2e010f8`) |
 
 **Revamp schedule, cut line and coherence.** The revamp's branches (T34–T42) are dated above so that everything above the cut line is integrated into `dev` by 2027-01-22, leaving G24 (T16) from 2027-01-25 ahead of the February soft launch. Nothing is planned between 2026-12-24 and 2027-01-03. Each branch starts from current `dev` (T35 may stack on T34 until T34 is integrated), and follows [Building the revamp](#building-the-revamp). The fixes found in the review of 2026-12-04 (T43–T45 and T47–T51) are small and undated; they land before T37 in the order that [Completing the revamp](#completing-the-revamp) sets. The home doors and the ad band (T52, T53) follow T37 within its dates, the business pages (T54) follow T40 within its dates, and T46 follows T54. With one branch at a time, the dates for T37–T40 above are a guide: each starts when the one before it is integrated, and the cut line's date is what holds.
@@ -321,7 +324,7 @@ Staff maintain reusable business and product information in Shopify's normal con
 3. Before dependent behaviour is enabled, its required fields, reference targets, publication and storefront access, translations and template assignments are recorded and checked against the store. A cached definition (such as `.shopify/metafields.json`) or a populated CSV column isn't evidence of store readiness.
 4. Absent data is distinguished from empty or deliberately cleared content, and each consumer has a documented fallback, covering draft, deleted or inaccessible references, wrong types, missing translations, unavailable files and incomplete exports.
 5. Exact identifiers and typed relationships are preserved. An additive definition change is reviewed before data is populated; existing ownership and types don't change incidentally. A new data structure is chosen only after checking native references, translatability and storefront access.
-6. Product information interface, namespace `custom` on products and variants: five rich-text families (`included_in_the_set`, `gamma_s_advice`, `spare_parts_accessories`, `manuals_documentation`, `frequently_asked_questions`), `technical_specifications` as `list.single_line_text_field`, and typed `warranty_policy` and `return_exchange_policy` metaobject references. Product-owned relationships: `battery_system` and the optional `item_set_link` product reference.
+6. Product information interface, namespace `custom` on products and variants: five rich-text families (`included_in_the_set`, `gamma_s_advice`, `spare_parts_accessories`, `manuals_documentation`, `frequently_asked_questions`), `technical_specifications` as `list.single_line_text_field` (the facts customers filter on are G39's typed fields instead), and typed `warranty_policy` and `return_exchange_policy` metaobject references. Product-owned relationships: `battery_system` and the optional `item_set_link` product reference.
 7. Catalog identifiers and offsets (`por_key`, `inventory_offset`) are supporting data. Catalog import, PoR synchronization and quantity automation are optional projects, not theme services.
 8. Public campaign, offer, hours and policy content stays manageable in Shopify's content tools. Campaign content uses G18's merchant-owned definitions, administered through the G22 app; campaign eligibility uses collections with app-maintained back-links, not a product membership projection.
 9. Private identifiers, supplier costs and operational records stay out of public output.
@@ -773,6 +776,36 @@ Customers narrow a collection with choices that can change the result. A collect
 `feature/collections` (based on `8eac4da`): an unpublished Gamma-Dev theme accepted the settings and templates, and the development preview rendered all six templates through `?view=` in both languages. Gamma-Dev exposes only availability and price filters, so the omission rule was exercised by temporarily pointing a setting at `filter.v.availability` (reverted): inactive omission, URL-applied visibility, pills, counts, Clear all, sorting, unchecking and Back/Forward passed at 1440 and 375 px, as did infinite scroll across three pages, filtering after scrolling, price bounds in both languages, empty and zero-result states, the search page, 320–1440 px reflow and keyboard focus for panels and the drawer; specialized and default templates responded comparably. Under `?view=`, Horizon drops the parameter after the first filter change; assigned templates are unaffected. A read-only Primary check found no collection assigned to an alternate template yet, and product-type values that differ between English and French. Open: real vendor, product-type and power-source filters on a store that enables them, editor persistence and collection assignment, screen readers, swatch and hover-image cards (no Gamma-Dev fixtures), other browsers and French collection content.
 
 Prototype: `templates/collection.json` and five specialized templates hid vendor, product-type or power-source facets with `custom_css`. The template names, assignments and filter differences are kept; hiding moved to settings keyed on filter parameters.
+
+### G39 — Typed specifications and filters
+
+**Priority:** P1. **Status:** Planned. **Dependencies:** G02, G07, G09, G12. **Rows:** T56, S11; plan [spec-filters.md](plans/spec-filters.md).
+
+Customers narrow a collection or search by the facts that decide a purchase: gas or battery, the battery system, engine size, tool only or set, on sale, and the fit of chains and bars. Those facts are stored once as typed fields, so the same values drive the filters, the specification table and the key specifications in both languages.
+
+#### Requirements
+
+1. Facts customers filter on are typed product or variant fields; every other specification stays a text entry in `custom.technical_specifications`, and a typed fact is never repeated there. A fact that can differ between a product's options is a variant field, read before the product's.
+2. Filters are Shopify's storefront filters, set up in Search & Discovery and rendered by Horizon's filter block (25 per store at most). Shopify has no metafield range filter and shows decimals with a full stop, so ranges and language-dependent values are metaobject references with translated labels, and no decimal is a filter (Q54).
+3. The initial filters: availability, price, power source (`shopify.power-source`), brand, product type, battery system, configuration (tool only or set, variant), on sale (variant, Q56), engine size (range), bar length, chain pitch, chain gauge and drive links. Power isn't a filter (Q55).
+4. The specification table shows the typed facts first, with theme labels and values formatted for the language (« 50,2 cm³ » / "50.2 cc"), then the text entries as G07 sets; T38's key specifications read the typed facts first.
+5. **Population guide.** By product type, fill only the facts that apply, and leave the rest empty:
+   - every product: power source (category metafield) and brand; battery equipment also its battery system;
+   - battery tools sold with and without battery and charger: configuration on each variant (a separate set product gets "Set");
+   - gas equipment: engine displacement (exact cm³) and its engine size range;
+   - chainsaws and pole saws: bar length on each variant, and the chain's pitch, gauge and drive links;
+   - guide bars and saw chains: bar length, pitch, gauge and drive links on each variant;
+   - then remove the text entries those fields now hold. On sale is set by the campaign app, not by hand (Q56).
+
+#### Acceptance criteria
+
+- [ ] The definitions, entries, translations and filters exist on Gamma-Dev (T56) and Primary (S11).
+- [ ] Every filter works on collections and search in French and English, alone and combined, and a configuration filter finds both separate set products and set variants.
+- [ ] The table and key specifications show typed facts in both languages without repeating a text entry.
+
+#### Verification
+
+Planned in [spec-filters.md](plans/spec-filters.md). Gamma-Dev on 2026-12-05: `custom.battery_system` and the category metafields `shopify.power-source` and `shopify.battery-type` exist; specifications are text only, and the reference product `stihl-gta-26-battery-pruning-saw-set` has its bar length, gauge and pitch as text entries.
 
 ## Phase 4 — Search and rental discovery
 
@@ -1246,11 +1279,12 @@ What remains of the revamp is one plan per branch under `docs/plans/` ([From row
 11. T37, home: [revamp-home.md](plans/revamp-home.md) (Q48).
 12. T52, the home doors: [home-doors.md](plans/home-doors.md).
 13. T53, the ad band: [ad-band.md](plans/ad-band.md) (Q51).
-14. T38, product page: [revamp-product-page.md](plans/revamp-product-page.md) (Q49).
-15. T39, cart: [revamp-cart.md](plans/revamp-cart.md).
-16. T40, footer and hours table: [revamp-footer.md](plans/revamp-footer.md).
-17. T54, contact and business pages: [revamp-business-pages.md](plans/revamp-business-pages.md).
-18. T46, the design system document: [design-system-doc.md](plans/design-system-doc.md) (Q50).
+14. T56, typed specifications and filters: [spec-filters.md](plans/spec-filters.md) (Q54–Q56).
+15. T38, product page: [revamp-product-page.md](plans/revamp-product-page.md) (Q49).
+16. T39, cart: [revamp-cart.md](plans/revamp-cart.md).
+17. T40, footer and hours table: [revamp-footer.md](plans/revamp-footer.md).
+18. T54, contact and business pages: [revamp-business-pages.md](plans/revamp-business-pages.md).
+19. T46, the design system document: [design-system-doc.md](plans/design-system-doc.md) (Q50).
 
 The header fixes (T44, T47–T49, T57) and the card fixes (T45, T50, T51) land before T37 because the home page shows the header, cards and notices they correct, and T37's hero LCP is measured with the font preload (T49) in place, since the font then loads alongside the hero image. Every branch touches `assets/gamma-branding.css`: a branch that was never pushed rebases onto `dev` before its review when an earlier one was integrated meanwhile, as the `integrate` skill says, and keeps its rules in its own surface's block of that file.
 
@@ -1955,6 +1989,9 @@ Independent local work can proceed while these are resolved. Resolve each before
 | Q51 | The ad band's small and large stage heights (T53), which revision G didn't define (it shows only medium, `clamp(420px, 34vw, 520px)`) | G37 | 2026-12-04: small `clamp(320px, 26vw, 420px)` and large `clamp(520px, 42vw, 640px)` |
 | Q52 | Whether menu links to the rental site open in a new tab: 41 of the menu's 43 rental links open in the same tab with no cue, while the rental note's link, the doors, the rental search and the store links open a new tab and say so | G30, G14 | 2026-12-04: every menu link to the rental site opens a new tab with hidden new-tab text, and « Location », the rental group headings and the note's link carry the external-link icon (T48) |
 | Q53 | Whether the header revamp's choices stand as built (T35's checkpoint): the store-links menu with English as its primary language, Google's directions URL, « Voir nos heures » / "See our hours" when no hours apply, the store information page as a status row setting, the three new Tools groups' headings linking to the Tools collection, a collection for every battery system, the header's language selector off with the phone menu keeping its select (one marked line), the search field duplicating the home block's form markup, a cut announcement that can shrink to a few letters at 320 px, the drawer's store group hidden from 750 px; and two departures from G30: greedy column balancing instead of the exhaustive search (101 ms of Liquid against about 4 ms), and French wrapping to three lines at 750 and 760 px, where G30 says never three | G30, G33, G34, G35 | 2026-12-04: approved as built, except that G30 keeps two lines from 750 px on Horizon's shift points. T47 changes the narrow-header step as a whole, with no new breakpoint |
+| Q54 | The engine size ranges customers filter gas equipment by (T56) | G39 | 2026-12-05: under 30, 30–39, 40–49, 50–59, 60–99, 100–199, and 200 cm³ and over, one set for all gas equipment |
+| Q55 | Whether gas equipment is also filtered by horsepower (T56) | G39 | 2026-12-05: engine size only; power stays a text entry, and a power range filter can be added later the same way |
+| Q56 | What "on sale" means for the filter and who keeps it current (T56) | G39, G22 | 2026-12-05: a variant whose compare-at price is above its price or that a public campaign offer covers; the campaign app sets and clears `custom.on_sale` with the campaign schedule and a daily compare-at check |
 | Q57 | Whether the current section's menu bar stays while another item is hovered or open, where both are the same 2 px bar today (T57) | G30 | 2026-12-05: it stays, drawn at 1 px; hover, keyboard focus and the open panel use 2 px |
 | Q58 | Whether T57 removes Horizon's safety box from menu items without a panel, where it spans the whole header row and covers the other items while the pointer moves | G30 | 2026-12-05: yes, inside Gamma's menu rows, kept through Horizon updates |
 

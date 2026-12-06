@@ -1,7 +1,7 @@
 # Product page revamp (T38; G27)
 
 Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-product-page` from current `dev`. It starts after the ad band (T53, `feature/ad-band`) is integrated, as the development plan's order sets.
+Repository: gamma-theme · Branch: `feature/revamp-product-page` from current `dev`. It starts after the ad band (T53, `feature/ad-band`) and typed specifications and filters (T56, `feature/spec-filters`) are integrated, as the development plan's order sets.
 
 ## Goal
 The product page reads as the equipment's data plate. A customer sees brand, title, price and the key specifications first, then the choices and the purchase, with the gallery beside them and the full description, Gamma's advice and the information rows below at reading width.
@@ -16,10 +16,10 @@ Page and plate
 4. Pickup sits in its own Concrete panel inside the plate.
 
 Key specifications (F2)
-5. The block renders the first four distinct labels of the selected variant's technical specifications, or the product's when the variant has none, in the merchant's order. Later entries with the same label show after the first value in Ink 14 px. Entries without a label neither count nor show. Nothing renders when no row qualifies.
+5. The block renders the first four distinct labels from T56's typed table facts (each the selected variant's value, or the product's), in T56's order, then from the selected variant's technical specifications, or the product's when the variant has none, in the merchant's order. Later entries with the same label show after the first value in Ink 14 px. Entries without a label neither count nor show. Nothing renders when no row qualifies.
 6. Layout: a caption "Key specifications" / « Caractéristiques principales » (group role at 18 px, as the type-role table sets; a heading naming the block); labels in the label role, values in the figure role at 18 px; then a link "All specifications" / « Toutes les caractéristiques » to the full table. The link opens the technical-specifications row, scrolls it into view and moves focus to its summary; without scripts it jumps to the row. The block follows variant changes like the rest of the page.
 7. Strings: `gamma_key_specs.caption`, `gamma_key_specs.all` and the schema name as above, in both languages.
-8. The table's output elsewhere is unchanged: the information row renders the same rows as today, from the same parsing (type check, blank entries skipped, `Label: value` split on the first colon, entries without a label kept whole, batches of 50).
+8. The table's output elsewhere is unchanged: the information row renders the same rows as on `dev` after T56, the typed rows from T56's shared rendering and the text rows from the same parsing (type check, blank entries skipped, `Label: value` split on the first colon, entries without a label kept whole, batches of 50).
 
 Gallery
 9. Gallery settings: grid, two columns, large first image, 8 px gap, images contained, no radius. From 990 px the grid is five columns with the first image across all of them, each tile Paper with a 1 px Frame. Between 750 and 989 px and on phones the existing carousel, in a Paper tile.
@@ -48,7 +48,7 @@ States and performance
 - [ ] A1 (R1, R4): the page and recommendation sections are Concrete; the buy box is a Paper plate with the 3 px Coal top edge, 28 px padding (20 by 16 px on phones); pickup is a Concrete panel inside it.
 - [ ] A2 (R2): the buy box order and spacing hold for every combination of battery row, promotion notices, key specifications and availability notice; purchase controls move at most once per variant change.
 - [ ] A3 (R3, R18): brand line, title and price use the stated roles; the title is balanced; the English title of `stihl-gta-26-battery-pruning-saw-set` has no horizontal overflow at 390 px.
-- [ ] A4 (R5, R6): key specifications show the first four distinct labels with extra same-label values after the first, the caption and the link; they render nothing when empty; they follow variant changes on the page and in the desktop Quick Add dialog.
+- [ ] A4 (R5, R6): key specifications show the first four distinct labels, typed facts before text entries, with extra same-label values after the first, the caption and the link; they render nothing when empty; they follow variant changes on the page and in the desktop Quick Add dialog.
 - [ ] A5 (R6): the link opens and focuses the full table; without scripts it jumps to it.
 - [ ] A6 (R7): the strings exist in both languages and key references validate.
 - [ ] A7 (R8): the information table renders the same rows as step 1's baseline (`dev` before this branch) for every route listed under Checks.
@@ -64,7 +64,7 @@ States and performance
 
 ## Out of scope
 - Cards, notices and Quick Add's own styling beyond what R15 states; the cart and footer.
-- Changing the specification metafield's content or definitions, other than correcting labels on Gamma-Dev as store data item 9 lists.
+- Changing the specification metafields' content or definitions, other than correcting labels on Gamma-Dev as store data item 9 lists; T56 owns the typed facts.
 - Combined listings (Gamma-Dev's plan refuses them).
 - Fixing upstream Horizon behaviour found on the way: it is reported, not worked around.
 
@@ -118,6 +118,7 @@ Not started.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T38), G27, store data item 9, Q49.
+- Typed specifications and filters: `docs/plans/spec-filters.md` (T56).
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/product-{fr,en}-{390,1440}.png` and `product-set-*.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t38-t39.md`:
   - The details group's phone padding rule is in `blocks/_product-details.liquid`; the plate's top edge would sit on `.product-information .product-details > .group-block`, a class above Horizon's rule; the price and title rules today are the `.product-details` ones in `assets/gamma-branding.css`; pickup is `.product__pickup-availabilities`.
