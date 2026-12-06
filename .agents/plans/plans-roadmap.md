@@ -1,6 +1,6 @@
 # Plans in .agents/plans, ordered by a roadmap (T58)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `chore/plans-roadmap` from current `dev`, before the header font fix (T49) (D15). The first of two plans: [plan-specs-split.md](plan-specs-split.md) (T59) starts from `dev` once this branch is integrated.
 Verified against: `dev` at `54c5d18`
 Specs: `docs/development-plan.md`: "Implementation approach" ("From row to branch"), "Branch sequence", the order in "Completing the revamp" and "Progress tracking". No feature's requirements change.
@@ -97,10 +97,37 @@ AGENTS.md applies, including its pre-launch allowance. Documentation and agent i
 6. Run every check and inventory on the final tree, get the independent review, record the results in Progress and Review, and set this plan's Status and its roadmap row to in review (A9–A11).
 
 ## Progress
-Not started.
+All steps done on `chore/plans-roadmap` from `dev` at `54c5d18` (no plan branch in progress at the start; `npm run check:all` passed there). Remaining: review by Chris and integration.
+
+Results on the final tree:
+- A1–A5, A7, A9: a throwaway script comparing `54c5d18` with the branch reported no differences. Every moved plan's `git log --follow` reaches commits from the base or earlier; the ten done plans keep their blobs; the 13 others differ only by R3's additions and pointers, statuses unchanged; 57 roadmap rows in R4's order, each base Launch word in Launch or Status, S statuses as R4 gives them; 110 relative links in 39 files resolve; `git grep docs/plans` names only `plan-agent-setup.done.md`, `plan-slim-features.done.md` and this plan; none of the 267 IDs in `docs/` at the base is lost.
+- A8: step 2's second check prints nothing, and lists the roadmap and plans without the new exclusion. The first check prints one line: the SCS proposal's line 412, which R5 rewrites and which already carried S1, T1–T6 and T16. R6 leaves that check unchanged, so A8 can't hold as written there.
+
+Calls made without the plan:
+- Work area cells link the plan with the branch name as link text, so rows keep their branch names.
+- Launch shows "—" where the base cell held only status (T14, T24); those cells' first word is lowercased after the status word.
+- Links whose content stayed in the development plan keep their target (`#from-row-to-branch`, and `#completing-the-revamp` for the Horizon behaviour list); links to moved content point at the roadmap; anchors in moved text point back into the development plan.
+- The development plan's "Implementation approach" opening sentence, which named "the branch order and status", now names the roadmap for them.
+- The `integrate` skill drops "or in its own commit when the branch isn't a row", since every branch with a plan now has a row; AGENTS.md drops the `feature/` note "add it to the plan's tables first" for the general row sentence.
+- The 19 "Completing the revamp" list items are carried as rows (ID, plan link, Qs in Scope); their short titles are not, since each row's Scope holds the full description.
+
+Rewritten sentences (A6), old → new:
+- Development plan, "Implementation approach": "…the branch order and status, the open questions and the decisions." → "…the open questions and the decisions; the order of work and its status are in the roadmap."
+- "From row to branch": "Each row under Branch sequence gets a plan at `docs/plans/<…>.md`, such as … for `fix/header-menu-two-lines`." → "Rows and their status are in the roadmap. A row's plan is at `.agents/plans/<…>.md`, such as … for `fix/header-menu-two-lines`, and is renamed to `.done.md` there once the branch is integrated."; "After integration the row records the merge, …, and the plan file stays in `docs/plans/`." → "After integration the roadmap row records the merge, …, and the plan stays in `.agents/plans/`."
+- Feature index: "the revamp's schedule is under Branch sequence" → "is in the roadmap"; "The branch sequence for the remaining theme work is set out under Branch sequence." → "The order of the remaining theme work is set out in the roadmap."; "(T34–T42 under Branch sequence)" → "(T34–T42 in the roadmap)".
+- "Branch sequence" → "The order of work, its status and the store and server tasks are in the roadmap."
+- "Completing the revamp": "under `docs/plans/`" → "under `.agents/plans/`"; "**Order.** One branch at a time, in this order:", the list and the fixes paragraph → "The order of these branches is in the roadmap." (the roadmap's order of work says "the rest one branch at a time, in the order they'll be made").
+- G25 and G30 status lines: "under Completing the revamp" → "in the roadmap".
+- "Progress tracking": "…in each specification." → "…in each specification; row status is in the roadmap."
+- Roadmap, from the branch sequence: "divided into the branches below" → "above"; "Branches keep the names below" → "the names in the order of work"; "Feature work added later gets a row named the same way, and integrated branches are kept; fixes, refactors, maintenance and documentation outside these rows need no row." → "A branch with a plan gets a row with the next T number, named the same way, and integrated branches are kept; a branch without a plan still needs no row."; "is listed first as store and server tasks" → "is listed after the order of work as store and server tasks"; "Within each track, numbers give the order;" → "Within each track, rows are in order of work;"; "in the order that Completing the revamp sets" → "in the order of work above"; the labels "Store and server tasks (no branch)", "Theme track (this repository)" and "Current state" became headings or the order of work's intro.
+- SCS proposal line 412: "in the development plan's branch sequence" → "in the roadmap".
+- Link targets only: the development plan's links to plans now go to `../.agents/plans/`.
 
 ## Review
-No review yet.
+Independent read-only review of `0ac583e`:
+- F1: step 2's first check prints the SCS proposal's line 412 (A8): waiting for Chris, who decides whether to accept it or change A8 or the check.
+- F2: the `integrate` skill's step 5 drops the "isn't a row" case and the word "there": kept as a recorded call (see Progress), since every branch with a plan now has a row.
+- F3: References lines in seven open plans still cite "Completing the revamp" by name: out of scope (R3 keeps every other line); the section still exists and points at the roadmap.
 
 ## References
 - Plan and roadmap templates and the workflow: `/home/chris/.agents/skills/plan-work/` (SKILL.md, plan-template.md, roadmap-template.md), `/home/chris/.agents/skills/implement-plan/SKILL.md`, `/home/chris/.claude/skills/deliver-work/SKILL.md`; `/home/chris/.claude/CLAUDE.md`, "Planning and handoffs".
