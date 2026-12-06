@@ -1310,7 +1310,8 @@
     flex-grow: 1;
     padding-block: var(--padding-lg);
 
-    @media screen and (min-width: 990px) {
+    /* Gamma: the drawer overlays the page below 1230px (MODAL_BREAKPOINT in theme-drawer.js), so it keeps this way out until then. */
+    @media screen and (min-width: 1230px) {
       display: none;
     }
   }

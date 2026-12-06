@@ -583,6 +583,20 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
   border-radius: 0;
 }
 
+/* A drawer that overlays the page dims it as the search modal does, and the dimming fades out on close. */
+dialog.theme-drawer__dialog::backdrop {
+  backdrop-filter: brightness(1);
+  transition: opacity var(--animation-speed) var(--animation-easing);
+}
+
+dialog.theme-drawer__dialog[open]::backdrop {
+  animation: backdropFilter var(--animation-speed) var(--animation-easing) forwards;
+}
+
+dialog.theme-drawer__dialog.theme-drawer__dialog--closing::backdrop {
+  opacity: 0;
+}
+
 @media screen and (max-width: 749px) {
   .hero .text-block.h1,
   .hero .text-block.h1 > :is(h1, h2, p) {
@@ -2012,16 +2026,24 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   scroll-padding-block: calc(var(--gamma-focus-width) + var(--gamma-focus-offset));
 }
 
-@container gamma-header (750px <= width < 1100px) {
+/* No lower bound: from a 750 px window, a scrollbar or the docked cart can leave the header a little
+   narrower than 750 px while the menu still shows. */
+@container gamma-header (width < 1100px) {
   .header-menu .menu-list:has(.gamma-menu-rows) {
+    /* 14 px links and 12 px sides keep French to two lines, with room for a scrollbar. */
     --gamma-menu-gap: 4px;
-    --gamma-menu-size: 15px;
-    /* 1 px under the wide header's padding keeps French to two lines from 750 px. */
+    --gamma-menu-size: 14px;
     --gamma-menu-pad: 5px;
   }
 
+  /* Lines stay under 500 px, so the menu never fits on one line here (English would at 970 px).
+     The padding keeps the menu's column as wide as before, with the lines centred in it. */
+  .menu-list .gamma-menu-rows {
+    padding-inline: max(0px, (100% - 500px) / 2);
+  }
+
   #header-component .header__columns:has(.gamma-menu-rows) {
-    --gamma-menu-side: 16px;
+    --gamma-menu-side: 12px;
   }
 }
 

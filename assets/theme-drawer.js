@@ -4,7 +4,8 @@ import { isClickedOutside, lockScroll, onAnimationEnd, unlockScroll } from '@the
 import { getScrollTop, scrollTo } from '@theme/scroll-container';
 
 /** Viewport width below which the drawer opens as a modal overlay (no squeeze). */
-const MODAL_BREAKPOINT = 990;
+// Gamma: overlay up to 1230px, so a squeeze beside the 480px cart drawer never leaves a header under 750px.
+const MODAL_BREAKPOINT = 1230;
 
 /**
  * A drawer that opens from the right side.
