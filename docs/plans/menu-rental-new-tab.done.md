@@ -1,6 +1,6 @@
 # Menu links to the rental site open a new tab (T48)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/menu-rental-new-tab` from current `dev`. The two-line menu (T47) and the menu underline fix (T57) are integrated.
 Verified against: `dev` at `3158dff`
 
