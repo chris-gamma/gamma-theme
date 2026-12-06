@@ -44,6 +44,16 @@ class HeaderMenu extends Component {
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   #hoverDispatchTimer;
 
+  // Gamma: the wait before an item below the menu's first line opens from a closed menu.
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  #gammaIntentTimer;
+
+  /** @type {HTMLElement | null} */
+  #gammaIntentItem = null;
+
+  /** When the pointer last left an item with an open panel. */
+  #gammaPanelLeftAt = -Infinity;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -69,6 +79,8 @@ class HeaderMenu extends Component {
     this.#cleanupSubmenuResizeObserver();
     clearTimeout(this.#hoverDispatchTimer);
     this.#hoverDispatchTimer = undefined;
+    // Gamma: drop a pending opening.
+    clearTimeout(this.#gammaIntentTimer);
   }
 
   /**
@@ -299,6 +311,9 @@ class HeaderMenu extends Component {
 
     if (!item || item == this.#state.activeItem) return;
 
+    // Gamma: wait to see whether the pointer stays on a lower-line item or only crosses it.
+    if (this.#gammaWaitsForIntent(event, item)) return;
+
     // Derive the slot context from the list item rather than `event.target`.
     const listItem = item.closest('.menu-list__list-item');
     const slot = listItem instanceof HTMLElement ? listItem.slot : '';
@@ -379,6 +394,41 @@ class HeaderMenu extends Component {
   };
 
   /**
+   * Gamma: with the menu on two lines and no panel open, a pointer leaving the header downward
+   * crosses the items below the first line. Such an item opens its panel only once the pointer has
+   * stayed on it for the hover delay, so a pointer passing over it leaves it closed. With a panel
+   * open, or just left, the pointer still moves between items at once.
+   * @param {PointerEvent | FocusEvent} event
+   * @param {HTMLElement} item
+   * @returns {boolean} Whether the opening waits.
+   */
+  #gammaWaitsForIntent(event, item) {
+    clearTimeout(this.#gammaIntentTimer);
+    if (this.#gammaIntentItem === item) {
+      this.#gammaIntentItem = null;
+      return false;
+    }
+    this.#gammaIntentItem = null;
+
+    if (!(event instanceof PointerEvent) || event.type !== 'pointerenter') return false;
+    const activeItem = this.#state.activeItem;
+    if (activeItem && findSubmenu(activeItem)) return false;
+    if (event.timeStamp - this.#gammaPanelLeftAt < HOVER_COMMIT_DELAY_MS) return false;
+
+    const listItem = item.closest('.menu-list__list-item');
+    const firstItem = listItem?.parentElement?.firstElementChild;
+    if (!(listItem instanceof HTMLElement) || !(firstItem instanceof HTMLElement)) return false;
+    if (listItem.offsetTop <= firstItem.offsetTop || !findSubmenu(item)) return false;
+
+    this.#gammaIntentTimer = setTimeout(() => {
+      if (!listItem.matches(':hover')) return;
+      this.#gammaIntentItem = item;
+      this.activate(event);
+    }, HOVER_COMMIT_DELAY_MS);
+    return true;
+  }
+
+  /**
    * Deactivate the active item after a delay
    * @param {PointerEvent | FocusEvent} event
    */
@@ -404,6 +454,9 @@ class HeaderMenu extends Component {
       }
       return;
     }
+
+    // Gamma: the next item opens at once when the pointer has just left an open panel.
+    if (event.type === 'pointerleave' && menu) this.#gammaPanelLeftAt = event.timeStamp;
 
     this.#deactivate();
   }

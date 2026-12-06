@@ -6,6 +6,8 @@
   @param {string} [data_header_drawer_type] - The type of header drawer to render
   @param {object} [block] - The block that can be used to provide settings
   @param {object} [section] - The section that can be used to provide settings
+  @param {string} [gamma_rental_fr] - French rental site address without its trailing slash, nil when blank; links to it open a new tab.
+  @param {string} [gamma_rental_en] - English rental site address without its trailing slash, nil when blank; links to it open a new tab.
 
   @example
   {% render 'header-drawer', linklist: section.settings.menu, class: 'header-drawer--mobile' %}
@@ -42,6 +44,10 @@
     render 'contrast-override', background_color: block_settings.background_color, text_color: block_settings.text_color, section_id: block.id
   endif
 %}
+
+{%- # Gamma: what a link to the rental site adds; each link takes it with a single test. -%}
+{%- assign gamma_new_tab = 'target="_blank" rel="noopener"' -%}
+{%- capture gamma_new_tab_text -%}<span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>{%- endcapture -%}
 
 <script
   src="{{ 'header-drawer.js' | asset_url }}"
@@ -264,6 +270,21 @@
             {% assign animation_index = 0 %}
             {%- for link in linklist.links -%}
               {% assign animation_index = animation_index | plus: 1 %}
+              {%- # Gamma: a link to the rental site opens a new tab and says so; its submenu toggle shows the icon only. -%}
+              {%- liquid
+                assign gamma_link_new_tab = ''
+                assign gamma_link_label = link.title | escape
+                assign gamma_link_toggle_label = gamma_link_label
+                if link.url contains gamma_rental_fr or link.url contains gamma_rental_en
+                  assign gamma_link_new_tab = gamma_new_tab
+                  capture gamma_link_label
+                    render 'gamma-menu-external', label: gamma_link_toggle_label
+                  endcapture
+                  capture gamma_link_toggle_label
+                    render 'gamma-menu-external', label: gamma_link_toggle_label, new_tab: false
+                  endcapture
+                endif
+              -%}
               <li
                 class="menu-drawer__list-item"
                 style="--menu-drawer-animation-index: {{ animation_index }};"
@@ -281,7 +302,10 @@
                       class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
                       on:click="header-drawer/open/submenu"
                     >
-                      <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                      {%- # Gamma: the rental icon. -%}
+                      <span class="menu-drawer__menu-item-text wrap-text">
+                        {{- gamma_link_toggle_label -}}
+                      </span>
                       <span class="svg-wrapper icon-caret icon-caret--forward">
                         {{- 'icon-caret.svg' | inline_asset_content -}}
                       </span>
@@ -303,14 +327,18 @@
                               {{- 'icon-caret.svg' | inline_asset_content -}}
                             </span>
                           </button>
+                          {%- # Gamma: a new tab for the rental site. -%}
                           <a
                             href="{{ link.url }}"
                             class="menu-drawer__title focus-inset"
                             {% if link.current %}
                               aria-current="page"
                             {% endif %}
+                            {{ gamma_link_new_tab }}
                           >
-                            <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                            <span class="menu-drawer__menu-item-text wrap-text">
+                              {{- gamma_link_label -}}
+                            </span>
                           </a>
                           <button
                             class="button button-unstyled close-button menu-drawer__close-button focus-inset"
@@ -341,6 +369,17 @@
                         >
                           {% assign first_accordion_open = false -%}
                           {%- for childlink in link.links -%}
+                            {%- # Gamma: a group linking to the rental site opens a new tab and says so. -%}
+                            {%- liquid
+                              assign gamma_child_new_tab = ''
+                              assign gamma_child_label = childlink.title | escape
+                              if childlink.url contains gamma_rental_fr or childlink.url contains gamma_rental_en
+                                assign gamma_child_new_tab = gamma_new_tab
+                                capture gamma_child_label
+                                  render 'gamma-menu-external', label: gamma_child_label
+                                endcapture
+                              endif
+                            -%}
                             <li
                               class="
                                 menu-drawer__list-item
@@ -362,6 +401,7 @@
                                   {% if childlink.current %}
                                     aria-current="page"
                                   {% endif %}
+                                  {{ gamma_child_new_tab }}
                                 >
                                   {% if render_link_image and link.levels == 1 %}
                                     {% render 'link-featured-image',
@@ -370,8 +410,9 @@
                                       sizes: 'auto, 400px'
                                     %}
                                   {% endif %}
+                                  {%- # Gamma: the rental icon and new-tab text. -%}
                                   <span class="menu-drawer__menu-item-text wrap-text">
-                                    {{- childlink.title | escape -}}
+                                    {{- gamma_child_label -}}
                                   </span>
                                 </a>
                               {%- else -%}
@@ -454,6 +495,7 @@
                                   {%- comment -%}
                                     Flat menus for links with children, in menus with 3 levels of links
                                   {%- endcomment -%}
+                                  {%- # Gamma: the rental site's group heading opens a new tab and says so. -%}
                                   <a
                                     id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
                                     href="{{ childlink.url }}"
@@ -461,9 +503,10 @@
                                     {% if childlink.current %}
                                       aria-current="page"
                                     {% endif %}
+                                    {{ gamma_child_new_tab }}
                                   >
                                     <span class="menu-drawer__menu-item-text wrap-text">
-                                      {{- childlink.title | escape -}}
+                                      {{- gamma_child_label -}}
                                     </span>
                                   </a>
                                   {% liquid
@@ -483,6 +526,15 @@
                                     tabindex="-1"
                                   >
                                     {%- for grandchildlink in childlink.links -%}
+                                      {%- # Gamma: a link to the rental site opens a new tab and says so. -%}
+                                      {%- liquid
+                                        assign gamma_grandchild_new_tab = ''
+                                        assign gamma_grandchild_text = ''
+                                        if grandchildlink.url contains gamma_rental_fr or grandchildlink.url contains gamma_rental_en
+                                          assign gamma_grandchild_new_tab = gamma_new_tab
+                                          assign gamma_grandchild_text = gamma_new_tab_text
+                                        endif
+                                      -%}
                                       <li
                                         class="menu-drawer__list-item"
                                         style="--menu-drawer-animation-index: {{ forloop.index }};"
@@ -494,6 +546,7 @@
                                           {% if grandchildlink.current %}
                                             aria-current="page"
                                           {% endif %}
+                                          {{ gamma_grandchild_new_tab }}
                                         >
                                           {% if render_link_image %}
                                             {% render 'link-featured-image',
@@ -503,7 +556,7 @@
                                             %}
                                           {% endif %}
                                           <span class="menu-drawer__menu-item-text wrap-text">
-                                            {{- grandchildlink.title | escape -}}
+                                            {{- grandchildlink.title | escape }}{{ gamma_grandchild_text -}}
                                           </span>
                                         </a>
                                       </li>
@@ -573,6 +626,7 @@
                   {%- comment -%}
                     Simple links for links with no children (regardless of accordion setting), in menus with 3 levels of links
                   {%- endcomment -%}
+                  {%- # Gamma: a new tab for the rental site. -%}
                   <a
                     id="HeaderDrawer-{{ link.handle }}"
                     href="{{ link.url }}"
@@ -580,8 +634,11 @@
                     {% if link.current %}
                       aria-current="page"
                     {% endif %}
+                    {{ gamma_link_new_tab }}
                   >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                    <span class="menu-drawer__menu-item-text wrap-text">
+                      {{- gamma_link_label -}}
+                    </span>
                   </a>
                 {%- endif -%}
               </li>

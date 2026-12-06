@@ -1,6 +1,6 @@
 # Menu links to the rental site open a new tab (T48)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `feature/menu-rental-new-tab` from current `dev`. The two-line menu (T47) and the menu underline fix (T57) are integrated.
 Verified against: `dev` at `3158dff`
 
@@ -54,6 +54,7 @@ Everywhere else on the storefront the rental site opens in a new tab and says so
 - D5: the phone menu is covered only in the layout the store uses and G35 styles. The other layouts would add edits to a Horizon file that no check here can exercise without changing the header's settings. README records the limit.
 - D6: the icon follows the label, as external-link icons usually do and as the childless heading's arrow already does. A childless rental heading shows the icon instead of its arrow, so no link carries two icons. How the 2 px bar spans the label and icon is the implementer's call, as long as there's one bar per item.
 - D7: if no spacing that keeps items at least 12 px apart meets R5 with a 10 px icon, stop and report the measurements to Chris before changing anything else in the header.
+- D8 (Chris, 2026-12-06): the wider « Location » must not open its panel on a pointer that only leaves the header across it. This is fixed on this branch, in `assets/header-menu.js`. The performance cost measured for A8 is accepted.
 
 ## Open decisions
 None.
@@ -82,7 +83,22 @@ AGENTS.md applies, including its pre-launch allowance.
 5. Finish: A8, the revamp checks, README and G30 (A9), then `npm run check:all` (A10).
 
 ## Progress
-Not started.
+Steps 1 to 5 are done; the branch is ready for review. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-06-3aa13dc-menu-rental-new-tab/`.
+- A1 met: 1 top-level, 42 panel and 35 phone-menu rental links per language, all with `target="_blank"`, `rel="noopener"` and the new-tab text (2 of 43 on `dev`); every other link's `href`, attributes and name match `dev`, and the phone toggle's name is the label alone.
+- A2 met: French blank leaves every rental link marked through the English address, which both share; English blank marks only links under `/fr/`; both blank marks none, and the menus' markup matches `dev` but for whitespace. The map link in the store links keeps its own new tab, as on `dev`.
+- A3 met: 11 px icon on the top item, 3.5 to 4 px after its label; 13.8 px on panel headings; 11 px in the phone menu (toggle, submenu title, six headings), each on its last word's line, in the label's colour and in the system link colour with forced colours.
+- A4 met: at 320 and 390 px with touch in both languages, the toggle opens its submenu with no new tab; Back, the close button, Escape and focus containment match `dev`.
+- A5 met: the eight sweeps give `dev`'s change points (French one line from 1360 px, 1370 px with visible scrollbars; English from 1270 and 1280 px; docked 1860/1870 and 1770/1780 px); French stays on two lines down to a 735 px header. The single six-line sample at 750 px docked appears on `dev` too: it is the first sample after the 1920 to 750 px jump, and settled samples there show two lines.
+- A6 met: labels 14 px apart in the narrow step and 18 px in the wide one, equal for every pair; links 14 and 16 px; no media or container query added.
+- A7 met with D8's wait: T44 pointer paths, `mega5.mjs` and `menu-test.mjs megamenu` match `dev` but for item positions and the new-tab text in names; `path.mjs` matches but for gliding from « Service » to « Location », which now opens after the wait. `focus.mjs` ends as on `dev` with 550 and 1000 ms rests on « Location »; with 400 ms its jump to y=600 sometimes lands before the panel's 360 ms reveal reaches it, so the panel closes. A continuous move down passes through the revealed top of the panel. The straight drop from « Promotions » at 768 and 1024 px crosses « Location », 14 px wider and 7 px further left than on `dev`; with the wait, 50 such drops at 768 to 1180 px in both languages open nothing at about 1000 and 270 px/s; at 160 px/s the panel opens for about 100 ms and closes, where `dev` opens it and leaves it open. Resting on « Location » opens it, and moving from « Outils et équipement »'s open panel to « Location » swaps the panels at once, as on `dev`. Click and Enter on « Location » open the rental site in a new tab and leave the store page as it was.
+- A8 met, accepted by Chris (D8): across two before and after pairs the mega menu snippet costs about 1.3 ms more (median 2.9 to 4.2–4.7 ms) and the phone menu 1.3 ms more (3.5 to 4.8–5.0 ms). The header section's median moved −6.3 and +5.6 ms in the first pair and +1.2 and +5.9 ms in the second, within a run-to-run spread of 10 to 40 ms.
+- A9 met; A10 met: `npm run check:all` passes with 31 tests and 53 warnings, `dev`'s 52 plus the phone menu's Liquid complexity (126 against 120), which README records.
+
+Calls made:
+- The wide step's gap went from 8 to 6 px (labels 18 px apart): the smallest change that keeps English on one line at 1280 px with visible scrollbars (it holds down to 1277 px). The narrow step needed no change. Cost if wrong: one CSS value.
+- The icon's SVG has no `viewBox`, so it is cropped to its drawing in an 11 px box and scaled (1.25 on panel headings) rather than resized. The last word and the icon sit in a no-wrap span instead of using a word joiner, which leaked into accessible names.
+- A blank address becomes nil once in `blocks/_header-menu.liquid`, so each link needs one test; the phone menu takes its markup from strings set by that test, which keeps its complexity at 126 rather than 143.
+- The wait applies only to an item below the menu's first line with a panel, when no panel is open, and reuses Horizon's `HOVER_COMMIT_DELAY_MS` (150 ms). Moving between items with a panel open or just left (within that delay), keyboard and touch stay immediate. Cost if wrong: one constant, or the narrower condition.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #24; `critique-header/assessment-a.md`, "« Location » and the rental panel leave the store silently"). Its suggestion to keep rental links in the same tab was not adopted (Q52).
