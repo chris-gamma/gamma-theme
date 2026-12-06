@@ -101,6 +101,7 @@ All steps done on `chore/plans-roadmap` from `dev` at `54c5d18` (no plan branch 
 
 Results on the final tree:
 - A1–A5, A7, A9: a throwaway script comparing `54c5d18` with the branch reported no differences. Every moved plan's `git log --follow` reaches commits from the base or earlier; the ten done plans keep their blobs; the 13 others differ only by R3's additions and pointers, statuses unchanged; 57 roadmap rows in R4's order, each base Launch word in Launch or Status, S statuses as R4 gives them; 110 relative links in 39 files resolve; `git grep docs/plans` names only `plan-agent-setup.done.md`, `plan-slim-features.done.md` and this plan; none of the 267 IDs in `docs/` at the base is lost.
+- A10, on `995b4a6`: `npm run check:all` passed (Theme Check 0 errors, 53 warnings as on the base; 31 tests pass); `git diff --check dev...HEAD` clean; every commit shows `G`.
 - A8: step 2's second check prints nothing, and lists the roadmap and plans without the new exclusion. The first check prints one line: the SCS proposal's line 412, which R5 rewrites and which already carried S1, T1–T6 and T16. R6 leaves that check unchanged, so A8 can't hold as written there.
 
 Calls made without the plan:
@@ -121,13 +122,16 @@ Rewritten sentences (A6), old → new:
 - "Progress tracking": "…in each specification." → "…in each specification; row status is in the roadmap."
 - Roadmap, from the branch sequence: "divided into the branches below" → "above"; "Branches keep the names below" → "the names in the order of work"; "Feature work added later gets a row named the same way, and integrated branches are kept; fixes, refactors, maintenance and documentation outside these rows need no row." → "A branch with a plan gets a row with the next T number, named the same way, and integrated branches are kept; a branch without a plan still needs no row."; "is listed first as store and server tasks" → "is listed after the order of work as store and server tasks"; "Within each track, numbers give the order;" → "Within each track, rows are in order of work;"; "in the order that Completing the revamp sets" → "in the order of work above"; the labels "Store and server tasks (no branch)", "Theme track (this repository)" and "Current state" became headings or the order of work's intro.
 - SCS proposal line 412: "in the development plan's branch sequence" → "in the roadmap".
+- "Completing the revamp"'s order list: items "T<n>, <title>" → rows of the order of work, without their titles; each row's Scope holds the description. Titles: T43 "the header search field only with the inline menu"; T36 "collections and search"; T44 "the mega menu panels' pointer path and height"; T47 "the menu on two lines from 750 px"; T48 "menu links to the rental site in a new tab"; T49 "no header shift when the body font loads"; T57 "one menu bar that follows the pointer"; T45 "Quick Add with no label showing when collapsed"; T50 "the remaining backorder wording"; T51 "the card plate in new product list and recommendations sections"; T37 "home"; T52 "the home doors"; T53 "the ad band"; T56 "typed specifications and filters"; T38 "product page"; T39 "cart"; T40 "footer and hours table"; T54 "contact and business pages"; T46 "the design system document".
 - Link targets only: the development plan's links to plans now go to `../.agents/plans/`.
 
 ## Review
-Independent read-only review of `0ac583e`:
-- F1: step 2's first check prints the SCS proposal's line 412 (A8): waiting for Chris, who decides whether to accept it or change A8 or the check.
+Reviewed at `995b4a6` (an earlier read-only review covered `0ac583e`):
+- F1: step 2's first check prints the SCS proposal's line 412 (A8): accepted by Chris; the line already carried those IDs and only its link changed.
 - F2: the `integrate` skill's step 5 drops the "isn't a row" case and the word "there": kept as a recorded call (see Progress), since every branch with a plan now has a row.
 - F3: References lines in seven open plans still cite "Completing the revamp" by name: out of scope (R3 keeps every other line); the section still exists and points at the roadmap.
+- F4: A10 had no result on the final tree: fixed, results recorded in Progress.
+- F5: the order list's short titles were neither in the roadmap nor in the rewritten-sentences list (A6): fixed, listed there.
 
 ## References
 - Plan and roadmap templates and the workflow: `/home/chris/.agents/skills/plan-work/` (SKILL.md, plan-template.md, roadmap-template.md), `/home/chris/.agents/skills/implement-plan/SKILL.md`, `/home/chris/.claude/skills/deliver-work/SKILL.md`; `/home/chris/.claude/CLAUDE.md`, "Planning and handoffs".
