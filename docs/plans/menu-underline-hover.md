@@ -59,9 +59,9 @@ AGENTS.md applies, including its pre-launch allowance.
 4. Run A6 and A7, then update G30's record and the T57 row in the development plan.
 
 ## Progress
-- Done: step 1 (failures confirmed on `dev`: Service holds the bar gliding to Location; a press on Pièces released off it leaves a second bar; the current item's bar matches hover). Step 2: panel-less items have no box; A1 passes and A2's straight paths pass.
-- Remaining: steps 3 and 4.
-- Notes: evidence and the extended probes (`path-all.mjs`, `down-all.mjs`, `ppath.mjs`, `mega5-768-1024.mjs`) are in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-db45181-menu-underline-hover/`. `probe.mjs` needs a settle step before its first `pointerPath` (`paths-settled.json`): without it the first path fails on `dev` too. Its diagonal paths fail the same way on `dev` (Horizon's link-wide box, out of scope).
+- Done: step 1 (failures confirmed on `dev`: Service holds the bar gliding to Location; a press on Pièces released off it leaves a second bar; the current item's bar matches hover). Step 2: panel-less items have no box; A1 and A2 pass. Step 3: the bar follows Horizon's active item (`aria-expanded`, which Horizon also sets on the link of an item without a panel), hover only while no item is active, and `:focus-visible`; the current section is 1 px. A1, A3, A4 and A5 pass.
+- Remaining: step 4 (A6, A7, the development plan).
+- Notes: evidence and the probes written for this branch (`path-all.mjs`, `down-all.mjs`, `ppath.mjs`, `mega5-768-1024.mjs`, `focus-current.mjs`, `a4-shots.mjs`, `reduce.mjs`) are in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-db45181-menu-underline-hover/`. `probe.mjs` needs a settle step before its first `pointerPath` (`paths-settled.json`): without it the first path fails on `dev` too. Its diagonal paths fail the same way on `dev` (Horizon's link-wide box, out of scope). A4's captures come from `a4-shots.mjs` rather than `shoot.mjs`, which can't hover with real input. `menu-test.mjs megamenu` gives the same results on `dev` and the branch.
 
 ## References
 - Evidence and probes: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-34c2cf0-menu-underline/` (`layout.mjs` for each item's safety-box containing block, `path.mjs`, `focus.mjs`, `down.mjs`).
