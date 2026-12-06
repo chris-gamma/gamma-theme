@@ -1,6 +1,6 @@
 # Phase 3 — Products and purchasing
 
-Product information, availability, batteries, media, the cart and collection pages.
+Product information and typed specifications, availability, batteries, media, the cart, and collection layouts and filters.
 
 ## G07 — Product information and scoped updates
 

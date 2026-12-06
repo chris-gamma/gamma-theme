@@ -1,6 +1,6 @@
 # Phase 6 — Promotions and integrations
 
-The Sales Campaign System's theme side: the campaign contract, the campaign pages, the product and cart notices, and the promotions that depend on the app or other integrations.
+The Sales Campaign System as the theme sees it (the campaign contract, pages and notices, the financial and gift operations and the campaign app) and the UTM and referral integration.
 
 ## G18 — Campaign data model, lifecycle and theme contract
 

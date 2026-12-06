@@ -1,6 +1,6 @@
 # Phase 5 — Business content and location
 
-The home and information pages, the store hours and the maps.
+The home, footer and information pages, the store hours and the maps.
 
 ## G15 — Home, footer and information pages
 
