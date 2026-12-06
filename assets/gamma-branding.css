@@ -583,6 +583,20 @@ dialog:is(.dialog-modal, .dialog-drawer, .theme-drawer__dialog) {
   border-radius: 0;
 }
 
+/* A drawer that overlays the page dims it as the search modal does, and the dimming fades out on close. */
+dialog.theme-drawer__dialog::backdrop {
+  backdrop-filter: brightness(1);
+  transition: opacity var(--animation-speed) var(--animation-easing);
+}
+
+dialog.theme-drawer__dialog[open]::backdrop {
+  animation: backdropFilter var(--animation-speed) var(--animation-easing) forwards;
+}
+
+dialog.theme-drawer__dialog.theme-drawer__dialog--closing::backdrop {
+  opacity: 0;
+}
+
 @media screen and (max-width: 749px) {
   .hero .text-block.h1,
   .hero .text-block.h1 > :is(h1, h2, p) {

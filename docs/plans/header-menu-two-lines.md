@@ -29,6 +29,8 @@ G30 says the six menu items never take three lines from 750 px. The header revam
 ## Decisions
 - D1 (Q53, Chris, 2026-12-04): T35's choices stand as built and are recorded in G30 and G33–G35. G30 keeps its criterion of two lines from 750 px, and the shift points stay Horizon's.
 - D2 (Chris, 2026-12-05): drawers overlay the page instead of squeezing it below a 1230 px window, so the docked cart (480 px) never leaves a header under 750 px. Marked edits move Horizon's 990 px in `MODAL_BREAKPOINT` (`assets/theme-drawer.js`) and the restore and squeeze queries (`snippets/theme-drawer.liquid`) to 1230 px; every drawer follows them, and an open drawer no longer survives a navigation from 990 to 1229 px. The page's 990 px scroll container stays Horizon's. The phone menu for narrow headers was the alternative.
+- D3 (Chris, 2026-12-05): in the narrow step, lines are capped at 500 px with padding and stay centred in the menu's column, so English never fits on one line there.
+- D4 (Chris, 2026-12-05): a drawer that overlays the page dims it as the search modal does (the same backdrop tint and `brightness(0.75)` fade-in, fading out on close); the squeezed sidebar has no backdrop and stays undimmed.
 
 ## Boundaries
 AGENTS.md applies, including its pre-launch allowance.
@@ -49,6 +51,8 @@ AGENTS.md applies, including its pre-launch allowance.
 ## Progress
 - Done: R1. The narrow step uses 14 px links and caps lines at 500 px with padding, so the menu's column keeps its width and the lines stay centred (Chris chose cap, keep centred). 15 px with tighter spacing left French 3 px to spare at 750 px, and 14 px alone put English on one line at 970 and 980 px. A1 with the cart closed, A2, revamp checks 3 and 8 and A3 passed; results are in G30's record. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-4ca9147-header-menu-two-lines/` (`sweep.mjs`, `summarise.js`, `menu-probe.mjs`, `kbd-a4.mjs`, `focus.mjs`).
 - Done: R2 (D2). The docked sweep (A1) in both languages has no three-line header: the cart overlays a full-width header to 1220 px and squeezes from 1230 px. A4's drawer checks (`drawer-a4.mjs`, `drawer-a4.jsonl`) passed at all five widths in both languages; the first run's first tab read before the drawer module loaded, and the rerun passed. `npm run check:all` passed again. Results are in G30's record; README lists the marked drawer edits for Horizon updates.
+- Done: review fixes. All sweeps had hidden scrollbars; with visible ones (10 px) the header was 740 px at a 750 px window, closed, and at 1230 px, docked, and French took three lines. The narrow step now has no lower bound and 12 px sides, which keep French on two lines down to a 734 px header (`narrow-header-probe.mjs`, `spacing-probe.mjs`). All eight sweeps (`sweep-*`, and `sb-*` from `sweep-scrollbars.mjs`) show no three-line header. D4's dimming is checked by `backdrop-probe.mjs` (captures in `backdrop/`).
+- The preview's session expires after about an hour (401 on every request); a check that finds no menu at all needs a restart, not a fix.
 - Remaining: review and integration.
 - The sweep's first row after docking at 1920 px can read before the squeeze lifts; recheck a stray row with a longer wait (`sweep-slow.mjs`).
 - `npm run check:all` reports two warnings Horizon v4.5.0 doesn't (unused `@param`s in `snippets/gamma-money.liquid` and `snippets/gamma-store-hours-entry.liquid`); they are on `dev` too and outside this branch.
