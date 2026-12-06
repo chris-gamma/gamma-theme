@@ -2012,9 +2012,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   scroll-padding-block: calc(var(--gamma-focus-width) + var(--gamma-focus-offset));
 }
 
-@container gamma-header (750px <= width < 1100px) {
+/* No lower bound: from a 750 px window, a scrollbar or the docked cart can leave the header a little
+   narrower than 750 px while the menu still shows. */
+@container gamma-header (width < 1100px) {
   .header-menu .menu-list:has(.gamma-menu-rows) {
-    /* 14 px links keep French to two lines from 750 px. */
+    /* 14 px links and 12 px sides keep French to two lines, with room for a scrollbar. */
     --gamma-menu-gap: 4px;
     --gamma-menu-size: 14px;
     --gamma-menu-pad: 5px;
@@ -2027,7 +2029,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 
   #header-component .header__columns:has(.gamma-menu-rows) {
-    --gamma-menu-side: 16px;
+    --gamma-menu-side: 12px;
   }
 }
 
