@@ -169,7 +169,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 7. Storefront design language | G27 | Product page | P3 | G07, G08, G09, G10, G20, G25 | Implemented; revamp planned (T38) |
 | 7. Storefront design language | G28 | Cart | P3 | G11, G20, G25 | Implemented; revamp planned (T39) |
 | 7. Storefront design language | G29 | Home page | P3 | G13, G15, G19, G25, G36, G37 | Implemented; revamp planned (T37) |
-| 7. Storefront design language | G30 | Header, mega menu and footer | P3 | G03, G04, G05, G13, G15, G16, G17, G25, G33–G35, G38 | Implemented; header revamp integrated (T35), its fixes T43, T44 and T47–T49; footer revamp planned (T40) |
+| 7. Storefront design language | G30 | Header, mega menu and footer | P3 | G03, G04, G05, G13, G15, G16, G17, G25, G33–G35, G38 | Implemented; header revamp integrated (T35), its fixes T43, T44, T47–T49 and T57; footer revamp planned (T40) |
 | 7. Storefront design language | G31 | Business-information pages | P3 | G15, G16, G17, G25, G38 | Implemented; revamp planned (T54) |
 | 7. Storefront design language | G33 | Store status row | P3 | G03, G16, G25 | Planned (T35) |
 | 7. Storefront design language | G34 | Store-links menu | P3 | G03 | Planned (T35) |
@@ -263,6 +263,7 @@ The remaining work is divided into the branches below. Each is one reviewable in
 | T53 | `feature/ad-band` | G37: the ad band section, placed by Chris in the theme editor (Q51) | T34 | Soft launch; after T52, within T37's dates |
 | T54 | `feature/revamp-business-pages` | G31: the contact page and the business pages | T40 | Soft launch; after T40, within its dates |
 | T55 | `chore/launch-guards` | `AGENTS.md`'s pre-launch allowance removed and the guards it set aside restored: the Claude Code store guard, the Codex forbidden and prompt rules, the ask rules for pushes and store writes, the removal of the `--allow-mutations` pre-approval, and manual-only `integrate` and `horizon-update` skills (and `integrate` in `gamma-campaign-manager`) | None | At the soft launch |
+| T57 | `fix/menu-underline-hover` | G30: one menu bar that follows the pointer, keyboard focus and the open panel, with the current section as a 1 px marker (Q57, Q58) | T47 | Soft launch; before T37 |
 
 **Revamp schedule, cut line and coherence.** The revamp's branches (T34–T42) are dated above so that everything above the cut line is integrated into `dev` by 2027-01-22, leaving G24 (T16) from 2027-01-25 ahead of the February soft launch. Nothing is planned between 2026-12-24 and 2027-01-03. Each branch starts from current `dev` (T35 may stack on T34 until T34 is integrated), and follows [Building the revamp](#building-the-revamp). The fixes found in the review of 2026-12-04 (T43–T45 and T47–T51) are small and undated; they land before T37 in the order that [Completing the revamp](#completing-the-revamp) sets. The home doors and the ad band (T52, T53) follow T37 within its dates, the business pages (T54) follow T40 within its dates, and T46 follows T54. With one branch at a time, the dates for T37–T40 above are a guide: each starts when the one before it is integrated, and the cut line's date is what holds.
 
@@ -1238,25 +1239,27 @@ What remains of the revamp is one plan per branch under `docs/plans/` ([From row
 4. T47, the menu on two lines from 750 px: [header-menu-two-lines.done.md](plans/header-menu-two-lines.done.md) (Q53).
 5. T48, menu links to the rental site in a new tab: [menu-rental-new-tab.md](plans/menu-rental-new-tab.md) (Q52).
 6. T49, no header shift when the body font loads: [header-font-swap.md](plans/header-font-swap.md).
-7. T45, Quick Add with no label showing when collapsed: [quick-add-collapsed-label.md](plans/quick-add-collapsed-label.md).
-8. T50, the remaining backorder wording: [backorder-wording.md](plans/backorder-wording.md) (Q44).
-9. T51, the card plate in new product list and recommendations sections: [product-card-presets.md](plans/product-card-presets.md) (Q45).
-10. T37, home: [revamp-home.md](plans/revamp-home.md) (Q48).
-11. T52, the home doors: [home-doors.md](plans/home-doors.md).
-12. T53, the ad band: [ad-band.md](plans/ad-band.md) (Q51).
-13. T38, product page: [revamp-product-page.md](plans/revamp-product-page.md) (Q49).
-14. T39, cart: [revamp-cart.md](plans/revamp-cart.md).
-15. T40, footer and hours table: [revamp-footer.md](plans/revamp-footer.md).
-16. T54, contact and business pages: [revamp-business-pages.md](plans/revamp-business-pages.md).
-17. T46, the design system document: [design-system-doc.md](plans/design-system-doc.md) (Q50).
+7. T57, one menu bar that follows the pointer: [menu-underline-hover.md](plans/menu-underline-hover.md) (Q57, Q58).
+8. T45, Quick Add with no label showing when collapsed: [quick-add-collapsed-label.md](plans/quick-add-collapsed-label.md).
+9. T50, the remaining backorder wording: [backorder-wording.md](plans/backorder-wording.md) (Q44).
+10. T51, the card plate in new product list and recommendations sections: [product-card-presets.md](plans/product-card-presets.md) (Q45).
+11. T37, home: [revamp-home.md](plans/revamp-home.md) (Q48).
+12. T52, the home doors: [home-doors.md](plans/home-doors.md).
+13. T53, the ad band: [ad-band.md](plans/ad-band.md) (Q51).
+14. T38, product page: [revamp-product-page.md](plans/revamp-product-page.md) (Q49).
+15. T39, cart: [revamp-cart.md](plans/revamp-cart.md).
+16. T40, footer and hours table: [revamp-footer.md](plans/revamp-footer.md).
+17. T54, contact and business pages: [revamp-business-pages.md](plans/revamp-business-pages.md).
+18. T46, the design system document: [design-system-doc.md](plans/design-system-doc.md) (Q50).
 
-The header fixes (T44, T47–T49) and the card fixes (T45, T50, T51) land before T37 because the home page shows the header, cards and notices they correct, and T37's hero LCP is measured with the font preload (T49) in place, since the font then loads alongside the hero image. Every branch touches `assets/gamma-branding.css`: a branch that was never pushed rebases onto `dev` before its review when an earlier one was integrated meanwhile, as the `integrate` skill says, and keeps its rules in its own surface's block of that file.
+The header fixes (T44, T47–T49, T57) and the card fixes (T45, T50, T51) land before T37 because the home page shows the header, cards and notices they correct, and T37's hero LCP is measured with the font preload (T49) in place, since the font then loads alongside the hero image. Every branch touches `assets/gamma-branding.css`: a branch that was never pushed rebases onto `dev` before its review when an earlier one was integrated meanwhile, as the `integrate` skill says, and keeps its rules in its own surface's block of that file.
 
 #### Horizon behaviour found in the review, reported and not changed
 
 These come from Horizon's own code on `4e6c37f`; no item changes them, and a Horizon update that fixes one is noted in its row.
 
 - A diagonal pointer path from a menu item to its panel can close the panel: the safety box is only as wide as the link (`blocks/_header-menu.liquid:365-376`).
+- A menu item without a panel still gets a safety box, and with no `.menu-list__trigger` around it the box spans the whole header row, so the item keeps the pointer over every item painted below it until the pointer pauses (`blocks/_header-menu.liquid:111-130`, `:365-376`). Found with T57, which removes it inside Gamma's menu rows (Q58).
 - The phone menu doesn't return focus to its button after Escape or its close button; focus goes to the page (`assets/header-drawer.js:111-142`).
 - The phone menu button's hit area is 14 × 46 px: `sections/header.liquid:938-941` and `:983-986` set `padding-inline: 0` on it.
 - The desktop menu marks the current page only through `link.active` (`blocks/_header-menu.liquid:123`), so a section's top-level item isn't marked on its child pages; the drawer uses `link.child_active`.
@@ -1432,7 +1435,7 @@ The revamp (T37) is planned: [revamp-home.md](plans/revamp-home.md), with its he
 
 ### G30 — Header, mega menu and footer
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T12); header and mega menu revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`; its fixes from the review of 2026-12-04 are T43, T44 and T47–T49 under [Completing the revamp](#completing-the-revamp); footer revamp planned (T40). **Dependencies:** G03, G04, G05, G13, G15, G16, G17, G25, G33, G34, G35, G38. **Rows:** T12, T35, T43, T44, T47, T48, T49, T40.
+**Priority:** P3. **Status:** Implemented for the original rendering (T12); header and mega menu revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`; its fixes from the review of 2026-12-04 are T43, T44 and T47–T49 under [Completing the revamp](#completing-the-revamp); footer revamp planned (T40). **Dependencies:** G03, G04, G05, G13, G15, G16, G17, G25, G33, G34, G35, G38. **Rows:** T12, T35, T43, T44, T47, T48, T49, T57, T40.
 
 The header and footer frame every page. The header holds the six-item equipment menu, search and the cart at every desktop width in both languages without hiding any item; the mega menu makes a long group usable without overwhelming a short one; and the footer closes the page with the store's own facts.
 
@@ -1950,6 +1953,8 @@ Independent local work can proceed while these are resolved. Resolve each before
 | Q51 | The ad band's small and large stage heights (T53), which revision G didn't define (it shows only medium, `clamp(420px, 34vw, 520px)`) | G37 | 2026-12-04: small `clamp(320px, 26vw, 420px)` and large `clamp(520px, 42vw, 640px)` |
 | Q52 | Whether menu links to the rental site open in a new tab: 41 of the menu's 43 rental links open in the same tab with no cue, while the rental note's link, the doors, the rental search and the store links open a new tab and say so | G30, G14 | 2026-12-04: every menu link to the rental site opens a new tab with hidden new-tab text, and « Location », the rental group headings and the note's link carry the external-link icon (T48) |
 | Q53 | Whether the header revamp's choices stand as built (T35's checkpoint): the store-links menu with English as its primary language, Google's directions URL, « Voir nos heures » / "See our hours" when no hours apply, the store information page as a status row setting, the three new Tools groups' headings linking to the Tools collection, a collection for every battery system, the header's language selector off with the phone menu keeping its select (one marked line), the search field duplicating the home block's form markup, a cut announcement that can shrink to a few letters at 320 px, the drawer's store group hidden from 750 px; and two departures from G30: greedy column balancing instead of the exhaustive search (101 ms of Liquid against about 4 ms), and French wrapping to three lines at 750 and 760 px, where G30 says never three | G30, G33, G34, G35 | 2026-12-04: approved as built, except that G30 keeps two lines from 750 px on Horizon's shift points. T47 changes the narrow-header step as a whole, with no new breakpoint |
+| Q57 | Whether the current section's menu bar stays while another item is hovered or open, where both are the same 2 px bar today (T57) | G30 | 2026-12-05: it stays, drawn at 1 px; hover, keyboard focus and the open panel use 2 px |
+| Q58 | Whether T57 removes Horizon's safety box from menu items without a panel, where it spans the whole header row and covers the other items while the pointer moves | G30 | 2026-12-05: yes, inside Gamma's menu rows, kept through Horizon updates |
 
 ### Material requirement and architecture decisions
 
