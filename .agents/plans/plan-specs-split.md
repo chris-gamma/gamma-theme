@@ -1,7 +1,7 @@
 # The development plan split into specs and a decisions log (T59)
 
 Status: ready
-Repository: gamma-theme · Branch: `docs/plan-specs-split` from current `dev`, once `chore/plans-roadmap` ([plans-roadmap.md](plans-roadmap.md), T58) is integrated.
+Repository: gamma-theme · Branch: `docs/plan-specs-split` from current `dev`, once `chore/plans-roadmap` ([plans-roadmap.done.md](plans-roadmap.done.md), T58) is integrated.
 Verified against: `dev` at `54c5d18`, with T58's changes as its plan sets them out. Section sizes below are from `54c5d18`.
 Specs: all of `docs/development-plan.md`, as T58 leaves it.
 
@@ -54,7 +54,7 @@ After T58, `docs/development-plan.md` still holds the project-wide requirements,
 - [ ] A9: an independent read-only review against this plan, commit by commit given the diff's size, finds no lost requirement, criterion state, note, decision, ID or link and no changed meaning; its findings are fixed or recorded in Review.
 
 ## Out of scope
-- Moving the plans and the order of work: [plans-roadmap.md](plans-roadmap.md) (T58).
+- Moving the plans and the order of work: [plans-roadmap.done.md](plans-roadmap.done.md) (T58).
 - Rewording, slimming or re-verifying any feature, settling questions, or changing statuses.
 - Per-feature spec files (D1).
 - The SCS proposals' prose and `docs/map_previews/` (D10).
