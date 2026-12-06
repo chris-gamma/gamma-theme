@@ -1,6 +1,6 @@
 # Header menu: one underline that follows the pointer (T57)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/menu-underline-hover` from current `dev`. The two-line menu (T47) is integrated.
 Verified against: `dev` at `34c2cf0`.
 Open decisions: None.
@@ -61,7 +61,7 @@ AGENTS.md applies, including its pre-launch allowance.
 ## Progress
 - Done: step 1 (failures confirmed on `dev`: Service holds the bar gliding to Location; a press on Pièces released off it leaves a second bar; the current item's bar matches hover). Step 2: panel-less items have no box; A1 and A2 pass. Step 3: the bar follows Horizon's active item (`aria-expanded`, which Horizon also sets on the link of an item without a panel), hover only while no item is active, and `:focus-visible`; the current section is 1 px. A1, A3, A4 and A5 pass.
 - Step 4: A7 passes on `fed7eff`; G30's record is updated. A6 not run: Playwright has no WebKit here (only Chromium), and installing it wasn't part of the plan. The T57 row changes to integrated in the commit that records the integration.
-- Remaining: review, A6 if WebKit is installed, integration.
+- Integrated by `2e010f8` after a review against the plan that found no gaps. Remaining: A6 if WebKit is installed.
 - Notes: evidence and the probes written for this branch (`path-all.mjs`, `down-all.mjs`, `ppath.mjs`, `mega5-768-1024.mjs`, `focus-current.mjs`, `a4-shots.mjs`, `reduce.mjs`) are in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-db45181-menu-underline-hover/`. `probe.mjs` needs a settle step before its first `pointerPath` (`paths-settled.json`): without it the first path fails on `dev` too. Its diagonal paths fail the same way on `dev` (Horizon's link-wide box, out of scope). A4's captures come from `a4-shots.mjs` rather than `shoot.mjs`, which can't hover with real input. `menu-test.mjs megamenu` gives the same results on `dev` and the branch.
 
 ## References
