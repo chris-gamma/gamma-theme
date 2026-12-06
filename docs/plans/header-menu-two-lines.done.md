@@ -1,6 +1,6 @@
 # Header menu: two lines from 750 px (T47)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/header-menu-two-lines` from current `dev`. It starts after the mega menu panels fix (T44, `fix/mega-menu-panels`) is integrated.
 
 ## Goal
@@ -54,7 +54,7 @@ AGENTS.md applies, including its pre-launch allowance.
 - Done: review fixes. All sweeps had hidden scrollbars; with visible ones (10 px) the header was 740 px at a 750 px window, closed, and at 1230 px, docked, and French took three lines. The narrow step now has no lower bound and 12 px sides, which keep French on two lines down to a 734 px header (`narrow-header-probe.mjs`, `spacing-probe.mjs`). All eight sweeps (`sweep-*`, and `sb-*` from `sweep-scrollbars.mjs`) show no three-line header. D4's dimming is checked by `backdrop-probe.mjs` (captures in `backdrop/`).
 - The preview's session expires after about an hour (401 on every request); a check that finds no menu at all needs a restart, not a fix.
 - Done: the plan review found the filters drawer overlaying from 990 to 1229 px without its "See results" button; it now shows there, closes the drawer and stays hidden from 1230 px, in both languages (`filters-see-results.mjs`).
-- Remaining: integration.
+- Integrated into `dev` by `904c35a`. Not run: the scrollbar case in a real Windows browser, the chat drawer, and the design-review finishing steps (polish, harden, detector).
 - The sweep's first row after docking at 1920 px can read before the squeeze lifts; recheck a stray row with a longer wait (`sweep-slow.mjs`).
 - `npm run check:all` reports two warnings Horizon v4.5.0 doesn't (unused `@param`s in `snippets/gamma-money.liquid` and `snippets/gamma-store-hours-entry.liquid`); they are on `dev` too and outside this branch.
 
