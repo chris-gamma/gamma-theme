@@ -20,6 +20,30 @@
 {%- endcapture -%}
 {% assign menu = linklists[menu_handle] %}
 
+{%- # Gamma: both languages' rental site addresses, without a trailing slash; menu links to them open a new tab. -%}
+{%- # A blank address becomes nil, which no link contains, so each link needs a single test. -%}
+{%- liquid
+  assign gamma_rental_fr = settings.gamma_rental_site_fr
+  assign last_character = gamma_rental_fr | slice: -1
+  if last_character == '/'
+    assign trimmed_size = gamma_rental_fr.size | minus: 1
+    assign gamma_rental_fr = gamma_rental_fr | slice: 0, trimmed_size
+  endif
+  if gamma_rental_fr == blank
+    assign gamma_rental_fr = nil
+  endif
+
+  assign gamma_rental_en = settings.gamma_rental_site_en
+  assign last_character = gamma_rental_en | slice: -1
+  if last_character == '/'
+    assign trimmed_size = gamma_rental_en.size | minus: 1
+    assign gamma_rental_en = gamma_rental_en | slice: 0, trimmed_size
+  endif
+  if gamma_rental_en == blank
+    assign gamma_rental_en = nil
+  endif
+-%}
+
 {% case variant %}
   {% when 'mobile' %}
     <div
@@ -117,6 +141,13 @@
           {%- if link.links != blank -%}
             <span class="menu-list__trigger">
           {%- endif -%}
+          {%- # Gamma: a link to the rental site opens a new tab and says so. -%}
+          {%- liquid
+            assign gamma_rental = false
+            if link.url contains gamma_rental_fr or link.url contains gamma_rental_en
+              assign gamma_rental = true
+            endif
+          -%}
           <a
             href="{{ link.url }}"
             data-skip-node-update="true"
@@ -124,9 +155,19 @@
             {% if link.current %}
               aria-current="page"
             {% endif %}
+            {% if gamma_rental %}
+              target="_blank"
+              rel="noopener"
+            {% endif %}
             ref="menuitem"
           >
-            <span class="menu-list__link-title">{{- link.title -}}</span>
+            <span class="menu-list__link-title">
+              {%- if gamma_rental -%}
+                {%- render 'gamma-menu-external', label: link.title -%}
+              {%- else -%}
+                {{- link.title -}}
+              {%- endif -%}
+            </span>
           </a>
           {%- if link.links != blank -%}
             <button

@@ -1923,7 +1923,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .header-menu .menu-list:has(.gamma-menu-rows) {
-  --gamma-menu-gap: 8px;
+  --gamma-menu-gap: 6px;
   --gamma-menu-size: 16px;
   --gamma-menu-pad: 6px;
 

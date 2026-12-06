@@ -1,0 +1,50 @@
+{%- doc -%}
+  Renders a menu label that leads to the rental site, with the external-link icon after its last word,
+  on the same line, then the hidden new-tab text.
+
+  @param {string} label - The label, escaped as the caller needs.
+  @param {boolean} [new_tab] - Adds the new-tab text unless false, as for a button that only opens a submenu.
+{%- enddoc -%}
+
+{%- liquid
+  assign last_word = label | split: ' ' | last
+  assign leading_words = label | remove_last: last_word
+-%}
+{{- leading_words -}}
+<span class="gamma-menu-external-end">
+  {{- last_word -}}
+  <span class="gamma-menu-external" aria-hidden="true">{{ 'icon-external.svg' | inline_asset_content }}</span>
+</span>
+{%- unless new_tab == false -%}
+  <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
+{%- endunless -%}
+
+{% stylesheet %}
+  .gamma-menu-external-end {
+    white-space: nowrap;
+  }
+
+  /* The drawing fills the middle 11 units of the icon's 20-unit box, which has no viewBox: the box is
+     cropped to the drawing, so the icon sits close to its label, and scaled for larger labels. */
+  .gamma-menu-external {
+    --gamma-menu-external-scale: 1;
+
+    position: relative;
+    display: inline-block;
+    inline-size: calc(11px * var(--gamma-menu-external-scale));
+    block-size: calc(11px * var(--gamma-menu-external-scale));
+    margin-inline-start: 0.25em;
+    color: currentcolor;
+    pointer-events: none;
+  }
+
+  .gamma-menu-external > svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 20px;
+    block-size: 20px;
+    translate: -50% -50%;
+    scale: var(--gamma-menu-external-scale);
+  }
+{% endstylesheet %}
