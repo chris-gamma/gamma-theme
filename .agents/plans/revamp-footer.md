@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-footer` from current `dev`. It starts after the cart revamp (T39, `feature/revamp-cart`) is integrated. The business pages (T54, `feature/revamp-business-pages`) follow it.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G30 (Header, mega menu and footer), G38 (Hours table)
 
 ## Goal
 Every page closes with the store's own facts in the revamped language: a Concrete footer opened by the plates' Coal line and closed by a Coal strip, with the hours table reading the same wherever it appears.
@@ -85,6 +87,9 @@ None.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T40), G30 (footer), G38, store data items 10 and 11, Q42.

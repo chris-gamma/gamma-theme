@@ -28,7 +28,7 @@ git merge-base --is-ancestor dev HEAD   # the branch contains current dev
 git log --format='%G? %h %s' dev..<branch>    # every line starts with G
 git diff dev...<branch> -- . ':!docs/development-plan.md' ':!AGENTS.md' ':!CLAUDE.md' ':!.github' ':!.agents' ':!.claude' \
   | grep -nE '^\+.*\b([GTQ][0-9]{1,2}|S[1-6])\b|^\+.*\b(approved|Gamma-Dev|fixture)\b'   # no output
-git diff dev...<branch> -- .agents | grep -nE '^\+.*\b([GTQ][0-9]{1,2}|S[1-6])\b'               # no output
+git diff dev...<branch> -- .agents ':!.agents/plans' | grep -nE '^\+.*\b([GTQ][0-9]{1,2}|S[1-6])\b'   # no output
 ```
 
 - Subjects are short and plain, with no body, plan ID, "Record …" or jargon. Fix problems on the branch
@@ -75,24 +75,24 @@ the merge result and report the new results, including the review.
 
 ## 5. Development plan
 
-If the branch is a row in `docs/development-plan.md`, record it there ("From row to branch") and commit
-on `dev` as "Update development plan":
+If the branch is a row in `.agents/plans/roadmap.md`, record it ("From row to branch" in
+`docs/development-plan.md`) and commit on `dev` as "Update development plan":
 
-- The row's state records the integration into `dev` and the merge commit, as the integrated rows do.
-- Each feature the row serves gets a short verification note, or has its note updated: the revision the
-  checks ran on (step 3's, or step 4's rerun), the checks run with their results, and any accepted
-  limitation.
-- The "Current state" paragraph under "Branch sequence" is updated in place where the merge changes it:
-  what the themes carry, which store tasks have run, which checks are still open. Replace what's out of
-  date; don't add dated entries.
+- The roadmap row's Status becomes done, with the integration into `dev` and the merge commit, as the
+  integrated rows show.
+- Each feature the row serves gets a short verification note in `docs/development-plan.md`, or has its
+  note updated: the revision the checks ran on (step 3's, or step 4's rerun), the checks run with their
+  results, and any accepted limitation.
+- The roadmap's "Current state" paragraph is updated in place where the merge changes it: what the
+  themes carry, which store tasks have run, which checks are still open. Replace what's out of date;
+  don't add dated entries.
 
-Another branch is recorded there only when it changes a feature's status or a decision. Cite commits by
+Another branch is recorded only when it changes a feature's status or a decision. Cite commits by
 their short hashes in backticks.
 
-If the branch has a plan in `docs/plans/`, mark it done in the same commit, or in its own "Update
-development plan" commit when the branch isn't a row: set its Status to `done`, rename it with
-`git mv docs/plans/<work-area>.md docs/plans/<work-area>.done.md`, and update every link to it
-(`git grep -l '<work-area>.md'`).
+If the branch has a plan in `.agents/plans/`, mark it done in the same commit: set its Status to `done`,
+rename it with `git mv .agents/plans/<work-area>.md .agents/plans/<work-area>.done.md`, and update every
+link to it, the roadmap row's included (`git grep -l '<work-area>.md'`).
 
 ## 6. Worktree
 

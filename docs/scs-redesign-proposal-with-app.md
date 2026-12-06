@@ -409,7 +409,7 @@ The app runs on the existing VPS (54.39.243.199, which serves the WordPress rent
 
 ## 18. Roadmap (high-level workstreams)
 
-The theme branches that implement these workstreams and their order are in the development plan's [branch sequence](development-plan.md#branch-sequence): the SCS proofs ran as session S1, and the theme workstreams are T1–T6, with T16 for end-to-end validation. The app's branches (A1–A9), sessions and acceptance criteria are in the app repository's `docs/plan.md`.
+The theme branches that implement these workstreams and their order are in the [roadmap](../.agents/plans/roadmap.md): the SCS proofs ran as session S1, and the theme workstreams are T1–T6, with T16 for end-to-end validation. The app's branches (A1–A9), sessions and acceptance criteria are in the app repository's `docs/plan.md`.
 
 | Workstream | Scope | Depends on | Acceptance | Size | Launch |
 | --- | --- | --- | --- | --- | --- |

@@ -1,7 +1,9 @@
 # Home page revamp (T37; G29)
 
 Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-home` from current `dev`. It starts after the product card presets fix (T51, `fix/product-card-presets`) is integrated, as the development plan's order sets. The header font fix (T49) lands before it, and this branch's LCP check relies on it.
+Repository: gamma-theme · Branch: `feature/revamp-home` from current `dev`. It starts after the product card presets fix (T51, `fix/product-card-presets`) is integrated, as the [roadmap](roadmap.md) sets. The header font fix (T49) lands before it, and this branch's LCP check relies on it.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G29 (Home page)
 
 ## Goal
 A customer arriving on the home page sees, within one screen, that Location Gamma sells, rents and repairs equipment, and can search. Below the hero come the current promotions, products and two editorial panels. The doors under the hero (T52) and the ad band (T53) are separate branches.
@@ -85,6 +87,9 @@ None.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T37), G29, store data item 9, Q48.

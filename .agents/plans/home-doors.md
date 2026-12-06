@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `feature/home-doors` from current `dev`. It starts after the home page revamp (T37, `feature/revamp-home`) is integrated.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G36 (Home doors)
 
 ## Goal
 A customer who has read the home page's hero can follow a photograph to each of the three: buying, renting and repairing. Chris can change each door's image, words and link in the theme editor.
@@ -60,6 +62,9 @@ None.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T52), G36.

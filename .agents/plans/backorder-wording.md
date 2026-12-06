@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `fix/backorder-wording` from current `dev`. It starts after the Quick Add fix (T45, `fix/quick-add-collapsed-label`) is integrated.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G25 (Design language foundation), G32 (Quebec French storefront and checkout wording)
 
 ## Goal
 Q40 replaced « rupture » with « Sur commande » for a backorder across the cards, cart lines, the product notice and pickup lines. The review of 2026-12-04 found nine French strings that still say « rupture » for a backorder. This branch brings them in line with the wording Chris approved under Q44.
@@ -55,6 +57,9 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #3 and #38).

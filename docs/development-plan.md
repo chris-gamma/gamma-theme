@@ -118,11 +118,11 @@ The SCS campaign administration app (G22) is, with the WordPress rental catalogu
 
 ## Implementation approach
 
-This plan holds the features with their requirements and acceptance criteria, the branch order and status, the open questions and the decisions. How a branch is planned, committed and integrated is in `AGENTS.md`, "Branches and commits".
+This plan holds the features with their requirements and acceptance criteria, the open questions and the decisions; the order of work and its status are in the [roadmap](../.agents/plans/roadmap.md). How a branch is planned, committed and integrated is in `AGENTS.md`, "Branches and commits".
 
 ### From row to branch
 
-Each row under [Branch sequence](#branch-sequence) gets a plan at `docs/plans/<branch name without its type prefix>.md`, such as [header-menu-two-lines.done.md](plans/header-menu-two-lines.done.md) for `fix/header-menu-two-lines`. The plan takes its requirements and acceptance criteria from the features its row serves, and settles the open questions the row depends on before it's ready. After integration the row records the merge, the feature gets a short verification note in the shape below, and the plan file stays in `docs/plans/`.
+Rows and their status are in the [roadmap](../.agents/plans/roadmap.md). A row's plan is at `.agents/plans/<branch name without its type prefix>.md`, such as [header-menu-two-lines.done.md](../.agents/plans/header-menu-two-lines.done.md) for `fix/header-menu-two-lines`, and is renamed to `.done.md` there once the branch is integrated. The plan takes its requirements and acceptance criteria from the features its row serves, and settles the open questions the row depends on before it's ready. After integration the roadmap row records the merge, the feature gets a short verification note in the shape below, and the plan stays in `.agents/plans/`.
 
 Each feature reads as its current specification, in this order: its heading; one status line (priority, status, dependencies and its rows); a purpose of two or three sentences; `#### Requirements`, one numbered list of settled rules for behaviour, appearance, data and edge cases, each citing the question or decision it came from, with short bold lead-ins where a feature has distinct increments; `#### Acceptance criteria`; `#### Verification`, one short paragraph per integrated branch (the branch or merge, the revision checked, what passed in summary, what's still open and any accepted limitation); and, where the feature had a prototype, a closing "Prototype:" line. Implementation records and test logs don't belong here: the code, Git and the design-review evidence folders keep them. `ee691c5` is the last revision with every feature's full text, including the records and logs this shape left out.
 
@@ -136,7 +136,7 @@ Useful starting points are Shopify's [theme architecture](https://shopify.dev/do
 
 ## Roadmap and feature index
 
-Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery, P2 for complete business-information and promotional workflows and P3 for the visual design language across the storefront (G25–G31 and the revamp's G33–G38), all of which are integrated before the soft launch (Q17; the revamp's schedule is under [Branch sequence](#branch-sequence)). G24 is a required final gate. G01's foundation is established; its compatibility requirements continue throughout development. An **Implemented** status records local code; feature acceptance remains pending until its criteria are verified.
+Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery, P2 for complete business-information and promotional workflows and P3 for the visual design language across the storefront (G25–G31 and the revamp's G33–G38), all of which are integrated before the soft launch (Q17; the revamp's schedule is in the [roadmap](../.agents/plans/roadmap.md#rules-of-order)). G24 is a required final gate. G01's foundation is established; its compatibility requirements continue throughout development. An **Implemented** status records local code; feature acceptance remains pending until its criteria are verified.
 
 | Phase | ID | Feature | Priority | Dependencies | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -184,100 +184,11 @@ Phases group related work; they need not be rigidly sequential. Once language an
 
 Use coherent feature branches following the repository workflow, typically one feature or independently useful increment at a time. Implementation research, local work, merchant setup and rendered acceptance can progress separately. A blocked external prerequisite should not stop unrelated development.
 
-The Sales Campaign System (G18–G22) is one system developed in two repositories: theme features G18–G20 in this repository and the G22 campaign administration app in `gamma-campaign-manager`, with G21's operating procedures spanning both and Shopify Admin. The app's planning lives in that repository: its `docs/plan.md` and the specifications beside it hold the app's scope, decisions, branches (A1–A9), store and server tasks, proofs, open questions and risks, and the authoritative definition specification (`docs/data-contract.md`, machine-readable in `app/contract/g18.ts`). It is checked out beside this repository (`/home/chris/shopify/gamma-campaign-manager`) and has no remote yet, so this plan names its files instead of linking them. G18's data contract came first and the SCS proofs ran in S1 (2026-11-10); the app's server checks and operations proofs (S3, S4) are scheduled in its plan. Theme and app work proceed together toward the February 2027 soft launch. If the app cannot be ready, the theme and data contract launch unchanged and staff operate campaigns in Shopify Admin as an emergency contingency, not the plan; the app repository's `docs/operations.md` holds those emergency manual procedures. The storefront side of the selected architecture is described in [the SCS proposal](scs-redesign-proposal-with-app.md); the companion [no-app proposal](scs-redesign-proposal-no-app.md) is retained as a comparison and as background for those emergency procedures. The branch sequence for the remaining theme work is set out under [Branch sequence](#branch-sequence).
+The Sales Campaign System (G18–G22) is one system developed in two repositories: theme features G18–G20 in this repository and the G22 campaign administration app in `gamma-campaign-manager`, with G21's operating procedures spanning both and Shopify Admin. The app's planning lives in that repository: its `docs/plan.md` and the specifications beside it hold the app's scope, decisions, branches (A1–A9), store and server tasks, proofs, open questions and risks, and the authoritative definition specification (`docs/data-contract.md`, machine-readable in `app/contract/g18.ts`). It is checked out beside this repository (`/home/chris/shopify/gamma-campaign-manager`) and has no remote yet, so this plan names its files instead of linking them. G18's data contract came first and the SCS proofs ran in S1 (2026-11-10); the app's server checks and operations proofs (S3, S4) are scheduled in its plan. Theme and app work proceed together toward the February 2027 soft launch. If the app cannot be ready, the theme and data contract launch unchanged and staff operate campaigns in Shopify Admin as an emergency contingency, not the plan; the app repository's `docs/operations.md` holds those emergency manual procedures. The storefront side of the selected architecture is described in [the SCS proposal](scs-redesign-proposal-with-app.md); the companion [no-app proposal](scs-redesign-proposal-no-app.md) is retained as a comparison and as background for those emergency procedures. The order of the remaining theme work is set out in the [roadmap](../.agents/plans/roadmap.md).
 
-The visual design language was delivered first on the campaign pages (G19), then as G25 and G26–G31, one surface at a time. The revamp approved on 2026-12-01 rebuilds it foundation first: G25 changes every shared token, control, notice, badge and card at once, and then one branch per surface recomposes its own layout (T34–T42 under [Branch sequence](#branch-sequence)). G20 and G22 follow the same language. These features change presentation and add the approved store-information features; none alters eligibility, pricing, lifecycle or checkout behaviour.
+The visual design language was delivered first on the campaign pages (G19), then as G25 and G26–G31, one surface at a time. The revamp approved on 2026-12-01 rebuilds it foundation first: G25 changes every shared token, control, notice, badge and card at once, and then one branch per surface recomposes its own layout (T34–T42 in the [roadmap](../.agents/plans/roadmap.md)). G20 and G22 follow the same language. These features change presentation and add the approved store-information features; none alters eligibility, pricing, lifecycle or checkout behaviour.
 
-### Branch sequence
-
-The remaining work is divided into the branches below. Each is one reviewable increment, started from current `dev` in its repository and planned as [From row to branch](#from-row-to-branch) describes. Branches keep the names below, named as `AGENTS.md` sets out. Feature work added later gets a row named the same way, and integrated branches are kept; fixes, refactors, maintenance and documentation outside these rows need no row. Store and server work that changes no repository (fixtures, proofs, server checks, migrations and installation) is listed first as store and server tasks. Within each track, numbers give the order; the theme and app tracks run in parallel and meet at the Primary cutover and G24. A branch can be implemented once its dependencies are integrated, and its rendered acceptance follows when the matching store task has run. The design-language branches followed Q17's recommended launch placement until all of them were integrated before the soft launch (Q17, resolved 2026-11-27).
-
-**Store and server tasks (no branch).**
-
-| ID | Task | Scope | Needed before |
-| --- | --- | --- | --- |
-| S1 | SCS proofs | G18 Gamma-Dev proofs and the `promotions-g18` route migration; P-B, P-D, P-TR and P-PRE (SCS proposal, section 19) | T5 (P-B), A3 (P-TR), A4 (P-PRE); the claim margin (P-D) |
-| S2 | Campaign fixtures | G19 Stage 0 on Gamma-Dev | Rendered checks of T1–T3 (French rental cards and artwork that contains text) and T6 |
-| S3 | Server and platform checks | The app's server checklist and platform proofs, planned in the app repository's `docs/plan.md` (formerly Q11 and P-VPS here) | A2 |
-| S4 | Operations proofs | P-PL, P-ORD, P-FLOW and P-RENT, planned in the app repository's `docs/plan.md` | A6, A8 and A9 in the app track |
-| S5 | Pickup availability proof | Gamma-Dev fixtures and the rendered `store_availabilities` values (`available`, `pick_up_enabled`, `pick_up_time`) with the native pickup output for G08's pickup increment: tracked in-stock, continue-selling at zero and below zero, untracked, service-managed and sold-out variants, a variant stocked at only one of two pickup locations and a location with pickup turned off; whether checkout offers pickup for the backordered variant. Needs inventory and location changes on Gamma-Dev. The fixtures were created on 2026-11-10 (`s5-proof-pickup` with six variants and `s5-proof-special`, both published); only one Gamma-Dev location has pickup enabled. The rendered proof ran on 2026-11-23 (recorded under G08's pickup increment); the two-location case is not applicable while Gamma has one pickup location, and the checkout question moves to G24 (Q19) | T18 |
-| S6 | Primary checkout wording check | Read-only on Primary: the published theme's `shopify.*` and `customer_accounts.*` keys in every locale file, compared with the eight French keys known from the prototype and with Shopify's default text for each; the French checkout's own term for shipping. Run on 2026-11-10 with the results under G32; Shopify's default text was read through the Admin API on 2026-11-27, from Gamma-Dev's published theme, and is recorded under G32 | T17's checkout keys; the Primary cutover |
-| S7 | Release flow pilot | Gamma-Dev: a `live-pilot` branch connected to an unpublished theme, running T30's collection and release workflows by manual dispatch; the four checks under [Pilot and launch setup](#pilot-and-launch-setup) | Enabling T30's release workflow on Primary; the launch setup of `live`. Run on 2026-11-30, with the results under [Pilot and launch setup](#pilot-and-launch-setup) |
-| S8 | French outside the theme | Last, after T30 and the Primary cutover, on Primary: every customer-facing Shopify text the theme can't override, brought to G32's glossary in Admin, mostly through Translate & Adapt. Notification templates (order confirmation, shipping, ready for pickup, abandoned checkout, account, gift card), shipping and delivery (rate and pickup names, pickup instructions and ready times, local delivery, and the names the DG rate service returns per language), payment method names and instructions, policies, the cookie banner, store metadata, packing slips, discount titles shown in cart and checkout, and text from apps (the campaign app, Shopify Email, Forms). Surfaces Shopify doesn't translate, or translates only in part (Shop Pay and the Shop app), are recorded with what customers see | Launch |
-| S9 | Revamp store data on Gamma-Dev | The Gamma-Dev content steps under [Store data and content for the revamp](#store-data-and-content-for-the-revamp), run with the branch that needs each one (the store identity check first). Items 1–5 ran with T35 on 2026-12-02 and 2026-12-03, with the French Tools link pointed at its collection and the store phone set in Admin | Rendered checks of T34–T41 |
-| S10 | Revamp store data on Primary | The same steps on Primary, run with the release that carries the revamp (additive steps before it, the main menu right after publication): menus, collections, translations, the store phone, the announcement, doors and ad content, map previews and checkout branding | The revamp release |
-| S11 | Typed specifications on Primary | G39's definitions, metaobject entries with their French, Search & Discovery filters and filter translations on Primary, then the catalogue's typed facts filled by product type following G39's population guide, with the duplicate text entries removed | Filters on the storefront; T56 doesn't need it (empty typed facts render nothing) |
-
-**Theme track (this repository).**
-
-| # | Branch | Scope | Depends on | Launch |
-| --- | --- | --- | --- | --- |
-| T1–T3 | `feature/scs-refinement-foundations-artwork` | G19 Stages 1–3, as separate commits in stage order. Stage 1: scoped tokens, heading roles, lede and summaries, fine print, the notice shell and the six rendering defects. Stage 2: collection grid, label rail, shared rental card. Stage 3: badges over artwork, hero panel, index card media and feature card | S2 for French rental cards and artwork that contains text | Soft launch; integrated into `dev` on 2026-11-10 (`645dcec`) |
-| T4 | `feature/scs-refinement-offers` | G19 Stage 4: label chip, facts list, store and gift notices, offer overview and navigation | T1 | Soft launch; integrated into `dev` on 2026-11-12 (`d78593f`) |
-| T5 | `feature/scs-promotion-notices` | G20: product notice block, cart-line gift notices and entitlement counting, shared cart lookup (8 campaigns, 12 groups each), expiry guard | T1, T4; S1 (P-B) | Soft launch; integrated into `dev` on 2026-11-12 (`5e14349`), with the performance stage (`e368e70`) |
-| T6 | `feature/scs-refinement-states` | G19 Stage 5: ended, claim, scheduled, paused, invalid and empty views; compact callout | T1; S2 | Soft launch; integrated into `dev` on 2026-11-12 (`451262d`) |
-| T7 | `feature/design-foundation` | G25: shared tokens, notice shell and badge family adopted by G08, G11 and the SCS notices; campaign-page copies removed | T1–T5 | Soft launch; integrated into `dev` on 2026-11-13 (`3fa98e5`) |
-| T8 | `feature/design-collections` | G26: product card image and frame, collection headers and list, search dialog and page | T7 | Soft launch; integrated into `dev` on 2026-11-21 (`e45a9d8`) |
-| T9 | `feature/design-product-page` | G27: product header order, accordion and specification table, recommendations | T5, T8 | Soft launch; integrated into `dev` on 2026-11-21 (`286a4d8`) |
-| T10 | `feature/design-cart` | G28: line notices, summary panel, empty cart, recommendations | T5, T8 | After soft launch; integrated into `dev` on 2026-11-22 (`6c40706`) |
-| T11 | `feature/design-home` | G29: hero, featured collections, current-promotions section, editorial panels | T8 | After soft launch (Q17); integrated into `dev` on 2026-11-22 (`6ec0787`) |
-| T12 | `feature/design-header-footer` | G30: announcement bar, navigation, drawer, footer groups, privacy banner alignment | T7 | After soft launch; integrated into `dev` on 2026-11-23 (`4db1798`) |
-| T13 | `feature/design-business-pages` | G31: titles, reading column, contact panels, tables and the shared disclosure style | T7, T9 | After soft launch; integrated into `dev` on 2026-11-27 (`dea3530`) |
-| T14 | `feature/utm-referral` | G23, or a recorded non-applicability decision | Q10 | Not needed: G23 doesn't apply (Q10, resolved 2026-11-27), so no branch is made |
-| T15 | `feature/leaf-blower-chart` | The deferred G15 comparison chart | The other theme branches; its design review was pulled forward on 2026-11-27, ahead of them | Optional; integrated into `dev` on 2026-11-27 (`4cc8292`) |
-| T16 | `feature/storefront-acceptance` | G24: candidate reconciliation, connected journeys and the SCS scenarios; defects return to their owning branch, and this branch records only status and verification notes | All required features; A1–A8; cutover | Final gate (scope per Q17) |
-| T17 | `feature/quebec-french-wording` | G32: the approved glossary applied to Horizon's strings in `locales/fr.json`, French typographic spacing, the versioned French checkout overrides and the Horizon-update review step. The spacing and the OQLF terms came first with `fix/french-oqlf-wording` (2026-11-22); this branch carries the rest | Q18; S6 for the checkout keys. Shares `locales/fr.json` with T4–T6 and T18, key by key | Soft launch; integrated into `dev` on 2026-11-23 (`7466d43`) |
-| T18 | `feature/availability-pickup` | G08's pickup increment: status-aware pickup summary and dialog rows for backordered and special-order variants | S5 and Q19 (both settled 2026-11-23); T17 for the French pickup term. Uses G08's resolver and icons as they stand, or T7's shared pieces if T7 is integrated first | Soft launch; integrated into `dev` on 2026-11-23 (`6f2f7da`) |
-| T19 | `feature/branding-carryover` | G04's carry-over increment, one commit per item: Signal Yellow announcement bar, transparent home header, product-page price role, card hover zoom, Gamma Red input boundary, password-page logo | Q20, Q21 (both resolved 2026-11-12). Precedes T8, T9 and T12, which inherit its result; it changes settings and templates, with one scoped price rule in `assets/gamma-branding.css` (2026-11-12), and its branch is stacked on T7's | Soft launch; integrated into `dev` on 2026-11-13 (`3da95c1`) |
-| T20 | `feature/brand-badge-text` | G25: Brand badge text colour by the three-times rule, with its contrast exception in `AGENTS.md` | T7, T19 (stacked) | Soft launch; integrated into `dev` on 2026-11-13 (`47f50d6`) |
-| T21 | `feature/logo-seam-alignment` | G04: the `gamma_logo_offset` theme setting, set to 2.5% so the first M of GAMMA sits on the page centre and the home hero's seam | T19, T20 (stacked) | Soft launch; integrated into `dev` on 2026-11-13 (`230bfbd`) |
-| T22 | `feature/campaign-card-variant` | G19: a variant-limited campaign card names its variant under the price and in its link name; links to other listed variants follow directly under the card | T19–T21 (stacked) | Soft launch; integrated into `dev` on 2026-11-13 (`dea217b`) |
-| T23 | `fix/promotion-notice-height` | G20: the product notice block keeps its height while a variant change loads | T19–T22 (stacked) | Soft launch; integrated into `dev` on 2026-11-13 (`02a2c4c`) |
-| T24 | `chore/agent-tooling` | Agent guidance and tooling: the project context, branch and commit rules and store access in `AGENTS.md` and a `CLAUDE.md` that loads it, the project skills for rendered checks, design review, performance, integration and Horizon updates, unit tests for Gamma's JavaScript, and a local Repowise index | None | Integrated into `dev` on 2026-11-23 (`f3336b0`) |
-| T25 | `fix/quick-add-notices` | G08, G20: Quick Add loads the availability and promotion notice scripts, so their notices follow a variant change in a dialog opened outside the product page | None | Soft launch; integrated into `dev` on 2026-11-22 (`d888647`) |
-| T26 | `fix/quick-add-checkout-button` | G27: the unbranded dynamic checkout button takes the secondary button colours in Quick Add on phones, where Horizon moves the product form out of the product details | None | Soft launch; integrated into `dev` on 2026-11-22 (`ebcef59`) |
-| T27 | `fix/text-measure` | G25 (Q24): the text measure tokens hold about 60–68 characters of Inter per line, and panels of short rows keep their width through their own token | None | Soft launch; integrated into `dev` on 2026-11-22 (`fae51ed`) |
-| T28 | `fix/availability-notice-motion` | G08, G27 (Q25): the availability notice keeps its space while a variant change loads and then eases to its new height, so the purchase controls move once and smoothly | None | Soft launch; integrated into `dev` on 2026-11-22 (`0a5ccff`) |
-| T29 | `feature/design-controls` | G25, G28: Gamma Red secondary button borders, one 14 px rounding for fields and buttons, buttons inside the fields they're paired with, and fades for the control colours that changed at once (Q26) | T10 (stacked) | Soft launch; integrated into `dev` on 2026-11-22 (`152ed8a`) |
-| T30 | `chore/release-ci` | [Releases and the live theme](#releases-and-the-live-theme): the checks, admin-change collection and release workflows; `AGENTS.md` and `README.md` on `live`, the review step and releases | Q28 (resolved 2026-11-27) for the release workflow; S7 before it runs on Primary | Before the soft launch; integrated into `dev` on 2026-11-28 (`dec2483`) |
-| T31 | `chore/lighthouse-budgets` | Lighthouse CI on Gamma-Dev for pushes to `dev` and the release pull request, reporting until a baseline is recorded, then enforcing minimum scores | T30; a Gamma-Dev Dev Dashboard app with `write_themes` | After T30 |
-| T32 | `feature/french-checkout-overrides` | G32: Shopify's default French recorded beside the eight checkout keys from `c8a6f67`, and the keys whose approved text differs from it restored as `shopify.*` overrides in `locales/fr.json`; then the glossary on the checkout's normal path, as approved | T17; Shopify's default French, read on Gamma-Dev (2026-11-27); Chris's approval of the normal-path list | Soft launch; integrated into `dev` on 2026-11-27 (`dceb263`) |
-| T33 | `feature/promotion-editor-preview` | G19, G22: in the theme editor only, a paused campaign renders its page in full, as at its start when that's still ahead, under a "Paused: preview only" notice, so the campaign app can preview it (Plan B, since P-PRE failed). Only the offers that are public show, financial claims keep every existing gate, and the public view, index and product notices are unchanged. Also G20: one companion unit counts toward one offer only, so when cart groups sharing a companion collection need more of its units than the cart holds, their gift notices say "to be confirmed" instead of earned | G19, G20; the campaign app's preview and companion rules | Before the app's A4; integrated into `dev` on 2026-11-30 (`c540e6e`) |
-| T34 | `feature/revamp-foundation` | G25: tokens, settings, type, colour, radius, controls, notices, badges, the section heading, the product and promotion cards with the status line, specification line and Horizon's Quick Add restyled, "Sur commande" | Current `dev` | Soft launch; integrated 2026-12-02 (`abea271`); the theme editor check is open; its fixes are T45, T50 and T51 |
-| T35 | `feature/revamp-header` | G33, G34, G35 and G30's header and mega menu: the status row, the store-links menu, the header row and search field (G13's header variant), the two-line menu, the mega menu with whole groups balanced over three columns at render and the rental note, the phone menu; S9's menus and collections | T34 (stacked until T34 is integrated) | Soft launch; integrated 2026-12-03 (`0f9a408`); its fixes are T43, T44 and T47–T49 |
-| T36 | `feature/revamp-collections-search` | G26: collection header, filters and sort, grid, pagination, the collection list, the search dialog and page | T34 | Soft launch; integrated 2026-12-05 (`e4f11db`) |
-| T37 | `feature/revamp-home` | G29: the split hero, promotions band, products and editorial panels | T34, T35 | Soft launch; 2027-01-04 to 2027-01-12 |
-| T38 | `feature/revamp-product-page` | G27: Concrete page, buy box plate, key specifications, gallery, full-width details with Gamma's advice, recommendations, Quick Add and the sticky bar | T34, T56 | Soft launch; 2027-01-04 to 2027-01-15 |
-| T39 | `feature/revamp-cart` | G28: the drawer and the cart page | T34 | Soft launch; 2027-01-11 to 2027-01-15 |
-| T40 | `feature/revamp-footer` | G30's footer (the approved spec-plate footer) and G38: the footer and the hours table | T34, T35 | Soft launch; 2027-01-13 to 2027-01-22 |
-| T41 | `feature/revamp-campaigns-templates` | G19's index, campaign pages and callouts beyond the cards, the blog and article, 404, password and gift card templates | T34 | Below the cut line; 2027-01-18 to 2027-01-22 if time allows, otherwise before the grand opening |
-| T42 | `feature/map-preview-ranges` | G17: one preview per layout range, cropped by CSS (the brief's map test); adopted only if Chris approves its evidence | T40 | Below the cut line; after the soft launch |
-| T43 | `fix/header-search-overlap` | G30, G13: the header's search field shows only with the inline menu, so the touch layout keeps its search icon from 990 px | T35 | Soft launch; integrated 2026-12-05 (`403b8be`) |
-| T44 | `fix/mega-menu-panels` | G30: a straight pointer path from a first-line item reaches its panel in the two-line menu; a scrolling panel ends inside the window | T35 | Soft launch; integrated 2026-12-05 (`2a680b3`) |
-| T45 | `fix/quick-add-collapsed-label` | G25: the collapsed Quick Add button shows only its icon | T34 | Soft launch; before T37 |
-| T46 | `chore/design-system-doc` | `DESIGN.md` from the finished revamp, and the design-review skill's note on it | T54 | After T54 |
-| T47 | `fix/header-menu-two-lines` | G30: the six menu items stay on two lines from 750 px in both languages, with Horizon's shift points (Q53) | T35 | Soft launch; integrated 2026-12-05 (`904c35a`) |
-| T48 | `feature/menu-rental-new-tab` | G30, G14: every menu link to the rental site opens a new tab, cued in the rental panel (Q52) | T35 | Soft launch; integrated 2026-12-06 (`b0263cd`) |
-| T49 | `fix/header-font-swap` | G30, G33: nothing in the status row or header moves when the body font loads | T35 | Soft launch; before T37 |
-| T50 | `fix/backorder-wording` | G25, G32: « sur commande » in the remaining backorder wording (Q44) | T34 | Soft launch; before T37 |
-| T51 | `fix/product-card-presets` | G25: product list and recommendations sections added in the theme editor get the card plate and status line (Q45) | T34 | Soft launch; before T37 |
-| T52 | `feature/home-doors` | G36: the three doors under the home hero | T37 | Soft launch; after T37, within its dates |
-| T53 | `feature/ad-band` | G37: the ad band section, placed by Chris in the theme editor (Q51) | T34 | Soft launch; after T52, within T37's dates |
-| T54 | `feature/revamp-business-pages` | G31: the contact page and the business pages | T40 | Soft launch; after T40, within its dates |
-| T55 | `chore/launch-guards` | `AGENTS.md`'s pre-launch allowance removed and the guards it set aside restored: the Claude Code store guard, the Codex forbidden and prompt rules, the ask rules for pushes and store writes, the removal of the `--allow-mutations` pre-approval, and manual-only `integrate` and `horizon-update` skills (and `integrate` in `gamma-campaign-manager`) | None | At the soft launch |
-| T56 | `feature/spec-filters` | G39: typed specification fields and Search & Discovery filters on Gamma-Dev, typed rows in the specification table shared with T38's key specifications | Current `dev` | Soft launch; after T53, before T38 |
-| T57 | `fix/menu-underline-hover` | G30: one menu bar that follows the pointer, keyboard focus and the open panel, with the current section as a 1 px marker (Q57, Q58) | T47 | Soft launch; integrated 2026-12-05 (`2e010f8`) |
-
-**Revamp schedule, cut line and coherence.** The revamp's branches (T34–T42) are dated above so that everything above the cut line is integrated into `dev` by 2027-01-22, leaving G24 (T16) from 2027-01-25 ahead of the February soft launch. Nothing is planned between 2026-12-24 and 2027-01-03. Each branch starts from current `dev` (T35 may stack on T34 until T34 is integrated), and follows [Building the revamp](#building-the-revamp). The fixes found in the review of 2026-12-04 (T43–T45 and T47–T51) are small and undated; they land before T37 in the order that [Completing the revamp](#completing-the-revamp) sets. The home doors and the ad band (T52, T53) follow T37 within its dates, the business pages (T54) follow T40 within its dates, and T46 follows T54. With one branch at a time, the dates for T37–T40 above are a guide: each starts when the one before it is integrated, and the cut line's date is what holds.
-
-- **Cut line.** T34–T40, T52 and T54 are the storefront's frame and main surfaces and aren't cut, nor are the fixes to them (T43–T45 and T47–T51). If time runs short, cut from the bottom: T42 first (today's fixed map previews stay); then T41 (campaign pages and the remaining templates already carry T34's tokens, controls, cards and notices, so they stay coherent); then the ad band (T53; the home page is complete without it, and the section ships when its first photograph exists); then F4's specification line (its block renders nothing without data). Inside T35, the greedy column assignment can stand in for the exhaustive search if time runs short, since both keep groups whole and in menu order.
-- **Coherent at every stage.** T34 changes every shared value at once, so no page keeps the old radii, colours, cards or notices while its own layout waits; later branches only recompose their surface. The status row, header, mega menu, phone menu and store-links menu land together in T35, because moving the store links out of the main menu needs both their new homes. Integrated stages reach only the unpublished `gamma-theme/dev` themes; the published `gamma-theme/live` on both stores changes in one release that carries every integrated revamp branch, so customers never see a half-revamped storefront. S10's additive Primary steps (the store-links menu, collections, translations, the store phone) run before that release, since nothing shows them until the new theme does; the main menu's change runs right after publication, in the same window. Until launch Primary is password-protected, which covers that window too.
-
-G02 has no branch of its own: its acceptance is recorded as each feature's data contract is verified and reconciled in G24, and a gap found there becomes a branch for the owning feature. Stages 1–3 share one branch because they share the tokens, the notice shell and the card and media rules; where T4–T6 name T1, they mean Stage 1, which was integrated on its own from `feature/scs-refinement-foundations` (`a99dc5e`) before the stages were combined. T17–T19 come from the prototype carry-over review and keep their numbers though they come before T16, which still closes the track. The French checkout wording check described under G32 is still to run on Primary.
-
-**Current state.** Integration status is in the tables above. Both stores publish `gamma-theme/live`, which carries release 0.1.0 (`v0.1.0`, made from `dev` at `b1f024b`); the unpublished `gamma-theme/dev` on each store follows `dev`, so the integrated revamp branches reach customers only with the release that carries the revamp ([Releases and the live theme](#releases-and-the-live-theme)). S1, S2, S5, S6 and S7 have run, and S9's items 1–5 ran with T35; S3 and S4 are scheduled in the app's plan, S10 runs with the revamp release and S8 comes last. Still open: store acceptance of the Implemented features on Primary, where only the 0.1.0 preview's page renders and the publication check have run; a French checkout rendered with the overrides (G32); the theme editor check of T34's card blocks (G25); the cart drawer, keyboard and accessibility checks of the campaign corrections of 2026-11-11 (G19); the wording, legal and manufacturer reviews (Q12, Q13, Q16); and the cart's performance targets and worst-case limit (Q22).
-
-**App track (`gamma-campaign-manager`).** The app's branches A1–A9, with their scope, dependencies, acceptance criteria and status, its store and server tasks (S3, S4 and its own) and the Primary cutover are planned in that repository's `docs/plan.md` (Delivery sequence). A1 and S3 come first, because app readiness is the SCS's highest-ranked risk. After A7, the cutover task installs the app on Primary, creates the definitions and moves the `promotions` handle (the app repository's `docs/operations.md`, Primary cutover), before T16's end-to-end checks.
+The order of work, its status and the store and server tasks are in the [roadmap](../.agents/plans/roadmap.md).
 
 ## Phase 1 — Foundation and data
 
@@ -779,7 +690,7 @@ Prototype: `templates/collection.json` and five specialized templates hid vendor
 
 ### G39 — Typed specifications and filters
 
-**Priority:** P1. **Status:** Planned. **Dependencies:** G02, G07, G09, G12. **Rows:** T56, S11; plan [spec-filters.md](plans/spec-filters.md).
+**Priority:** P1. **Status:** Planned. **Dependencies:** G02, G07, G09, G12. **Rows:** T56, S11; plan [spec-filters.md](../.agents/plans/spec-filters.md).
 
 Customers narrow a collection or search by the facts that decide a purchase: gas or battery, the battery system, engine size, tool only or set, on sale, and the fit of chains and bars. Those facts are stored once as typed fields, so the same values drive the filters, the specification table and the key specifications in both languages.
 
@@ -805,7 +716,7 @@ Customers narrow a collection or search by the facts that decide a purchase: gas
 
 #### Verification
 
-Planned in [spec-filters.md](plans/spec-filters.md). Gamma-Dev on 2026-12-05: `custom.battery_system` and the category metafields `shopify.power-source` and `shopify.battery-type` exist; specifications are text only, and the reference product `stihl-gta-26-battery-pruning-saw-set` has its bar length, gauge and pitch as text entries.
+Planned in [spec-filters.md](../.agents/plans/spec-filters.md). Gamma-Dev on 2026-12-05: `custom.battery_system` and the category metafields `shopify.power-source` and `shopify.battery-type` exist; specifications are text only, and the reference product `stihl-gta-26-battery-pruning-saw-set` has its bar length, gauge and pitch as text entries.
 
 ## Phase 4 — Search and rental discovery
 
@@ -1262,31 +1173,9 @@ These rules apply to every revamp row.
 
 ### Completing the revamp
 
-What remains of the revamp is one plan per branch under `docs/plans/` ([From row to branch](#from-row-to-branch)), drawn from the review on `dev` at `4e6c37f` of the integrated foundation and header, with the collections and search branch and the header search fix rendered from their worktrees (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`).
+What remains of the revamp is one plan per branch under `.agents/plans/` ([From row to branch](#from-row-to-branch)), drawn from the review on `dev` at `4e6c37f` of the integrated foundation and header, with the collections and search branch and the header search fix rendered from their worktrees (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/`).
 
-**Order.** One branch at a time, in this order:
-
-1. T43, the header search field only with the inline menu: [header-search-overlap.done.md](plans/header-search-overlap.done.md).
-2. T36, collections and search: [revamp-collections-search.done.md](plans/revamp-collections-search.done.md) (Q46, Q47).
-3. T44, the mega menu panels' pointer path and height: [mega-menu-panels.done.md](plans/mega-menu-panels.done.md).
-4. T47, the menu on two lines from 750 px: [header-menu-two-lines.done.md](plans/header-menu-two-lines.done.md) (Q53).
-5. T48, menu links to the rental site in a new tab: [menu-rental-new-tab.done.md](plans/menu-rental-new-tab.done.md) (Q52).
-6. T49, no header shift when the body font loads: [header-font-swap.md](plans/header-font-swap.md).
-7. T57, one menu bar that follows the pointer: [menu-underline-hover.done.md](plans/menu-underline-hover.done.md) (Q57, Q58).
-8. T45, Quick Add with no label showing when collapsed: [quick-add-collapsed-label.md](plans/quick-add-collapsed-label.md).
-9. T50, the remaining backorder wording: [backorder-wording.md](plans/backorder-wording.md) (Q44).
-10. T51, the card plate in new product list and recommendations sections: [product-card-presets.md](plans/product-card-presets.md) (Q45).
-11. T37, home: [revamp-home.md](plans/revamp-home.md) (Q48).
-12. T52, the home doors: [home-doors.md](plans/home-doors.md).
-13. T53, the ad band: [ad-band.md](plans/ad-band.md) (Q51).
-14. T56, typed specifications and filters: [spec-filters.md](plans/spec-filters.md) (Q54–Q56).
-15. T38, product page: [revamp-product-page.md](plans/revamp-product-page.md) (Q49).
-16. T39, cart: [revamp-cart.md](plans/revamp-cart.md).
-17. T40, footer and hours table: [revamp-footer.md](plans/revamp-footer.md).
-18. T54, contact and business pages: [revamp-business-pages.md](plans/revamp-business-pages.md).
-19. T46, the design system document: [design-system-doc.md](plans/design-system-doc.md) (Q50).
-
-The header fixes (T44, T47–T49, T57) and the card fixes (T45, T50, T51) land before T37 because the home page shows the header, cards and notices they correct, and T37's hero LCP is measured with the font preload (T49) in place, since the font then loads alongside the hero image. Every branch touches `assets/gamma-branding.css`: a branch that was never pushed rebases onto `dev` before its review when an earlier one was integrated meanwhile, as the `integrate` skill says, and keeps its rules in its own surface's block of that file.
+The order of these branches is in the [roadmap](../.agents/plans/roadmap.md).
 
 #### Horizon behaviour found in the review, reported and not changed
 
@@ -1303,7 +1192,7 @@ These come from Horizon's own code on `4e6c37f`; no item changes them, and a Hor
 
 ### G25 — Design language foundation
 
-**Priority:** P3 (integrated before the soft launch). **Status:** Implemented for the original rendering (T7, T20, T27, T29); revamp built on `feature/revamp-foundation` (T34) and integrated into `dev` on 2026-12-02 by the merge `abea271`; the theme editor check is open, and its fixes from the review of 2026-12-04 are T45, T50 and T51 under [Completing the revamp](#completing-the-revamp). **Dependencies:** G04, G08 (the status resolution), G19; the `custom.card_spec_line` metafield (Q37). **Rows:** T7, T20, T27, T29, T34, T45, T50, T51.
+**Priority:** P3 (integrated before the soft launch). **Status:** Implemented for the original rendering (T7, T20, T27, T29); revamp built on `feature/revamp-foundation` (T34) and integrated into `dev` on 2026-12-02 by the merge `abea271`; the theme editor check is open, and its fixes from the review of 2026-12-04 are T45, T50 and T51 in the [roadmap](../.agents/plans/roadmap.md). **Dependencies:** G04, G08 (the status resolution), G19; the `custom.card_spec_line` metafield (Q37). **Rows:** T7, T20, T27, T29, T34, T45, T50, T51.
 
 Every surface takes colour, type, shape and the shared components from one source, so the whole storefront changes to the approved system at once and later branches only recompose their own surface. After this foundation no surface keeps the old radii, colours or card, so pages waiting for their own branch still read as one storefront.
 
@@ -1371,7 +1260,7 @@ Most shopping happens on collection and search pages. Their headers, filters and
 
 `feature/design-collections` (T8), merged as `e45a9d8`: the original rendering; its image ring and `adapt` ratio are superseded by G25's card. Fixtures kept on Gamma-Dev: `t8-fixture-swatches`, `t8-fixture-localized-media`, `t8-fixture-sale-backorder`, the `t8-fixture-cards` and `t8-fixture-hidden` collections, and the `shopify--color-pattern` entries `t8-fixture-rouge`, `-noir` and `-jaune`.
 
-`feature/revamp-collections-search` (T36), checked on `f7749fc` and integrated as `e4f11db`, whose tree is the branch's final `b121ba5` (`npm run check:all` passed again there, seven known Horizon warnings, 31 tests). Passed: the rendered sweep in both languages at eight widths, 200% zoom at 1440, 1280, 768 and 390 px, the interaction list and edge cases, the keyboard pass with Escape returning focus, reduced motion, forced colours and increased contrast for this branch's surfaces, contrast (rental badge and pagination 18.9:1, the list's frame 1.36:1 at rest as a decorative edge and 5.1:1 on hover), Liquid medians against `927b82d`, `npm run check:all` (seven known Horizon warnings, 31 tests) and Impeccable's polish, harden and detector with nothing to fix. Recorded: at 195 CSS px the list's French titles break mid-word; Horizon's dialog, result and card-arrow animations ignore reduced motion; Horizon's primary buttons lose their shape in forced colours. Blocked: the 4× and 6× traces, because fresh headless loads of any Gamma-Dev page, this branch's theme and the published `dev` theme alike, intermittently stall about 90 s before first paint in this environment; accepted. The theme editor check passed (Chris). The drawer close-button fix reaches the cart and pickup drawers; the chat drawer has no theme close button, since Inbox draws its own. Details in [revamp-collections-search.done.md](plans/revamp-collections-search.done.md).
+`feature/revamp-collections-search` (T36), checked on `f7749fc` and integrated as `e4f11db`, whose tree is the branch's final `b121ba5` (`npm run check:all` passed again there, seven known Horizon warnings, 31 tests). Passed: the rendered sweep in both languages at eight widths, 200% zoom at 1440, 1280, 768 and 390 px, the interaction list and edge cases, the keyboard pass with Escape returning focus, reduced motion, forced colours and increased contrast for this branch's surfaces, contrast (rental badge and pagination 18.9:1, the list's frame 1.36:1 at rest as a decorative edge and 5.1:1 on hover), Liquid medians against `927b82d`, `npm run check:all` (seven known Horizon warnings, 31 tests) and Impeccable's polish, harden and detector with nothing to fix. Recorded: at 195 CSS px the list's French titles break mid-word; Horizon's dialog, result and card-arrow animations ignore reduced motion; Horizon's primary buttons lose their shape in forced colours. Blocked: the 4× and 6× traces, because fresh headless loads of any Gamma-Dev page, this branch's theme and the published `dev` theme alike, intermittently stall about 90 s before first paint in this environment; accepted. The theme editor check passed (Chris). The drawer close-button fix reaches the cart and pickup drawers; the chat drawer has no theme close button, since Inbox draws its own. Details in [revamp-collections-search.done.md](../.agents/plans/revamp-collections-search.done.md).
 
 ### G27 — Product page
 
@@ -1405,7 +1294,7 @@ The product page is where a purchase is decided. It reads as the equipment's dat
 
 T9, T25, T26 and T28, merged into `dev` (T9 as `286a4d8`, T26 as `ebcef59`, T28 as `0a5ccff`): the original rendering, which the revamp replaces. Fixtures kept on Gamma-Dev: `t9-fixture-two-available` and the complementary-products metafield on `stihl-gta-40-battery-pruning-saw-set`. Accepted limitation: Gamma-Dev can't make combined listings (its plan refuses them), so they can't be checked there.
 
-The revamp (T38) is planned: [revamp-product-page.md](plans/revamp-product-page.md).
+The revamp (T38) is planned: [revamp-product-page.md](../.agents/plans/revamp-product-page.md).
 
 ### G28 — Cart
 
@@ -1434,7 +1323,7 @@ The cart confirms what the customer is buying and what it earns. In the drawer, 
 
 `feature/design-cart` (T10, `6c40706`) and `feature/design-controls` (T29, `152ed8a`): the original rendering, which the revamp replaces in place.
 
-The revamp (T39) is planned: [revamp-cart.md](plans/revamp-cart.md).
+The revamp (T39) is planned: [revamp-cart.md](../.agents/plans/revamp-cart.md).
 
 ### G29 — Home page
 
@@ -1465,11 +1354,11 @@ Within one screen the home page says that Location Gamma sells, rents and repair
 
 `feature/design-home` (T11, `6ec0787`): the original rendering, whose promotions section, editorial panels and section heading block the revamp keeps.
 
-The revamp (T37) is planned: [revamp-home.md](plans/revamp-home.md), with its hero LCP measured after the font preload (T49).
+The revamp (T37) is planned: [revamp-home.md](../.agents/plans/revamp-home.md), with its hero LCP measured after the font preload (T49).
 
 ### G30 — Header, mega menu and footer
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T12); header and mega menu revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`; its fixes from the review of 2026-12-04 are T43, T44 and T47–T49 under [Completing the revamp](#completing-the-revamp), and T57; footer revamp planned (T40). **Dependencies:** G03, G04, G05, G13, G15, G16, G17, G25, G33, G34, G35, G38. **Rows:** T12, T35, T43, T44, T47, T48, T49, T57, T40.
+**Priority:** P3. **Status:** Implemented for the original rendering (T12); header and mega menu revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`; its fixes from the review of 2026-12-04 are T43, T44 and T47–T49 in the [roadmap](../.agents/plans/roadmap.md), and T57; footer revamp planned (T40). **Dependencies:** G03, G04, G05, G13, G15, G16, G17, G25, G33, G34, G35, G38. **Rows:** T12, T35, T43, T44, T47, T48, T49, T57, T40.
 
 The header and footer frame every page. The header holds the six-item equipment menu, search and the cart at every desktop width in both languages without hiding any item; the mega menu makes a long group usable without overwhelming a short one; and the footer closes the page with the store's own facts.
 
@@ -1522,7 +1411,7 @@ The header and footer frame every page. The header holds the six-item equipment 
 
 `feature/revamp-header` (T35), merged by `0f9a408`. The plain list passed the browser check before it was built on (pointer: desktop menu at 768, 1024 and 1440 px; touch: drawer; hover, Enter and Escape as Horizon's, no console error). The 10 px sweep from 750 to 1920 px: French on one line from 1360 px and two lines from 770 to 1350 px, three lines at 750 and 760 px only (fixed by T47); English one line from 1270 px and two below; never "Plus"; lines differ by less than their widest item; the header 77 px with one line and 101 px with two. Columns at 1280 px in French: Tools [Scies et outils de coupe, Par marque | Pelouse et jardin, Outils et équipement de chantier | Nettoyage et entretien, Autres équipements, Par système de batterie] with the note; Parts [Accessoires pour…, Carburants, lubrifiants et produits chimiques | Coupe et perçage, Sécurité et vêtements de travail | Fixation et ancrage, Accessoires pour barbecue]; Rentals [Béton, maçonnerie et toiture, Énergie, air et eau | Terrassement et paysagement, Déménagement et événements | Chantier et accès, Intérieur et finition] with the note. Accepted cost: the Liquid cost against `927b82d` was accepted by Chris (G33). `npm run check:all` passed with the seven known Horizon warnings and 31 tests; the theme editor check passed for T35's own settings and sections. Open: the panels at the other widths and in English, the note's strip, the cart docked, the revamp checks, and T34's card-block part of the theme editor check (G25).
 
-Review on `4e6c37f`: a straight pointer path from « Outils et équipement » or « Pièces et accessoires » crosses a second-line item and closes the panel at 1024 and 1280 px in French; at the top of the page a scrolling panel ends 39–40 px below the window at 1024×900, 1280×900, 1366×768 and 1440×900 because its cap leaves out the status row (both T44); Tab reaches every link of the Tools (50) and Parts (45) panels, with the foot links 1–4 px below the window; from 990 px the touch layout's search field overlapped the account and cart icons (T43); on cold loads the font swap moves the row and re-wraps the menu, CLS 0.035 at 750 px in English (T49). Horizon behaviour found there is under [Completing the revamp](#completing-the-revamp). The footer (T40) is planned: [revamp-footer.md](plans/revamp-footer.md).
+Review on `4e6c37f`: a straight pointer path from « Outils et équipement » or « Pièces et accessoires » crosses a second-line item and closes the panel at 1024 and 1280 px in French; at the top of the page a scrolling panel ends 39–40 px below the window at 1024×900, 1280×900, 1366×768 and 1440×900 because its cap leaves out the status row (both T44); Tab reaches every link of the Tools (50) and Parts (45) panels, with the foot links 1–4 px below the window; from 990 px the touch layout's search field overlapped the account and cart icons (T43); on cold loads the font swap moves the row and re-wraps the menu, CLS 0.035 at 750 px in English (T49). Horizon behaviour found there is under [Completing the revamp](#completing-the-revamp). The footer (T40) is planned: [revamp-footer.md](../.agents/plans/revamp-footer.md).
 
 `fix/header-search-overlap` (T43), merged by `403b8be`, rendered on `7e16d3c`. On `/collections/chainsaws` and `/en/collections/chainsaws`: with touch at 1024 and 1440 px no field, the search icon opens the dialog, no overlap or overflow; with a pointer at 990, 1024 and 1440 px the field is 200, 200 and 268 px (French) or 359 px (English), the icon hidden, no overlap or overflow; the home page keeps its icon at 1440 px. Cold loads with the cache off (1024 px touch, 1440 px pointer, both languages): no frame shows the field with touch or the icon with a pointer, and the field paints in place the first time it shows. The first frames are partial while the page streams in, and with touch one French frame shows Horizon's search icon in the right-hand slot until the account button is parsed. `npm run check:all` passed on the merged tree with the seven known Horizon warnings and 31 tests. The help text passed Chris's theme editor check.
 
@@ -1561,7 +1450,7 @@ About, contact, service, warranty, FAQ, policy and rental-terms pages build trus
 
 `feature/design-business-pages` (T13, `dea3530`): the original rendering, with 32 approved FAQ entries on Gamma-Dev and Primary.
 
-The revamp (T54) is planned after T40: [revamp-business-pages.md](plans/revamp-business-pages.md).
+The revamp (T54) is planned after T40: [revamp-business-pages.md](../.agents/plans/revamp-business-pages.md).
 
 ### G33 — Store status row
 
@@ -1648,7 +1537,7 @@ T35, merged by `0f9a408`; reviewed on `4e6c37f` (2026-12-04) at 320, 390, 768, 1
 
 ### G36 — Home doors
 
-**Priority:** P3. **Status:** Planned (T52). **Dependencies:** G15, G25. Gate 2 feature F5. **Rows:** T52 ([home-doors.md](plans/home-doors.md)).
+**Priority:** P3. **Status:** Planned (T52). **Dependencies:** G15, G25. Gate 2 feature F5. **Rows:** T52 ([home-doors.md](../.agents/plans/home-doors.md)).
 
 The home page shows at its front door the three things Gamma does, buy, rent and repair, as photographs a customer can follow.
 
@@ -1674,7 +1563,7 @@ Not built yet (T52).
 
 ### G37 — Ad band
 
-**Priority:** P3. **Status:** Planned (T53). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.md](plans/ad-band.md)).
+**Priority:** P3. **Status:** Planned (T53). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.md](../.agents/plans/ad-band.md)).
 
 Chris can place any number of distinct ads on any page, each set on its art like a printed plate, within the design language. Each band is independent of every other.
 
@@ -1709,7 +1598,7 @@ Not built yet (T53).
 
 ### G38 — Hours table
 
-**Priority:** P3. **Status:** Planned (T40). **Dependencies:** G16, G25. **Rows:** T40 ([revamp-footer.md](plans/revamp-footer.md)).
+**Priority:** P3. **Status:** Planned (T40). **Dependencies:** G16, G25. **Rows:** T40 ([revamp-footer.md](../.agents/plans/revamp-footer.md)).
 
 The week's hours on the contact page and in the footer take the status row's design language, so the schedule reads as one fact wherever it appears. Only the presentation changes.
 
@@ -1832,7 +1721,7 @@ Actual Shopify data and access, editor persistence, native section updates, loca
 
 ### Progress tracking
 
-Maintain the feature-index status and the acceptance checkboxes in each specification. Use **Planned**, **In progress**, **Implemented**, **Blocked** or **Complete**; **Established** identifies the initial G01 foundation. **Implemented** means the local implementation exists but required external/rendered acceptance remains open. Record a blocked criterion and its prerequisite rather than treating unrelated work as blocked.
+Maintain the feature-index status and the acceptance checkboxes in each specification; row status is in the [roadmap](../.agents/plans/roadmap.md). Use **Planned**, **In progress**, **Implemented**, **Blocked** or **Complete**; **Established** identifies the initial G01 foundation. **Implemented** means the local implementation exists but required external/rendered acceptance remains open. Record a blocked criterion and its prerequisite rather than treating unrelated work as blocked.
 
 Keep feature IDs stable. Verification notes follow [From row to branch](#from-row-to-branch). Detailed investigation evidence and large reports belong outside the theme repository; this plan needs only enough information to maintain the requirements and current acceptance state.
 

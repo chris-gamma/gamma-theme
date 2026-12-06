@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `fix/header-font-swap` from current `dev`. It starts after the menu rental links (T48, `feature/menu-rental-new-tab`) are integrated, and lands before the home page (T37), whose LCP check needs it.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G30 (Header, mega menu and footer), G33 (Store status row)
 
 ## Goal
 On a cold load the status row and the header move when the body font arrives, against G30's and G33's criteria. The review of 2026-12-04 measured 0.035 at 750 px in English. This branch preloads the body font so nothing in the row or header moves.
@@ -42,6 +44,9 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #17; `cls/cls-font.json`; the scripts `cls750.mjs` and `cls-font.mjs`).

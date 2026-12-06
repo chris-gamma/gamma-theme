@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `fix/quick-add-collapsed-label` from current `dev`. It starts after the header font fix (T49, `fix/header-font-swap`) is integrated.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G25 (Design language foundation)
 
 ## Goal
 The review of the integrated foundation revamp (T34, G25) on 2026-12-04 found that the product card's collapsed Quick Add button shows a 1 px sliver of its label at its inside right edge. This branch makes the collapsed button show only its icon, before the home page (T37) is built on the card.
@@ -42,6 +44,9 @@ AGENTS.md applies, including its pre-launch allowance.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #1; `verify/qa-edge-*.png`, `verify/probe-*.json`; `audit-t34-product-card.md`; the script `qa-edge.mjs`).

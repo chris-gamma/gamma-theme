@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `feature/ad-band` from current `dev`. It starts after the home doors (T52, `feature/home-doors`) are integrated.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G37 (Ad band)
 
 ## Goal
 Chris can place any number of independent ad bands on any page from the theme editor, each with its own art, copy, backing and optional information strip.
@@ -112,6 +114,9 @@ None.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T53), G37, store data item 7, Q38, Q51.
