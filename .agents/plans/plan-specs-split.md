@@ -1,6 +1,6 @@
 # The development plan split into specs and a decisions log (T59)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `docs/plan-specs-split` from current `dev`, once `chore/plans-roadmap` ([plans-roadmap.done.md](plans-roadmap.done.md), T58) is integrated.
 Verified against: `dev` at `54c5d18`, with T58's changes as its plan sets them out. Section sizes below are from `54c5d18`.
 Specs: all of `docs/development-plan.md`, as T58 leaves it.
@@ -98,7 +98,36 @@ AGENTS.md applies, including its pre-launch allowance. Documentation and agent i
 6. Run every check and inventory on the final tree, get the independent review, record the results in Progress and Review, and set this plan's Status and its roadmap row to in review (A7–A9).
 
 ## Progress
-Not started.
+Steps 1–5 done on `docs/plan-specs-split` from `dev` at `7224d77`, with T58 integrated (`cfa673a`); `npm run check:all` passed there, and no plan change reached `dev` while the branch was open. Step 6 is done but for the independent review (A9). Remaining: that review and integration.
+
+Results on the final tree, from throwaway scripts comparing `git show 7224d77:docs/development-plan.md` with the branch (deleted afterwards):
+- A1: the 13 files exist and `docs/development-plan.md` doesn't. The rename commit has no content change, and `git log --follow` on the overview reaches `b6bdaed`, the theme's first commit (173 commits).
+- A2: of the base's 1,404 non-blank lines, 1,356 map one to one to a new line that is identical or differs only by heading level or a rewritten link. The other 48: the 39 feature-index rows (each ID now links its spec, R1), the material decisions' separator row (the ID column, R4), and the 8 lines holding the reworded sentences below. The 74 new lines without a base line are those same changed lines, the three new titles, the 13 opening sentences and the overview's list of specs.
+- A3: 39 features, 220 criteria, 16 checked, and every status line, as on the base.
+- A4: open questions 8 of 8 and settled questions 51 of 51 in base order, identical but for Q26 below; material decisions 38 of 38 with M01–M38 in table order and dates unchanged, 36 identical once links are normalised, M01 and M29 below. The log opens with the numbering rule.
+- A5: all 167 relative links in AGENTS.md, README.md, PRODUCT.md, `.agents/` and `docs/` resolve, anchors included. `git grep -n 'development-plan'` matches only the done plans `integrate-plan-state`, `plan-agent-setup`, `plan-slim-decisions`, `plan-slim-features` and `plans-roadmap`, this plan, and line 7 ("Evidence base") of each SCS proposal.
+- A6: the overview links the eleven other spec files, the roadmap and the decisions log; the roadmap's intro links the specs and the decisions log; each Specs line in the plans still to come names the file holding its features (`design-system-doc.md` has none).
+- A7: the 203 IDs referenced in the repository's Markdown at the base are all still referenced, and the 186 in the development plan are all in the new files.
+- A8: `npm run check:all` passed (Theme Check no errors, 53 warnings as on `dev`; types; 31 tests; whitespace); `git diff --check dev...HEAD` is clean; every commit shows `G`.
+
+Reworded sentences (R2's third kind), old → new:
+- `design-language.md`, "Visual design language": "Where they and this plan differ, this plan records the decision." → "Where they and the specs differ, the specs and the decisions log record the decision."
+- `overview.md`, "Implementation approach": "This plan holds the features with their requirements and acceptance criteria, the open questions and the decisions;" → "The specs hold the features with their requirements and acceptance criteria, and the decisions log the open questions and the decisions;"
+- `overview.md`, the shape of a feature: "Implementation records and test logs don't belong here:" → "… don't belong in the specs:"
+- `overview.md`, "Progress tracking": "this plan needs only enough information to maintain the requirements and current acceptance state." → "the specs need only enough information …"; "Record material changes … in the decision table below." → "… in the decisions log." (linked to its material decisions)
+- `decisions.md`, Q26: "This departs from the colour roles above (" → "This departs from the colour roles in the visual design language (" (linked)
+- `decisions.md`, M01: "with feature scope and status tracked here" → "… tracked in the development plan"
+- `decisions.md`, M29: "replace G22's specification and the app track here," → "… the app track in the development plan,"
+
+Calls made without the plan:
+- Every feature is a `##` section with `###` subsections in its spec file, so `design-language.md` keeps "Phase 7 — Storefront design language" as a `##` section holding only its introduction and gate 2 mapping, beside "Building the revamp", "Completing the revamp", G25 and the store data. If a nested Phase 7 is preferred, only heading levels change; anchors stay.
+- The overview's description of a feature's shape names `### Requirements`, `### Acceptance criteria` and `### Verification`, to match the new levels.
+- The feature index links each ID to the feature's heading in its spec; the overview's opening lists the spec files by phase with their feature IDs.
+- The `horizon-update` skill names `specs/shared-presentation.md` without G32: skills name features without plan IDs, and the `integrate` skill's step 2 flags IDs added under `.agents` outside the plans.
+- AGENTS.md's "Tests and documentation" keeps "and the agent files" beside `.agents/plans/`; only the old path went.
+- The `integrate` skill's step 5 puts the verification note in the feature's spec file, with its status there and in the overview's feature index, as "Progress tracking" asks.
+- The References lines of the plans still to come group their citations by file (`specs/…`, `decisions.md`, the roadmap) instead of "Development plan:". `spec-filters.md` step 5's "T56's row in the development plan" names the roadmap, where T58 moved rows.
+- `design-system-doc.md` has no Specs line, but its goal and requirement 3 named the development plan's "Visual design language" as PRODUCT.md's authority; both now name `specs/design-language.md`, as PRODUCT.md does.
 
 ## Review
 No review yet.
