@@ -1,6 +1,6 @@
 # Header menu: two lines from 750 px (T47)
 
-Status: draft
+Status: ready
 Repository: gamma-theme · Branch: `fix/header-menu-two-lines` from current `dev`. It starts after the mega menu panels fix (T44, `fix/mega-menu-panels`) is integrated.
 
 ## Goal
@@ -12,6 +12,7 @@ G30 says the six menu items never take three lines from 750 px. The header revam
    - Links stay at least 14 px.
    - The two-line header stays 101 px with its 1 px rule (G30's 100 px plus the rule).
    - Wider headers are unchanged.
+2. **Docked cart.** With a drawer docked, Horizon squeezes the page from a 990 px window and the cart drawer takes 480 px, so windows from 990 to 1229 px leave a 510 to 749 px header that still shows the desktop menu: three to six lines, up to 261 px tall. The menu doesn't take three lines in any header the docked cart leaves.
 
 ## Acceptance criteria
 - [ ] A1 (R1): a 10 px sweep from 750 to 1920 px runs in French and English, with the cart closed and docked.
@@ -19,6 +20,7 @@ G30 says the six menu items never take three lines from 750 px. The header revam
   - Links measure at least 14 px, and the two-line header 101 px with its rule.
 - [ ] A2 (R1): the mega menu panels' pointer-path and keyboard checks still pass at 768 and 1024 px in both languages.
 - [ ] A3: `npm run check:all` passes.
+- [ ] A4 (R2): the docked sweep from 990 to 1230 px in both languages shows no header with three or more menu lines, and the drawer still opens, closes with Escape and returns focus at 990, 1024, 1229, 1230 and 1440 px.
 
 ## Out of scope
 - Menu content: the labels and the number of items stay as they are (G30's content guidance).
@@ -28,7 +30,7 @@ G30 says the six menu items never take three lines from 750 px. The header revam
 - D1 (Q53, Chris, 2026-12-04): T35's choices stand as built and are recorded in G30 and G33–G35. G30 keeps its criterion of two lines from 750 px, and the shift points stay Horizon's.
 
 ## Open decisions
-None.
+- How the docked cart avoids headers under 750 px (R2). Options: (a) the drawer overlays the page instead of squeezing it when the page left would be under 750 px, a marked edit to Horizon's 990 px squeeze query in `snippets/theme-drawer.liquid` and `MODAL_BREAKPOINT` in `assets/theme-drawer.js` (every drawer squeezes through these); (b) keep the squeeze and give a header under 750 px the phone menu, Horizon's 750 px shift applied to the header's width, which needs a look at how `sections/header.liquid` and `assets/header.js` choose the drawer. Recommendation: (a), the smaller change, which leaves every header at least 750 px wide. Settle with Chris before building.
 
 ## Boundaries
 AGENTS.md applies, including its pre-launch allowance.
@@ -47,7 +49,10 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Finish. Run `npm run check:all`, then update G30's record in the development plan with the sweep's result (A3).
 
 ## Progress
-Not started.
+- Done: R1. The narrow step uses 14 px links and caps lines at 500 px with padding, so the menu's column keeps its width and the lines stay centred (Chris chose cap, keep centred). 15 px with tighter spacing left French 3 px to spare at 750 px, and 14 px alone put English on one line at 970 and 980 px. A1 with the cart closed, A2, revamp checks 3 and 8 and A3 passed; results are in G30's record. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-4ca9147-header-menu-two-lines/` (`sweep.mjs`, `summarise.js`, `menu-probe.mjs`, `kbd-a4.mjs`, `focus.mjs`).
+- Remaining: R2 and A4 (open decision above), then the docked sweep again for A1.
+- The sweep's first row after docking at 1920 px can read before the squeeze lifts; recheck a stray row with a longer wait (`sweep-slow.mjs`).
+- `npm run check:all` reports two warnings Horizon v4.5.0 doesn't (unused `@param`s in `snippets/gamma-money.liquid` and `snippets/gamma-store-hours-entry.liquid`); they are on `dev` too and outside this branch.
 
 ## References
 - The header revamp's sweep: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-02-b8d5cc3-revamp-header/evidence/header-sweep.mjs`. G30's verification note for T35 records French on one line from 1360 px, two lines from 770 to 1350 px and three lines at 750 and 760 px only; English one line from 1270 px.

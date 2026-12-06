@@ -2014,10 +2014,16 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 @container gamma-header (750px <= width < 1100px) {
   .header-menu .menu-list:has(.gamma-menu-rows) {
+    /* 14 px links keep French to two lines from 750 px. */
     --gamma-menu-gap: 4px;
-    --gamma-menu-size: 15px;
-    /* 1 px under the wide header's padding keeps French to two lines from 750 px. */
+    --gamma-menu-size: 14px;
     --gamma-menu-pad: 5px;
+  }
+
+  /* Lines stay under 500 px, so the menu never fits on one line here (English would at 970 px).
+     The padding keeps the menu's column as wide as before, with the lines centred in it. */
+  .menu-list .gamma-menu-rows {
+    padding-inline: max(0px, (100% - 500px) / 2);
   }
 
   #header-component .header__columns:has(.gamma-menu-rows) {
