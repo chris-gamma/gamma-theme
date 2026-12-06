@@ -1969,7 +1969,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   text-decoration-line: none;
 }
 
-/* A 2 px Coal underline grows under the hovered, focused, open or current item. */
+/* A 2 px Coal underline grows under one item: the active one (its panel open, or under the pointer),
+   else the hovered one, and under the item with keyboard focus. The current section keeps a 1 px bar. */
 .menu-list .gamma-menu-rows .menu-list__link-title::after {
   content: '';
   position: absolute;
@@ -1981,9 +1982,16 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
 }
 
-.menu-list .gamma-menu-rows .menu-list__list-item:is(:hover, :focus-within) .menu-list__link-title::after,
-.menu-list .gamma-menu-rows .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__link-title::after,
-.menu-list .gamma-menu-rows .menu-list__link:is(.menu-list__link--active, [aria-current='page']) .menu-list__link-title::after {
+.menu-list .gamma-menu-rows .menu-list__link:where(.menu-list__link--active, [aria-current='page']) .menu-list__link-title::after {
+  block-size: 1px;
+  transform: scaleX(1);
+}
+
+/* Horizon marks the active item's link, or its submenu button, as expanded. */
+.menu-list .gamma-menu-rows > .menu-list__list-item:has([aria-expanded='true']) .menu-list__link-title::after,
+.menu-list .gamma-menu-rows:not(:has([aria-expanded='true'])) > .menu-list__list-item:hover .menu-list__link-title::after,
+.menu-list .gamma-menu-rows > .menu-list__list-item:has(:focus-visible) .menu-list__link-title::after {
+  block-size: 2px;
   transform: scaleX(1);
 }
 
@@ -2006,9 +2014,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 /* On two lines, the open item's way down to its panel crosses the second line, whose items paint
    above Horizon's safety box. The box goes above them while the pointer moves; at rest, the item
-   under the pointer takes it as usual. */
-.menu-list .gamma-menu-rows .menu-list__link[data-safety-box='true']::after {
+   under the pointer takes it as usual. An item without a panel has no box: with no trigger around
+   its link, the box would span the whole header row and hold the pointer over every other item. */
+.menu-list .gamma-menu-rows .menu-list__trigger > .menu-list__link[data-safety-box='true']::after {
   z-index: 1;
+}
+
+.menu-list .gamma-menu-rows .menu-list__list-item > .menu-list__link[data-safety-box='true']::after {
+  display: none;
 }
 
 /* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the
