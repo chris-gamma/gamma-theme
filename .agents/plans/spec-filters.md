@@ -2,6 +2,8 @@
 
 Status: ready
 Repository: gamma-theme · Branch: `feature/spec-filters` from current `dev`. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
+Verified against: `dev` at `3158dff` (when written)
+Specs: `docs/development-plan.md`: G39 (Typed specifications and filters)
 
 ## Goal
 Customers narrow a collection or search by the facts that decide a purchase: gas or battery, the battery system, engine size, tool only or set, on sale, and the fit of chains and bars. The same facts, stored once as typed data, show in the specification table and the key specifications in both languages, so nothing is entered twice.
@@ -119,8 +121,11 @@ None.
 ## Progress
 Not started.
 
+## Review
+No review yet.
+
 ## References
 - Development plan: G39, S11, Q54–Q56, G02 (requirement 6), G07 (requirements 6–8), G09, G12, G27, F2, F4 and Q37, store data item 9.
-- Product page revamp plan: `docs/plans/revamp-product-page.md` (key specifications, R5–R8).
+- Product page revamp plan: [revamp-product-page.md](revamp-product-page.md) (key specifications, R5–R8).
 - Shopify: [Storefront filtering](https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering), [the `filter` object](https://shopify.dev/docs/api/liquid/objects/filter), [Search & Discovery filters](https://help.shopify.com/en/manual/online-store/search-and-discovery/filters).
 - Reference product: `stihl-gta-26-battery-pruning-saw-set` on Gamma-Dev.

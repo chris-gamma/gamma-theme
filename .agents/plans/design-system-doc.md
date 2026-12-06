@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `chore/design-system-doc` from current `dev`. It starts after the business pages revamp (T54, `feature/revamp-business-pages`) is integrated, the last of the revamp's branches; Chris chose on 2026-12-04 to write the document (Q50).
+Verified against: `dev` at `07a730d` (when written)
+Specs: none
 
 ## Goal
 `PRODUCT.md` says the development plan's "Visual design language" wins where `PRODUCT.md` or `DESIGN.md` disagree, but there is no `DESIGN.md`, and the design-review skill still says neither file exists. Impeccable reads `DESIGN.md` as its design context when it exists; without it every critique, audit, polish and harden run rebuilds that context from the plan and the code. Once the revamp's surfaces exist, a `DESIGN.md` taken from the shipped theme gives those runs one accurate source.
@@ -41,10 +43,13 @@ AGENTS.md applies. Impeccable: `document`, `detect` and `critique` only; never `
 ## Steps
 1. Run `document` in scan mode; correct anything that isn't the theme's value; add R3's text (A1–A3).
 2. Update the design-review skill and `.shopifyignore` (A4).
-3. `npm run check:all` (A5) and the development plan's T46 row.
+3. `npm run check:all` (A5) and the T46 row in the [roadmap](roadmap.md).
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - `PRODUCT.md:53` (the reference to `DESIGN.md`); `.agents/skills/design-review/SKILL.md:23-30`.

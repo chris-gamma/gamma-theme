@@ -1,7 +1,9 @@
 # Cart revamp (T39; G28)
 
 Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-cart` from current `dev`. It starts after the product page revamp (T38, `feature/revamp-product-page`) is integrated, as the development plan's order sets.
+Repository: gamma-theme · Branch: `feature/revamp-cart` from current `dev`. It starts after the product page revamp (T38, `feature/revamp-product-page`) is integrated, as the [roadmap](roadmap.md) sets.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G28 (Cart)
 
 ## Goal
 The cart confirms what the customer is buying and what it earns. In the drawer, the total and « Payer » stay in view however long the cart is; the cart page gives the same lines and a summary plate in the same visual language.
@@ -94,6 +96,9 @@ None.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T39), G28.

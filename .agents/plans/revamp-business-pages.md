@@ -2,6 +2,8 @@
 
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-business-pages` from current `dev`. It starts after the footer revamp (T40, `feature/revamp-footer`) is integrated, because the contact page uses its hours table style.
+Verified against: `dev` at `07a730d` (when written)
+Specs: `docs/development-plan.md`: G31 (Business-information pages)
 
 ## Goal
 The contact page and the long-text business pages (About, service, warranty, policy, rental terms, FAQ) read like the rest of the storefront.
@@ -65,6 +67,9 @@ None.
 
 ## Progress
 Not started.
+
+## Review
+No review yet.
 
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T54), G31, store data item 11, Q42.

@@ -1,7 +1,9 @@
 # Product page revamp (T38; G27)
 
 Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-product-page` from current `dev`. It starts after the ad band (T53, `feature/ad-band`) and typed specifications and filters (T56, `feature/spec-filters`) are integrated, as the development plan's order sets.
+Repository: gamma-theme · Branch: `feature/revamp-product-page` from current `dev`. It starts after the ad band (T53, `feature/ad-band`) and typed specifications and filters (T56, `feature/spec-filters`) are integrated, as the [roadmap](roadmap.md) sets.
+Verified against: `dev` at `3158dff` (when written)
+Specs: `docs/development-plan.md`: G27 (Product page)
 
 ## Goal
 The product page reads as the equipment's data plate. A customer sees brand, title, price and the key specifications first, then the choices and the purchase, with the gallery beside them and the full description, Gamma's advice and the information rows below at reading width.
@@ -116,9 +118,12 @@ None.
 ## Progress
 Not started.
 
+## Review
+No review yet.
+
 ## References
 - Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T38), G27, store data item 9, Q49.
-- Typed specifications and filters: `docs/plans/spec-filters.md` (T56).
+- Typed specifications and filters: [spec-filters.md](spec-filters.md) (T56).
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/product-{fr,en}-{390,1440}.png` and `product-set-*.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t38-t39.md`:
   - The details group's phone padding rule is in `blocks/_product-details.liquid`; the plate's top edge would sit on `.product-information .product-details > .group-block`, a class above Horizon's rule; the price and title rules today are the `.product-details` ones in `assets/gamma-branding.css`; pickup is `.product__pickup-availabilities`.
