@@ -1994,6 +1994,7 @@ Independent local work can proceed while these are resolved. Resolve each before
 | Q56 | What "on sale" means for the filter and who keeps it current (T56) | G39, G22 | 2026-12-05: a variant whose compare-at price is above its price or that a public campaign offer covers; the campaign app sets and clears `custom.on_sale` with the campaign schedule and a daily compare-at check |
 | Q57 | Whether the current section's menu bar stays while another item is hovered or open, where both are the same 2 px bar today (T57) | G30 | 2026-12-05: it stays, drawn at 1 px; hover, keyboard focus and the open panel use 2 px |
 | Q58 | Whether T57 removes Horizon's safety box from menu items without a panel, where it spans the whole header row and covers the other items while the pointer moves | G30 | 2026-12-05: yes, inside Gamma's menu rows, kept through Horizon updates |
+| Q59 | What gives if the external-link icon on « Location » (Q52) costs one of the menu's line counts: G30's record leaves English 0–19 px to stay on one line at 1280 px and French 6 px to stay on two lines in a 740 px header (T48) | G30 | 2026-12-06: the icon shows at every width, and the menu's spacing is tightened where needed until every line count holds, English's 1280 px point included |
 
 ### Material requirement and architecture decisions
 
