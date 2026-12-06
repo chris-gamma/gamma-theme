@@ -2006,9 +2006,14 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 /* On two lines, the open item's way down to its panel crosses the second line, whose items paint
    above Horizon's safety box. The box goes above them while the pointer moves; at rest, the item
-   under the pointer takes it as usual. */
-.menu-list .gamma-menu-rows .menu-list__link[data-safety-box='true']::after {
+   under the pointer takes it as usual. An item without a panel has no box: with no trigger around
+   its link, the box would span the whole header row and hold the pointer over every other item. */
+.menu-list .gamma-menu-rows .menu-list__trigger > .menu-list__link[data-safety-box='true']::after {
   z-index: 1;
+}
+
+.menu-list .gamma-menu-rows .menu-list__list-item > .menu-list__link[data-safety-box='true']::after {
+  display: none;
 }
 
 /* Panels keep normal text flow under a centred, balanced menu, and may fill the window below the

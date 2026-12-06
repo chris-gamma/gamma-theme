@@ -59,7 +59,9 @@ AGENTS.md applies, including its pre-launch allowance.
 4. Run A6 and A7, then update G30's record and the T57 row in the development plan.
 
 ## Progress
-- Not started.
+- Done: step 1 (failures confirmed on `dev`: Service holds the bar gliding to Location; a press on Pièces released off it leaves a second bar; the current item's bar matches hover). Step 2: panel-less items have no box; A1 passes and A2's straight paths pass.
+- Remaining: steps 3 and 4.
+- Notes: evidence and the extended probes (`path-all.mjs`, `down-all.mjs`, `ppath.mjs`, `mega5-768-1024.mjs`) are in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-db45181-menu-underline-hover/`. `probe.mjs` needs a settle step before its first `pointerPath` (`paths-settled.json`): without it the first path fails on `dev` too. Its diagonal paths fail the same way on `dev` (Horizon's link-wide box, out of scope).
 
 ## References
 - Evidence and probes: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-05-34c2cf0-menu-underline/` (`layout.mjs` for each item's safety-box containing block, `path.mjs`, `focus.mjs`, `down.mjs`).
