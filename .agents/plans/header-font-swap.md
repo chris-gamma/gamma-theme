@@ -64,12 +64,18 @@ AGENTS.md applies, including its pre-launch allowance.
 5. Finish: README and G30's and G33's records (A7), then `npm run check:all` (A3).
 
 ## Progress
-The earlier plan's preload is done in `86cabb1` (regular face and README entry); A1 to A7 as written now haven't been run. Evidence so far: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-06-86cabb1-header-font-swap/` (`a1-compare.txt`, `lab-summary.txt`, the `diag-*` logs).
-- Font: Inter 400 is loaded at first contentful paint in all 32 cold loads (on `ea7c16b` it isn't in any Fast 4G load), and the font-swap shifts under Fast 4G (10.6–11.3 s, menu triggers and store links) are gone.
-- Remaining on `86cabb1`, and also on `ea7c16b`: up to 0.0134 at 1024 px unthrottled and 0.0027 under Fast 4G. The row moves when its script settles a step just before DOMContentLoaded (none with `gamma-status-row.js` blocked); in French it settled on step 2 at 390 px and 4 at 768 px, where the container queries give 5. The menu at 750–1024 px and the phone search icon move 12–63 ms after first paint; their timing matched `overflow-list.js` arriving, but the cause isn't confirmed (References).
-- The earlier phone LCP measurements are in D3.
-- A3 passed on `86cabb1`: 53 Theme Check warnings (as on `dev`), no errors, 31 tests.
-- Next: O1, then step 1.
+Stopped at step 4 under D7: the header fix meets A1 but holds back first paint far beyond A2's limits on desktop. Waiting for Chris's decision; nothing changed since. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-7dd284d-header-font-swap/` (`lab-summary.txt`, `lab-times.log`, `load.log`, the sweep and diag JSON; `draft-docs.diff` holds the README and spec text for the current fix, not committed).
+- Done: the preload (`86cabb1`); the row's step settled in the first frame by an inline script after the row (`c77ed53`); first paint held until the header group is parsed by `<link rel="expect" href="#MainContent" blocking="render">` in `layout/theme.liquid` (`932ae5e`). Steps 1–3 done; README, specs and A7 not done.
+- Causes (step 1, `diag-parse-*.json`): the header moves because first paint comes before it's parsed (pointer: two or three of six menu items parsed, no `shopify-account`, menu 60 → 100 px and logo 12 px down; phone: search icon 286 → 60 px as Horizon's `:not(:has(shopify-account))` grid rule stops matching). `overflow-list.js` isn't involved. Chromium releases a `rel=expect` block when the target element is inserted, not when it's closed, so `#header-component` didn't hold paint and `#MainContent` does. The row moves when the module settles a step after first paint. Today's French content gives no step difference at 390 or 768 px, so A4's row cases come from the long announcement.
+- A1 and A4 on `932ae5e` (two runs): 0 of 80 loads per run with a row or header shift (56 matrix, 12 long announcement, 12 header-split through a local proxy that holds the HTML 400 ms after the second menu item); Inter 400 at first paint and the header parsed at first paint in every load; the long announcement settles 5→6, 0→6, 3→6, 4→6 with no shift. The `dev` sweep, A5's comparison with `dev` and A6's `dev` captures and WebKit run aren't done.
+- A5 on `932ae5e`: resize 1440 → 390 → 1440 gives the fresh-load steps (normal and long announcement); the cut announcement opens and closes by click, Enter and Escape with focus kept.
+- A2 (fails, `lab-summary.txt`; load sampled, 1-minute load ≤ 2.1 in every run; the earlier unmonitored 86cabb1 and dev runs are set aside in `lab-uncontrolled/` and were rerun): medians FCP/LCP in ms.
+  - Phone, 4×: 86cabb1 4058/4440 and 4070/4442; branch 4248/4438 (FCP +190). 6×: 86cabb1 4084/4532 and 4102/4570; branch 4350/4510 (FCP +266).
+  - Desktop, 4×: dev 786/2346; branch 2016/2182 (FCP +1230). 6×: dev 1114/3532; branch 2894/3124 (FCP +1780).
+  - The row fix alone (`c77ed53`): phone 4086/4450 at 4×, 4148/4644 at 6× (LCP +112 at 6×, just over the 100 ms allowance); desktop 846/2442 and 1122/3626 (within).
+  - The accepted preload cost restated: dev against 86cabb1 on the phone, LCP 4226 → 4440 (4×) and 4312 → 4532 (6×), FCP 3784 → 4058 and 3818 → 4084; none on desktop.
+- A3 on `7dd284d`: `npm run check:all` passed (53 Theme Check warnings, no errors, 31 tests). Not rerun on `932ae5e`; no JavaScript asset changed.
+- Next, once Chris decides: replace or narrow the header fix (the phone icon could take server-rendered placement from whether customer accounts are on; the half-parsed menu has no cheap fix found), then the `dev` baseline, A5–A7 and the checks.
 
 ## Review
 No review yet.
