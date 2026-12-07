@@ -1242,7 +1242,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 */
 .gamma-product-card .quick-add button.quick-add__button {
   --quick-add-collapsed-width: var(--gamma-control-height);
-  --quick-add-icon-width: calc(var(--gamma-control-height) - 3px);
+  --quick-add-icon-width: calc(var(--gamma-control-height) - 2px);
   block-size: var(--gamma-control-height);
   border: 1.5px solid var(--gamma-color-coal);
   border-radius: var(--gamma-radius-card);
