@@ -1,7 +1,7 @@
 # Product card presets: the plate in new sections (T51)
 
-Status: draft
-Repository: gamma-theme · Branch: `fix/product-card-presets` from current `dev`. It starts after the backorder wording fix (T50, `fix/backorder-wording`) is integrated.
+Status: in review
+Repository: gamma-theme · Branch: `fix/product-card-presets`, stacked on the backorder wording fix (T50, `fix/backorder-wording`) at Chris's request, and rebased onto `dev` with it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/design-language.md`: G25 (Design language foundation)
 
@@ -44,7 +44,8 @@ AGENTS.md applies, including its pre-launch allowance.
 2. Finish. Run `npm run check:all`, then update G25's record in `specs/design-language.md`, with A2 listed for Chris (A3).
 
 ## Progress
-Not started.
+- Step 1: the four presets' card blocks take the templates' settings (Paper `#ffffff`, solid 1 px `#dcdde0` border, 2 px radius, 12 px padding, gap 4) and the status block after the price, each marked with a `/* Gamma: … */` comment; README's product card entry names them. Theme Check reports nothing in either section. The templates' cards also carry the specification line's text block and swatches, which R1 doesn't list, so the presets don't add them.
+- Step 2: G25's verification note goes in with the integration, as AGENTS.md says. A2 is Chris's theme editor check, not run.
 
 ## Review
 No review yet.
