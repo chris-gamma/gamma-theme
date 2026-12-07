@@ -116,8 +116,8 @@ Reworded sentences (R2's third kind), old → new:
 - `overview.md`, the shape of a feature: "Implementation records and test logs don't belong here:" → "… don't belong in the specs:"
 - `overview.md`, "Progress tracking": "this plan needs only enough information to maintain the requirements and current acceptance state." → "the specs need only enough information …"; "Record material changes … in the decision table below." → "… in the decisions log." (linked to its material decisions)
 - `decisions.md`, Q26: "This departs from the colour roles above (" → "This departs from the colour roles in the visual design language (" (linked)
-- `decisions.md`, M01: "with feature scope and status tracked here" → "… tracked in the development plan"
-- `decisions.md`, M29: "replace G22's specification and the app track here," → "… the app track in the development plan,"
+- `decisions.md`, M01: "with feature scope and status tracked here" → "… tracked in the specs and the roadmap"
+- `decisions.md`, M29: "replace G22's specification and the app track here," → "… the app track in the roadmap,"
 
 Calls made without the plan:
 - Every feature is a `##` section with `###` subsections in its spec file, so `design-language.md` keeps "Phase 7 — Storefront design language" as a `##` section holding only its introduction and gate 2 mapping, beside "Building the revamp", "Completing the revamp", G25 and the store data. If a nested Phase 7 is preferred, only heading levels change; anchors stay.
@@ -130,7 +130,11 @@ Calls made without the plan:
 - `design-system-doc.md` has no Specs line, but its goal and requirement 3 named the development plan's "Visual design language" as PRODUCT.md's authority; both now name `specs/design-language.md`, as PRODUCT.md does.
 
 ## Review
-No review yet.
+Independent read-only review of `86c8888`:
+- F1: the SCS proposal's line 3 linked "the visual design language" to the overview: fixed, it links `specs/design-language.md#visual-design-language`.
+- F2: AGENTS.md's plan workflow still added the verification note "to the development plan": fixed, it says "to its spec", as the `integrate` skill does.
+- F3: M01 and M29 were reworded to name "the development plan" (R2 allows only a spec, the roadmap or the decisions log): fixed, they name the specs and the roadmap.
+- F4: the `integrate` skill's first ID check prints `PRODUCT.md` line 3 ("approved") and the SCS proposal's line 3 ("G18", "Gamma-Dev"): both words were already on those lines on `dev` and only the links changed, the same case Chris accepted for T58; no change.
 
 ## References
 - Plan-work's description of specs and the decisions log: `/home/chris/.agents/skills/plan-work/SKILL.md`; implement-plan's step 7 on folding verification notes into specs: `/home/chris/.agents/skills/implement-plan/SKILL.md`.
