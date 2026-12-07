@@ -1,7 +1,7 @@
 # Home page revamp (T37; G29)
 
 Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-home` from current `dev`. It starts after the product card presets fix (T51, `fix/product-card-presets`) is integrated, as the [roadmap](roadmap.md) sets. The header font fix (T49) lands before it, and this branch's LCP check relies on it.
+Repository: gamma-theme · Branch: `feature/revamp-home`, stacked on the card fixes at Chris's request: on `fix/product-card-presets` (T51, `6de7528`), which sits on `fix/backorder-wording` (T50), `fix/quick-add-collapsed-label` (T45) and the header font fix (T49, `fix/header-font-swap`). Once those are integrated, the stack is rebased onto `dev` with `git rebase --update-refs`. Worktree: `.claude/worktrees/revamp-home`.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G29 (Home page)
 
@@ -86,8 +86,10 @@ None.
 4. Finishing: the state matrix, revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A8–A10.
 
 ## Progress
-Not started.
-
+- Base checks on `6de7528`: `npm run check:all` passed; Theme Check 0 errors, 53 warnings (the known Horizon set).
+- Step 2 code done: `sections/gamma-split-hero.liquid` with its two schema strings, the hero search rules extended to it, the README note, and the template swapped with the heading and search blocks' IDs kept (section ID `hero_jVaWmY` kept too, so Admin translations stay keyed to it). The heading block is now Coal, start-aligned, `max_width` none; the search block fills the text column (capped at 35rem). The template's second hero image (`stihl-tsa300-action.jpg`) is dropped with Horizon's hero.
+- Calls: the text column takes the padding settings, so the photograph stays full height against the header and the next section, as in revision G; on phones the bottom padding sits between the search and the photograph. Revision G's 1 px rule under the hero isn't in the requirements and isn't added (the doors branch sits there).
+- Waiting: all rendered work (steps 1–4's captures, LCP trace, French text check) until the header font fix's `theme dev` on port 9293 has stopped.
 ## Review
 No review yet.
 

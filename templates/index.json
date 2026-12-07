@@ -10,7 +10,7 @@
 {
   "sections": {
     "hero_jVaWmY": {
-      "type": "hero",
+      "type": "gamma-split-hero",
       "blocks": {
         "text_YLPk4p": {
           "type": "text",
@@ -18,8 +18,8 @@
           "settings": {
             "text": "<h1>Reliable performance. Professional results.<br/>Anywhere you work.</h1>",
             "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
+            "max_width": "none",
+            "alignment": "left",
             "type_preset": "h1",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
@@ -27,7 +27,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
+            "text_color": "{{ settings.color_palette.foreground }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -42,7 +42,7 @@
           "type": "gamma-search-entry",
           "settings": {
             "placeholder": "",
-            "width": "custom",
+            "width": "fill",
             "custom_width": 60,
             "border_radius": 2,
             "border_width": 2,
@@ -63,38 +63,12 @@
         "text_YLPk4p",
         "gamma_search_entry_Vk8T2p"
       ],
-      "name": "t:names.hero",
+      "name": "t:gamma_split_hero.name",
       "settings": {
-        "media_type_1": "image",
-        "image_1": "shopify://shop_images/stihl-hs82-action.jpg",
-        "media_type_2": "image",
-        "image_2": "shopify://shop_images/stihl-tsa300-action.jpg",
-        "stack_media_on_mobile": true,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#12121299",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72,
-        "background_color": "{{ settings.color_palette.color1 }}"
+        "image": "shopify://shop_images/stihl-hs82-action.jpg",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 56,
+        "padding-block-end": 56
       }
     },
     "gamma_promotions": {
