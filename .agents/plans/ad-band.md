@@ -85,6 +85,7 @@ Layout values follow "Visual design language" in `specs/design-language.md` (Coa
 - D3: The ad band's per-instance values are written on its own element, and the art uses a `<picture>` with a phone source; no script.
 - D4: The test ad band is never committed; Chris adds the first real one in the theme editor when its content exists (Q38).
 - D5 (Q51, Chris, 2026-12-04): the ad band's small and large stage heights are as R2 gives them, one step of about 100 px and 8vw either side of medium.
+- D6 (Chris, 2026-12-07): the ad heading is the private block `_gamma-ad-heading`, so only the ad band offers it; as a public theme block every section that takes theme blocks would list it.
 
 ## Open decisions
 None.
@@ -113,7 +114,7 @@ None.
 3. Finishing: performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded.
 
 ## Progress
-- Done: step 2's code. `sections/gamma-ad-band.liquid` (disabled in the header group, taking only the ad heading, `text` and `button` blocks) renders `snippets/gamma-ad-plate.liquid`; `blocks/gamma-ad-heading.liquid` is the ad heading. Each component keeps its CSS in its own `{% stylesheet %}`; `assets/gamma-branding.css` is unchanged. Strings are in a `gamma_ad_band` group in both schema locales and `gamma_ad_band.advice` in both storefront locales; R5's table is followed, with Horizon's keys reused for the background and text colours, the heading, size, padding, top and bottom, start, centre and end and the nine positions.
+- Done: step 2's code. `sections/gamma-ad-band.liquid` (disabled in the header group, taking only the ad heading, `text` and `button` blocks) renders `snippets/gamma-ad-plate.liquid`; `blocks/_gamma-ad-heading.liquid` is the ad heading, private to the ad band (D6). Each component keeps its CSS in its own `{% stylesheet %}`; `assets/gamma-branding.css` is unchanged. Strings are in a `gamma_ad_band` group in both schema locales and `gamma_ad_band.advice` in both storefront locales; R5's table is followed, with Horizon's keys reused for the background and text colours, the heading, size, padding, top and bottom, start, centre and end and the nine positions.
 - Done: step 3's `README.md` note, in "Updating Horizon".
 - Left: the local test instance and step 2's rendered checks; step 3's performance check, Impeccable, `get_change_risk`, and the roadmap and spec updates; Chris's theme editor check. `npm run check:all` hasn't run on these commits yet (the machine was reserved for lab measurements); run it on the branch tip.
 - The performance check's baseline is the branch base `6de7528`, not `927b82d`, because the branch is stacked.
