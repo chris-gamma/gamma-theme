@@ -570,12 +570,12 @@ product-recommendations .section-resource-list__content:has(> *),
   font-size: 1.0625rem;
 }
 
-/* The hero keeps its layout and uses the shared search control size. */
-.hero .gamma-search-entry .gamma-search-entry__field {
+/* Both heroes keep their layout and use the shared search control size. */
+:is(.hero, .gamma-split-hero) .gamma-search-entry .gamma-search-entry__field {
   min-block-size: var(--gamma-hero-field-height);
 }
 
-.hero .gamma-search-entry .gamma-search-entry__input {
+:is(.hero, .gamma-split-hero) .gamma-search-entry .gamma-search-entry__input {
   font-size: var(--gamma-type-reading-size);
 }
 

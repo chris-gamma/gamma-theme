@@ -1,0 +1,243 @@
+{%- comment -%}
+  Split hero: the page's heading and search on the left and a photograph filling the right half to the
+  viewport's edge. Phones show the text first and the photograph below it at 4:3. The layout is fixed;
+  merchants choose the photograph, the background and the padding around the text.
+{%- endcomment -%}
+
+{%- liquid
+  assign image = section.settings.image
+  # The first section is the likely LCP element; Shopify reports no index in the theme editor.
+  assign priority = true
+  if section.index > 1 and request.design_mode == false
+    assign priority = false
+  endif
+-%}
+
+{% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+<div class="section-background color-custom-{{ section.id }}"></div>
+<div class="section gamma-split-hero color-custom-{{ section.id }}">
+  <div class="gamma-split-hero__content">
+    <div
+      class="gamma-split-hero__blocks spacing-style"
+      style="{% render 'spacing-style', settings: section.settings %}"
+    >
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+  <div class="gamma-split-hero__media">
+    {%- if image != blank -%}
+      {%- if priority -%}
+        {{-
+          image
+          | image_url: width: 2400
+          | image_tag:
+            widths: '600, 900, 1200, 1600, 2000, 2400',
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            loading: 'eager',
+            fetchpriority: 'high'
+        -}}
+      {%- else -%}
+        {{-
+          image
+          | image_url: width: 2400
+          | image_tag: widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 750px) 50vw, 100vw'
+        -}}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .section.gamma-split-hero {
+    grid-template-columns: var(--full-page-grid-with-margins);
+    grid-template-areas: 'margin-left content margin-right' 'media media media';
+  }
+
+  .gamma-split-hero > .gamma-split-hero__content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .gamma-split-hero > .gamma-split-hero__media {
+    grid-area: media;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--gamma-color-concrete);
+  }
+
+  @media screen and (min-width: 750px) {
+    .section.gamma-split-hero {
+      grid-template-columns:
+        var(--full-page-grid-margin) calc(var(--full-page-grid-central-column-width) / 2)
+        calc(var(--full-page-grid-central-column-width) / 2) var(--full-page-grid-margin);
+      grid-template-areas: 'margin-left content media media';
+    }
+
+    .gamma-split-hero > .gamma-split-hero__content {
+      padding-inline-end: var(--page-margin);
+    }
+
+    .gamma-split-hero > .gamma-split-hero__media {
+      aspect-ratio: auto;
+      min-block-size: 520px;
+    }
+  }
+
+  .gamma-split-hero__media > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gamma-split-hero__blocks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-inline-size: 35rem;
+  }
+
+  .gamma-split-hero__blocks > * {
+    max-inline-size: 100%;
+  }
+
+  /* The display role: the home page's heading. */
+  .gamma-split-hero .text-block.h1,
+  .gamma-split-hero .text-block.h1 > :is(h1, h2, p) {
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 1;
+  }
+
+  .gamma-split-hero .text-block.h1 > :is(h1, h2, p) {
+    max-inline-size: 15ch;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gamma-split-hero .text-block.h1,
+    .gamma-split-hero .text-block.h1 > :is(h1, h2, p) {
+      font-size: 2.5rem;
+    }
+  }
+
+  .gamma-split-hero .gamma-search-entry {
+    width: 100%;
+  }
+
+  .gamma-split-hero .gamma-search-entry__form {
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  .gamma-split-hero .gamma-search-entry .gamma-search-entry__instruction {
+    padding: 0;
+    color: var(--gamma-color-ink);
+    background-color: transparent;
+    font-size: var(--gamma-type-label-size);
+    text-align: start;
+  }
+
+  @media (forced-colors: active) {
+    .gamma-split-hero > .gamma-split-hero__media {
+      border: 1px solid CanvasText;
+    }
+
+    .gamma-split-hero .gamma-search-entry .gamma-search-entry__instruction {
+      border: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_split_hero.name",
+  "tag": "section",
+  "class": "section-wrapper",
+  "blocks": [
+    {
+      "type": "text"
+    },
+    {
+      "type": "gamma-search-entry"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:gamma_split_hero.image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:gamma_split_hero.name",
+      "category": "t:categories.banners",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "settings": {
+            "type_preset": "h1",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "search": {
+          "type": "gamma-search-entry",
+          "settings": {
+            "width": "fill",
+            "border_radius": 2,
+            "border_width": 2,
+            "background_color": "#ffffff",
+            "background_opacity": 100,
+            "text_color": "#111111",
+            "border_color": "#111111"
+          }
+        }
+      },
+      "block_order": ["heading", "search"]
+    }
+  ]
+}
+{% endschema %}
