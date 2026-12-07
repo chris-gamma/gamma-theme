@@ -134,7 +134,7 @@
 
   .gamma-door__line {
     color: var(--gamma-color-ink);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     line-height: 1.5;
     text-wrap: pretty;
     overflow-wrap: break-word;
@@ -173,6 +173,10 @@
 
     .gamma-door__title {
       font-size: 1.625rem;
+    }
+
+    .gamma-door__line {
+      font-size: 0.9375rem;
     }
 
     .gamma-door__arrow {
@@ -214,6 +218,15 @@
 
     .gamma-door:focus-visible {
       outline-color: Highlight;
+    }
+
+    /* Forced colours paint the transparent underline, so it's added on hover instead. */
+    .gamma-door__title {
+      text-decoration-line: none;
+    }
+
+    a.gamma-door:hover .gamma-door__title {
+      text-decoration-line: underline;
     }
   }
 {% endstylesheet %}
