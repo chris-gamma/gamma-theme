@@ -16,8 +16,6 @@
     {%- endif -%}
 
     {%- render 'view-transition-opt-in' -%}
-    {%- comment -%} Gamma: hold first paint until the header group is parsed (main starts after it), so the header doesn't paint half-built and then move. {%- endcomment -%}
-    <link rel="expect" href="#MainContent" blocking="render">
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
