@@ -215,6 +215,9 @@
     "call": "Call us",
     "new_tab": "(new tab)"
   },
+  "gamma_ad_band": {
+    "advice": "Advice"
+  },
   "gamma_map": {
     "show": "Show interactive map",
     "hide": "Turn off interactive map",

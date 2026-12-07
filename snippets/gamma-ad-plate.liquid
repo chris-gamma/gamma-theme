@@ -1,0 +1,406 @@
+{%- doc -%}
+  Renders an ad plate: a stage filled with the art, the ad's copy set on it, and an optional Coal strip
+  of facts with the store's phone. Every value comes from the settings passed in and is written on the
+  plate's own element, so each instance is independent of every other.
+
+  @param {object} ad - The ad's settings (the ad band section's settings).
+  @param {string} id - Unique ID for scoping the colour overrides, such as the section ID.
+  @param {string} [content] - The copy's rendered blocks (ad heading, text and button).
+  @param {string} [loading] - `eager` or `lazy` (default) for the art.
+
+  @example
+  {% render 'gamma-ad-plate', ad: section.settings, id: section.id, content: blocks_content, loading: 'lazy' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign image = ad.image
+  assign phone_image = ad.image_mobile
+  assign art = image | default: phone_image
+
+  if ad.custom_focal_point
+    assign focal = ad.focal_x | append: '% ' | append: ad.focal_y | append: '%'
+    assign focal_phone = ad.focal_x_mobile | append: '% ' | append: ad.focal_y_mobile | append: '%'
+  else
+    assign focal = '50% 50%'
+    if art != blank
+      assign point = art.presentation.focal_point
+      assign focal = point.x | append: '% ' | append: point.y | append: '%'
+    endif
+    assign focal_phone = focal
+    if phone_image != blank
+      assign point = phone_image.presentation.focal_point
+      assign focal_phone = point.x | append: '% ' | append: point.y | append: '%'
+    endif
+  endif
+
+  case ad.height
+    when 'small'
+      assign height = 'clamp(320px, 26vw, 420px)'
+      assign ratio = 'auto'
+    when 'large'
+      assign height = 'clamp(520px, 42vw, 640px)'
+      assign ratio = 'auto'
+    when '16-9', '21-9'
+      assign height = 'auto'
+      assign ratio = ad.height | replace: '-', ' / '
+    else
+      assign height = 'clamp(420px, 34vw, 520px)'
+      assign ratio = 'auto'
+  endcase
+  assign ratio_phone = ad.ratio_mobile | default: '4-5' | replace: '-', ' / '
+
+  # A position is `<top|middle|bottom>-<left|center|right>`; it places the copy on the stage, and the
+  # automatic alignment follows its horizontal part.
+  assign edges = 'top:start,middle:center,bottom:end,left:start,center:center,right:end' | split: ','
+  assign positions = ad.position | append: ',' | append: ad.position_mobile | split: ','
+  assign places = ''
+  assign aligns = ''
+  for position in positions
+    assign parts = position | split: '-'
+    for edge in edges
+      assign pair = edge | split: ':'
+      if parts[0] == pair[0]
+        assign block_edge = pair[1]
+      endif
+      if parts[1] == pair[0]
+        assign inline_edge = pair[1]
+      endif
+    endfor
+    assign align = ad.text_alignment
+    if align == 'auto' or align == blank
+      assign align = inline_edge
+    endif
+    assign places = places | append: block_edge | append: ' ' | append: inline_edge | append: ','
+    assign aligns = aligns | append: align | append: ','
+  endfor
+  assign places = places | split: ','
+  assign aligns = aligns | split: ','
+
+  assign backing = 'transparent'
+  assign backing_padding = '0px'
+  if ad.backing_color != blank and ad.backing_color.alpha != 0
+    assign backing = ad.backing_color
+    assign backing_padding = ad.backing_padding | append: 'px'
+  endif
+  assign backing_phone = 'transparent'
+  assign backing_padding_phone = '0px'
+  if ad.backing_color_mobile != blank and ad.backing_color_mobile.alpha != 0
+    assign backing_phone = ad.backing_color_mobile
+    assign backing_padding_phone = ad.backing_padding_mobile | append: 'px'
+  endif
+
+  case settings.page_width
+    when 'wide'
+      assign content_width = '2400px'
+    when 'normal'
+      assign content_width = '1920px'
+    else
+      assign content_width = '1440px'
+  endcase
+  assign sizes = '(min-width: 750px) min(calc(100vw - 80px), ' | append: content_width | append: '), calc(100vw - 32px)'
+  assign widths = '750, 1000, 1250, 1500, 2000, 2500, 3000'
+  assign loading = loading | default: 'lazy'
+
+  assign phone = shop.phone | strip
+  assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign content = content | strip
+-%}
+
+{%- capture facts -%}
+  {%- if ad.show_foot -%}
+    {%- assign fact_label = ad.fact_1_label | strip -%}
+    {%- assign fact_text = ad.fact_1_text | strip -%}
+    {%- if fact_label != blank and fact_text != blank -%}
+      <div class="gamma-ad-plate__fact">
+        <dt>{{ fact_label | escape }}</dt>
+        <dd>{{ fact_text | escape }}</dd>
+      </div>
+    {%- endif -%}
+    {%- assign fact_label = ad.fact_2_label | strip -%}
+    {%- assign fact_text = ad.fact_2_text | strip -%}
+    {%- if fact_label != blank and fact_text != blank -%}
+      <div class="gamma-ad-plate__fact">
+        <dt>{{ fact_label | escape }}</dt>
+        <dd>{{ fact_text | escape }}</dd>
+      </div>
+    {%- endif -%}
+    {%- if phone != blank -%}
+      {%- assign advice_label = ad.advice_label | strip | escape -%}
+      {%- if advice_label == blank -%}
+        {%- assign advice_label = 'gamma_ad_band.advice' | t -%}
+      {%- endif -%}
+      <div class="gamma-ad-plate__fact">
+        <dt>{{ advice_label }}</dt>
+        <dd><a href="tel:{{ phone_digits }}">{{ phone | escape }}</a></dd>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{% render 'contrast-override', background_color: ad.background_color, text_color: ad.text_color, section_id: id %}
+<div
+  class="gamma-ad-plate{% if ad.show_frame %} gamma-ad-plate--framed{% endif %}"
+  style="
+    --gamma-ad-height: {{ height }};
+    --gamma-ad-ratio-desktop: {{ ratio }};
+    --gamma-ad-ratio-phone: {{ ratio_phone }};
+    --gamma-ad-inset-desktop: {{ ad.inset }}px;
+    --gamma-ad-inset-phone: {{ ad.inset_mobile }}px;
+    --gamma-ad-focal-desktop: {{ focal }};
+    --gamma-ad-focal-phone: {{ focal_phone }};
+    --gamma-ad-place-desktop: {{ places[0] }};
+    --gamma-ad-place-phone: {{ places[1] }};
+    --gamma-ad-align-desktop: {{ aligns[0] }};
+    --gamma-ad-align-phone: {{ aligns[1] }};
+    --gamma-ad-text-width: {{ ad.text_width }}rem;
+    --gamma-ad-backing-desktop: {{ backing }};
+    --gamma-ad-backing-phone: {{ backing_phone }};
+    --gamma-ad-backing-padding-desktop: {{ backing_padding }};
+    --gamma-ad-backing-padding-phone: {{ backing_padding_phone }};
+  "
+>
+  <div class="gamma-ad-plate__stage color-custom-{{ id }}">
+    {%- if art != blank -%}
+      <picture class="gamma-ad-plate__art{% if image == blank %} gamma-ad-plate__art--phone{% endif %}">
+        {%- if image != blank and phone_image != blank -%}
+          {%- liquid
+            assign phone_srcset = ''
+            assign width_list = widths | split: ', '
+            for width in width_list
+              assign width_value = width | plus: 0
+              if width_value <= phone_image.width
+                assign phone_url = phone_image | image_url: width: width_value
+                assign phone_srcset = phone_srcset | append: ', ' | append: phone_url | append: ' ' | append: width_value | append: 'w'
+              endif
+            endfor
+            if phone_srcset == blank
+              assign phone_url = phone_image | image_url: width: phone_image.width
+              assign phone_srcset = phone_url | append: ' ' | append: phone_image.width | append: 'w'
+            else
+              assign phone_srcset = phone_srcset | remove_first: ', '
+            endif
+          -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ phone_srcset }}"
+            sizes="calc(100vw - 32px)"
+            width="{{ phone_image.width }}"
+            height="{{ phone_image.height }}"
+          >
+        {%- endif -%}
+        {%- comment -%} The picture carries each device's focal point; the image inherits it. {%- endcomment -%}
+        {{
+          art
+          | image_url: width: 3000
+          | image_tag:
+            widths: widths,
+            sizes: sizes,
+            loading: loading,
+            alt: art.alt,
+            style: 'object-position: inherit;'
+        }}
+      </picture>
+    {%- endif -%}
+    {%- if content != blank -%}
+      <div class="gamma-ad-plate__copy">{{ content }}</div>
+    {%- endif -%}
+  </div>
+  {%- if facts != blank -%}
+    <dl class="gamma-ad-plate__foot">{{ facts }}</dl>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .gamma-ad-plate {
+    overflow: hidden;
+    background-color: var(--gamma-color-paper);
+  }
+
+  .gamma-ad-plate--framed {
+    border: 1px solid var(--gamma-color-frame);
+    border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+    border-radius: var(--gamma-radius-card);
+  }
+
+  .gamma-ad-plate__stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: var(--gamma-ad-ratio-phone);
+    padding: var(--gamma-ad-inset-phone);
+  }
+
+  .gamma-ad-plate__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    object-position: var(--gamma-ad-focal-phone);
+  }
+
+  .gamma-ad-plate__art img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* The copy: placed on the stage per device, with its alignment and an optional backing. */
+  .gamma-ad-plate__copy {
+    --gamma-ad-align: var(--gamma-ad-align-phone);
+    --text-align-default: var(--gamma-ad-align);
+
+    display: flex;
+    flex-direction: column;
+    align-items: var(--gamma-ad-align);
+    gap: 16px;
+    place-self: var(--gamma-ad-place-phone);
+    min-inline-size: 0;
+    max-inline-size: min(var(--gamma-ad-text-width), 100%);
+    padding: var(--gamma-ad-backing-padding-phone);
+    border-radius: var(--gamma-radius-card);
+    background-color: var(--gamma-ad-backing-phone);
+    text-align: var(--gamma-ad-align);
+  }
+
+  /* Horizon's text block: ad text is 17px at 1.5 within 36ch. */
+  .gamma-ad-plate__copy .text-block:is(.rte, .paragraph) {
+    --font-paragraph--size: 1.0625rem;
+    --font-paragraph--line-height: 1.5;
+
+    max-inline-size: min(36ch, 100%);
+    font-size: var(--font-paragraph--size);
+    line-height: var(--font-paragraph--line-height);
+  }
+
+  /* Horizon's button block takes no markup, so its 18px arrow is drawn after the label. */
+  .gamma-ad-plate__copy > :is(.button, .button-secondary, .button-custom, .button-unstyled) {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: center;
+    column-gap: 10px;
+    margin-block-start: 8px;
+  }
+
+  .gamma-ad-plate__copy > :is(.button, .button-secondary, .button-custom, .button-unstyled)::after {
+    content: '';
+    inline-size: 18px;
+    block-size: 18px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.67' d='M4.25 10h11.5m0 0-4-4m4 4-4 4'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .gamma-ad-plate__copy > :is(.button, .button-secondary, .button-custom, .button-unstyled)::after {
+      transition: translate var(--gamma-motion-link) var(--gamma-motion-ease);
+    }
+
+    .gamma-ad-plate__copy > :is(.button, .button-secondary, .button-custom, .button-unstyled):hover::after {
+      translate: 4px 0;
+    }
+  }
+
+  /* The foot strip: Coal cells like the status row's, stacked as rows below 990px. */
+  .gamma-ad-plate__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    background-color: var(--gamma-color-coal);
+    color: var(--gamma-color-paper);
+  }
+
+  .gamma-ad-plate__fact {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 20px;
+  }
+
+  .gamma-ad-plate__fact + .gamma-ad-plate__fact {
+    border-block-start: 1px solid color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
+  }
+
+  .gamma-ad-plate__fact dt {
+    color: color-mix(in srgb, var(--gamma-color-paper) 74%, transparent);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .gamma-ad-plate__fact dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: end;
+  }
+
+  .gamma-ad-plate__fact a {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .gamma-ad-plate__fact a:focus-visible {
+    outline: var(--gamma-focus-width) solid var(--gamma-color-paper);
+    outline-offset: 2px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gamma-ad-plate__copy > .button:not(.button-secondary, .button-unstyled) {
+      inline-size: 100%;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-ad-plate__stage {
+      aspect-ratio: var(--gamma-ad-ratio-desktop);
+      min-block-size: var(--gamma-ad-height);
+      padding: var(--gamma-ad-inset-desktop);
+    }
+
+    .gamma-ad-plate__art {
+      object-position: var(--gamma-ad-focal-desktop);
+    }
+
+    .gamma-ad-plate__art--phone {
+      display: none;
+    }
+
+    .gamma-ad-plate__copy {
+      --gamma-ad-align: var(--gamma-ad-align-desktop);
+
+      place-self: var(--gamma-ad-place-desktop);
+      padding: var(--gamma-ad-backing-padding-desktop);
+      background-color: var(--gamma-ad-backing-desktop);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .gamma-ad-plate__foot {
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    .gamma-ad-plate__fact {
+      display: block;
+      padding: 14px 40px;
+    }
+
+    .gamma-ad-plate__fact + .gamma-ad-plate__fact {
+      border-block-start: 0;
+      border-inline-start: 1px solid color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
+    }
+
+    .gamma-ad-plate__fact dd {
+      margin-block-start: 2px;
+      text-align: start;
+    }
+  }
+{% endstylesheet %}
