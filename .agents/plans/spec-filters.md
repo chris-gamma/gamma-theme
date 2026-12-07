@@ -1,7 +1,7 @@
 # Typed specifications and filters (T56; G39)
 
 Status: ready
-Repository: gamma-theme · Branch: `feature/spec-filters` from current `dev`. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
+Repository: gamma-theme · Branch: `feature/spec-filters`, stacked at Chris's request on `feature/ad-band` (T53), which starts from `fix/product-card-presets` (`6de7528`); both are rebased onto `dev` after the header font fix, the card fixes, the home page revamp and the home doors are integrated. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
 Verified against: `dev` at `3158dff` (when written)
 Specs: `specs/products.md`: G39 (Typed specifications and filters)
 
@@ -92,6 +92,8 @@ Presentation
 - D6 (Q54, Chris, 2026-12-05): engine size ranges are under 30, 30–39, 40–49, 50–59, 60–99, 100–199, and 200 cm³ and over, one set for all gas equipment, in that order.
 - D7 (Q55, Chris, 2026-12-05): gas equipment is filtered by engine size only; power stays a text entry. A power range filter can be added later with the same pattern.
 - D8 (Q56, Chris, 2026-12-05): a variant is on sale while its compare-at price is above its price or a public campaign offer covers it. The campaign app sets and clears `on_sale` with the campaign schedule and a daily compare-at check, planned in `gamma-campaign-manager`. Until it does, the filter is set up but `on_sale` is set by hand on Gamma-Dev's fixtures only.
+- D9 (Chris, 2026-12-07): chain gauge entries are `.043"`, `.050"`, `.058"` and `.063"`, inch first: `.050" (1.3 mm)` in English, « 0,050 po (1,3 mm) » in French.
+- D10 (Chris, 2026-12-07): Search & Discovery wasn't installed on Gamma-Dev; it was installed, and its filters are set up in Admin through the browser, since the app has no API. French filter labels go in through the translations API (`FILTER` resources).
 
 ## Open decisions
 None.
@@ -119,7 +121,10 @@ None.
 5. Finishing: rendered and filter checks, performance, G39's verification and status in `specs/products.md` and T56's row in the roadmap, `README.md` if the table's data contract is described there. Ends with `npm run check:all` passing on the final tree and all results recorded.
 
 ## Progress
-Not started.
+- Store (Gamma-Dev), done: Search & Discovery installed; metaobject definitions `configuration`, `displacement_range` and `chain_gauge` (a translatable `label`, storefront read); the custom metafield definitions of R5 (variant `configuration`, `on_sale`, `bar_length_in`, `chain_pitch`, `chain_gauge`, `drive_links`; product `engine_displacement_cc`, `engine_displacement_range`); the configuration entries with French; the Configuration and On sale filters with French labels; the fixture `t56-fixture-battery-saw` (bare tool first, then a set on sale with a compare-at price); `stihl-gta-26-battery-pruning-saw-set` set to "Set".
+- Step 1's three proofs are waiting for the rendered checks, which another session runs on the shared development theme. The rest of the store data (range and gauge entries, the remaining filters and their French labels, the product facts and the text entries' removal) waits for them.
+- Theme, done: `snippets/gamma-typed-specifications.liquid` renders the typed table facts as rows in R5's order, each from the variant or else the product, with `gamma_specs.*` labels and units in both languages (decimal comma and no-break spaces in French). The specification table puts those rows before the text entries, which keep their parsing and still come from the variant or else the product. The product page revamp's plan points at the snippet (A8). Rendered checks and `npm run check:all` aren't run yet: the machine is held quiet for another session's performance sweeps.
+- Calls: GTA 26 has no compare-at price, so by D8 it isn't on sale and the combined filter check (A4) uses the fixture's set; it gets a battery system for that. A6's product fallback needs product-level `bar_length_in`, `chain_pitch`, `chain_gauge` and `drive_links` definitions beside the variant ones (display only, not filters); they're created with the rest of the data. « Source d’énergie » takes a typographic apostrophe (Q18). Units carry a no-break space in English as well, so a value never wraps from its unit.
 
 ## Review
 No review yet.

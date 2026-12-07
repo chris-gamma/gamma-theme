@@ -142,6 +142,20 @@
     "reload": "Reload product details",
     "empty": "Add product content or a variant override for this information row."
   },
+  "gamma_specs": {
+    "decimal_separator": ".",
+    "labels": {
+      "engine_displacement": "Engine displacement",
+      "bar_length": "Bar length",
+      "chain_pitch": "Chain pitch",
+      "chain_gauge": "Chain gauge",
+      "drive_links": "Drive links"
+    },
+    "units": {
+      "cc": "{{ value }} cc",
+      "inches": "{{ value }} in"
+    }
+  },
   "gamma_rental": {
     "heading": "Equipment for rent",
     "card_label": "{{ title }}, rental details (opens in a new tab)",
