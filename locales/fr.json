@@ -87,7 +87,7 @@
       "message": "Cet article n'est pas en stock, mais vous pouvez le commander."
     },
     "partial_backorder": {
-      "label": "Partiellement en rupture de stock",
+      "label": "Partiellement sur commande",
       "message": "Cette quantité n’est pas entièrement en stock, mais vous pouvez quand même la commander."
     },
     "special_order": {
@@ -103,9 +103,9 @@
     },
     "varies": "Variable",
     "cart_notice": {
-      "delay": "Le délai d’expédition des articles en rupture de stock ou en commande spéciale dépend de la disponibilité chez le fournisseur.",
-      "ship_together_with_note": "Les articles en rupture de stock ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, indiquez-le sous « {{ note_label }} »; des frais de livraison supplémentaires s’appliquent.",
-      "ship_together_without_note": "Les articles en rupture de stock ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, communiquez avec nous; des frais de livraison supplémentaires s’appliquent."
+      "delay": "Le délai d’expédition des articles sur commande ou en commande spéciale dépend de la disponibilité chez le fournisseur.",
+      "ship_together_with_note": "Les articles sur commande ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, indiquez-le sous « {{ note_label }} »; des frais de livraison supplémentaires s’appliquent.",
+      "ship_together_without_note": "Les articles sur commande ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, communiquez avec nous; des frais de livraison supplémentaires s’appliquent."
     }
   },
   "gamma_battery": {
@@ -272,8 +272,8 @@
     },
     "gift": {
       "heading": "Comment recevoir votre cadeau",
-      "how": "Inutile d’ajouter le cadeau au panier : il accompagne votre commande. S’il est en rupture de stock, votre commande pourrait être retardée et nous communiquerons avec vous.",
-      "backordered": "Ce cadeau est en rupture de stock : votre commande pourrait être retardée. Nous communiquerons avec vous.",
+      "how": "Inutile d’ajouter le cadeau au panier : il accompagne votre commande. S’il est sur commande, votre achat pourrait être retardé et nous communiquerons avec vous.",
+      "backordered": "Ce cadeau est sur commande : votre achat pourrait être retardé. Nous communiquerons avec vous.",
       "limited": {
         "one": "Offre limitée à la première commande admissible.",
         "other": "Offre limitée aux {{ count }} premières commandes admissibles."
@@ -318,7 +318,7 @@
       "gift_with_companion_html": "{{ gift }}, à l’achat avec {{ companion }}",
       "gift_with_quantity_html": "{{ gift }}, à l’achat de {{ count }} articles admissibles",
       "gift_with_both_html": "{{ gift }}, à l’achat de {{ count }} articles admissibles avec {{ companion }}",
-      "gift_backordered": "(en rupture)",
+      "gift_backordered": "(sur commande)",
       "counts_toward_html": "Compte pour l’offre de cadeau : {{ gift }}.",
       "offer_lead_html": "{{ offer }} :",
       "manufacturer": "À réclamer auprès du fabricant après votre achat.",

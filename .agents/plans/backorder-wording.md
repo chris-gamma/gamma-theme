@@ -1,7 +1,7 @@
 # Backorder wording: « sur commande » in the remaining strings (T50)
 
-Status: draft
-Repository: gamma-theme · Branch: `fix/backorder-wording` from current `dev`. It starts after the Quick Add fix (T45, `fix/quick-add-collapsed-label`) is integrated.
+Status: in review
+Repository: gamma-theme · Branch: `fix/backorder-wording`, stacked on the Quick Add fix (T45, `fix/quick-add-collapsed-label`) at Chris's request, and rebased onto `dev` with it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/design-language.md`: G25 (Design language foundation); `specs/shared-presentation.md`: G32 (Quebec French storefront and checkout wording)
 
@@ -56,7 +56,8 @@ AGENTS.md applies, including its pre-launch allowance.
 2. Finish. Run `npm run check:all`, then update G25's record in `specs/design-language.md` (A3).
 
 ## Progress
-Not started.
+- Step 1: the nine strings changed in `locales/fr.json` and `locales/fr.schema.json`; both files parse. A2 passed: the grep lists only `inventory_out_of_stock` and the four pickup sentences. A1 not run yet: the rendered checks wait for the header font fix's session to free Gamma-Dev's development theme.
+- Step 2: G25's verification note goes in with the integration, as AGENTS.md says.
 
 ## Review
 No review yet.
