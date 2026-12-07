@@ -1,6 +1,6 @@
 # The development plan split into specs and a decisions log (T59)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `docs/plan-specs-split` from current `dev`, once `chore/plans-roadmap` ([plans-roadmap.done.md](plans-roadmap.done.md), T58) is integrated.
 Verified against: `dev` at `54c5d18`, with T58's changes as its plan sets them out. Section sizes below are from `54c5d18`.
 Specs: all of `docs/development-plan.md`, as T58 leaves it.
