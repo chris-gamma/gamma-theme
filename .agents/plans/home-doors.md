@@ -1,7 +1,7 @@
 # Home doors (T52; G36)
 
-Status: draft
-Repository: gamma-theme · Branch: `feature/home-doors` from current `dev`. It starts after the home page revamp (T37, `feature/revamp-home`) is integrated.
+Status: in review
+Repository: gamma-theme · Branch: `feature/home-doors`, stacked on the home page revamp (T37, `feature/revamp-home`) and through it on the card fixes and the header font fix, at Chris's request. Once those are integrated, the stack is rebased onto `dev` with `git rebase --update-refs`. Worktree: `.claude/worktrees/revamp-home`.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G36 (Home doors)
 
@@ -61,7 +61,11 @@ None.
 3. Finishing: the state matrix, rendered checks, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A4, A5.
 
 ## Progress
-Not started.
+- Step 2 code done: `blocks/gamma-door.liquid` (one link; the title, line and new-tab note make its name; no heading; the rental site in a new tab through `gamma-rental-url`; the monogram tile without an image; phones as rows with a 120 px image at least 96 px tall), its two schema strings ("Door", "Line"; the title, image, link, new-tab and rental-site labels reuse existing keys), the README note, and the three doors in the template under the hero with R6's English. Door links: `shopify://collections/tools-equipment` and `shopify://pages/service`, the handles on Gamma-Dev; Primary's handles are not checked (Primary is out of this plan's scope).
+- Calls: each door takes a third of the row from 750 px (`flex-basis` from the section's gap), so one or two doors keep the three-column size instead of stretching; doors in a row share one height. The image's `alt` is empty because the link's text names it. A door without a link renders as a plain panel without the arrow.
+- `npm run check:all` passed on the branch tip (Theme Check 0 errors, the same 53 warnings; 31 unit tests).
+- French content: not entered yet. Translate & Adapt keys exist only once a theme on Gamma-Dev holds the doors, which happens when `dev` carries this branch (Gamma-Dev publishes `gamma-theme/dev`). Then register R6's French for `section.index.json.gamma_doors.door_buy.title` / `.line`, `door_rent`, `door_repair` on that theme.
+- Remaining, all rendered and run by the batch session on the shared development theme: step 1's baseline, A1–A5's rendered checks, the R7 state matrix (zero, one and three images, one or two doors, the external door, long French at 320 px), real-input hover, focus and keyboard order, performance against `927b82d`, and Impeccable. Revamp check 6 (theme editor) waits for Chris.
 
 ## Review
 No review yet.
