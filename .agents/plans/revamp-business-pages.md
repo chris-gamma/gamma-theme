@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-business-pages` from current `dev`. It starts after the footer revamp (T40, `feature/revamp-footer`) is integrated, because the contact page uses its hours table style.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G31 (Business-information pages)
+Specs: `specs/storefront-pages.md`: G31 (Business-information pages)
 
 ## Goal
 The contact page and the long-text business pages (About, service, warranty, policy, rental terms, FAQ) read like the rest of the storefront.
 
 ## Requirements
-Values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 Contact and business pages (G31)
 1. The contact page's details and hours become a plate (Paper, 1 px Frame, 2 px radius, 28 px padding, 3 px Coal top edge), replacing the grey group with the 12 px radius. Department cards are Paper with a 1 px Frame and no fill. The map is in a framed tile; its off button and chip use the 2 px radius, so the footer's and the contact page's maps carry no 4 px corner.
@@ -72,7 +72,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T54), G31, store data item 11, Q42.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T54), store data item 11; `specs/storefront-pages.md`: G31; `decisions.md`: Q42.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t37-t40.md`:
   - The contact page's group is `#f2f2f2` with a 12 px radius in `templates/page.contact.json:116-192`; department cards `assets/gamma-page-content.css:188-222`; tables `:71-165`; body headings `:5-60`; disclosure rows `snippets/gamma-disclosure-row.liquid:29-53`; the map's `0.25rem` corner `blocks/gamma-map.liquid:377`.
   - There are no About, Service, Rental terms or Policy templates beyond `page.json` and Shopify's policy page.

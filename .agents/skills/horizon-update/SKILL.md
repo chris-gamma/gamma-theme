@@ -59,8 +59,9 @@ git merge --no-ff vendor/horizon-v<version> -m "Merge Horizon <version>"
   any other locale file the merge brings back, then check that new storefront and schema keys exist in
   both French and English (add French translations where Horizon added keys). For `fr.json` and
   `fr.schema.json`, compare the incoming file with the previous vendor copy: keep Gamma's text where
-  Horizon's string didn't change, apply the Quebec French glossary and spacing in the development plan to
-  new and changed keys, list them with old and new text for Chris, and keep the `shopify.*` keys.
+  Horizon's string didn't change, apply the Quebec French glossary and spacing in
+  `.agents/plans/specs/shared-presentation.md` to new and changed keys, list them with old and new
+  text for Chris, and keep the `shopify.*` keys.
   `node .agents/skills/horizon-update/scripts/locale-compare.mjs <previous-tag>:locales/fr.json
   locales/fr.json --en locales/en.default.json` lists the added, removed and changed keys with their
   text, and flags interpolation names, HTML and plural forms that differ from English, and French spacing.
@@ -95,7 +96,7 @@ git grep -n 'Gamma:' -- sections blocks snippets assets layout templates config
 
 - Update the README's version and known-warnings notes and the changelog in the merge's follow-up commit
   ("Update docs for Horizon <version>").
-- Record the update in the development plan, then integrate with the `integrate` skill when Chris asks.
+- Record the update in the specs, then integrate with the `integrate` skill when Chris asks.
 - Moving `main` to the new release, and pushing `main` or the vendor tag, are separate authorizations
   that a request to apply the update doesn't include. When Chris gives them, check that `main` is an
   ancestor of the release commit and move it only by fast-forward (`git merge --ff-only

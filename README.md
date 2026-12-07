@@ -70,7 +70,7 @@ The script finds the theme named after the repository and branch on the default 
 
 Use `dev` for ongoing work and keep `main` for releases. Keep changes focused and run the local checks before merging. Use the repository's configured commit identity and signing settings.
 
-Preserve merchant settings, translations and working Horizon behaviour. Record meaningful Gamma changes in [CHANGELOG.md](CHANGELOG.md). Planned features are in the [development plan](docs/development-plan.md). [AGENTS.md](AGENTS.md) has the instructions for coding assistants.
+Preserve merchant settings, translations and working Horizon behaviour. Record meaningful Gamma changes in [CHANGELOG.md](CHANGELOG.md). The [roadmap](.agents/plans/roadmap.md), the specs and the decisions log are in `.agents/plans/`. [AGENTS.md](AGENTS.md) has the instructions for coding assistants.
 
 Push with `git push origin dev`. The `upstream` remote is only for pulling Horizon updates; pushes to it are blocked locally.
 

@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-home` from current `dev`. It starts after the product card presets fix (T51, `fix/product-card-presets`) is integrated, as the [roadmap](roadmap.md) sets. The header font fix (T49) lands before it, and this branch's LCP check relies on it.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G29 (Home page)
+Specs: `specs/storefront-pages.md`: G29 (Home page)
 
 ## Goal
 A customer arriving on the home page sees, within one screen, that Location Gamma sells, rents and repairs equipment, and can search. Below the hero come the current promotions, products and two editorial panels. The doors under the hero (T52) and the ad band (T53) are separate branches.
 
 ## Requirements
-Layout values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Layout values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 Page
 1. The home template holds, in this order: split hero, promotions, products, editorial panels. The doors are added under the hero by the home doors branch (T52, `feature/home-doors`), and the ad band is not in the template; Chris adds it in the theme editor (T53, `feature/ad-band`). The header stays solid and keeps its search icon (no second field) on the home page; neither changes.
@@ -92,7 +92,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T37), G29, store data item 9, Q48.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T37), store data item 9; `specs/storefront-pages.md`: G29; `decisions.md`: Q48.
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/home-{fr,en}-{390,1440}.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t37-t40.md`:
   - `templates/index.json:362` order today: `hero_jVaWmY`, `gamma_promotions`, `product_list_fa6P9H`, `gamma_intro`; the transparent header is already off (`sections/header-group.json:84`) and the search icon kept on home (`:90`).

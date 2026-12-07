@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/revamp-product-page` from current `dev`. It starts after the ad band (T53, `feature/ad-band`) and typed specifications and filters (T56, `feature/spec-filters`) are integrated, as the [roadmap](roadmap.md) sets.
 Verified against: `dev` at `3158dff` (when written)
-Specs: `docs/development-plan.md`: G27 (Product page)
+Specs: `specs/storefront-pages.md`: G27 (Product page)
 
 ## Goal
 The product page reads as the equipment's data plate. A customer sees brand, title, price and the key specifications first, then the choices and the purchase, with the gallery beside them and the full description, Gamma's advice and the information rows below at reading width.
 
 ## Requirements
-Values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 Page and plate
 1. The product page and both recommendation sections sit on Concrete. The buy box is a plate: Paper, 1 px Frame, 2 px radius, 3 px Coal top edge, 28 px padding on every side (20 px block and 16 px inline below 750 px).
@@ -122,7 +122,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T38), G27, store data item 9, Q49.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T38), store data item 9; `specs/storefront-pages.md`: G27; `decisions.md`: Q49.
 - Typed specifications and filters: [spec-filters.md](spec-filters.md) (T56).
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/product-{fr,en}-{390,1440}.png` and `product-set-*.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t38-t39.md`:

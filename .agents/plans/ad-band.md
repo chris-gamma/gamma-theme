@@ -3,13 +3,13 @@
 Status: draft
 Repository: gamma-theme · Branch: `feature/ad-band` from current `dev`. It starts after the home doors (T52, `feature/home-doors`) are integrated.
 Verified against: `dev` at `07a730d` (when written)
-Specs: `docs/development-plan.md`: G37 (Ad band)
+Specs: `specs/storefront-pages.md`: G37 (Ad band)
 
 ## Goal
 Chris can place any number of independent ad bands on any page from the theme editor, each with its own art, copy, backing and optional information strip.
 
 ## Requirements
-Layout values follow the development plan's "Visual design language" (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
+Layout values follow "Visual design language" in `specs/design-language.md` (Coal `#111111`, Paper `#ffffff`, Concrete `#f5f5f6`, Ink `#55575c`, Frame `#dcdde0`, Control `#6b6e74`; 2 px radius; type roles).
 
 1. A section usable on every template and in every section group except the header group, any number of times, each instance independent: its look comes from its own settings, never from another instance or a page-specific rule. It takes the heading block below, Horizon's `text` block and Horizon's `button` block, in any order.
 2. Settings, with IDs (templates persist them):
@@ -119,7 +119,7 @@ Not started.
 No review yet.
 
 ## References
-- Development plan: "Visual design language", "Building the revamp", "Completing the revamp" (T53), G37, store data item 7, Q38, Q51.
+- `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T53), store data item 7; `specs/storefront-pages.md`: G37; `decisions.md`: Q38, Q51.
 - Revision G: the ad's address parameter `?gm_ad=` in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g.js`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t37-t40.md`:
   - Patterns to copy: `sections/gamma-promotion-home.liquid:67-70` (contrast override and spacing); `blocks/gamma-section-heading.liquid:19`; `snippets/gamma-brand-badge.liquid`; `blocks/gamma-policy.liquid:83-94` (metaobject setting); `sections/section.liquid:313-316` (colour with alpha); `sections/media-with-content.liquid:109-132` (padding settings).
