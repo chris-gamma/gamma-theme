@@ -1,6 +1,6 @@
 # Home page revamp (T37; G29)
 
-Status: draft
+Status: in review
 Repository: gamma-theme · Branch: `feature/revamp-home`, stacked on the card fixes at Chris's request: on `fix/product-card-presets` (T51, `6de7528`), which sits on `fix/backorder-wording` (T50), `fix/quick-add-collapsed-label` (T45) and the header font fix (T49, `fix/header-font-swap`). Once those are integrated, the stack is rebased onto `dev` with `git rebase --update-refs`. Worktree: `.claude/worktrees/revamp-home`.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G29 (Home page)
@@ -89,9 +89,14 @@ None.
 - Base checks on `6de7528`: `npm run check:all` passed; Theme Check 0 errors, 53 warnings (the known Horizon set).
 - Step 2 code done: `sections/gamma-split-hero.liquid` with its two schema strings, the hero search rules extended to it, the README note, and the template swapped with the heading and search blocks' IDs kept (section ID `hero_jVaWmY` kept too, so Admin translations stay keyed to it). The heading block is now Coal, start-aligned, `max_width` none; the search block fills the text column (capped at 35rem). The template's second hero image (`stihl-tsa300-action.jpg`) is dropped with Horizon's hero.
 - Calls: the text column takes the padding settings, so the photograph stays full height against the header and the next section, as in revision G; on phones the bottom padding sits between the search and the photograph. Revision G's 1 px rule under the hero isn't in the requirements and isn't added (the doors branch sits there).
-- Waiting: all rendered work (steps 1–4's captures, LCP trace, French text check) until the header font fix's `theme dev` on port 9293 has stopped.
+- Step 3 code done: the editorial panel block has the 1 px Frame border and 16:9 media; the template's panel section is Paper with a 20 px gap and both decorative labels cleared. Promotions and products unchanged (D1).
+- `npm run check:all` passed on `af04843` (Theme Check 0 errors, the same 53 warnings; 31 unit tests).
+- French text (store data item 9) on Gamma-Dev (shop 81927143660, identity checked), read only: the published theme `gamma-theme/dev` (190287544556) already has French for `section.index.json.hero_jVaWmY.text_YLPk4p.text` (« Équipement fiable. Résultats de pro. Partout où vous travaillez. ») and for both panels' heading, text and button. The swap keeps those keys and English sources, so nothing was entered. The two cleared labels still have French translations stored (« À propos », « Location »); if they show on the French page once `dev` carries this branch, remove those two translations on Gamma-Dev.
+- Gamma-Dev publishes `gamma-theme/dev`, not `gamma-theme/live` as AGENTS.md says; reported, not changed.
+- Remaining, all rendered and run by the batch session on the shared development theme: step 1's baseline captures, A1–A10 with revamp checks 1–5 and 9, the R12 state matrix, the LCP and CLS traces against `927b82d` (revamp check 7) and Horizon's `hero` on an uncommitted local template (A5). The development theme carries no theme-content translations, so the French heading check is the data read above. Revamp check 6 (theme editor) waits for Chris.
+
 ## Review
-No review yet.
+- Round 1 (fresh reviewer, code against the plan on `af04843`): no correctness gaps. Notes taken into the rendered checks: at 390 px confirm the hero photograph, not the heading, is the LCP element in both languages; Oswald isn't preloaded, so measure CLS from the hero at 390 and 768 px in French in case the heading's swap moves the photograph. Progress and Status were behind the code; updated with the next commit.
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T37), store data item 9; `specs/storefront-pages.md`: G29; `decisions.md`: Q48.
