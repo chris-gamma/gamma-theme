@@ -1,7 +1,7 @@
 # Footer and hours table revamp (T40; G30's footer, G38)
 
-Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-footer` from current `dev`. It starts after the cart revamp (T39, `feature/revamp-cart`) is integrated. The business pages (T54, `feature/revamp-business-pages`) follow it.
+Status: in progress
+Repository: gamma-theme · Branch: `feature/revamp-footer`, stacked on `fix/product-card-presets` (`6de7528`, over the header font fix and the card fixes, none integrated yet) at Chris's request of 2026-12-07, so it can be built beside the product page and cart; it is still integrated after the cart revamp (T39, `feature/revamp-cart`) and rebased onto `dev` before its review. The business pages (T54, `feature/revamp-business-pages`) stack on it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/header-footer.md`: G30 (Header, mega menu and footer), G38 (Hours table)
 
@@ -87,7 +87,10 @@ None.
 5. Finishing: revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A9, A10.
 
 ## Progress
-Not started.
+Built in the worktree `.claude/worktrees/heuristic-gates-bccdcf`. This session runs local checks only; the rendered checks, performance, Impeccable and review are run by the coordinating session, which serializes use of Gamma-Dev's development theme.
+
+- Step 3 (hours table): done. One style for both placements; the `layout` setting stays but compact and full now look the same, apart from the narrow stacking both keep. The holiday notice renders inside the visible caption, under the title and its rule and above the rows, so the caption's rule stays level with the menu headings while a notice shows (with the caption hidden, the notice stays above the table). Highlighted days are bold with their hidden text; the red text and red bar are gone.
+- Remaining: step 2 (footer settings and CSS), step 4's store text, step 5.
 
 ## Review
 No review yet.
