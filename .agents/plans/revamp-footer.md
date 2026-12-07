@@ -1,6 +1,6 @@
 # Footer and hours table revamp (T40; G30's footer, G38)
 
-Status: in progress
+Status: in review
 Repository: gamma-theme · Branch: `feature/revamp-footer`, stacked on `fix/product-card-presets` (`6de7528`, over the header font fix and the card fixes, none integrated yet) at Chris's request of 2026-12-07, so it can be built beside the product page and cart; it is still integrated after the cart revamp (T39, `feature/revamp-cart`) and rebased onto `dev` before its review. The business pages (T54, `feature/revamp-business-pages`) stack on it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/header-footer.md`: G30 (Header, mega menu and footer), G38 (Hours table)
@@ -87,10 +87,14 @@ None.
 5. Finishing: revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A9, A10.
 
 ## Progress
-Built in the worktree `.claude/worktrees/heuristic-gates-bccdcf`. This session runs local checks only; the rendered checks, performance, Impeccable and review are run by the coordinating session, which serializes use of Gamma-Dev's development theme.
+Built in the worktree `.claude/worktrees/heuristic-gates-bccdcf`. This session ran local checks only; the rendered checks, performance, Impeccable and review are left to the coordinating session, which serializes use of Gamma-Dev's development theme, so every criterion that needs a render is not verified yet.
 
+- Step 1: the baseline captures weren't taken here (no storefront traffic from this session); `npm run check:all` passed on `6de7528` (53 Theme Check warnings, 31 tests).
+- Step 2 (footer): done in code. `sections/footer-group.json`: the footer on the palette's Concrete (`color2`) with 56 and 40 px padding, the utilities on Coal (`foreground`) with no divider, 14 px padding and Paper text through the copyright and policy blocks' text colour; the logo and "Visit us" blocks removed from the blocks and their order; menus at 0 spacing so rows set their height; the signup on the primary button style with a 2 px field, a Control border and a Paper ground. `assets/gamma-branding.css`'s footer block is rewritten: the 3 px Coal line on the footer section, Frame rules with 32 px between bands below 1280 px, the store band in two columns from 750 px, three from 990 px and two again inside its six columns from 1280 px; menus two, four and three across (the fourth under the third); the lower band in 5/12, 3/12 and 4/12 from 990 px; menu headings on the 1 px Coal rule from 750 px and as 48 px accordion rows on Coal rules on phones, links in 36 px rows (44 px on phones); the 48 px field with the button joined and bold; social glyphs in 44 px targets, the first glyph's edge on the heading's; the strip's text at 13 px. Calls: utilities text is 13 px in CSS because the blocks' size setting has no 13 px step; a holiday notice in the footer's hours is Paper, since a Concrete notice would have no edge on the Concrete footer; headings use `text-wrap: balance` and links `pretty`, which is what keeps a lone last word off a wrapped label.
 - Step 3 (hours table): done. One style for both placements; the `layout` setting stays but compact and full now look the same, apart from the narrow stacking both keep. The holiday notice renders inside the visible caption, under the title and its rule and above the rows, so the caption's rule stays level with the menu headings while a notice shows (with the caption hidden, the notice stays above the table). Highlighted days are bold with their hidden text; the red text and red bar are gone.
-- Remaining: step 2 (footer settings and CSS), step 4's store text, step 5.
+- Step 4 (store text): Gamma-Dev's identity checked (shop 81927143660). Its published theme (`gamma-theme/dev`, 190287544556) already had « Infolettre », « Suivez-nous » and the French contact text with « Location Gamma ». The development theme (190789222636) had only « Infolettre » and « S’abonner »: « Suivez-nous » and the French contact text were registered there with `translationsRegister`, copied from the published theme, and read back. The footer's states are left to the rendered checks.
+- Step 5: `README.md` lists the footer's Horizon selectors. `npm run check:all` passed on the branch tip (53 warnings, the same count as `6de7528`, none in the changed files; 31 tests). `content-visibility: auto` is Horizon's rule on `.footer-content` and nothing here overrides it.
+- Not run here: revamp checks 1–7 and 9 (rendered checks at every width and language, zoom, keyboard, forced colours, contrast, performance against `927b82d`, Impeccable), the states in R9, `get_change_risk`, and the theme editor check (Chris). A1–A9 need those renders; A10 needs Chris.
 
 ## Review
 No review yet.
