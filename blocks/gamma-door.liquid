@@ -1,0 +1,269 @@
+{%- doc -%}
+  Door: one link with a 3:2 photograph, a title, a line and an arrow, for the doors under the home hero.
+  From 750 px doors sit side by side, a third of the row each; below that they're rows with a 120 px
+  image. A door to the rental site opens it in a new tab for the storefront's language.
+{%- enddoc -%}
+
+{%- liquid
+  assign image = block.settings.image
+  assign link = block.settings.link
+  assign new_tab = block.settings.open_in_new_tab
+  if block.settings.rental_site
+    capture link
+      render 'gamma-rental-url', any_toggle: true
+    endcapture
+    assign link = link | strip
+    assign new_tab = true
+  endif
+
+  assign tag = 'div'
+  if link != blank
+    assign tag = 'a'
+  endif
+-%}
+<{{ tag }}
+  class="gamma-door"
+  {% if link != blank %}
+    href="{{ link }}"
+    {% if new_tab %}
+      target="_blank" rel="noopener"
+    {% endif %}
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <span class="gamma-door__media{% if image == blank %} gamma-door__media--empty{% endif %}">
+    {%- if image != blank -%}
+      {{-
+        image
+        | image_url: width: 1200
+        | image_tag:
+          widths: '240, 360, 480, 720, 960, 1200',
+          sizes: '(min-width: 750px) 33vw, 120px',
+          loading: 'lazy',
+          alt: ''
+      -}}
+    {%- endif -%}
+  </span>
+  {%- comment -%} The spaces between the spans keep the link's accessible name's words apart. {%- endcomment -%}
+  <span class="gamma-door__body">
+    {% if block.settings.title != blank %}
+      <span class="gamma-door__title">{{ block.settings.title | escape }}</span>
+    {% endif %}
+    {% if block.settings.line != blank %}
+      <span class="gamma-door__line">{{ block.settings.line | escape }}</span>
+    {% endif %}
+    {% if link != blank and new_tab %}
+      <span class="visually-hidden">{{ 'gamma_promotion.new_tab' | t }}</span>
+    {% endif %}
+  </span>
+  {%- if link != blank -%}
+    <span class="gamma-door__arrow" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+  {%- endif -%}
+</{{ tag }}>
+
+{% stylesheet %}
+  .gamma-door {
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    grid-template-areas: 'media body arrow';
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-foreground);
+    text-decoration: none;
+    background-color: var(--gamma-color-tile);
+    border: 1px solid var(--gamma-color-frame);
+    border-radius: var(--gamma-radius-card);
+    transition: border-color var(--gamma-motion-frame);
+  }
+
+  .gamma-door:focus-visible {
+    outline: var(--gamma-focus-width) solid var(--gamma-color-coal);
+    outline-offset: var(--gamma-card-focus-offset);
+  }
+
+  .gamma-door__media {
+    position: relative;
+    grid-area: media;
+    min-block-size: 96px;
+    overflow: hidden;
+    background-color: var(--gamma-color-concrete);
+  }
+
+  .gamma-door__media > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Without a photograph, the store's monogram (the favicon setting) at 8% Coal marks the empty tile. */
+  .gamma-door__media--empty::after {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    background-color: color-mix(in srgb, var(--gamma-color-coal) 8%, transparent);
+    -webkit-mask: var(--gamma-monogram, linear-gradient(transparent, transparent)) center / contain no-repeat;
+    mask: var(--gamma-monogram, linear-gradient(transparent, transparent)) center / contain no-repeat;
+  }
+
+  .gamma-door__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 12px 0 12px 14px;
+  }
+
+  .gamma-door__title {
+    font-family: var(--font-h4--family);
+    font-style: var(--font-h4--style);
+    font-weight: var(--font-h4--weight);
+    font-size: 1.375rem;
+    line-height: 1.15;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.18em;
+    overflow-wrap: break-word;
+  }
+
+  .gamma-door__line {
+    color: var(--gamma-color-ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .gamma-door__arrow {
+    grid-area: arrow;
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    margin: 14px 14px 0 10px;
+  }
+
+  .gamma-door__arrow svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-door {
+      flex: 0 1 calc((100% - var(--gap, 20px) * 2) / 3);
+      align-self: stretch;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'media media' 'body arrow';
+    }
+
+    .gamma-door__media {
+      aspect-ratio: 3 / 2;
+      min-block-size: 0;
+    }
+
+    .gamma-door__body {
+      padding: 16px 0 16px 18px;
+    }
+
+    .gamma-door__title {
+      font-size: 1.625rem;
+    }
+
+    .gamma-door__arrow {
+      margin: 18px 18px 0 12px;
+    }
+  }
+
+  /* Doors stack 12 px apart on phones. */
+  @media screen and (max-width: 749px) {
+    .section-content-wrapper:has(> .gamma-door) {
+      gap: 12px;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.gamma-door:hover {
+      border-color: var(--gamma-color-control);
+    }
+
+    a.gamma-door:hover .gamma-door__title {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .gamma-door__arrow {
+      transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
+    }
+
+    a.gamma-door:hover .gamma-door__arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .gamma-door {
+      border-color: CanvasText;
+    }
+
+    .gamma-door:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_door.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title"
+    },
+    {
+      "type": "text",
+      "id": "line",
+      "label": "t:gamma_door.line"
+    },
+    {
+      "type": "checkbox",
+      "id": "rental_site",
+      "label": "t:gamma_editorial.rental_site",
+      "info": "t:gamma_editorial.rental_site_info",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:settings.link",
+      "visible_if": "{{ block.settings.rental_site == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "t:settings.open_new_tab",
+      "default": false,
+      "visible_if": "{{ block.settings.rental_site == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:gamma_door.name",
+      "category": "t:categories.links"
+    }
+  ]
+}
+{% endschema %}

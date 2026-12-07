@@ -150,6 +150,10 @@
     "max_width": "Largeur maximale",
     "max_width_info": "Jusqu’à 480 px, ce qui garde les crédits d’uMap sous son bouton « ? »."
   },
+  "gamma_door": {
+    "name": "Porte",
+    "line": "Ligne"
+  },
   "gamma_editorial": {
     "name": "Panneau éditorial",
     "label": "Étiquette",
