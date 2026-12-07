@@ -1,0 +1,67 @@
+# Status row sticks with the header (T60)
+
+Status: ready
+Repository: gamma-theme · Branch: `feature/sticky-status-row` from current `dev`, after the header font fix (T49, `fix/header-font-swap`) is integrated, since both change how the status row and header paint.
+Verified against: `dev` at `ea7c16b` (2026-12-07)
+Specs: `specs/header-footer.md`: G33 (Store status row), G30 (Header, mega menu and footer)
+
+## Goal
+From 750 px, customers keep the store's status, phone and store links in view while they scroll, stuck above the header the way the header sticks today (Chris's feedback C02, 2026-12-06). Phones keep their screen height: under 750 px the row scrolls away as it does now. It fails if anything that already sticks or scrolls under the header (panels, drawers, the product page's sticky column, filters, anchors) ends up under the row, or if anything moves on load.
+
+## Requirements
+1. **Sticky from 750 px (Q60).** In a window at least 750 px wide, the status row and the header stick together at the top, row above header, with no gap or overlap between them, from the top of the page to the bottom, footer included. Under 750 px the row scrolls away with the page and the header sticks as it does today.
+   - The header keeps Horizon's 1 px overlap that its sticky-state observer relies on: stuck under the row, its sticky offset is the row's height less 1 px instead of `-1px`, set from Gamma's CSS, and the header's `data-sticky-state` still changes as on `dev`.
+2. **Header setting.** The row sticks only while the header's sticky setting is "always" (Gamma's setting). With "scroll-up" or off, the row scrolls away as today and the header behaves as Horizon does.
+3. **Things under the header clear the row.** Wherever the theme offsets something by the stuck header's height, it also counts the stuck row from 750 px: the mega menu panels (they open under the header and, when taller than the window, end inside it, as T44 requires at every scroll position), the product page's sticky media and information column, the collection filters, the search dialog, in-page anchors and focused elements scrolled into view. `--header-group-height` already includes the row; `--header-height` is the header alone. Each consumer of `--header-height` that positions something under the stuck header is listed in Progress with whether it now needs the row added; neither variable changes meaning for other consumers.
+4. **Layering.** The stuck row sits above page content and below the cart drawer, the menu drawer, dialogs, the privacy banner and their backdrops, as the header does. The cut announcement opened across the row (G33 requirement 7) still works while stuck.
+5. **No movement.** Nothing in the row or header moves on load or when sticking starts (CLS 0 attributed to either, G30 and G33 criteria), and scrolling adds no script work: no scroll listener, and no change to what `assets/gamma-status-row.js` measures.
+6. **Horizon files.** Prefer Gamma-scoped CSS; any change inside a Horizon file is a marked `Gamma:` edit listed in `README.md`'s "Updating Horizon".
+
+## Acceptance criteria
+- [ ] A1 (R1): at 750, 768, 1024, 1280, 1440 and 1920 px wide in French and English, on the home page, a collection page and a product page, scrolling from the top to the bottom keeps the row directly above the header at the top of the window, footer included, with no gap or overlap (measured: row bottom equals header top within 1 px). Shown by: rendered-check screenshots at the top, mid-page and at the footer, with the measurements.
+- [ ] A2 (R1): at 390 px and 749 px in both languages the row scrolls away and the header sticks as on `dev`. Shown by: rendered-check at both widths.
+- [ ] A3 (R2): with the header's sticky setting changed to "scroll-up" in the theme editor on the development theme, the row scrolls away and the header behaves as on `dev`; the setting is restored afterwards. Shown by: the editor check and a read-back of the setting.
+- [ ] A4 (R3): with the page scrolled to the middle, each mega menu panel opens directly under the header, and a panel taller than the window ends inside it, at 1024×768, 1366×768 and 1440×900 in both languages; the product page's sticky column and the collection filters sit under the header, not under the row; following the skip links (to `#MainContent`, and to `#ResultsList` on a collection and the search page) and tabbing to a link low on the page leave the target and the focused link visible below the header. The header's `data-sticky-state` changes as on `dev` when the page scrolls. Shown by: rendered-check measurements of each element's top against the header's bottom.
+- [ ] A5 (R4): with the page scrolled, the cart drawer, menu drawer (touch at 1024 px), search dialog and privacy preferences cover the row and its backdrop dims it; a long test announcement cut at 1024 px opens across the stuck row and closes by Escape and a click elsewhere. Shown by: rendered-check interaction with real input.
+- [ ] A6 (R5): layout shift attributed to the row or header is 0 on cold loads at 768, 1024 and 1440 px in both languages, and a performance trace while scrolling shows no new script tasks from the row. Shown by: the T49 cold-load scripts and a DevTools trace.
+- [ ] A7 (R6): `npm run check:all` passes; any Horizon file edit carries a `Gamma:` comment and is listed in `README.md`.
+
+## Out of scope
+- The status row's look, collapse and announcement behaviour (T62), live hours (T63) and the mega menu's fit (T64).
+- Hiding the row on scroll down or showing it on scroll up.
+- Changing the header's own sticky behaviour under 750 px or with settings other than "always".
+
+## Decisions
+- D1: The row and header stay stuck through the footer, as the header does today (Q60: Chris chose this over un-sticking at the footer), so no footer observer is needed.
+- D2: From 750 px only (Q60): under 750 px a stuck row would keep over 100 px of a phone screen covered, and the phone menu already carries the call row and store links (G35).
+- D3: The row follows the header's "always" setting rather than having its own setting, because a stuck row above a header that scrolls away would make no sense.
+
+## Open decisions
+None.
+
+## Boundaries
+AGENTS.md applies, including its pre-launch allowance.
+- Rendered checks run on Gamma-Dev's development theme through the `rendered-check` skill on its own port after the identity check. The "scroll-up" check (A3) uses the theme editor on that development theme only and restores the setting.
+- No Admin data changes and no Primary operation.
+
+## Checks
+- `npm run check:all` passes (Theme Check with no errors and only the known Horizon warnings listed in README.md, types, unit tests, whitespace).
+- `rendered-check` at the widths in A1, A2 and A4 in French (`/`) and English (`/en`), on `/`, `/collections/chainsaws` and a product page.
+- Cold loads for A6 with the scripts in the T49 evidence folder (`cls750.mjs`, `cls-font.mjs`).
+
+## Steps
+1. Make the row stick with the header from 750 px with the header's "always" setting, keeping the header directly under it (A1–A3).
+2. Bring everything that offsets by the header's height into line with the stuck row, and check layering (A4, A5).
+3. Finish: cold loads and the scroll trace (A6), `npm run check:all` (A7), then update G33 and G30 in `specs/header-footer.md` with the behaviour and verification.
+
+## Progress
+Not started.
+
+## Review
+No review yet.
+
+## References
+- Chris's feedback C02 with screenshots S01 and S05: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`.
+- Measured on Gamma-Dev's development theme (2026-12-06, 1698 px): the row's section is static and 40 px tall; the header section is sticky at `top: -1px`, `z-index` 18, 77 px tall; both are children of `#header-group`, which is `display: contents` when the header sticks (`sections/header.liquid`, the `#header-group:has(#header-component[sticky])` rule).
+- `--header-height` and `--header-group-height` are measured before first paint by `window.measureHeaderHeights` (`layout/theme.liquid`, `snippets/measure-header-heights.liquid`) and read by `assets/base.css`, the product media and information snippets, `blocks/_product-details.liquid`, the predictive search styles and others; search for both names before changing either.
+- The panel cap that counts the status row: T44 ([mega-menu-panels.done.md](mega-menu-panels.done.md)).

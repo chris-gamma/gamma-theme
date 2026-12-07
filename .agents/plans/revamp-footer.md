@@ -67,6 +67,7 @@ None.
 - No JavaScript is added.
 
 ## Checks
+- If the live hours (T63) are integrated first, the status row's hours dropdown renders the same table: check it with the footer and the contact page.
 - `npm run check:all` passes: Theme Check without errors and only the known Horizon warnings README lists, JavaScript types, unit tests, whitespace.
 - Rendered checks on Gamma-Dev with the `rendered-check` skill on port 9293 (never 9292), in French (`/`) and English (`/en`), at 320, 390, 750, 768, 1024, 1280, 1440 and 1920 px as revamp checks 1–5 require: the footer on the home, contact and product pages (and the cart and a collection for performance).
 - The hours table in both placements, the footer and the contact page, showing the entry the status row shows.

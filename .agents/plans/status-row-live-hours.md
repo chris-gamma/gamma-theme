@@ -1,0 +1,85 @@
+# Live opening status and hours dropdown (T63)
+
+Status: draft (waits for the status row design review)
+Repository: gamma-theme · Branch: `feature/status-row-live-hours` from current `dev`, after the status row redesign (T62) is integrated; it needs T61's times and T62's controls.
+Verified against: `dev` at `ea7c16b` (2026-12-07)
+Specs: `specs/header-footer.md`: G33 (Store status row), G38 (Hours table)
+
+## Goal
+The row tells a visitor what's true right now ("Open until 5 PM", "Opens tomorrow at 7 AM") in both languages, and the status is a button that opens the week's hours (Chris's feedback C01). It must be light: no polling, no layout shift, a correct status even from a cached page. This replaces the decision of 2026-12-01 that the row shows Liquid's render of today with no correction (G33 requirement 2, M35). It fails if a visitor anywhere sees the wrong state for the store's own time zone, or the dropdown marks a row as today whose hours don't apply today.
+
+## Requirements
+1. **States and wording (Q62).** The hours control shows one of these, from the times that apply on each date (T61's week rule), at the current moment in the shop's time zone:
+
+   | State | English | French | Short (EN / FR) |
+   | --- | --- | --- | --- |
+   | Open, more than an hour before closing | Open until 5 PM | Ouvert jusqu'à 17 h | Until 5 PM / Jusqu'à 17 h |
+   | The last hour before closing | Closing soon, at 5 PM | Ferme bientôt, à 17 h | Closes 5 PM / Ferme à 17 h |
+   | Before opening on an open day | Opens at 7 AM | Ouvre à 7 h | Opens 7 AM / Ouvre à 7 h |
+   | After closing, next opening tomorrow | Opens tomorrow at 7 AM | Ouvre demain à 7 h | Tomorrow 7 AM / Demain 7 h |
+   | After closing, next opening later | Opens Monday at 7 AM | Ouvre lundi à 7 h | Mon. 7 AM / Lun. 7 h |
+   | A closed day, before noon | Closed today | Fermé aujourd'hui | Closed / Fermé |
+
+   Boundaries: opening and noon are inclusive; "closing soon" runs from exactly 60 minutes before closing up to closing; at the closing minute the after-closing state applies.
+
+   On a closed day from 12:00 the next opening shows ("Opens tomorrow at 7 AM", "Opens Monday at 7 AM"). Times are written as T61 writes them (5:30 PM, 17 h 30). The next opening is looked for over the next seven days; with none, "Closed today" stays all day. When the short forms apply is part of T62's collapse.
+2. **Correct from any cache.** The page carries the applicable opening and closing instants for its render date and the eight days after it (absolute times computed by Liquid in the shop's time zone, under T61's week rule) with their written text, so the browser only compares the current time with them and no time-zone logic runs in the browser. If the current moment is past what the page carries, the control makes no claim and reads "Store hours" / « Heures d'ouverture ».
+3. **Refresh without polling.** The status updates at the next boundary (opening, an hour before closing, closing, noon on a closed day, midnight) with one timer, and is re-checked when the page becomes visible again or is restored from the back-forward cache. No interval timer.
+4. **No movement.** The server renders the state for its render time; a cached page whose state has changed is corrected before first paint, as T49's settle does for the row's step. Layout shift attributed to the row stays 0, and a state change while the page is open re-fits the row (T62).
+5. **Hours button and dropdown.** The hours control is a button (in T62's control style) that opens a dropdown holding the hours table of the entry G16 selects: its holiday notice, highlighted days and the week shown as the footer's table shows it (G38's content), with today's row marked by weight and a visually hidden "(today)" / « (aujourd'hui) », not colour alone. It shows the selected entry's week, so a holiday week can be previewed while the status shows today's real hours; during such a preview (T61's rule says the entry's times don't apply today) no row is marked as today, and the notice states the dates. Without a usable entry the cell stays G33's « Voir nos heures » / "See our hours" link to the section's store information page, with no button or dropdown.
+6. **Dropdown behaviour.** `aria-expanded` and `aria-controls` on the button; it closes by Escape (focus returns to the button), a second activation, a click or tap elsewhere and tabbing out. Only one of the dropdown and the open announcement is open at a time. It works with the row stuck (T60) and under 750 px, where it spans the bar's width, and stays inside the window (scrolling inside if needed) at 1366×768 and 390×664. Without scripts the hours still open as a native disclosure.
+7. **Names.** The button's accessible name is the full status followed by "store hours" / « heures d'ouverture »; state changes aren't announced.
+8. **The look** of the button's states and of the dropdown follows the direction approved in T62's design review.
+9. **Tested.** The state choice (given the days' instants and the current time) is an exported function with unit tests.
+
+## Acceptance criteria
+- [ ] A1 (R1, R9): unit tests cover each state and its boundaries: exactly at opening, 61 and 60 minutes before closing (open, then closing soon), at closing (after closing), 11:59 and 12:00 on a closed day, Saturday after 1 PM (Monday next), a holiday Thursday with 8 AM to 4 PM, a week with every day closed, the days around both 2027 DST changes, and data that has run out. Shown by: `npm test`.
+- [ ] A2 (R1, R2): with the browser clock set (Playwright's clock) to Monday 06:30, Monday 15:59, Monday 16:00, Monday 17:00, Saturday 14:00, Sunday 11:00 and Sunday 13:00 shop time, and to Thursday 2026-12-17 10:00, 2026-12-24 15:30 and 2026-12-25 13:00 with Gamma-Dev's December entries, the control shows the matching state in French and English, and a page rendered on Sunday and shown on Monday with the clock moved shows Monday's state. Shown by: rendered-check text captures.
+- [ ] A3 (R2): with the browser's own time zone set to America/Vancouver and to Europe/Paris, the states in A2 are unchanged. Shown by: the same run with the time-zone emulation.
+- [ ] A4 (R3): with the clock advanced across 16:00 and 17:00 without reloading, the state changes at each boundary; a trace shows one timer and no interval. Shown by: the run and a DevTools trace.
+- [ ] A5 (R4): cold loads at the eight widths in both languages, with the clock set so the cached state is stale, attribute no layout shift to the row. Shown by: the T49 cold-load scripts with the clock set.
+- [ ] A6 (R5, R6, R7): at 1440, 1024, 768 and 390 px in both languages, the button opens the dropdown with the table, notice and highlights matching the footer's, today's row marked; Escape returns focus to the button; a second activation, a click elsewhere and tabbing out close it; opening the announcement closes it and the reverse; it stays inside the window at 1366×768 and 390×664, stuck and at the top; without scripts it still opens. The accessibility tree gives the button its full name. With the clock at 2026-12-17 10:00 the dropdown shows the Christmas week with its notice and no row marked as today; at 2026-12-24 Thursday is marked. With no usable entry the cell is the « Voir nos heures » link. At 320 px in both languages the row still fits on one line with the longest status, "Closing soon, at 5 PM" / « Ferme bientôt, à 17 h » (or its short form, per T62's collapse). Shown by: rendered-check with real input, and a screen reader pass where available.
+- [ ] A7 (R8): the button and dropdown match the approved direction. Shown by: captures beside the design review's mock-up.
+- [ ] A8: `npm run check:all` passes; `performance-check` shows the home page's median Liquid render at most 2 ms above `dev`.
+
+## Out of scope
+- The hours data and its week rule (T61), the row's controls and collapse (T62), sticking (T60).
+- Hours past midnight and split openings.
+- Announcing state changes to screen readers while the page is open.
+
+## Decisions
+- D1: The status is computed in the browser from the times the page carries, replacing the 2026-12-01 decision of no overnight correction (Q62, Chris 2026-12-07).
+- D2: Wording as drafted and approved (Q62); a closed day says "Closed today" until noon and then the next opening (Q62, Chris chose the noon switch).
+- D3: Liquid supplies absolute instants for the coming days, so the browser needs no time-zone database and a visitor's own time zone can't skew the result (R2).
+- D4: The dropdown shows the selected entry's week, as the footer does, while the status follows today's real hours (Chris, 2026-12-07: the dropdown may preview the holiday week).
+- D5: Today's row is marked by weight and hidden text, not colour, so it doesn't rely on colour alone (G16's highlighted days stay as they are).
+- D6: The dropdown renders the hours table from `blocks/gamma-store-hours.liquid`'s markup rather than a copy, so the footer revamp's restyle of the table (G38, T40) reaches the dropdown too; T40 checks the dropdown with the footer and contact page.
+
+## Open decisions
+- **The look of the hours button and dropdown**, settled by the status row design review (T62's Open decisions), which covers both. When Chris approves it, record it here, move this item to Decisions and set Status to ready.
+
+## Boundaries
+AGENTS.md applies, including its pre-launch allowance.
+- Rendered checks on Gamma-Dev's development theme through `rendered-check`, after the identity check; Gamma-Dev's December entries come from T61. No Admin change beyond temporary test entries, deleted afterwards. No Primary operation.
+
+## Checks
+- `npm run check:all` passes, including the new unit tests.
+- `rendered-check` with Playwright's clock and time-zone emulation for A2–A6, French and English.
+- Cold loads with the T49 scripts (A5); `performance-check` (A8).
+
+## Steps
+1. Write the state function's unit tests from R1, then the function (A1).
+2. Carry the coming days' instants and text in the page, show the state, correct it before first paint, and schedule the next boundary (A2–A5).
+3. Make the hours control a button with its dropdown and behaviour (A6, A7).
+4. Finish: `npm run check:all` and `performance-check` (A8), then rewrite G33 requirement 2 and add the dropdown to G33 in `specs/header-footer.md`.
+
+## Progress
+Not started.
+
+## Review
+No review yet.
+
+## References
+- Chris's feedback C01 with screenshots S02 and S03: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`.
+- The hours table to reuse: `blocks/gamma-store-hours.liquid` (compact layout in the footer); selection: `snippets/gamma-store-hours-entry.liquid`.
+- The row's script and its disclosure pattern: `assets/gamma-status-row.js`.
