@@ -1895,6 +1895,18 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   container: gamma-header / inline-size;
 }
 
+/* With customer accounts on, the phone layout's search icon goes straight to its final place. Horizon
+   puts it beside the cart until shopify-account is parsed, so a first paint before then moves it. */
+@media screen and (max-width: 749px) {
+  #header-component[data-gamma-account] .header__columns .search-action {
+    grid-area: leftB;
+  }
+}
+
+#header-component[data-gamma-account][data-menu-style='drawer'] .header__columns .search-action {
+  grid-area: leftB;
+}
+
 @media screen and (min-width: 750px) {
   #header-component .header__columns:has(.gamma-menu-rows) {
     --header-left: max-content;
