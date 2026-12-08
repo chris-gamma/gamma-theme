@@ -1,7 +1,7 @@
 # Status row redesign: buttons, announcement and collapse (T62)
 
-Status: draft (waits for its design review)
-Repository: gamma-theme · Branch: `feature/status-row-redesign` from current `dev`, after the store hours times (T61). Its design review comes first, in its own session.
+Status: ready
+Repository: gamma-theme · Branch: `feature/status-row-redesign`, from `dev` (after the store hours times, T61, were integrated). Its design review is done (D4).
 Verified against: `dev` at `ea7c16b` (2026-12-07)
 Specs: `specs/header-footer.md`: G33 (Store status row), G34 requirements 4 and 5 (the store links in the row)
 
@@ -17,7 +17,7 @@ Chris's feedback of 2026-12-06 and 2026-12-07 (C03–C06) asks for a total revis
    - The full text is the native tooltip (`title`) of the announcement's text and of its toggle.
    - Opening and closing a cut announcement animates, swift but smooth (at most 200 ms), and is instant with reduced motion.
    - Language: the announcement stays one translatable setting; its editor help says to write it in the store's primary language and translate it in Translate & Adapt, and to use a dated hours entry's holiday notice for holiday hours.
-4. **Collapse by priority (C06, Q64).** When content doesn't fit, items give way in this order, first to last: the store links, the language name (to « FR » / "EN"), the announcement (to its labelled button), the phone, the hours. Each gives way only as far as needed; the store links' collapsed form (one labelled button with a small list, or leaving the row) is the design review's choice. The phone's smallest form is its number without « Appelez-nous » / "Call us" (the number is its label); the hours' smallest form is the short text (T61's "7 AM to 5 PM" or « Fermé » now, T63's short forms later).
+4. **Collapse by priority (C06, Q64).** When content doesn't fit, items give way in this order, first to last: the store links, the language name (to « FR » / "EN"), the announcement (to its labelled button), the phone, the hours. Each gives way only as far as needed; the store links collapse into one « Le magasin » / "The store" button with a small list (D4). The phone's smallest form is its number without « Appelez-nous » / "Call us" (the number is its label), except on a narrow phone with an announcement, where it is « Appeler » / "Call" (D4); the hours' smallest form is the short text (T61's "7 AM to 5 PM" or « Fermé » now, T63's short forms later).
 5. **No icon-only buttons.** At every width every control shows a text label; an icon may sit beside a label but never replaces it. Hidden words stay in the accessibility tree.
 6. **Phones (Q64).** Under 750 px the row is one 44 px line with the hours status, the phone and the language, and an announcement becomes a short labelled button that opens across the bar. It fits at 320 px in both languages with today's hours text; the design review also measures T63's longest status ("Closing soon, at 5 PM" / « Ferme bientôt, à 17 h » and their short forms) so the collapse leaves room for it, and T63 checks it once built.
 7. **Animated changes.** A change of collapse state while the window is resized animates smoothly (at most 200 ms) and is instant with reduced motion; nothing animates at first paint, and T49's pre-paint settle still holds.
@@ -47,9 +47,17 @@ Chris's feedback of 2026-12-06 and 2026-12-07 (C03–C06) asks for a total revis
 - D1: Announcement: checkbox kept with default on; centred in the free space; native `title` tooltip; one translatable setting with holiday hours in dated entries (Q63, Chris 2026-12-07).
 - D2: Priority, no icon-only controls and one row on phones (Q64, Chris 2026-12-07). The store links' collapsed form is left to the design review (Q64).
 - D3: Collapse stays driven by `assets/gamma-status-row.js` measuring rendered widths, with container queries giving the usual state per width range so a typical load changes nothing (G33 requirement 10), because merchant and translated text can't be measured in CSS.
+- D4: The design direction (M39, Chris 2026-12-07, after the design review in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-56da014-status-row-review/`):
+  - Controls are today's full-height ruled cells. Hover lightens the cell to Paper 9% and grows a 2 px Paper bar under it (the header menu's bar); pressed is Paper 14%; the inset 2 px focus ring stays; colours fade over 150 ms. The language button takes the same look and loses its own bold.
+  - The store links collapse into one « Le magasin » / "The store" button with a chevron, opening a short Coal list of the same links (44 px rows) under the row, closing as the announcement's disclosure does.
+  - A cut announcement shows its first words with an ellipsis and a chevron from 750 px, and « Avis » / "Notice" with a chevron under 750 px.
+  - Under 750 px the clock and phone icons go (the status and number are the labels) and the cells' side padding may drop to 8 px at the narrowest widths.
+  - On a narrow phone with an announcement, the phone's last form is « Appeler » / "Call"; its number stays its accessible name and `title`. This extends R4's phone forms.
+  - States, in R4's order: 0 everything whole; 1 store links into their button; 2 language name to « FR » / "EN"; 3 the announcement cut; 4 the phone's number only; 5 the hours' short form; 6 (phones with an announcement only) « Appeler » / "Call".
+  - The hours cell's button look and its dropdown are T63's, in the same look.
 
 ## Open decisions
-- **The design direction (design review, its own session).** Run the `design-review` skill with Impeccable on the status row before implementation: research comparable utility bars (store hours, phone, store links, language and an announcement) and how they collapse, including on phones; mock two or three directions in the live preview on Gamma-Dev covering every control's states, the language button, the announcement cell (centred, yellow, its open and closed states and motion), the collapse forms in R4 including the store links' collapsed form, the phone row in R6, and the hours button with its dropdown for T63; measure them in both languages at 320, 390, 768, 1024, 1440 and 1920 px; and get Chris's choice. Recommendation: let the review propose, with the store links folding into one labelled « Le magasin » / "The store" button as the starting point. When Chris approves, record the direction here and in the decisions log, move this item to Decisions and set Status to ready.
+None.
 
 ## Boundaries
 AGENTS.md applies, including its pre-launch allowance.
@@ -69,7 +77,7 @@ AGENTS.md applies, including its pre-launch allowance.
 5. Finish: G33's existing criteria (A9), `npm run check:all` and the revamp checks (A10), then rewrite G33 requirements 6–8 and 10 and G34 requirements 4 and 5 in `specs/header-footer.md`.
 
 ## Progress
-Not started.
+- Step 1 done: the design review (evidence and `PLAN.md` in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-56da014-status-row-review/`, mock-ups on the unpublished Gamma-Dev theme 191435735276) and Chris's choices, recorded as D4 and M39. Baseline on `dev` at `b1aa254`: seven collapse steps (0–6) plus the cut announcement, 22 `@container gamma-status` width ranges, about 235 style rules in the row's stylesheet and none elsewhere, a 170-line script.
 
 ## Review
 No review yet.
