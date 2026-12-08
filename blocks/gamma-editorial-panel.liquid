@@ -1,5 +1,5 @@
 {%- doc -%}
-  Editorial panel: an optional 3:2 image, a label, a heading, a lede and one secondary button. Panels
+  Editorial panel: a framed panel with an optional 16:9 photograph, a label, a heading, a lede and one secondary button. Panels
   placed side by side in a section keep their own height, so a panel without an image isn't stretched
   beside one with an image.
 {%- enddoc -%}
@@ -71,6 +71,7 @@
     width: 100%;
     min-width: 0;
     overflow: hidden;
+    border: 1px solid var(--gamma-color-frame);
     border-radius: var(--gamma-radius-card);
     background-color: var(--gamma-color-tile);
     color: var(--color-foreground);
@@ -84,6 +85,8 @@
   }
 
   .gamma-editorial-panel__media {
+    --gamma-media-ratio: 16 / 9;
+
     border-radius: 0;
   }
 

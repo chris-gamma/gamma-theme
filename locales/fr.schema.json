@@ -157,6 +157,10 @@
     "rental_site": "Lien vers le site de location",
     "rental_site_info": "Utilise les adresses du site de location des paramètres du thème, dans la langue de la boutique, et s’ouvre dans un nouvel onglet."
   },
+  "gamma_split_hero": {
+    "name": "Héros en deux colonnes",
+    "image": "Photo"
+  },
   "gamma_section_heading": {
     "name": "Titre avec nombre",
     "heading_info": "Laissez vide pour utiliser le titre de la collection.",

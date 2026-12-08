@@ -166,6 +166,10 @@
     "rental_site": "Link to the rental site",
     "rental_site_info": "Uses the rental site addresses in Theme settings, in the storefront’s language, and opens in a new tab."
   },
+  "gamma_split_hero": {
+    "name": "Split hero",
+    "image": "Photograph"
+  },
   "gamma_section_heading": {
     "name": "Counted heading",
     "heading_info": "Leave blank to use the collection’s title.",
