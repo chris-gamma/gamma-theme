@@ -194,7 +194,20 @@
       min-block-size: 520px;
       padding-block: 0;
     }
+  }
 
+  /*
+    Below 990px the ad's column is narrow and its foot strip stacks, so a typical ad's copy is taller
+    than 520px and would set the hero's height, which then changes when the body font replaces its
+    fallback. A taller floor keeps the height fixed for such copy.
+  */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .gamma-split-hero > .gamma-split-hero__ad {
+      min-block-size: 600px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
     .gamma-split-hero.gamma-split-hero--ad > .gamma-split-hero__media {
       grid-area: content;
       grid-column: 1 / 3;
