@@ -36,15 +36,23 @@
     -%}
     {%- comment -%}
       A visible caption holds the notice under its title, so the title's rule stays level with the
-      footer's menu headings; with the caption hidden, the notice sits above the table.
+      footer's menu headings; the table takes its name from the title alone. With the caption hidden,
+      the notice sits above the table.
     {%- endcomment -%}
     {%- unless block.settings.show_caption -%}
       {{- notice_html -}}
     {%- endunless -%}
-    <table class="gamma-hours__table">
+    <table
+      class="gamma-hours__table"
+      {% if block.settings.show_caption %}
+        aria-labelledby="GammaHoursTitle-{{ block.id }}"
+      {% endif %}
+    >
       {%- if block.settings.show_caption -%}
         <caption class="gamma-hours__caption">
-          <span class="gamma-hours__title">{{ 'gamma_hours.caption' | t }}</span>
+          <span class="gamma-hours__title" id="GammaHoursTitle-{{ block.id }}">
+            {{- 'gamma_hours.caption' | t -}}
+          </span>
           {{- notice_html -}}
         </caption>
       {%- else -%}
