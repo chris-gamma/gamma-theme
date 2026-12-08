@@ -7,7 +7,7 @@
   endif
 %}
 {% capture content %}
-  {% render 'gamma-product-information-content', owner: closest.product.selected_or_first_available_variant, family: family, heading: heading %}
+  {% render 'gamma-product-information-content', owner: closest.product.selected_or_first_available_variant, product: closest.product, family: family, heading: heading %}
 {% endcapture %}
 {% assign content = content | strip %}
 {% if content == blank %}

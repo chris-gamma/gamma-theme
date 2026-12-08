@@ -3,6 +3,7 @@
   @param {object} owner - Product or selected variant supplying the metafield.
   @param {string} family - Product-information metafield key.
   @param {string} heading - Localized disclosure heading used as the table caption.
+  @param {object} [product] - The owner's product: its typed specifications, and its text entries when the owner has none.
 {% enddoc %}
 {%- liquid
   assign field = owner.metafields.custom[family]
@@ -14,47 +15,71 @@
       assign expected_type = 'metaobject_reference'
   endcase
 -%}
-{%- if field.type == expected_type -%}
-  {%- if family == 'technical_specifications' -%}
-    {%- capture rows -%}
-      {%- comment -%}Keep each Liquid loop within its 50-iteration limit.{%- endcomment -%}
-      {%- assign batch_count = field.value.size | divided_by: 50.0 | ceil -%}
-      {%- for batch_index in (1..batch_count) -%}
-        {%- assign batch_offset = forloop.index0 | times: 50 -%}
-        {%- assign batch_values = field.value | slice: batch_offset, 50 -%}
-        {%- for specification in batch_values -%}
-          {%- assign entry = specification | strip -%}
-          {%- assign useful_entry = entry | remove: ' ' | strip -%}
-          {%- if useful_entry != blank -%}
-            {%- liquid
-              assign raw_label = entry | split: ':' | first
-              assign value_offset = raw_label.size | plus: 1
-              assign label = raw_label | strip
-              assign value = entry | slice: value_offset, entry.size | strip
-              assign useful_label = label | remove: ' ' | strip
-              assign useful_value = value | remove: ' ' | strip
-            -%}
-            <tr>
-              {%- if entry contains ':' and useful_label != blank and useful_value != blank -%}
-                <th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td>
-              {%- else -%}
-                <td colspan="2">{{ entry | escape }}</td>
-              {%- endif -%}
-            </tr>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    {%- endcapture -%}
-    {%- if rows != blank -%}
-      <div class="gamma-specifications">
-        <table class="gamma-specifications__table">
-          <caption class="visually-hidden">{{ heading | escape_once }}</caption>
-          <colgroup><col class="gamma-specifications__label-column"><col class="gamma-specifications__value-column"></colgroup>
-          <tbody>{{ rows }}</tbody>
-        </table>
-      </div>
+{%- if family == 'technical_specifications' -%}
+  {%- capture typed_rows -%}
+    {%- if product -%}
+      {%- render 'gamma-typed-specifications', product: product, variant: owner -%}
     {%- endif -%}
-  {%- elsif expected_type == 'metaobject_reference' -%}
+  {%- endcapture -%}
+  {%- capture text_rows -%}
+    {%- for source_index in (1..2) -%}
+      {%- liquid
+        if source_index == 1
+          assign source = owner
+        else
+          assign source = product
+        endif
+        assign field = source.metafields.custom[family]
+      -%}
+      {%- if field.type == expected_type -%}
+        {%- capture source_rows -%}
+          {%- comment -%}Keep each Liquid loop within its 50-iteration limit.{%- endcomment -%}
+          {%- assign batch_count = field.value.size | divided_by: 50.0 | ceil -%}
+          {%- for batch_index in (1..batch_count) -%}
+            {%- assign batch_offset = forloop.index0 | times: 50 -%}
+            {%- assign batch_values = field.value | slice: batch_offset, 50 -%}
+            {%- for specification in batch_values -%}
+              {%- assign entry = specification | strip -%}
+              {%- assign useful_entry = entry | remove: ' ' | strip -%}
+              {%- if useful_entry != blank -%}
+                {%- liquid
+                  assign raw_label = entry | split: ':' | first
+                  assign value_offset = raw_label.size | plus: 1
+                  assign label = raw_label | strip
+                  assign value = entry | slice: value_offset, entry.size | strip
+                  assign useful_label = label | remove: ' ' | strip
+                  assign useful_value = value | remove: ' ' | strip
+                -%}
+                <tr>
+                  {%- if entry contains ':' and useful_label != blank and useful_value != blank -%}
+                    <th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td>
+                  {%- else -%}
+                    <td colspan="2">{{ entry | escape }}</td>
+                  {%- endif -%}
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if source_rows != blank -%}
+          {{- source_rows -}}
+          {%- break -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign rows = typed_rows | append: text_rows -%}
+  {%- if rows != blank -%}
+    <div class="gamma-specifications">
+      <table class="gamma-specifications__table">
+        <caption class="visually-hidden">{{ heading | escape_once }}</caption>
+        <colgroup><col class="gamma-specifications__label-column"><col class="gamma-specifications__value-column"></colgroup>
+        <tbody>{{ rows }}</tbody>
+      </table>
+    </div>
+  {%- endif -%}
+{%- elsif field.type == expected_type -%}
+  {%- if expected_type == 'metaobject_reference' -%}
     {%- render 'gamma-policy-content', policy: field.value, type: family -%}
   {%- else -%}
     {%- render 'gamma-policy-content', field: field -%}

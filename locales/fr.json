@@ -133,6 +133,20 @@
     "reload": "Recharger les détails du produit",
     "empty": "Ajoutez du contenu au produit ou à sa variante pour cette rubrique."
   },
+  "gamma_specs": {
+    "decimal_separator": ",",
+    "labels": {
+      "engine_displacement": "Cylindrée",
+      "bar_length": "Longueur du guide",
+      "chain_pitch": "Pas de chaîne",
+      "chain_gauge": "Jauge",
+      "drive_links": "Maillons entraîneurs"
+    },
+    "units": {
+      "cc": "{{ value }} cm³",
+      "inches": "{{ value }} po"
+    }
+  },
   "gamma_rental": {
     "heading": "Équipement à louer",
     "card_label": "{{ title }}, détails de location (s’ouvre dans un nouvel onglet)",

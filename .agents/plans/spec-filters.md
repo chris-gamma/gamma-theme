@@ -1,7 +1,7 @@
 # Typed specifications and filters (T56; G39)
 
-Status: ready
-Repository: gamma-theme · Branch: `feature/spec-filters` from current `dev`. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
+Status: in review
+Repository: gamma-theme · Branch: `feature/spec-filters`, stacked at Chris's request on `feature/ad-band` (T53), which is on `dev` at `a0f1b4f` with the header font fix, the card fixes, the home page revamp and the home doors integrated. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
 Verified against: `dev` at `3158dff` (when written)
 Specs: `specs/products.md`: G39 (Typed specifications and filters)
 
@@ -92,6 +92,8 @@ Presentation
 - D6 (Q54, Chris, 2026-12-05): engine size ranges are under 30, 30–39, 40–49, 50–59, 60–99, 100–199, and 200 cm³ and over, one set for all gas equipment, in that order.
 - D7 (Q55, Chris, 2026-12-05): gas equipment is filtered by engine size only; power stays a text entry. A power range filter can be added later with the same pattern.
 - D8 (Q56, Chris, 2026-12-05): a variant is on sale while its compare-at price is above its price or a public campaign offer covers it. The campaign app sets and clears `on_sale` with the campaign schedule and a daily compare-at check, planned in `gamma-campaign-manager`. Until it does, the filter is set up but `on_sale` is set by hand on Gamma-Dev's fixtures only.
+- D9 (Chris, 2026-12-07): chain gauge entries are `.043"`, `.050"`, `.058"` and `.063"`, inch first: `.050" (1.3 mm)` in English, « 0,050 po (1,3 mm) » in French.
+- D10 (Chris, 2026-12-07): Search & Discovery wasn't installed on Gamma-Dev; it was installed, and its filters are set up in Admin through the browser, since the app has no API. French filter labels go in through the translations API (`FILTER` resources).
 
 ## Open decisions
 None.
@@ -119,10 +121,20 @@ None.
 5. Finishing: rendered and filter checks, performance, G39's verification and status in `specs/products.md` and T56's row in the roadmap, `README.md` if the table's data contract is described there. Ends with `npm run check:all` passing on the final tree and all results recorded.
 
 ## Progress
-Not started.
+- Step 1, done: the three proofs passed on 2026-12-07, run by the session doing final testing on `/collections/chainsaws` and `/en/collections/chainsaws`: the configuration filter shows « Configuration » with « Ensemble » and « Outil seul » on `/` and "Set" and "Tool only" on `/en`; the on-sale filter reads « En solde » with « Oui » and « Non » ("On sale", "Yes", "No") and returns only the fixture, linked to its set variant; Set returns GTA 26 and the fixture linked to its set variant, Tool only the fixture linked to its bare tool.
+- Step 2, done on Gamma-Dev: Search & Discovery installed (D10); metaobject definitions `configuration`, `displacement_range` and `chain_gauge` (a translatable `label`, storefront read) and their entries with French (D6, D9); the custom metafield definitions of R5 with storefront read; the 13 filters in R8's order, engine size sorted by hand, with French labels as R8 gives them. Read-back in the evidence folder.
+- Step 3, done on Gamma-Dev: `stihl-gta-26-battery-pruning-saw-set` (Set; 4 in, `1/4" P`, `.043"` on its variant), `stihl-ms-271-chainsaw` (50.2 cc in 50 to 59; 16, 18 and 20 in, `.325"`, `.050"` per variant) and the fixture `t56-fixture-battery-saw` (battery, the AS system; bare tool first, then a set on sale at 329 $ against 379 $; product-level 12 in, `3/8" P`, `.043"`; the set's own 14 in). Their duplicate text entries are removed in both languages; the removed entries are listed in the evidence folder's `store-changes.md`.
+- Step 4, done: `snippets/gamma-typed-specifications.liquid` renders the typed table facts as rows in R5's order, each from the variant or else the product, with `gamma_specs.*` labels and units in both languages (decimal comma and no-break spaces in French). The specification table puts those rows before the text entries, which keep their parsing and still come from the variant or else the product. The product page revamp's plan points at the snippet (A8).
+- `npm run check:all` passes on `43e28b4`, after the restack onto `dev` and the ad band's acceptance fixes: Theme Check without errors and 55 warnings, including the ad band's two expected `UnusedDocParam` warnings; 31 unit tests, whitespace.
+- Left (step 5): the rendered and filter checks, performance, `get_change_risk`, G39's verification and status in `specs/products.md` and the roadmap row; another session runs the rendered checks, review and integration.
+- Calls: GTA 26 has no compare-at price, so by D8 it isn't on sale and the combined filter check (A4) uses the fixture's set, which has the AS battery system and battery power for it. A6's product fallback needs product-level `bar_length_in`, `chain_pitch`, `chain_gauge` and `drive_links` definitions beside the variant ones (display only, not filters). « Source d’énergie » takes a typographic apostrophe (Q18). Units carry a no-break space in English as well, so a value never wraps from its unit. Drive links has no values yet, so its filter shows nowhere until a product has them. The fixture's option values are English with French translations, so `/en` shows "Tool only" and "Set".
+- Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-6de7528-spec-filters/`.
 
 ## Review
-No review yet.
+- Acceptance on `de1cfb6`, by the session running final testing (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-de1cfb6-ad-spec-acceptance/`): passes. Notes, which are data rather than defects:
+  - Search results for "chainsaw" and "stihl" show no engine size, pitch or gauge filters, though the collection does. This looks like Gamma-Dev's search filter index.
+  - "Gasoline" stays English: it's Shopify taxonomy data.
+  - Horizon upstream: `snippets/checkbox.liquid:30` writes `data-label` unescaped. Reported only, not fixed.
 
 ## References
 - `specs/products.md`: G39, G07 (requirements 6–8), G09, G12; `specs/foundation.md`: G02 (requirement 6); `specs/storefront-pages.md`: G27; `specs/design-language.md`: F2 and F4 (the gate 2 features), store data item 9; `decisions.md`: Q54–Q56, Q37; the roadmap: S11.

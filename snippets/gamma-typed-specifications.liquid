@@ -1,0 +1,54 @@
+{% doc %}
+  Renders the typed specification facts as table rows, in a fixed order. Each fact takes the variant's value,
+  or the product's when the variant has none. A missing or wrongly typed field adds no row.
+  @param {object} product - Product supplying the product-level facts.
+  @param {object} [variant] - Selected variant, read before the product.
+{% enddoc %}
+{%- liquid
+  assign keys = 'engine_displacement_cc,bar_length_in,chain_pitch,chain_gauge,drive_links' | split: ','
+  assign decimal_separator = 'gamma_specs.decimal_separator' | t
+-%}
+{%- for key in keys -%}
+  {%- liquid
+    case key
+      when 'engine_displacement_cc'
+        assign expected_type = 'number_decimal'
+        assign label = 'gamma_specs.labels.engine_displacement' | t
+      when 'bar_length_in'
+        assign expected_type = 'number_integer'
+        assign label = 'gamma_specs.labels.bar_length' | t
+      when 'chain_pitch'
+        assign expected_type = 'single_line_text_field'
+        assign label = 'gamma_specs.labels.chain_pitch' | t
+      when 'chain_gauge'
+        assign expected_type = 'metaobject_reference'
+        assign label = 'gamma_specs.labels.chain_gauge' | t
+      when 'drive_links'
+        assign expected_type = 'number_integer'
+        assign label = 'gamma_specs.labels.drive_links' | t
+    endcase
+
+    assign field = variant.metafields.custom[key]
+    if field.type != expected_type or field.value == blank
+      assign field = product.metafields.custom[key]
+    endif
+
+    assign value = ''
+    if field.type == expected_type and field.value != blank
+      case key
+        when 'engine_displacement_cc'
+          assign number = field.value | append: '' | replace: '.', decimal_separator
+          assign value = 'gamma_specs.units.cc' | t: value: number
+        when 'bar_length_in'
+          assign value = 'gamma_specs.units.inches' | t: value: field.value
+        when 'chain_gauge'
+          assign value = field.value.label.value | escape
+        else
+          assign value = field.value | escape
+      endcase
+    endif
+  -%}
+  {%- if value != blank -%}
+    <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+  {%- endif -%}
+{%- endfor -%}
