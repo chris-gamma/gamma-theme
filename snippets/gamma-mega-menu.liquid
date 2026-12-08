@@ -101,23 +101,23 @@
           rel="noopener"
         {% endif %}
       >
-        {%- if rental_group -%}
-          <span>
+        <span>
+          {%- if rental_group -%}
             {%- render 'gamma-menu-external', label: group.title -%}
-          </span>
-        {%- else -%}
-          {%- liquid
-            assign last_word = group.title | split: ' ' | last
-            assign leading_words = group.title | remove_last: last_word
-          -%}
-          {{- leading_words -}}
-          <span class="gamma-mega__heading-end">
-            {{- last_word -}}
-            <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
-              {{- 'icon-arrow.svg' | inline_asset_content -}}
+          {%- else -%}
+            {%- liquid
+              assign last_word = group.title | split: ' ' | last
+              assign leading_words = group.title | remove_last: last_word
+            -%}
+            {{- leading_words -}}
+            <span class="gamma-mega__heading-end">
+              {{- last_word -}}
+              <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              </span>
             </span>
-          </span>
-        {%- endif -%}
+          {%- endif -%}
+        </span>
       </a>
       {%- if group.links != blank -%}
         <ul class="list-unstyled gamma-mega__links" role="list">
