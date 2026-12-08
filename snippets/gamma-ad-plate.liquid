@@ -7,6 +7,8 @@
   @param {string} id - Unique ID for scoping the colour overrides, such as the section or block ID.
   @param {string} [content] - The copy's rendered blocks (ad heading, text and button).
   @param {string} [loading] - `eager` or `lazy` (default) for the art.
+  @param {string} [fetchpriority] - `high` when the art is the page's likely LCP element, `low` when
+    another image is and the art shouldn't compete with it.
   @param {string} [sizes] - The desktop art's `sizes` (default: the page width).
   @param {boolean} [fill_height] - From 750px the plate fills its container's height instead of
     taking the desktop height setting; the container must have a definite height.
@@ -194,16 +196,30 @@
           >
         {%- endif -%}
         {%- comment -%} The picture carries each device's focal point; the image inherits it. {%- endcomment -%}
-        {{
-          art
-          | image_url: width: 3000
-          | image_tag:
-            widths: widths,
-            sizes: sizes,
-            loading: loading,
-            alt: art.alt,
-            style: 'object-position: inherit;'
-        }}
+        {%- if fetchpriority == 'high' or fetchpriority == 'low' -%}
+          {{
+            art
+            | image_url: width: 3000
+            | image_tag:
+              widths: widths,
+              sizes: sizes,
+              loading: loading,
+              fetchpriority: fetchpriority,
+              alt: art.alt,
+              style: 'object-position: inherit;'
+          }}
+        {%- else -%}
+          {{
+            art
+            | image_url: width: 3000
+            | image_tag:
+              widths: widths,
+              sizes: sizes,
+              loading: loading,
+              alt: art.alt,
+              style: 'object-position: inherit;'
+          }}
+        {%- endif -%}
       </picture>
     {%- endif -%}
     {%- if content != blank -%}

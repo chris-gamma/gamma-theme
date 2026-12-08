@@ -163,7 +163,10 @@
   },
   "gamma_split_hero": {
     "name": "Héros en deux colonnes",
-    "image": "Photo"
+    "image": "Photo",
+    "show_ad": "Afficher une publicité",
+    "show_ad_info": "Réglez-la dans le bloc Publicité. Sur ordinateur, elle prend la place de la photo.",
+    "photo_behind": "Photo derrière le texte (ordinateur)"
   },
   "gamma_section_heading": {
     "name": "Titre avec nombre",

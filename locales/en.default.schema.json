@@ -172,7 +172,10 @@
   },
   "gamma_split_hero": {
     "name": "Split hero",
-    "image": "Photograph"
+    "image": "Photograph",
+    "show_ad": "Show an ad",
+    "show_ad_info": "Set it in the Ad block. On desktop it takes the photograph’s place.",
+    "photo_behind": "Photo behind the text (desktop)"
   },
   "gamma_section_heading": {
     "name": "Counted heading",
