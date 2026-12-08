@@ -20,7 +20,6 @@
   assign groups = parent_link.links
   assign group_count = groups.size
   assign group_separator = '<!--gamma-mega-group-->'
-  assign column_separator = '<!--gamma-mega-column-->'
 
   # Weights keyed so that sorting the keys gives the heaviest group first, then menu order. The
   # offsets keep the keys the same length: a weight stays under 9000 and a menu under 900 groups.
@@ -41,7 +40,6 @@
     assign weight_keys = weight_keys | append: weight_key | append: ':' | append: index_key | append: ':' | append: weight | append: ','
   endfor
   assign heaviest_first = weight_keys | split: ',' | sort
-  assign weight_list = ''
 
   assign narrow_count = group_count
   if narrow_count > 4
@@ -83,20 +81,16 @@
   assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
 -%}
 
-{%- # Groups render heaviest first. Each opens with its menu place as a three-digit number, so sorting a column's groups puts them in menu order. -%}
+{%- # Each group renders once, in menu order; both arrangements place the same markup. -%}
 {%- capture group_markup -%}
-  {%- for key in heaviest_first -%}
+  {%- for group in groups -%}
     {%- liquid
-      assign key_parts = key | split: ':'
-      assign group_index = key_parts[1] | minus: 100
-      assign group = groups[group_index]
-      assign weight_list = weight_list | append: key_parts[2] | append: ','
       assign rental_group = false
       if group.url contains rental_fr or group.url contains rental_en
         assign rental_group = true
       endif
     -%}
-    <div data-order="{{ key_parts[1] }}" class="gamma-mega__group{% if group.links == blank %} gamma-mega__group--single{% endif %}">
+    <div class="gamma-mega__group{% if group.links == blank %} gamma-mega__group--single{% endif %}">
       <a
         href="{{ group.url }}"
         class="mega-menu__link mega-menu__link--parent gamma-mega__heading"
@@ -162,10 +156,10 @@
 {%- endcapture -%}
 {%- liquid
   assign group_blocks = group_markup | split: group_separator
-  assign weights = weight_list | split: ','
 
   # Heaviest group first into the lightest column, the first column on a tie, for five columns (w)
-  # and four (n) in one pass. Columns past the group count start too heavy to be chosen.
+  # and four (n) in one pass. Columns past the group count start too heavy to be chosen. Each column
+  # lists its groups' menu places (offset by 100, so they sort as text).
   assign w0 = 0
   assign w1 = 0
   assign w2 = 0
@@ -205,52 +199,52 @@
   assign narrow1 = ''
   assign narrow2 = ''
   assign narrow3 = ''
-  for group_block in group_blocks
-    assign weight = weights[forloop.index0]
+  for key in heaviest_first
+    assign key_parts = key | split: ':'
     if w0 <= w1 and w0 <= w2 and w0 <= w3 and w0 <= w4
-      assign w0 = w0 | plus: weight
-      assign wide0 = wide0 | append: group_block | append: group_separator
+      assign w0 = w0 | plus: key_parts[2]
+      assign wide0 = wide0 | append: key_parts[1] | append: ' '
     elsif w1 <= w2 and w1 <= w3 and w1 <= w4
-      assign w1 = w1 | plus: weight
-      assign wide1 = wide1 | append: group_block | append: group_separator
+      assign w1 = w1 | plus: key_parts[2]
+      assign wide1 = wide1 | append: key_parts[1] | append: ' '
     elsif w2 <= w3 and w2 <= w4
-      assign w2 = w2 | plus: weight
-      assign wide2 = wide2 | append: group_block | append: group_separator
+      assign w2 = w2 | plus: key_parts[2]
+      assign wide2 = wide2 | append: key_parts[1] | append: ' '
     elsif w3 <= w4
-      assign w3 = w3 | plus: weight
-      assign wide3 = wide3 | append: group_block | append: group_separator
+      assign w3 = w3 | plus: key_parts[2]
+      assign wide3 = wide3 | append: key_parts[1] | append: ' '
     else
-      assign w4 = w4 | plus: weight
-      assign wide4 = wide4 | append: group_block | append: group_separator
+      assign w4 = w4 | plus: key_parts[2]
+      assign wide4 = wide4 | append: key_parts[1] | append: ' '
     endif
     if n0 <= n1 and n0 <= n2 and n0 <= n3
-      assign n0 = n0 | plus: weight
-      assign narrow0 = narrow0 | append: group_block | append: group_separator
+      assign n0 = n0 | plus: key_parts[2]
+      assign narrow0 = narrow0 | append: key_parts[1] | append: ' '
     elsif n1 <= n2 and n1 <= n3
-      assign n1 = n1 | plus: weight
-      assign narrow1 = narrow1 | append: group_block | append: group_separator
+      assign n1 = n1 | plus: key_parts[2]
+      assign narrow1 = narrow1 | append: key_parts[1] | append: ' '
     elsif n2 <= n3
-      assign n2 = n2 | plus: weight
-      assign narrow2 = narrow2 | append: group_block | append: group_separator
+      assign n2 = n2 | plus: key_parts[2]
+      assign narrow2 = narrow2 | append: key_parts[1] | append: ' '
     else
-      assign n3 = n3 | plus: weight
-      assign narrow3 = narrow3 | append: group_block | append: group_separator
+      assign n3 = n3 | plus: key_parts[2]
+      assign narrow3 = narrow3 | append: key_parts[1] | append: ' '
     endif
   endfor
 
-  # Each column in menu order; sorting the columns then puts them in the menu order of their first
-  # group.
-  assign wide0 = wide0 | split: group_separator | sort | join: ''
-  assign wide1 = wide1 | split: group_separator | sort | join: ''
-  assign wide2 = wide2 | split: group_separator | sort | join: ''
-  assign wide3 = wide3 | split: group_separator | sort | join: ''
-  assign wide4 = wide4 | split: group_separator | sort | join: ''
-  assign wide_columns = wide0 | append: column_separator | append: wide1 | append: column_separator | append: wide2 | append: column_separator | append: wide3 | append: column_separator | append: wide4 | split: column_separator | sort
-  assign narrow0 = narrow0 | split: group_separator | sort | join: ''
-  assign narrow1 = narrow1 | split: group_separator | sort | join: ''
-  assign narrow2 = narrow2 | split: group_separator | sort | join: ''
-  assign narrow3 = narrow3 | split: group_separator | sort | join: ''
-  assign narrow_columns = narrow0 | append: column_separator | append: narrow1 | append: column_separator | append: narrow2 | append: column_separator | append: narrow3 | split: column_separator | sort
+  # Each column in menu order; sorting the lists then puts the columns in the menu order of their
+  # first group.
+  assign wide0 = wide0 | split: ' ' | sort | join: ' '
+  assign wide1 = wide1 | split: ' ' | sort | join: ' '
+  assign wide2 = wide2 | split: ' ' | sort | join: ' '
+  assign wide3 = wide3 | split: ' ' | sort | join: ' '
+  assign wide4 = wide4 | split: ' ' | sort | join: ' '
+  assign wide_columns = wide0 | append: ',' | append: wide1 | append: ',' | append: wide2 | append: ',' | append: wide3 | append: ',' | append: wide4 | split: ',' | sort
+  assign narrow0 = narrow0 | split: ' ' | sort | join: ' '
+  assign narrow1 = narrow1 | split: ' ' | sort | join: ' '
+  assign narrow2 = narrow2 | split: ' ' | sort | join: ' '
+  assign narrow3 = narrow3 | split: ' ' | sort | join: ' '
+  assign narrow_columns = narrow0 | append: ',' | append: narrow1 | append: ',' | append: narrow2 | append: ',' | append: narrow3 | split: ',' | sort
 -%}
 
 <div class="gamma-mega-wrap gamma-tokens">
@@ -274,7 +268,13 @@
       <div class="gamma-mega__columns{{ layout_class }}" style="--gamma-mega-columns: {{ column_count }};">
         {%- for column in columns -%}
           {%- if column != blank -%}
-            <div class="gamma-mega__column">{{ column }}</div>
+            <div class="gamma-mega__column">
+              {%- assign members = column | split: ' ' -%}
+              {%- for member in members -%}
+                {%- assign group_index = member | minus: 100 -%}
+                {{- group_blocks[group_index] -}}
+              {%- endfor -%}
+            </div>
           {%- endif -%}
         {%- endfor -%}
       </div>
