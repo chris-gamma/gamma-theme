@@ -1772,9 +1772,19 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   color: var(--gamma-color-ink);
 }
 
-/* The closing strip: Paper text at 13 px. */
-.shopify-section-group-footer-group .utilities :is(.footer-utilities__group-copyright, .footer-utilities__group-copyright > *, .policy-list-trigger) {
+/* The closing strip: Paper text at 13 px, and the policy links in its popover at the same size. */
+.shopify-section-group-footer-group .utilities :is(.footer-utilities__group-copyright, .footer-utilities__group-copyright > *, .policy-list-trigger, .policy_list a) {
   font-size: 0.8125rem;
+}
+
+/* Horizon opens the policy popover from the trigger's start edge; at the end of the strip that runs
+   past the window, so it opens towards the page instead. */
+@media screen and (min-width: 750px) {
+  @supports (position-try-fallbacks: flip-inline) {
+    .shopify-section-group-footer-group .terms-policies-popover {
+      position-try-fallbacks: flip-inline;
+    }
+  }
 }
 
 /* Phones: the menus are Horizon's accordions in even 48 px rows on Coal rules; links are 44 px rows. */
