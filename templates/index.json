@@ -71,6 +71,77 @@
         "padding-block-end": 56
       }
     },
+    "gamma_doors": {
+      "type": "section",
+      "blocks": {
+        "door_buy": {
+          "type": "gamma-door",
+          "settings": {
+            "title": "Buy",
+            "line": "Equipment and tools, in store and online.",
+            "rental_site": false,
+            "link": "shopify://collections/tools-equipment",
+            "open_in_new_tab": false
+          },
+          "blocks": {}
+        },
+        "door_rent": {
+          "type": "gamma-door",
+          "settings": {
+            "image": "shopify://shop_images/stihl-tsa300-action.jpg",
+            "title": "Rent",
+            "line": "The rental catalogue: call or come to the counter.",
+            "rental_site": true,
+            "link": "",
+            "open_in_new_tab": false
+          },
+          "blocks": {}
+        },
+        "door_repair": {
+          "type": "gamma-door",
+          "settings": {
+            "title": "Get it repaired",
+            "line": "Our service shop, with original parts.",
+            "rental_site": false,
+            "link": "shopify://pages/service",
+            "open_in_new_tab": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "door_buy",
+        "door_rent",
+        "door_repair"
+      ],
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "flex-start",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 40,
+        "padding-block-end": 0
+      }
+    },
     "gamma_promotions": {
       "type": "gamma-promotion-home",
       "settings": {
@@ -335,6 +406,7 @@
   },
   "order": [
     "hero_jVaWmY",
+    "gamma_doors",
     "gamma_promotions",
     "product_list_fa6P9H",
     "gamma_intro"
