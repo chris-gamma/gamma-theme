@@ -2235,6 +2235,12 @@ html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-s
   scroll-padding-block: calc(var(--gamma-focus-width) + var(--gamma-focus-offset));
 }
 
+/* Gamma's text panels set their own space above and below the groups. */
+.header-menu .gamma-menu-rows .menu-list__submenu-inner:has(.gamma-mega-wrap) {
+  --submenu-padding-block-start: 0px;
+  --submenu-padding-block-end: 0px;
+}
+
 /* No lower bound: from a 750 px window, a scrollbar or the docked cart can leave the header a little
    narrower than 750 px while the menu still shows. */
 @container gamma-header (width < 1100px) {

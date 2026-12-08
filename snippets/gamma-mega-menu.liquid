@@ -1,12 +1,13 @@
 {%- doc -%}
-  Renders a mega menu panel with whole groups shared over at most three columns, balanced when
-  the panel renders, and the « Louer chez Gamma » note in the rental panel and the panel of the
-  collection named in Theme settings > Header.
+  Renders a mega menu panel with whole groups shared over four columns, five where the panel is at
+  least 1180 px wide, and the « Louer chez Gamma » note across the foot of the rental panel and the
+  panel of the collection named in Theme settings > Header.
 
   A group weighs 10 plus 10 per line of its heading and 10 per line of each link (a heading line
   holds 24 characters, a link line 34); a childless category weighs 6 plus 10 per heading line.
-  The first three groups open the columns and each later group, in menu order, goes into the
-  lightest column. Trying every split balanced slightly better but cost about 100 ms per page.
+  Groups go, heaviest first, into the lightest column, and the columns then read in the menu order
+  of their first group, so each column keeps menu order. Both column counts are rendered from one
+  pass over the groups and the panel's width shows one of them.
 
   @param {link} parent_link - The top-level link whose groups the panel shows.
   @param {string} [note_collection_url] - URL of the collection in Theme settings > Header whose panel shows the note.
@@ -18,8 +19,11 @@
 {%- liquid
   assign groups = parent_link.links
   assign group_count = groups.size
+  assign last_group = group_count | minus: 1
+  assign group_separator = '<!--gamma-mega-group-->'
 
-  assign weight_list = ''
+  # Weights keyed so that sorting the keys gives the heaviest group first, then menu order.
+  assign weight_keys = ''
   for group in groups
     assign heading_lines = group.title.size | plus: 23 | divided_by: 24
     if group.links == blank
@@ -31,43 +35,20 @@
         assign weight = link_lines | times: 10 | plus: weight
       endfor
     endif
-    assign weight_list = weight_list | append: weight | append: ','
+    assign weight_key = 9999 | minus: weight | prepend: '0000' | slice: -4, 4
+    assign index_key = forloop.index0 | prepend: '000' | slice: -3, 3
+    assign weight_keys = weight_keys | append: weight_key | append: ':' | append: index_key | append: ':' | append: weight | append: ','
   endfor
-  assign weights = weight_list | split: ','
+  assign heaviest_first = weight_keys | split: ',' | sort
 
-  assign column_count = group_count
-  if column_count > 3
-    assign column_count = 3
+  assign narrow_count = group_count
+  if narrow_count > 4
+    assign narrow_count = 4
   endif
-
-  # Each group, in menu order, goes into the lightest column; the first groups open the columns.
-  assign c0 = weights[0] | plus: 0
-  assign c1 = 0
-  assign c2 = 0
-  assign assignment = '0'
-  if group_count > 1
-    assign last_group = group_count | minus: 1
-    for i in (1..last_group)
-      assign w = weights[i] | plus: 0
-      if i == 1
-        assign c1 = c1 | plus: w
-        assign assignment = assignment | append: ',1'
-      elsif i == 2
-        assign c2 = c2 | plus: w
-        assign assignment = assignment | append: ',2'
-      elsif c0 <= c1 and c0 <= c2
-        assign c0 = c0 | plus: w
-        assign assignment = assignment | append: ',0'
-      elsif c1 <= c2
-        assign c1 = c1 | plus: w
-        assign assignment = assignment | append: ',1'
-      else
-        assign c2 = c2 | plus: w
-        assign assignment = assignment | append: ',2'
-      endif
-    endfor
+  assign wide_count = group_count
+  if wide_count > 5
+    assign wide_count = 5
   endif
-  assign columns = assignment | split: ','
 
   # The rental note: in the rental panel, and in the panel of the collection named in Theme settings.
   assign language_family = request.locale.iso_code | downcase | split: '-' | first
@@ -100,96 +81,160 @@
   assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
 -%}
 
-<div class="gamma-mega-wrap gamma-tokens">
-  <div
-    class="gamma-mega{% if show_note %} gamma-mega--note{% endif %}{% if long_group %} gamma-mega--long{% endif %}"
-    style="--gamma-mega-columns: {{ column_count }};"
-  >
-    {%- for column_index in (1..column_count) -%}
-      {%- assign column_key = column_index | minus: 1 | append: '' -%}
-      <div class="gamma-mega__column">
-        {%- for group in groups -%}
-          {%- assign group_index = forloop.index0 -%}
-          {%- if columns[group_index] == column_key -%}
+{%- capture group_markup -%}
+  {%- for group in groups -%}
+    {%- liquid
+      assign rental_group = false
+      if group.url contains rental_fr or group.url contains rental_en
+        assign rental_group = true
+      endif
+    -%}
+    <div class="gamma-mega__group{% if group.links == blank %} gamma-mega__group--single{% endif %}">
+      <a
+        href="{{ group.url }}"
+        class="mega-menu__link mega-menu__link--parent gamma-mega__heading"
+        {% if group.current %}
+          aria-current="page"
+        {% endif %}
+        {% if rental_group %}
+          target="_blank"
+          rel="noopener"
+        {% endif %}
+      >
+        {%- if rental_group -%}
+          <span>
+            {%- render 'gamma-menu-external', label: group.title -%}
+          </span>
+        {%- else -%}
+          {%- liquid
+            assign last_word = group.title | split: ' ' | last
+            assign leading_words = group.title | remove_last: last_word
+          -%}
+          {{- leading_words -}}
+          <span class="gamma-mega__heading-end">
+            {{- last_word -}}
+            <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
+              {{- 'icon-arrow.svg' | inline_asset_content -}}
+            </span>
+          </span>
+        {%- endif -%}
+      </a>
+      {%- if group.links != blank -%}
+        <ul class="list-unstyled gamma-mega__links" role="list">
+          {%- for child in group.links -%}
             {%- liquid
-              assign rental_group = false
-              if group.url contains rental_fr or group.url contains rental_en
-                assign rental_group = true
+              assign rental_child = false
+              if child.url contains rental_fr or child.url contains rental_en
+                assign rental_child = true
               endif
             -%}
-            <div class="gamma-mega__group{% if group.links == blank %} gamma-mega__group--single{% endif %}">
+            <li>
               <a
-                href="{{ group.url }}"
-                class="mega-menu__link mega-menu__link--parent gamma-mega__heading"
-                {% if group.current %}
+                href="{{ child.url }}"
+                class="mega-menu__link gamma-mega__link"
+                {% if child.current %}
                   aria-current="page"
                 {% endif %}
-                {% if rental_group %}
+                {% if rental_child %}
                   target="_blank"
                   rel="noopener"
                 {% endif %}
               >
-                {%- if rental_group -%}
-                  <span>
-                    {%- render 'gamma-menu-external', label: group.title -%}
-                  </span>
-                {%- else -%}
-                  {{- group.title -}}
-                  {%- if group.links == blank -%}
-                    <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
-                      {{- 'icon-arrow.svg' | inline_asset_content -}}
-                    </span>
-                  {%- endif -%}
+                {{- child.title -}}
+                {%- if rental_child -%}
+                  <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
                 {%- endif -%}
               </a>
-              {%- if group.links != blank -%}
-                <ul class="list-unstyled gamma-mega__links" role="list">
-                  {%- for child in group.links -%}
-                    {%- liquid
-                      assign rental_child = false
-                      if child.url contains rental_fr or child.url contains rental_en
-                        assign rental_child = true
-                      endif
-                    -%}
-                    <li>
-                      <a
-                        href="{{ child.url }}"
-                        class="mega-menu__link gamma-mega__link"
-                        {% if child.current %}
-                          aria-current="page"
-                        {% endif %}
-                        {% if rental_child %}
-                          target="_blank"
-                          rel="noopener"
-                        {% endif %}
-                      >
-                        {{- child.title -}}
-                        {%- if rental_child -%}
-                          <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
-                        {%- endif -%}
-                      </a>
-                    </li>
-                  {%- endfor -%}
-                  <li class="gamma-mega__all">
-                    <a
-                      href="{{ group.url }}"
-                      class="mega-menu__link gamma-mega__link gamma-mega__all-link"
-                      {% if rental_group %}
-                        target="_blank"
-                        rel="noopener"
-                      {% endif %}
-                    >
-                      {{- 'gamma_mega.see_all' | t -}}
-                      <span class="visually-hidden">: {{ group.title }}{% if rental_group %} {{ 'gamma_store.new_tab' | t }}{% endif %}</span>
-                      <span class="svg-wrapper gamma-mega__arrow" aria-hidden="true">
-                        {{- 'icon-arrow.svg' | inline_asset_content -}}
-                      </span>
-                    </a>
-                  </li>
-                </ul>
-              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    {{- group_separator -}}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign group_blocks = group_markup | split: group_separator -%}
+
+<div class="gamma-mega-wrap gamma-tokens">
+  <div class="gamma-mega{% if show_note %} gamma-mega--note{% endif %}{% if long_group %} gamma-mega--long{% endif %}">
+    {%- for column_count in (narrow_count..wide_count) -%}
+      {%- liquid
+        # Heaviest group first into the lightest column, the first column on a tie.
+        assign c0 = 0
+        assign c1 = 0
+        assign c2 = 0
+        assign c3 = 0
+        assign c4 = 0
+        assign placed = ''
+        for key in heaviest_first
+          assign key_parts = key | split: ':'
+          assign w = key_parts[2] | plus: 0
+          assign target = 0
+          assign lightest = c0
+          if column_count > 1 and c1 < lightest
+            assign target = 1
+            assign lightest = c1
+          endif
+          if column_count > 2 and c2 < lightest
+            assign target = 2
+            assign lightest = c2
+          endif
+          if column_count > 3 and c3 < lightest
+            assign target = 3
+            assign lightest = c3
+          endif
+          if column_count > 4 and c4 < lightest
+            assign target = 4
+          endif
+          case target
+            when 0
+              assign c0 = c0 | plus: w
+            when 1
+              assign c1 = c1 | plus: w
+            when 2
+              assign c2 = c2 | plus: w
+            when 3
+              assign c3 = c3 | plus: w
+            else
+              assign c4 = c4 | plus: w
+          endcase
+          assign placed = placed | append: key_parts[1] | append: ':' | append: target | append: ','
+        endfor
+
+        # Back into menu order: each group's column, by the group's place in the menu.
+        assign columns = ''
+        assign placed_in_order = placed | split: ',' | sort
+        for entry in placed_in_order
+          assign entry_column = entry | split: ':' | last
+          assign columns = columns | append: ',' | append: entry_column
+        endfor
+        assign columns = columns | remove_first: ',' | split: ','
+
+        assign layout_class = ''
+        if narrow_count != wide_count
+          if column_count == wide_count
+            assign layout_class = ' gamma-mega__columns--wide'
+          else
+            assign layout_class = ' gamma-mega__columns--narrow'
+          endif
+        endif
+      -%}
+      <div class="gamma-mega__columns{{ layout_class }}" style="--gamma-mega-columns: {{ column_count }};">
+        {%- # Columns open in the menu order of their first group. -%}
+        {%- assign opened = ',' -%}
+        {%- for group_index in (0..last_group) -%}
+          {%- assign column_key = columns[group_index] -%}
+          {%- assign column_tag = ',' | append: column_key | append: ',' -%}
+          {%- unless opened contains column_tag -%}
+            {%- assign opened = opened | append: column_key | append: ',' -%}
+            <div class="gamma-mega__column">
+              {%- for member_index in (group_index..last_group) -%}
+                {%- if columns[member_index] == column_key -%}
+                  {{- group_blocks[member_index] -}}
+                {%- endif -%}
+              {%- endfor -%}
             </div>
-          {%- endif -%}
+          {%- endunless -%}
         {%- endfor -%}
       </div>
     {%- endfor -%}
@@ -247,24 +292,32 @@
   .gamma-mega-wrap {
     container: gamma-mega / inline-size;
     inline-size: 100%;
-    padding-block: 28px 32px;
+    padding-block: 16px 20px;
     text-align: start;
   }
 
-  .gamma-mega {
+  .gamma-mega__columns {
     display: grid;
     grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr));
     align-items: start;
   }
 
-  .gamma-mega--note {
-    grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr)) minmax(240px, 0.8fr);
+  /* The panel's width picks the four- or five-column arrangement. */
+  @container gamma-mega (width >= 1180px) {
+    .gamma-mega__columns--narrow {
+      display: none;
+    }
   }
 
-  .gamma-mega__column,
-  .gamma-mega__note {
+  @container gamma-mega (width < 1180px) {
+    .gamma-mega__columns--wide {
+      display: none;
+    }
+  }
+
+  .gamma-mega__column {
     min-inline-size: 0;
-    padding-inline: 28px;
+    padding-inline: 20px;
     border-inline-start: 1px solid var(--gamma-color-frame);
   }
 
@@ -274,12 +327,7 @@
   }
 
   .gamma-mega__group + .gamma-mega__group {
-    margin-block-start: 36px;
-  }
-
-  /* Consecutive childless categories stack as one short group. */
-  .gamma-mega__group--single + .gamma-mega__group--single {
-    margin-block-start: 0;
+    margin-block-start: 24px;
   }
 
   .gamma-mega .gamma-mega__heading,
@@ -298,19 +346,32 @@
   }
 
   @container gamma-mega (width >= 1180px) {
-    .gamma-mega .gamma-mega__heading,
-    .gamma-mega__note-title {
+    .gamma-mega .gamma-mega__heading {
       font-size: 22px;
     }
   }
 
+  .gamma-mega__heading-end {
+    white-space: nowrap;
+  }
+
+  /* A category without subcategories is a link row; consecutive ones stack without a gap. */
   .gamma-mega .gamma-mega__group--single .gamma-mega__heading {
     display: flex;
     align-items: center;
-    gap: 8px;
+    min-block-size: 36px;
     margin-block-end: 0;
-    padding-block: 8px;
-    border-block-end-color: color-mix(in srgb, var(--gamma-color-coal) 16%, transparent);
+    padding-block: 4px;
+    border-block-end: 0;
+    font-family: var(--font-body--family);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .gamma-mega__group--single + .gamma-mega__group--single {
+    margin-block-start: 0;
   }
 
   .gamma-mega .gamma-mega__link {
@@ -318,7 +379,7 @@
     align-items: center;
     gap: 6px;
     min-block-size: 36px;
-    padding: 0;
+    padding: 4px 0;
     color: var(--gamma-color-coal);
     font-family: var(--font-body--family);
     font-size: 16px;
@@ -335,18 +396,14 @@
     text-underline-offset: 3px;
   }
 
-  .gamma-mega .gamma-mega__all-link {
-    font-weight: 700;
-  }
-
-  .gamma-mega__arrow {
-    inline-size: 16px;
-    block-size: 16px;
-    flex: none;
+  .gamma-mega .gamma-mega__arrow {
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-start: 0.3em;
+    vertical-align: -0.05em;
     transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
   }
 
-  .gamma-mega__all-link:hover .gamma-mega__arrow,
   .gamma-mega__heading:hover .gamma-mega__arrow {
     transform: translateX(4px);
   }
@@ -356,7 +413,6 @@
       transition: none;
     }
 
-    .gamma-mega__all-link:hover .gamma-mega__arrow,
     .gamma-mega__heading:hover .gamma-mega__arrow {
       transform: none;
     }
@@ -372,20 +428,39 @@
     break-inside: avoid;
   }
 
-  .gamma-mega__note-box {
-    padding: 4px 16px 8px;
+  /* The note is a row across the panel's foot, in the flow, so it never covers a link. */
+  .gamma-mega__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-block-start: 16px;
+    padding-inline: 16px;
     background: var(--gamma-color-concrete);
   }
 
+  .gamma-mega .gamma-mega__note-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gamma-mega__note-box {
+    display: contents;
+  }
+
   .gamma-mega__note-text {
-    margin: 12px 0 8px;
+    flex: 1 1 20rem;
+    margin: 0;
     color: var(--gamma-color-coal);
     font-size: 15px;
     line-height: 1.5;
   }
 
-  .gamma-mega__note-links > li + li {
-    border-block-start: 1px solid color-mix(in srgb, var(--gamma-color-coal) 16%, transparent);
+  .gamma-mega__note-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
   }
 
   .gamma-mega__note-link {
@@ -421,47 +496,5 @@
   .gamma-mega :is(a):focus-visible {
     outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
     outline-offset: 2px;
-  }
-
-  /* In a narrower panel the note becomes a strip across the foot. */
-  @container gamma-mega (width < 1180px) {
-    .gamma-mega--note {
-      grid-template-columns: repeat(var(--gamma-mega-columns), minmax(0, 1fr));
-    }
-
-    /* The strip stays in view at the panel's foot while a tall panel scrolls. */
-    .gamma-mega__note {
-      position: sticky;
-      inset-block-end: 0;
-      grid-column: 1 / -1;
-      margin-block-start: 32px;
-      padding-block: 12px 0;
-      padding-inline: 0;
-      border-inline-start: 0;
-      background: var(--gamma-color-paper);
-    }
-
-    .gamma-mega__note-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 32px;
-      padding-block: 4px;
-    }
-
-    .gamma-mega__note-text {
-      flex: 1 1 18rem;
-      margin-block: 8px;
-    }
-
-    .gamma-mega__note-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 24px;
-    }
-
-    .gamma-mega__note-links > li + li {
-      border-block-start: 0;
-    }
   }
 {% endstylesheet %}
