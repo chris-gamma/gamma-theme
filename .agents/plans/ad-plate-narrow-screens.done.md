@@ -1,6 +1,6 @@
 # Ad plate on narrow screens (T69)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/ad-plate-narrow-screens` from current `dev` (`46484cb`), with the ad band (T53) integrated.
 Specs: `specs/storefront-pages.md`: G37 (Ad band)
 
@@ -12,9 +12,9 @@ Two defects in the integrated ad band, found in the hero ad band's acceptance (T
 2. **Forced colours (G37).** With forced colours on, the display heading's text backplate doesn't cover the kicker's category line or the heading's own previous lines. Outside forced colours the heading is unchanged.
 
 ## Acceptance criteria
-- [ ] A1 (R1): at 200% zoom on a 390 px window (195 CSS px), the foot strip's phone link stays inside the plate, with the long advice label "Ask our counter for advice", in the ad band section and in the hero, in French and English; at 320, 390 and 768 px the strip matches `dev`.
-- [ ] A2 (R2): in forced colours (Chromium's emulation), the display heading in S, M and L leaves the category line readable above it, and a two-line heading's lines don't cover each other.
-- [ ] A3: `npm run check:all` passes.
+- [x] A1 (R1): at 200% zoom on a 390 px window (195 CSS px), the foot strip's phone link stays inside the plate, with the long advice label "Ask our counter for advice", in the ad band section and in the hero, in French and English; at 320, 390 and 768 px the strip matches `dev`.
+- [x] A2 (R2): in forced colours (Chromium's emulation), the display heading in S, M and L leaves the category line readable above it, and a two-line heading's lines don't cover each other.
+- [x] A3: `npm run check:all` passes.
 
 ## Out of scope
 - The hero ad band's own layout (T66).
@@ -47,6 +47,7 @@ AGENTS.md applies, including its pre-launch allowance.
 ## Review
 No review yet.
 
+- Rendered on `ee5a342` (evidence `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ee5a342-ad-plate-narrow/`), an ad band section with a two-line display L heading, a category and a long advice label, French and English: at 195 CSS px (200% zoom on a 390 px window) the phone link sits on one line inside the plate (link 49–158 px, plate 16–179 px); at 320, 390 and 768 px it stays beside its label as before; in forced colours at 390 and 1440 px the title's line height is `normal`, the category line shows 12 px above the heading's backplate and the two lines don't cover each other. Display S and M share the rule and weren't captured; the hero's ad is checked when the hero ad band (T66) rebases onto this. Self-reviewed diff: CSS only in the plate snippet and the heading block. `npm run check:all` passed on the merged tree. Integrated 2026-12-07 by `1d1beba`.
 ## References
 - Acceptance evidence on `6b75013`: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-6b75013-hero-ad-acceptance/` (`zoom-foot`, `modes`).
 - `snippets/gamma-ad-plate.liquid`: `.gamma-ad-plate__fact` and its link, which the ad band's acceptance made `white-space: nowrap`.

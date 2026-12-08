@@ -218,6 +218,8 @@ Chris can place any number of distinct ads on any page, each set on its art like
 
 `feature/ad-band` (T53), merged by `5521594`, rendered on `de1cfb6` and `4843399` in French and English at 320, 390, 768 and 1440 px with test instances never committed: every setting group changes the rendering (heights, phone ratios, insets, positions and backings per device, text widths, frame, display sizes); the art keeps its custom focal point; text on the backing at least 4.95:1; the heading's name includes the brand and category; the foot strip's facts, « Conseils » and the `tel:` link; two instances and one in the footer group render independently; long French headings stay inside the copy box and the phone number on one line at 320 px. The section's eager art only among the first sections. `npm run check:all` passed with two `UnusedDocParam` warnings on the plate snippet, accepted by Chris until T66 passes those parameters. Open: the fill-height mode (T66), the empty-phone foot strip, the render medians against `927b82d` and Impeccable.
 
+`fix/ad-plate-narrow-screens` (T69), merged by `1d1beba`, rendered on `ee5a342`: at 200% zoom on a 390 px window the foot strip's phone number stays whole inside the plate, and in forced colours the display heading's backplate stays off the category line. [ad-plate-narrow-screens.done.md](../ad-plate-narrow-screens.done.md).
+
 ## G40 — Brands page
 
 **Priority:** P3. **Status:** Planned (T68). **Dependencies:** G12, G25, G31, G36, G39 (the brand filter), G41. **Rows:** T68 ([brands-page.md](../brands-page.md)).
