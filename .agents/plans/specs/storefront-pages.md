@@ -99,7 +99,7 @@ The revamp (T39) is planned: [revamp-cart.md](../revamp-cart.md).
 
 ## G29 — Home page
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T11); revamp planned (T37). **Dependencies:** G13, G15, G19, G25, G36, G37. **Rows:** T11, T37.
+**Priority:** P3. **Status:** Implemented for the original rendering (T11); revamp built on `feature/revamp-home` (T37) and integrated into `dev` on 2026-12-07 by the merge `156154f`. **Dependencies:** G13, G15, G19, G25, G36, G37. **Rows:** T11, T37.
 
 Within one screen the home page says that Location Gamma sells, rents and repairs equipment, offers search, and leads to each of the three; then it shows what's current.
 
@@ -126,7 +126,7 @@ Within one screen the home page says that Location Gamma sells, rents and repair
 
 `feature/design-home` (T11, `6ec0787`): the original rendering, whose promotions section, editorial panels and section heading block the revamp keeps.
 
-The revamp (T37) is in review: [revamp-home.md](../revamp-home.md). The home page preloads the `h1` font's face as well as the body font's (Chris, 2026-12-07), so the hero heading doesn't re-wrap when Oswald arrives; its LCP and that preload's cost are measured after the body font preload (T49).
+`feature/revamp-home` (T37), merged by `156154f`, rendered on `6ae4aac` and `7a99c5f` in French and English: hero, doors, promotions, products and panels in that order at 320 to 1920 px, the header's search icon and no ad band; from 750 px text and photograph side by side at least 520 px tall, on phones the photograph muted behind the text (heading at least 13.35:1); the hero photograph is the LCP element at 320, 390, 768 and 1440 px, eager with `fetchpriority="high"` and no fade; the home page preloads the `h1` font's face as well as the body font's (Chris, 2026-12-07), and cold-load CLS from the hero is 0 at 1440 and 768 px; at 200% zoom on a 390 px window the heading keeps its words whole. Expired campaigns drop out of a loaded page and the section hides when none is live. `npm run check:all` passed on `49b3a77` with the 53 known warnings and 31 tests. Open: LCP and the Liquid render median against `927b82d`, and Impeccable, in the batch's final review. [revamp-home.done.md](../revamp-home.done.md).
 
 ## G31 — Business-information pages
 

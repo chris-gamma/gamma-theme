@@ -67,5 +67,5 @@ Not started.
 No review yet.
 
 ## References
-- The home page plan, `revamp-home.md`: R2 and D5 for the muted phone background.
+- The home page plan, `revamp-home.done.md`: R2 and D5 for the muted phone background.
 - The ad band plan, `ad-band.md`: its settings (R2), heading block (R3, D6: `_gamma-ad-heading`) and rendering (R4).

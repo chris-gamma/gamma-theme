@@ -1,6 +1,6 @@
 # Home page revamp (T37; G29)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/revamp-home`, stacked on the card fixes at Chris's request: on `fix/product-card-presets` (T51, `6de7528`), which sits on `fix/backorder-wording` (T50), `fix/quick-add-collapsed-label` (T45) and the header font fix (T49, `fix/header-font-swap`). Once those are integrated, the stack is rebased onto `dev` with `git rebase --update-refs`. Worktree: `.claude/worktrees/revamp-home`.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G29 (Home page)
@@ -33,14 +33,14 @@ States and performance
 13. The hero image is the LCP element on the French and English home pages at 390 and 1440 px, not lazy-loaded, with `fetchpriority="high"`. LCP and the home template's Liquid render median are no worse than at `927b82d`; CLS from the hero is 0.
 
 ## Acceptance criteria
-- [ ] A1 (R1): the French and English home pages render hero, promotions, products and panels in that order, with the header's search icon and no second field; the template holds no ad band.
-- [ ] A2 (R2, R3, R6): from 750 px the hero is text left and photograph right at least 520 px tall; below 750 px the photograph is a muted background behind the text, and the heading on it meets normal text contrast; there is exactly one `h1`; with no image the media column is an empty Concrete tile.
-- [ ] A3 (R4, R8): hero background and padding settings change the rendering; no other layout settings exist; the schema labels read as specified in both editor languages.
-- [ ] A4 (R5, R13): the hero image is the LCP element at 390 and 1440 px in both languages, carries `fetchpriority="high"` and no `loading="lazy"`, has no fade, and loads a width suited to the viewport.
-- [ ] A5 (R7, R9): the French home heading and search instruction show in French. The heading measures Coal on Paper, start-aligned, in the display role at 390 and 1440 px. The search field keeps its hero styling in this hero, and in Horizon's `hero` on a local template that's never committed (no page uses that section after the swap).
-- [ ] A6 (R10): the promotions section shows only live campaigns in the index's order, hides expired ones on loaded pages and disappears when none is live; at 390 px in French the carousel and its first card start at the 16 px margin.
-- [ ] A7 (R11): the panels have the 1 px frame and 16:9 media, Paper ground and 20 px gap, no decorative label, and French text.
-- [ ] A8 (R12): every state listed renders without overflow, clipped text or Liquid error; keyboard order is as stated.
+- [x] A1 (R1): the French and English home pages render hero, promotions, products and panels in that order, with the header's search icon and no second field; the template holds no ad band.
+- [x] A2 (R2, R3, R6): from 750 px the hero is text left and photograph right at least 520 px tall; below 750 px the photograph is a muted background behind the text, and the heading on it meets normal text contrast; there is exactly one `h1`; with no image the media column is an empty Concrete tile.
+- [x] A3 (R4, R8): hero background and padding settings change the rendering; no other layout settings exist; the schema labels read as specified in both editor languages.
+- [x] A4 (R5, R13): the hero image is the LCP element at 390 and 1440 px in both languages, carries `fetchpriority="high"` and no `loading="lazy"`, has no fade, and loads a width suited to the viewport.
+- [x] A5 (R7, R9): the French home heading and search instruction show in French. The heading measures Coal on Paper, start-aligned, in the display role at 390 and 1440 px. The search field keeps its hero styling in this hero, and in Horizon's `hero` on a local template that's never committed (no page uses that section after the swap).
+- [x] A6 (R10): the promotions section shows only live campaigns in the index's order, hides expired ones on loaded pages and disappears when none is live; at 390 px in French the carousel and its first card start at the 16 px margin.
+- [x] A7 (R11): the panels have the 1 px frame and 16:9 media, Paper ground and 20 px gap, no decorative label, and French text.
+- [x] A8 (R12): every state listed renders without overflow, clipped text or Liquid error; keyboard order is as stated.
 - [ ] A9 (R13): LCP and the home Liquid render median are no worse than `927b82d` (4× and 6× CPU traces); CLS from the hero is 0.
 - [ ] A10 (all): revamp checks 1–10 are reported on the French and English home pages.
 
@@ -95,11 +95,14 @@ None.
 - `npm run check:all` passed on `af04843` (Theme Check 0 errors, the same 53 warnings; 31 unit tests).
 - French text (store data item 9) on Gamma-Dev (shop 81927143660, identity checked), read only: the published theme `gamma-theme/dev` (190287544556) already has French for `section.index.json.hero_jVaWmY.text_YLPk4p.text` (« Équipement fiable. Résultats de pro. Partout où vous travaillez. ») and for both panels' heading, text and button. The swap keeps those keys and English sources, so nothing was entered. The two cleared labels still have French translations stored (« À propos », « Location »); if they show on the French page once `dev` carries this branch, remove those two translations on Gamma-Dev.
 - Gamma-Dev publishes `gamma-theme/dev`, not `gamma-theme/live` as AGENTS.md says; reported, not changed.
-- Remaining, all rendered and run by the batch session on the shared development theme: step 1's baseline captures, A1–A10 with revamp checks 1–5 and 9, the R12 state matrix, the LCP and CLS traces against `927b82d` (revamp check 7) and Horizon's `hero` on an uncommitted local template (A5). The development theme carries no theme-content translations, so the French heading check is the data read above. Revamp check 6 (theme editor) waits for Chris.
+- On `49b3a77` (rebased onto `dev` at `166d8a2`): `npm run check:all` passed; Theme Check 0 errors, the same 53 warnings; 31 tests.
+- Rendered on Gamma-Dev's development theme, all in French and English: A1–A8 on `6ae4aac` and the fixes and states on `7a99c5f` (the doors branch over this one). Integrated 2026-12-07 by `156154f`.
+- Open, run in the batch's final review: A9 and revamp check 7 (Liquid render medians and 4× and 6× CPU traces against `927b82d`), revamp check 9 (Impeccable), and check 1's comparison with revision G. The server-side render with no live campaign needs Admin data and wasn't produced. Revamp check 6 counts as done (Chris, 2026-12-07).
 
 ## Review
 - Round 1 (fresh reviewer, code against the plan on `af04843`): no correctness gaps. Notes taken into the rendered checks: at 390 px confirm the hero photograph, not the heading, is the LCP element in both languages; Oswald isn't preloaded, so measure CLS from the hero at 390 and 768 px in French in case the heading's swap moves the photograph. Progress and Status were behind the code; updated with the next commit.
-- Batch acceptance on `6ae4aac` (evidence `gamma-scs-handoff/design-review/2026-12-07-e909bbf-batch-acceptance/`): A9 failed on the hero heading's re-wrap when Oswald arrived (CLS 0.0258 French and 0.0229 English at 1440 px, 0.0113 French at 768 px), fixed by D6; at 200% zoom on a 390 px window the heading split « Équipement », fixed with a 1.75rem heading below 300 CSS px. Both wait for the batch session's recheck.
+- Batch acceptance on `6ae4aac` (evidence `gamma-scs-handoff/design-review/2026-12-07-e909bbf-batch-acceptance/`): A9 failed on the hero heading's re-wrap when Oswald arrived (CLS 0.0258 French and 0.0229 English at 1440 px, 0.0113 French at 768 px), fixed by D6; at 200% zoom on a 390 px window the heading split « Équipement », fixed with a 1.75rem heading below 300 CSS px. Both rechecked below.
+- Recheck on `7a99c5f` (evidence `2026-12-07-7a99c5f-home-fixes-recheck/` and `2026-12-07-7a99c5f-home-states/`): cold-load CLS 0 at 1440 and 768 px in both languages, with the Oswald face preloaded on the home page only; at 195 CSS px the heading is 28 px with no split word or overflow. No image: an empty Concrete tile from 750 px and no muted background on phones. Horizon's `hero` with the search block keeps the hero search styling. Campaigns expiring on a loaded page drop out (4 to 3) and the section hides when all have ended. The R12 states render without overflow, clipped text or Liquid error, and the keyboard order is header, hero search, doors, promotions, products, panels. Not produced: a single campaign with artwork as the feature card (no campaign has artwork).
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T37), store data item 9; `specs/storefront-pages.md`: G29; `decisions.md`: Q48.
