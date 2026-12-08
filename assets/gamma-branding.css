@@ -2024,6 +2024,13 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     scroll-margin-block-start: calc(var(--gamma-stuck-row) + var(--header-height, 0px));
   }
 
+  /* A control focused by the keyboard scrolls into view below the row and header. Without specificity,
+     so a section's own scroll margin wins; dialogs scroll on their own and keep none. */
+  :where(#header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always']) ~ *)
+    :where(a[href], button, input, select, textarea, summary, [tabindex]):not(:where(dialog *)) {
+    scroll-margin-block-start: calc(var(--gamma-stuck-row) + var(--header-height, 0px));
+  }
+
   /* Product media limited to the window's height leaves room for the row as well as the header. */
   #header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always'])
     ~ *
