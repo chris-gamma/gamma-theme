@@ -45,7 +45,6 @@ AGENTS.md applies, including its pre-launch allowance.
 - Left: step 2's rendered checks (A1, A2), run by the session coordinating the batch.
 
 ## Review
-No review yet.
 
 - Rendered on `ee5a342` (evidence `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ee5a342-ad-plate-narrow/`), an ad band section with a two-line display L heading, a category and a long advice label, French and English: at 195 CSS px (200% zoom on a 390 px window) the phone link sits on one line inside the plate (link 49–158 px, plate 16–179 px); at 320, 390 and 768 px it stays beside its label as before; in forced colours at 390 and 1440 px the title's line height is `normal`, the category line shows 12 px above the heading's backplate and the two lines don't cover each other. Display S and M share the rule and weren't captured; the hero's ad is checked when the hero ad band (T66) rebases onto this. Self-reviewed diff: CSS only in the plate snippet and the heading block. `npm run check:all` passed on the merged tree. Integrated 2026-12-07 by `1d1beba`.
 ## References
