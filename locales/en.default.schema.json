@@ -118,7 +118,7 @@
       "regular_info": "Shown when no override or dated exception applies.",
       "override": "Override",
       "override_info": "Optional. Shown everywhere, whatever its dates, until you clear it here or turn on the entry’s Force off.",
-      "exceptions_info": "Dated exceptions: an entry with a Display start is shown from that time until its Display end, or for 7 days without one. Turn on its holiday notice and state the affected dates in it; an exception without a notice shows the contact message instead. If exceptions overlap, the shortest is shown. Force off or Draft status hides an entry. Up to 49 published entries can be checked, so set past exceptions to Draft."
+      "exceptions_info": "Dated exceptions: an entry with a Display start is shown from that time until its Display end, or for 7 days without one. Turn on its holiday notice and state the affected dates in it; an exception without a notice shows the contact message instead. If exceptions overlap, the shortest is shown. Force off or Draft status hides an entry. Up to 49 published entries can be checked, so set past exceptions to Draft. Each day takes an opening and a closing time on a 24-hour clock (07:00, 17:30), or neither when it’s closed. An exception’s times apply only in the Monday-to-Sunday week its window ends in; until then its hours are shown ahead and the status row shows the regular hours."
     }
   },
   "gamma_status": {

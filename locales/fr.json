@@ -179,6 +179,15 @@
       "sunday": "Dimanche"
     },
     "changed": "(horaire modifié)",
+    "time": {
+      "clock": "24",
+      "hour": "{{ hour }} h",
+      "hour_minutes": "{{ hour }} h {{ minutes }}",
+      "am": "AM",
+      "pm": "PM",
+      "range": "{{ opens }} à {{ closes }}",
+      "closed": "Fermé"
+    },
     "fallback": "Nos heures d’ouverture ne sont pas disponibles pour le moment. Communiquez avec nous avant de venir.",
     "editor": {
       "showing": "Affichage de « {{ name }} » ({{ source }}). Cette note n’est visible que dans l’éditeur de thème.",
@@ -188,11 +197,12 @@
         "exception": "exception datée",
         "regular": "horaire régulier"
       },
-      "override_unused": "L’entrée de remplacement n’est pas affichée : elle est en brouillon, son Force off est activé ou un jour est vide.",
+      "override_unused": "L’entrée de remplacement n’est pas affichée : elle est en brouillon ou son Force off est activé.",
       "regular_missing": "Sélectionnez l’horaire régulier dans Paramètres du thème > Heures d’ouverture.",
-      "regular_unusable": "L’entrée d’horaire régulier n’est pas affichée : elle est en brouillon, son Force off est activé ou un jour est vide.",
+      "regular_unusable": "L’entrée d’horaire régulier n’est pas affichée : elle est en brouillon ou son Force off est activé.",
       "invalid_window": "Une entrée a un Display end sans Display start, ou se termine avant de commencer; elle est donc ignorée.",
-      "invalid_entry": "Une exception datée en vigueur a un jour vide; elle est donc ignorée.",
+      "invalid_days": "« {{ name }} » n’est pas affichée. Jours à corriger : {{ days }}. Un jour ouvert a besoin d’une heure d’ouverture et d’une heure de fermeture plus tardive; un jour fermé n’en a aucune.",
+      "all_closed": "« {{ name }} » n’est pas affichée : tous les jours sont fermés.",
       "overlap": "Plusieurs exceptions datées sont en vigueur; la plus courte est affichée.",
       "no_notice": "L’exception datée en vigueur n’a pas d’avis de congé : les clients voient donc le message de contact. Activez son avis et précisez les dates touchées.",
       "notice_dates": "L’avis de congé affiché ne contient aucune date. Précisez les dates touchées pour que les clients sachent quand cet horaire s’applique.",

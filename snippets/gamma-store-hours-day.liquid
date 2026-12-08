@@ -1,0 +1,99 @@
+{%- doc -%}
+  Writes one day of a store_hours entry from its opening and closing times (`<day>_opens`,
+  `<day>_closes`, 24-hour `HH:MM`) in the page's language: "7 AM to 5 PM", « 7 h à 17 h », or
+  Closed / « Fermé » when the day has neither time. Writes nothing for an invalid day: one time,
+  a time that isn't `HH:MM` (a translation can replace one), or closing not after opening.
+
+  With `check`, writes the day's state instead: `open`, `closed` or `invalid`.
+
+  @param {object} hours - The store_hours metaobject entry
+  @param {string} day - The day: monday … sunday
+  @param {boolean} [check] - Write the day's state instead of its text
+
+  @example
+  {% render 'gamma-store-hours-day', hours: hours, day: 'monday' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign opens_key = day | append: '_opens'
+  assign closes_key = day | append: '_closes'
+  assign opens = hours[opens_key].value | strip
+  assign closes = hours[closes_key].value | strip
+
+  assign state = 'invalid'
+  if opens == blank and closes == blank
+    assign state = 'closed'
+  elsif opens != blank and closes != blank
+    assign opens_parts = opens | split: ':'
+    assign closes_parts = closes | split: ':'
+
+    # A translation can replace a time, so anything but HH:MM, 00:00 to 23:59, makes the day invalid.
+    assign well_formed = true
+    for step in (1..2)
+      if forloop.first
+        assign time_parts = opens_parts
+        assign time_text = opens
+      else
+        assign time_parts = closes_parts
+        assign time_text = closes
+      endif
+      assign hour_number = time_parts[0] | plus: 0
+      assign minute_number = time_parts[1] | plus: 0
+      assign hour_check = hour_number | prepend: '0' | slice: -2, 2
+      assign minute_check = minute_number | prepend: '0' | slice: -2, 2
+      if time_text.size != 5 or time_parts.size != 2 or hour_check != time_parts[0] or minute_check != time_parts[1] or hour_number > 23 or minute_number > 59
+        assign well_formed = false
+      endif
+    endfor
+
+    if well_formed
+      assign opens_minutes = opens_parts[0] | times: 60 | plus: opens_parts[1]
+      assign closes_minutes = closes_parts[0] | times: 60 | plus: closes_parts[1]
+      if closes_minutes > opens_minutes
+        assign state = 'open'
+      endif
+    endif
+  endif
+
+  if check
+    echo state
+  elsif state == 'closed'
+    echo 'gamma_hours.time.closed' | t
+  elsif state == 'open'
+    # English uses a 12-hour clock, French a 24-hour one.
+    assign clock = 'gamma_hours.time.clock' | t
+    assign written = ''
+    for step in (1..2)
+      if forloop.first
+        assign time_parts = opens_parts
+      else
+        assign time_parts = closes_parts
+      endif
+
+      assign hour = time_parts[0] | plus: 0
+      assign minutes = time_parts[1]
+      assign period = ''
+      if clock == '12'
+        if hour < 12
+          assign period = 'gamma_hours.time.am' | t
+        else
+          assign period = 'gamma_hours.time.pm' | t
+        endif
+        assign hour = hour | modulo: 12
+        if hour == 0
+          assign hour = 12
+        endif
+      endif
+
+      if minutes == '00'
+        assign time = 'gamma_hours.time.hour' | t: hour: hour, period: period
+      else
+        assign time = 'gamma_hours.time.hour_minutes' | t: hour: hour, minutes: minutes, period: period
+      endif
+      assign written = written | append: time | append: '|'
+    endfor
+
+    assign times = written | split: '|'
+    echo 'gamma_hours.time.range' | t: opens: times[0], closes: times[1]
+  endif
+-%}
