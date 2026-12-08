@@ -821,7 +821,7 @@
     flex-direction: column;
     gap: var(--gap-sm, 0.75rem);
     min-width: 0;
-    scroll-margin-block-start: var(--header-height, 0);
+    scroll-margin-block-start: calc(var(--header-height, 0px) + var(--gamma-stuck-row, 0px));
   }
 
   .gamma-promotion__overview-heading {
@@ -900,7 +900,7 @@
     gap: var(--gamma-space-group);
     padding-block-start: var(--gamma-space-group);
     border-block-start: var(--style-border-width, 1px) solid var(--gamma-color-rule);
-    scroll-margin-block-start: var(--header-height, 0);
+    scroll-margin-block-start: calc(var(--header-height, 0px) + var(--gamma-stuck-row, 0px));
   }
 
   /*
@@ -910,7 +910,8 @@
   .gamma-promotion__offer-anchor {
     position: absolute;
     scroll-margin-block-start: calc(
-      var(--header-height, 0px) + var(--gamma-space-group) + var(--style-border-width, 1px)
+      var(--header-height, 0px) + var(--gamma-stuck-row, 0px) + var(--gamma-space-group) +
+        var(--style-border-width, 1px)
     );
   }
 
