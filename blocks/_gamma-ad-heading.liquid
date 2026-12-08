@@ -43,12 +43,17 @@
     {%- endif -%}
     {%- if heading != blank -%}
       <{{ level }} class="gamma-ad-heading__title {{ role_class }}">
-        {%- if brand_name != blank -%}
-          <span class="visually-hidden">{{ brand_name | escape }} </span>
-        {%- endif -%}
-        {{- heading | escape -}}
-        {%- if category != blank -%}
-          <span class="visually-hidden">, {{ category | escape }}</span>
+        {%- if brand_name != blank or category != blank -%}
+          {%- capture accessible_name -%}
+            {%- if brand_name != blank -%}{{ brand_name | escape }} {% endif -%}
+            {{- heading | escape -}}
+            {%- if category != blank -%}, {{ category | escape }}{%- endif -%}
+          {%- endcapture -%}
+          {%- comment -%} One hidden text keeps the name's spacing exact. {%- endcomment -%}
+          <span aria-hidden="true">{{ heading | escape }}</span>
+          <span class="visually-hidden">{{ accessible_name }}</span>
+        {%- else -%}
+          {{- heading | escape -}}
         {%- endif -%}
       </{{ level }}>
     {%- endif -%}
