@@ -78,7 +78,9 @@ AGENTS.md applies, including its pre-launch allowance: the definition and entry 
 - The rendered checks (A2–A5, A9) and `performance-check` (A7) run in the integration pass, after the rebase onto the header font fix. The spec updates (step 5) follow them.
 
 ## Review
-No review yet.
+Review and rendered acceptance on `09685a4` (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-09685a4-status-hours-acceptance/`): A2–A5 pass, A5 at its six instants plus 2026-12-27 23:30 in the shop's time zone, a window ending Monday 00:00 and an exception with no end; the footer's holiday notice, highlighted days and the entry matching the status row pass.
+- R1, the time fields are translatable: translation is on for the whole definition, so the times show in Translate & Adapt, and a French translation would replace the value the theme reads on French pages without Admin's format check. Fixed in the theme: `gamma-store-hours-day` accepts only `HH:MM` from `00:00` to `23:59`, so a translated time makes that day invalid and R3's fallback applies (the regular entry shows, the editor names the day). For Chris: leave the time fields untranslated in Translate & Adapt. Not yet rendered with a translated value.
+- A9: no capture of the published theme before the definition and entry changes exists, and none can be taken now. The criterion is met instead by captures of the published theme taken before 2026-12-14, when the December windows open, compared with the same pages on `dev`; they run once this branch is on `dev`.
 
 ## References
 - Chris's feedback C01: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`.
