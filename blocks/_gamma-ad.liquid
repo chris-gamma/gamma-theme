@@ -12,6 +12,9 @@
 {%- enddoc -%}
 
 {%- liquid
+  # A static block's ID is only unique within its section.
+  assign ad_id = section.id | append: '-' | append: block.id
+
   if loading == blank
     assign loading = 'lazy'
     if section.index == blank
@@ -27,7 +30,7 @@
 <div class="gamma-ad{% if fill_height %} gamma-ad--fill{% endif %}" {{ block.shopify_attributes }}>
   {% render 'gamma-ad-plate',
     ad: block.settings,
-    id: block.id,
+    id: ad_id,
     content: blocks_content,
     loading: loading,
     sizes: sizes,
