@@ -1,6 +1,6 @@
 # Quick Add: no label showing when collapsed (T45)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/quick-add-collapsed-label`, stacked on the header font fix (T49, `fix/header-font-swap` at `63fb445`) at Chris's request, and rebased onto `dev` once that fix is integrated.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/design-language.md`: G25 (Design language foundation)
@@ -47,7 +47,7 @@ AGENTS.md applies, including its pre-launch allowance.
 - Step 2: G25's requirement 8 already names this; its verification note goes in with the integration, as AGENTS.md says.
 
 ## Review
-No review yet.
+- Code review (fresh reviewer, `6de7528`): no findings. Rendered acceptance on `6ae4aac` (the home doors' tip, which carries this fix), Gamma-Dev unpublished theme `gamma-theme/batch-check`: A1 passed (8× edge captures at 390 px with touch in both languages at densities 1, 2 and 3, and at 1440 px with the card hovered: icon and border only; the button 44 px with a 1 px border drawn); A2 passed (hover opens the label to 112.7 px in French and 86.8 px in English, Tab focus opens it with the Coal ring, the added state shows after Enter, the disabled state simulated at 0.6 opacity). A3: `npm run check:all` passed on the merged tree `f31aca5`. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-e909bbf-batch-acceptance/quick-add/`.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #1; `verify/qa-edge-*.png`, `verify/probe-*.json`; `audit-t34-product-card.md`; the script `qa-edge.mjs`).

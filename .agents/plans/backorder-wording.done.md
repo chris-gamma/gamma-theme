@@ -1,6 +1,6 @@
 # Backorder wording: « sur commande » in the remaining strings (T50)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/backorder-wording`, stacked on the Quick Add fix (T45, `fix/quick-add-collapsed-label`) at Chris's request, and rebased onto `dev` with it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/design-language.md`: G25 (Design language foundation); `specs/shared-presentation.md`: G32 (Quebec French storefront and checkout wording)
@@ -60,7 +60,7 @@ AGENTS.md applies, including its pre-launch allowance.
 - Step 2: G25's verification note goes in with the integration, as AGENTS.md says.
 
 ## Review
-No review yet.
+- Code review (fresh reviewer, `6de7528`): no findings; the nine strings match R1, with no-break spaces before colons. Rendered acceptance on `6ae4aac`: on the cart in French and English at 390 and 1440 px, « Partiellement sur commande » and the ship-together notice with the order note beside an in-stock line, and « Sur commande » with the delay notice alone; English unchanged. A2 passed. A3: `npm run check:all` passed on the merged tree `91c8ab6`. Not shown on Gamma-Dev's current data (accepted at integration): the partial label on a product page (the page works out stock for one unit), the notice without the order note (the cart note is on), and the three gift strings (every campaign with a backordered gift has ended). They use the same keys and snippets as the strings shown. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-e909bbf-batch-acceptance/backorder/`.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #3 and #38).

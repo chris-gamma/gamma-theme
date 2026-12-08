@@ -1,6 +1,6 @@
 # Product card presets: the plate in new sections (T51)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/product-card-presets`, stacked on the backorder wording fix (T50, `fix/backorder-wording`) at Chris's request, and rebased onto `dev` with it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/design-language.md`: G25 (Design language foundation)
@@ -48,7 +48,7 @@ AGENTS.md applies, including its pre-launch allowance.
 - Step 2: G25's verification note goes in with the integration, as AGENTS.md says. A2 is Chris's theme editor check, not run.
 
 ## Review
-No review yet.
+- Code review (fresh reviewer, `6de7528`): no findings; the four presets' card blocks match the templates' settings and put the status block after the price (A1). A2: theme editor check done by Chris (2026-12-07). A3: `npm run check:all` passed on the merged tree `c3895a1`.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #4).
