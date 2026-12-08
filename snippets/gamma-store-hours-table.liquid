@@ -1,10 +1,14 @@
 {%- doc -%}
   Writes a store_hours entry's week as a table, with its holiday notice: in a visible caption under
   the title when `title_id` is set, otherwise above the table with the caption hidden. Highlighted
-  days are bold with hidden "changed" text.
+  days are bold with hidden "changed" text. With `mark_today`, each row also carries hidden
+  "(today)" text and its day in `data-day`, and the row of `today` is bold with that text shown to
+  screen readers; a script can move the mark.
 
   @param {object} hours - The store_hours metaobject entry
   @param {string} [title_id] - ID for a visible caption's title, which names the table
+  @param {boolean} [mark_today] - Mark today's row
+  @param {string} [today] - The day to mark: monday … sunday, or blank for none
 
   @example
   {% render 'gamma-store-hours-table', hours: hours, title_id: 'GammaHoursTitle-123' %}
@@ -54,11 +58,19 @@
           endif
         endunless
       -%}
-      <tr class="gamma-hours__row{% if highlighted %} gamma-hours__row--highlighted{% endif %}">
+      <tr
+        class="gamma-hours__row{% if highlighted %} gamma-hours__row--highlighted{% endif %}{% if mark_today and day == today %} gamma-hours__row--today{% endif %}"
+        {% if mark_today %}
+          data-day="{{ day }}"
+        {% endif %}
+      >
         <th scope="row" class="gamma-hours__day">
           {{- day_key | t -}}
           {%- if highlighted -%}
             <span class="visually-hidden"> {{ 'gamma_hours.changed' | t }}</span>
+          {%- endif -%}
+          {%- if mark_today -%}
+            <span class="visually-hidden gamma-hours__today"> {{ 'gamma_status.today' | t }}</span>
           {%- endif -%}
         </th>
         <td class="gamma-hours__value">{% render 'gamma-store-hours-day', hours: hours, day: day %}</td>
@@ -71,7 +83,7 @@
   /*
     One style for every placement: the caption in the group role on a 1 px rule in the text colour,
     the box the footer's menu headings use, then rows on 1 px Frame rules with the days left and the
-    hours right. Highlighted days are bold and carry hidden "changed" text.
+    hours right. Highlighted days and today are bold and carry hidden text.
   */
   .gamma-hours__table {
     width: 100%;
@@ -127,8 +139,17 @@
     overflow-wrap: anywhere;
   }
 
-  .gamma-hours__row--highlighted > * {
+  .gamma-hours__row--highlighted > *,
+  .gamma-hours__row--today > * {
     font-weight: var(--font-weight-bold, 700);
+  }
+
+  .gamma-hours__today {
+    display: none;
+  }
+
+  .gamma-hours__row--today .gamma-hours__today {
+    display: inline;
   }
 
   /*

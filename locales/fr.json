@@ -219,14 +219,43 @@
   },
   "gamma_status": {
     "label": "État du magasin",
-    "open_today": "Ouvert aujourd’hui",
     "closed_today": "Fermé aujourd’hui",
     "closed": "Fermé",
     "hours_fallback": "Voir nos heures",
     "see_hours": "Voir les heures",
     "store": "Le magasin",
     "notice": "Avis",
-    "call_short": "Appeler"
+    "call_short": "Appeler",
+    "open_until": "Ouvert jusqu’à {{ time }}",
+    "open_until_short": "Jusqu’à {{ time }}",
+    "closing_soon": "Ferme bientôt, à {{ time }}",
+    "closing_soon_short": "Ferme à {{ time }}",
+    "opens_at": "Ouvre à {{ time }}",
+    "opens_at_short": "Ouvre à {{ time }}",
+    "opens_tomorrow": "Ouvre demain à {{ time }}",
+    "opens_tomorrow_short": "Demain {{ time }}",
+    "opens_on": "Ouvre {{ day }} à {{ time }}",
+    "opens_on_short": "{{ day }} {{ time }}",
+    "hours_label": "{{ status }}, heures d’ouverture",
+    "today": "(aujourd’hui)",
+    "weekdays": {
+      "monday": "lundi",
+      "tuesday": "mardi",
+      "wednesday": "mercredi",
+      "thursday": "jeudi",
+      "friday": "vendredi",
+      "saturday": "samedi",
+      "sunday": "dimanche"
+    },
+    "weekdays_short": {
+      "monday": "Lun.",
+      "tuesday": "Mar.",
+      "wednesday": "Mer.",
+      "thursday": "Jeu.",
+      "friday": "Ven.",
+      "saturday": "Sam.",
+      "sunday": "Dim."
+    }
   },
   "gamma_store": {
     "call": "Appelez-nous",

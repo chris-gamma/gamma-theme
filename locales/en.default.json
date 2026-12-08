@@ -228,14 +228,43 @@
   },
   "gamma_status": {
     "label": "Store status",
-    "open_today": "Open today",
     "closed_today": "Closed today",
     "closed": "Closed",
     "hours_fallback": "See our hours",
     "see_hours": "See the hours",
     "store": "The store",
     "notice": "Notice",
-    "call_short": "Call"
+    "call_short": "Call",
+    "open_until": "Open until {{ time }}",
+    "open_until_short": "Until {{ time }}",
+    "closing_soon": "Closing soon, at {{ time }}",
+    "closing_soon_short": "Closes {{ time }}",
+    "opens_at": "Opens at {{ time }}",
+    "opens_at_short": "Opens {{ time }}",
+    "opens_tomorrow": "Opens tomorrow at {{ time }}",
+    "opens_tomorrow_short": "Tomorrow {{ time }}",
+    "opens_on": "Opens {{ day }} at {{ time }}",
+    "opens_on_short": "{{ day }} {{ time }}",
+    "hours_label": "{{ status }}, store hours",
+    "today": "(today)",
+    "weekdays": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "weekdays_short": {
+      "monday": "Mon.",
+      "tuesday": "Tue.",
+      "wednesday": "Wed.",
+      "thursday": "Thu.",
+      "friday": "Fri.",
+      "saturday": "Sat.",
+      "sunday": "Sun."
+    }
   },
   "gamma_store": {
     "call": "Call us",
