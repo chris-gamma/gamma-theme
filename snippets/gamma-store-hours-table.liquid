@@ -1,9 +1,9 @@
 {%- doc -%}
   Writes a store_hours entry's week as a table, with its holiday notice: in a visible caption under
   the title when `title_id` is set, otherwise above the table with the caption hidden. Highlighted
-  days are bold with hidden "changed" text. With `mark_today`, each row also carries hidden
-  "(today)" text and its day in `data-day`, and the row of `today` is bold with that text shown to
-  screen readers; a script can move the mark.
+  days are bold with hidden "changed" text. With `mark_today`, each row also carries "(today)" and
+  its day in `data-day`, and the row of `today` is bold with that text shown in small type after
+  the day; a script can move the mark.
 
   @param {object} hours - The store_hours metaobject entry
   @param {string} [title_id] - ID for a visible caption's title, which names the table
@@ -66,11 +66,11 @@
       >
         <th scope="row" class="gamma-hours__day">
           {{- day_key | t -}}
+          {%- if mark_today -%}
+            <span class="gamma-hours__today"> {{ 'gamma_status.today' | t }}</span>
+          {%- endif -%}
           {%- if highlighted -%}
             <span class="visually-hidden"> {{ 'gamma_hours.changed' | t }}</span>
-          {%- endif -%}
-          {%- if mark_today -%}
-            <span class="visually-hidden gamma-hours__today"> {{ 'gamma_status.today' | t }}</span>
           {%- endif -%}
         </th>
         <td class="gamma-hours__value">{% render 'gamma-store-hours-day', hours: hours, day: day %}</td>
@@ -83,7 +83,8 @@
   /*
     One style for every placement: the caption in the group role on a 1 px rule in the text colour,
     the box the footer's menu headings use, then rows on 1 px Frame rules with the days left and the
-    hours right. Highlighted days and today are bold and carry hidden text.
+    hours right. Highlighted days and today are bold; highlighted days carry hidden text, and today
+    its label in small type.
   */
   .gamma-hours__table {
     width: 100%;
@@ -150,6 +151,9 @@
 
   .gamma-hours__row--today .gamma-hours__today {
     display: inline;
+    font-size: 0.8125em;
+    font-weight: var(--font-body--weight);
+    line-height: 1;
   }
 
   /*
