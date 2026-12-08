@@ -1747,6 +1747,12 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-weight: var(--font-weight-bold, 700);
 }
 
+@media (forced-colors: active) {
+  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+    border: 1px solid ButtonText;
+  }
+}
+
 /* Social links: Coal glyphs in 44 px targets, the first glyph's edge on the heading's. */
 .shopify-section-group-footer-group .social-icons__wrapper {
   justify-content: flex-start;
