@@ -1,6 +1,7 @@
 /*
   Business pages: page bodies, policies and the policy, warranty and FAQ rows. Prose is set at the reading size
-  and measure, and headings take the type roles by level. Tables, panels and fine print stay at the body size.
+  and measure, and headings take the type roles by level: h2 the section role, h3 the group role, h4 to h6 bold
+  reading text. Tables, panels and fine print stay at the body size.
   Loaded on pages and policies only (`snippets/stylesheets.liquid`).
 */
 .page-content,
@@ -20,7 +21,7 @@
     font-style: var(--font-h3--style);
     font-weight: var(--font-h3--weight);
     font-size: var(--gamma-type-section-size);
-    line-height: var(--font-h3--line-height);
+    line-height: 1.05;
     letter-spacing: var(--font-h3--letter-spacing);
     text-transform: var(--font-h3--case);
   }
@@ -30,22 +31,12 @@
     font-style: var(--font-h4--style);
     font-weight: var(--font-h4--weight);
     font-size: var(--gamma-type-group-size);
-    line-height: var(--font-h4--line-height);
+    line-height: 1.15;
     letter-spacing: var(--font-h4--letter-spacing);
     text-transform: var(--font-h4--case);
   }
 
-  h4 {
-    font-family: var(--font-h6--family);
-    font-style: var(--font-h6--style);
-    font-weight: var(--font-h6--weight);
-    font-size: var(--gamma-type-label-size);
-    line-height: 1.35;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-
-  :is(h5, h6) {
+  :is(h4, h5, h6) {
     margin-block-end: 0.25em;
     font-family: var(--font-body--family);
     font-style: normal;
@@ -69,9 +60,11 @@
 }
 
 /*
-  Tables follow the product page's specification table: body size, no shading, sentence case, a 12% rule above the
-  first row and under each row. On phones, a table of up to five columns shows each row's first cell across the
-  width with the row's values below it, in the table's columns; wider tables scroll with their first column pinned.
+  Tables follow the product page's specification table: column labels in the label role, values at the body size,
+  no shading, sentence case, a Frame rule above the first row and under each row. A row's own header cell is the
+  row's subject, so it stays at the body size in bold. On phones, a table of up to five columns shows each row's
+  first cell across the width with the row's values below it, in the table's columns; wider tables scroll with
+  their first column pinned.
   The leaf-blower chart's tables take the same rules; below 990 px the chart shows disclosure rows instead.
 */
 .page-content,
@@ -114,11 +107,12 @@
   }
 
   table th {
-    font-weight: 600;
+    font-weight: var(--font-weight-bold, 700);
   }
 
-  table thead th {
+  table :is(thead, tr:not(:has(td))) th {
     color: var(--gamma-color-muted);
+    font-size: var(--gamma-type-label-size);
   }
 }
 
@@ -185,7 +179,26 @@ main .text-block p:has(> a[href^='tel:'] + br) {
   }
 }
 
-/* Department cards in the contact page's body. */
+/* Page titles take the page-title role. */
+main[data-template^='page'] .text-block:is(.h1, .h2, .h3) > h1 {
+  font-size: var(--gamma-type-page-size);
+  line-height: 1.05;
+}
+
+/*
+  The contact page's details and hours are a plate: the group's own border, radius and padding settings draw the
+  Frame, and the plate's Coal edge runs along its top. The map beside it is a framed tile.
+*/
+main .group-block:has(> .group-block-content > .gamma-hours) {
+  border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+}
+
+main gamma-map-component .gamma-map__media {
+  border: 1px solid var(--gamma-color-frame);
+  border-radius: var(--gamma-radius-card);
+}
+
+/* Department cards in the contact page's body: framed, with no fill. */
 .rte .display-card-table {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -195,8 +208,8 @@ main .text-block p:has(> a[href^='tel:'] + br) {
 
 .rte .display-card {
   padding: var(--padding-lg) var(--padding-xl);
-  border-radius: var(--style-border-radius-md);
-  background-color: var(--gamma-color-panel);
+  border: 1px solid var(--gamma-color-frame);
+  border-radius: var(--gamma-radius-card);
   font-size: var(--gamma-type-body-size);
   overflow-wrap: anywhere;
 }
