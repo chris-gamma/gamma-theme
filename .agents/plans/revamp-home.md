@@ -15,7 +15,7 @@ Page
 1. The home template holds, in this order: split hero, promotions, products, editorial panels. The doors are added under the hero by the home doors branch (T52, `feature/home-doors`), and the ad band is not in the template; Chris adds it in the theme editor (T53, `feature/ad-band`). The header stays solid and keeps its search icon (no second field) on the home page; neither changes.
 
 Hero (G29)
-2. From 750 px the hero is two columns on Paper: text left, photograph right, the photograph at least 520 px tall. Below 750 px the text comes first and the photograph follows at 4:3. Reading order and visual order match at every width.
+2. From 750 px the hero is two columns on Paper: text left, photograph right, the photograph at least 520 px tall. Below 750 px the photograph fills the hero behind the text, muted by the section's background at 85% so the heading keeps its contrast (D5); with no image, phones show the background alone. Reading order and visual order match at every width.
 3. The text column holds the page's only `h1` in the display role (`clamp(2.75rem, 5vw, 4.5rem)`, 40 px on phones, within 15ch) and the home search field (56 px, 2 px Coal border, Inter 17 px, instruction in Ink 13 px), plus any Horizon `text` or `button` block the merchant adds.
 4. Merchant settings on the hero section (a new Gamma section, Q48): photograph (image picker); background colour (colour, default `#ffffff`; the template sets the palette's Paper role); padding above and below (0–100 px, Horizon's padding settings). No position, height or ratio settings: the layout is fixed.
 5. The photograph fills its frame with `object-fit: cover` around the focal point set on the image in Admin, with widths 600, 900, 1200, 1600, 2000 and 2400 and `sizes` of half the viewport from 750 px and the full viewport below. When the hero is the first section (and in the theme editor) the image loads eagerly with `fetchpriority="high"`; otherwise Shopify's default applies. No fade or transition on the image.
@@ -34,7 +34,7 @@ States and performance
 
 ## Acceptance criteria
 - [ ] A1 (R1): the French and English home pages render hero, promotions, products and panels in that order, with the header's search icon and no second field; the template holds no ad band.
-- [ ] A2 (R2, R3, R6): from 750 px the hero is text left and photograph right at least 520 px tall; below 750 px text is first and the photograph is 4:3; there is exactly one `h1`; with no image the media column is an empty Concrete tile.
+- [ ] A2 (R2, R3, R6): from 750 px the hero is text left and photograph right at least 520 px tall; below 750 px the photograph is a muted background behind the text, and the heading on it meets normal text contrast; there is exactly one `h1`; with no image the media column is an empty Concrete tile.
 - [ ] A3 (R4, R8): hero background and padding settings change the rendering; no other layout settings exist; the schema labels read as specified in both editor languages.
 - [ ] A4 (R5, R13): the hero image is the LCP element at 390 and 1440 px in both languages, carries `fetchpriority="high"` and no `loading="lazy"`, has no fade, and loads a width suited to the viewport.
 - [ ] A5 (R7, R9): the French home heading and search instruction show in French. The heading measures Coal on Paper, start-aligned, in the display role at 390 and 1440 px. The search field keeps its hero styling in this hero, and in Horizon's `hero` on a local template that's never committed (no page uses that section after the swap).
@@ -56,6 +56,7 @@ States and performance
 - D2: French text for the hero, panels and new strings is entered in Translate & Adapt on Gamma-Dev (store data item 9); Primary's content steps are not part of this branch.
 - D3: No Horizon file is edited.
 - D4 (Q48, Chris, 2026-12-04): the split hero is a new Gamma section. Horizon's `media-with-content` puts the media first on phones, has no 520 px height or 4:3 phone ratio (its height is in `svh` only) and sets no `loading`, `fetchpriority` or `sizes` on its image.
+- D5 (Chris, 2026-12-07): on phones the hero photograph becomes a muted background behind the heading and search, instead of a 4:3 photograph below them. The wash is an overlay, not the image's opacity, so the photograph stays the LCP element.
 
 ## Open decisions
 None.
