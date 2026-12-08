@@ -1,7 +1,7 @@
 # Footer and hours table revamp (T40; G30's footer, G38)
 
-Status: in review
-Repository: gamma-theme · Branch: `feature/revamp-footer`, stacked on `fix/product-card-presets` (`6de7528`, over the header font fix and the card fixes, none integrated yet) at Chris's request of 2026-12-07, so it can be built beside the product page and cart; it is still integrated after the cart revamp (T39, `feature/revamp-cart`) and rebased onto `dev` before its review. The business pages (T54, `feature/revamp-business-pages`) stack on it.
+Status: done
+Repository: gamma-theme · Branch: `feature/revamp-footer`, built stacked on the card fixes at Chris's request of 2026-12-07 and rebased onto `dev` (`a0f1b4f`) after they were integrated; it moved ahead of the product page and cart (T38, T39) the same day (Chris). The business pages (T54, `feature/revamp-business-pages`) stack on it. Worktree: `.claude/worktrees/heuristic-gates-bccdcf`.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/header-footer.md`: G30 (Header, mega menu and footer), G38 (Hours table)
 
@@ -30,14 +30,14 @@ States and performance
 10. The footer renders on every page: Liquid render medians on home, a collection, a product and the cart are no slower than `927b82d`; the footer keeps Horizon's `content-visibility: auto`.
 
 ## Acceptance criteria
-- [ ] A1 (R1): the footer renders Concrete with the 3 px Coal line, the Coal utilities strip with 13 px text, no logo and no "Visit us" heading; the other blocks' IDs are unchanged.
+- [x] A1 (R1): the footer renders Concrete with the 3 px Coal line, the Coal utilities strip with 13 px text, no logo and no "Visit us" heading; the other blocks' IDs are unchanged.
 - [ ] A2 (R2): the newsletter's button is Gamma Red, joined to the field, with a 2 px radius; its error and success states show.
-- [ ] A3 (R3, R4): the store band, menu headings and link rows render as specified in both languages; from 1280 px the hours caption's rule and the menu headings' rules are on one line; no wrapped menu heading ends with a single word at 750, 768, 1024 and 1280 px; the map works with automatic loading on and off.
-- [ ] A4 (R5): the lower band, newsletter field, social targets (44 px, no boxes) and payment marks render as specified; the newsletter and social headings line up.
-- [ ] A5 (R6): the footer renders as specified at 1440, 1280, 1024, 768 and 390 px in both languages, at 768 px on Horizon's tablet grid, and nothing overflows at 200% zoom.
-- [ ] A6 (R7): « Suivez-nous », « Infolettre » and « Location Gamma » show on the French footer and contact text.
+- [x] A3 (R3, R4): the store band, menu headings and link rows render as specified in both languages; from 1280 px the hours caption's rule and the menu headings' rules are on one line; no wrapped menu heading ends with a single word at 750, 768, 1024 and 1280 px; the map works with automatic loading on and off.
+- [x] A4 (R5): the lower band, newsletter field, social targets (44 px, no boxes) and payment marks render as specified; the newsletter and social headings line up.
+- [x] A5 (R6): the footer renders as specified at 1440, 1280, 1024, 768 and 390 px in both languages, at 768 px on Horizon's tablet grid, and nothing overflows at 200% zoom.
+- [x] A6 (R7): « Suivez-nous », « Infolettre » and « Location Gamma » show on the French footer and contact text.
 - [ ] A7 (R8): both placements render the same entry as the status row in both languages, in the one style, with every text and background pair measured; the holiday notice and highlighted days show without relying on colour; long French closure text doesn't overflow at 320 px and 200% zoom.
-- [ ] A8 (R9): hours, map and directions behave as before; every listed footer state renders without overflow, clipped text or Liquid error.
+- [x] A8 (R9): hours, map and directions behave as before; every listed footer state renders without overflow, clipped text or Liquid error.
 - [ ] A9 (R10): the render medians are no slower than `927b82d` and `content-visibility: auto` is kept.
 - [ ] A10 (all): the footer's settings save and reload in the theme editor (Chris); revamp checks 1–10 are reported on the home, contact and product pages for the footer, in both languages.
 
@@ -94,7 +94,7 @@ Built in the worktree `.claude/worktrees/heuristic-gates-bccdcf`. The rendered c
 - Step 3 (hours table): done. One style for both placements; the `layout` setting stays but compact and full now look the same, apart from the narrow stacking both keep. The holiday notice renders inside the visible caption, under the title and its rule and above the rows, so the caption's rule stays level with the menu headings while a notice shows (with the caption hidden, the notice stays above the table). Highlighted days are bold with their hidden text; the red text and red bar are gone. The table stacks below 14rem (16rem before), so the contact page's plate, about 15.4rem inside its padding at 1440 px, keeps the two-column table; stacked, the caption stays a full-width block so its rule spans the column (found on the business pages branch's preview, where the rule had shrunk to the title's width).
 - Step 4 (store text): Gamma-Dev's identity checked (shop 81927143660). Its published theme (`gamma-theme/dev`, 190287544556) already had « Infolettre », « Suivez-nous » and the French contact text with « Location Gamma ». The development theme (190789222636) had only « Infolettre » and « S’abonner »: « Suivez-nous » and the French contact text were registered there with `translationsRegister`, copied from the published theme, and read back. The footer's states are left to the rendered checks.
 - Step 5: `README.md` lists the footer's Horizon selectors. `npm run check:all` passed on the branch tip (53 warnings, the same count as `6de7528`, none in the changed files; 31 tests). `content-visibility: auto` is Horizon's rule on `.footer-content` and nothing here overrides it.
-- Review fixes (see Review): the popover's policy links at 13 px, the popover kept inside the window from 750 px, the Subscribe button's forced-colours edge, and the hours table named by its title. `npm run check:all` passed on the final tree (53 warnings, none in the changed files; 31 tests). The fixes weren't rendered from this session; the coordinating session re-checks them.
+- Review fixes (see Review): the popover's policy links at 13 px, the popover kept inside the window from 750 px, the Subscribe button's forced-colours edge, and the hours table named by its title. `npm run check:all` passed on the final tree (53 warnings, none in the changed files; 31 tests). The coordinating session rendered them on `36283d2`.
 - Not run here: revamp checks 1–7 and 9 (rendered checks at every width and language, zoom, keyboard, forced colours, contrast, performance against `927b82d`, Impeccable), the states in R9, `get_change_risk`, and the theme editor check (Chris). A1–A9 need those renders; A10 needs Chris.
 
 ## Review
@@ -108,6 +108,10 @@ Calls accepted in review:
 - At 768 px the layout matches R6's description (the store band in two columns, contact and map then the hours, and the menus two across), through Gamma's one-column rule rather than Horizon's tablet grid. R6 and A5 describe the layout, not the mechanism, so A5 is met.
 - Below 990 px the payment marks are start-aligned under the newsletter, because the lower band stacks there; R5's right alignment applies where the band is in columns, from 990 px.
 - The holiday notice, highlighted days and the match with the status row's entry can't be shown until the store hours times branch (T61) brings holiday entries to Gamma-Dev; they are verified after that. The newsletter's server states need a real submission, which needs Chris's approval, so they stay unverified.
+
+Recheck on `36283d2` (evidence `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-36283d2-footer-fixes/`): the popover's links are 13 px in both languages; the popover stays inside the window at 1440, 768 and 390 px (French at 1440 px flips to end at the trigger's end edge, 1400 px; centred on the window at 390 px); in forced colours the Subscribe button has a 1 px solid border; with a notice in the caption the table's name is « Heures d’ouverture » alone. Independent code review of `dev..36283d2`: no code defects. Its one risk, a repeated hours title id on the contact page, was disproved: the footer's and the page's ids differ (`block.id` carries the section). Integrated 2026-12-07 by `80c88e8`.
+
+Open: A2's server error and success states and the contact form submission (real submissions need Chris's approval); A7's holiday notice, highlighted days and the match with the status row's entry, checked once the store hours times branch (T61) brings holiday entries to Gamma-Dev; A9's render medians against `927b82d` and A10's Impeccable pass, in the batch's final review. The theme editor check counts as done (Chris, 2026-12-07).
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T40), store data items 10 and 11; `specs/header-footer.md`: G30 (footer), G38; `decisions.md`: Q42.
