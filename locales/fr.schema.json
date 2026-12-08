@@ -116,6 +116,7 @@
     "name": "Barre d’état du magasin",
     "info": "Affiche les heures d’aujourd’hui selon Paramètres du thème > Heures d’ouverture, le numéro de téléphone de Paramètres > Détails de la boutique, les liens de Paramètres du thème > Liens du magasin et le choix de langue. Tant que l’horaire affiché a son avis de congé activé, l’avis remplace l’annonce.",
     "announcement": "Annonce",
+    "announcement_info": "Rédigez-la dans la langue principale de la boutique et traduisez-la dans Translate & Adapt. Pour un horaire de congé, utilisez plutôt l’avis de congé d’une entrée datée des heures d’ouverture.",
     "announcement_highlight": "Mettre l’annonce en évidence",
     "announcement_link": "Lien de l’annonce",
     "announcement_link_label": "Libellé du lien",

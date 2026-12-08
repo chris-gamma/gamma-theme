@@ -15,7 +15,7 @@
       "type": "gamma-status-row",
       "settings": {
         "announcement": "",
-        "announcement_highlight": false,
+        "announcement_highlight": true,
         "announcement_link": "",
         "announcement_link_label": "",
         "hours_page": ""
