@@ -17,12 +17,13 @@
     assign priority = false
   endif
 
-  # The photograph keeps the high priority when there is one, since it's the larger image on phones.
+  # The photograph keeps the high priority when there is one, since it's the larger image on phones,
+  # unless it shows on phones only: the ad's art is then the larger image from 750px.
   assign ad_loading = 'lazy'
   assign ad_fetchpriority = 'auto'
   if priority
     assign ad_loading = 'eager'
-    if image == blank
+    if image == blank or section.settings.photo_behind == false
       assign ad_fetchpriority = 'high'
     endif
   endif
@@ -44,6 +45,7 @@
 {%- liquid
   assign ad = ad | strip
   assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+  assign image_fetchpriority = 'high'
   assign hero_class = ''
   if ad != blank
     assign hero_class = ' gamma-split-hero--ad'
@@ -51,6 +53,9 @@
       # The photograph shows on phones only, so desktop fetches its smallest width.
       assign hero_class = hero_class | append: ' gamma-split-hero--photo-phones'
       assign image_sizes = '(min-width: 750px) 1px, 100vw'
+      if ad contains 'class="gamma-ad-plate__art"'
+        assign image_fetchpriority = 'auto'
+      endif
     endunless
   endif
 -%}
@@ -68,7 +73,7 @@
   </div>
   <div class="gamma-split-hero__media">
     {%- if image != blank -%}
-      {%- if priority -%}
+      {%- if priority and image_fetchpriority == 'high' -%}
         {{-
           image
           | image_url: width: 2400
@@ -77,6 +82,12 @@
             sizes: image_sizes,
             loading: 'eager',
             fetchpriority: 'high'
+        -}}
+      {%- elsif priority -%}
+        {{-
+          image
+          | image_url: width: 2400
+          | image_tag: widths: '600, 900, 1200, 1600, 2000, 2400', sizes: image_sizes, loading: 'eager'
         -}}
       {%- else -%}
         {{-
