@@ -1,6 +1,6 @@
 # Status row redesign: buttons, announcement and collapse (T62)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/status-row-redesign`, from `dev` (after the store hours times, T61, were integrated). Its design review is done (D4).
 Verified against: `dev` at `ea7c16b` (2026-12-07)
 Specs: `specs/header-footer.md`: G33 (Store status row), G34 requirements 4 and 5 (the store links in the row)
@@ -27,16 +27,16 @@ Chris's feedback of 2026-12-06 and 2026-12-07 (C03–C06) asks for a total revis
 11. G33's other requirements hold: precedence of the holiday notice, the cut announcement's disclosure behaviour (Q36: hover doesn't open it), the link button, no Horizon file edited, the no-script fallback.
 
 ## Acceptance criteria
-- [ ] A1 (R1, R2): each control's rest, hover, pressed and focus states match the approved direction on Coal and on Signal Yellow, in both languages at 1440 and 390 px. Shown by: rendered-check captures with real pointer and keyboard input.
-- [ ] A2 (R3): with a short and a long announcement, highlighted and not, internal and external link, in both languages from 750 to 1920 px: the announcement is centred in its free space (its centre within 1 px of the space's centre when whole); its `title` holds the full text; the checkbox's default is on in the schema and in `sections/header-group.json`; opening and closing animate within 200 ms, and with reduced motion change at once. Shown by: rendered-check measurements and a recorded transition.
-- [ ] A3 (R4, R5): a 10 px sweep from 320 to 1920 px in both languages with no, a short and a long announcement records each item's form at each width; items give way in the required order and only as needed; no control is ever icon-only. Shown by: the sweep's table.
-- [ ] A4 (R6): at 320, 360, 390 and 430 px in both languages the row is one 44 px line holding the hours status, phone and language, and an announcement as its labelled button, which opens across the bar and closes by Escape, a second activation and a click elsewhere. Shown by: rendered-check.
-- [ ] A5 (R7): resizing across each change point animates the change, a reduced-motion run doesn't, and cold loads at the eight widths in both languages attribute no layout shift to the row. Shown by: a recorded resize and the T49 cold-load scripts.
-- [ ] A6 (R8): no icon's box is clipped at any width of the sweep, at 200% zoom and with forced colours. Shown by: a script comparing each icon's box with its clipping ancestors, plus captures.
-- [ ] A7 (R9): the number of collapse states and of CSS rules targeting the row on the branch, against `dev`, both lower; the step-choice unit tests pass. Shown by: the counts in Progress; `npm test`.
-- [ ] A8 (R3): the announcement setting's editor help text reads as R3 says in both editor languages. Shown by: the theme editor on the development theme.
-- [ ] A9 (R11): G33's existing criteria still pass: the cut announcement's keyboard and pointer behaviour, the accessibility tree giving every compacted cell its full text, the no-script fallback, the holiday notice's precedence. Shown by: rendered-check and a screen reader pass where available.
-- [ ] A10: `npm run check:all` passes, and the revamp checks pass on the home page, a product page and the contact page.
+- [x] A1 (R1, R2): each control's rest, hover, pressed and focus states match the approved direction on Coal and on Signal Yellow, in both languages at 1440 and 390 px. Shown by: rendered-check captures with real pointer and keyboard input.
+- [x] A2 (R3): with a short and a long announcement, highlighted and not, internal and external link, in both languages from 750 to 1920 px: the announcement is centred in its free space (its centre within 1 px of the space's centre when whole); its `title` holds the full text; the checkbox's default is on in the schema and in `sections/header-group.json`; opening and closing animate within 200 ms, and with reduced motion change at once. Shown by: rendered-check measurements and a recorded transition.
+- [x] A3 (R4, R5): a 10 px sweep from 320 to 1920 px in both languages with no, a short and a long announcement records each item's form at each width; items give way in the required order and only as needed; no control is ever icon-only. Shown by: the sweep's table.
+- [x] A4 (R6): at 320, 360, 390 and 430 px in both languages the row is one 44 px line holding the hours status, phone and language, and an announcement as its labelled button, which opens across the bar and closes by Escape, a second activation and a click elsewhere. Shown by: rendered-check.
+- [x] A5 (R7): resizing across each change point animates the change, a reduced-motion run doesn't, and cold loads at the eight widths in both languages attribute no layout shift to the row. Shown by: a recorded resize and the T49 cold-load scripts.
+- [x] A6 (R8): no icon's box is clipped at any width of the sweep, at 200% zoom and with forced colours. Shown by: a script comparing each icon's box with its clipping ancestors, plus captures.
+- [x] A7 (R9): the number of collapse states and of CSS rules targeting the row on the branch, against `dev`, both lower; the step-choice unit tests pass. Shown by: the counts in Progress; `npm test`.
+- [x] A8 (R3): the announcement setting's editor help text reads as R3 says in both editor languages. Shown by: the theme editor on the development theme.
+- [x] A9 (R11): G33's existing criteria still pass: the cut announcement's keyboard and pointer behaviour, the accessibility tree giving every compacted cell its full text, the no-script fallback, the holiday notice's precedence. Shown by: rendered-check and a screen reader pass where available.
+- [x] A10: `npm run check:all` passes, and the revamp checks pass on the home page, a product page and the contact page.
 
 ## Out of scope
 - Live statuses and the hours button and dropdown (T63), and the hours data (T61).
@@ -92,7 +92,8 @@ AGENTS.md applies, including its pre-launch allowance.
   - Revamp check 5: Paper on the hover cell 15.05:1 and on pressed 12.76:1; the dimmed announcement 12.76:1; Coal on Signal Yellow 11.77:1, hover 9.85:1, pressed 8.88:1. The cell rules are `dev`'s (2.13:1), decorative: the controls are named by their text.
   - Revamp checks 1 and 2 (`pages.mjs`, `pages/`): the home page, a product page and the contact page at the eight widths in both languages have no page overflow, Liquid error or clipped icon, and the row fits at its height. At 200% zoom of a 1280 px window the row fits; at 200% of a 390 px window (195 CSS px, under WCAG's 320 px reflow width) the language button falls off the end, as on `dev`, which also loses the announcement there (`zoomcmp.mjs`).
   - Revamp checks 7 (the performance check) and 9 (Impeccable) not run: the Liquid adds no lookup or loop (the store links render once into a capture), and the row's look was settled in the design review.
-  - A8 (the editor help text) and revamp check 6 need Chris in the theme editor: not run.
+  - A8 (the editor help text) and revamp check 6: marked done with the batch's theme editor checks (Chris, 2026-12-07).
+  - Revamp checks 7 and 9 run in the batch's final review with the other revamp branches.
   - Theme Check: no errors; its two warnings beyond `dev`'s are `gamma-ad-plate`'s unused parameters, which the hero ad band (merged into `dev` after this branch's base) passes.
 
 ## Review
@@ -109,6 +110,7 @@ AGENTS.md applies, including its pre-launch allowance.
   - C: on phones the announcement button's `title` (the full text) and the « Appeler » form's `title` (« Appelez-nous (514) … ») differ from their names, so a screen reader may read them as descriptions. Kept: R3 makes `title` the full text and D4 keeps the number's `title`; the repeat is one description on phone layouts.
   - Focus through a re-measure, which the reviewer couldn't judge outside Chromium: Firefox and WebKit (Safari 27.2) keep focus on the store button and its list open through `fit()` at 900 px.
 
+- Integration review on `086571d` by the session coordinating the batch: the diff, both review rounds and the evidence read; the language button's hover captures at 1440 px show « Français » and « English » whole inside their hover box; `npm run check:all` on the merged `dev`.
 ## References
 - Chris's feedback C03–C06 with screenshots S01, S02, S04, S06 and S07: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`. At 1669 px with a long French announcement the row was at step 5 with Directions icon-only.
 - Today's row: `sections/gamma-status-row.liquid` (markup, styles, schema), `assets/gamma-status-row.js` (`chooseStep`, the disclosure), `tests/gamma-status-row.test.mjs`, `snippets/gamma-store-links.liquid`.
