@@ -81,7 +81,10 @@ Implemented and in review; D10 defers part of the verification. Evidence: `/home
 - The development theme was left holding the branch's theme files with the announcement restored; the preview is stopped.
 
 ## Review
-No review yet.
+Reviewed at `4f0a0c7` (reading only).
+- F1: open, for the batch's final review. The row's inline fit runs before Inter has loaded in most loads (Progress), and `assets/gamma-status-row.js` picks again once fonts are ready, so content whose step differs between the fallback font and Inter could still move the row after first paint (R1). A4's cases all ended cut at step 6, which doesn't depend on the font. To check: an announcement needing one more step but no cut, cold on Fast 4G at 390 and 768 px, comparing `data-step` at first paint and after fonts are ready, with the shift sources.
+- F2: fixed in the commit after `4f0a0c7`. G30's record now gives the accepted shift as up to about 0.023, lists `data-gamma-account` among the Horizon edits, and qualifies "CLS 0 from the header".
+- F3: noted. A5's and A6's branch-side evidence was taken on `932ae5e`, before the revert, and A6's WebKit check used a pointer, not touch. Both are covered by D10's deferral.
 
 ## References
 - Review evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/` (`findings.md` #17; `cls/cls-font.json`; the scripts `cls750.mjs` and `cls-font.mjs`).
