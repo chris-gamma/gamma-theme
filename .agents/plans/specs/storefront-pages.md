@@ -185,7 +185,7 @@ The home page shows at its front door the three things Gamma does, buy, rent and
 
 ## G37 — Ad band
 
-**Priority:** P3. **Status:** Planned (T53). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.md](../ad-band.md)).
+**Priority:** P3. **Status:** Built on `feature/ad-band` (T53) and integrated into `dev` on 2026-12-07 by the merge `5521594`; the home hero hosts its ad in T66. **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.done.md](../ad-band.done.md)), T66.
 
 Chris can place any number of distinct ads on any page, each set on its art like a printed plate, within the design language. Each band is independent of every other.
 
@@ -216,4 +216,4 @@ Chris can place any number of distinct ads on any page, each set on its art like
 
 ### Verification
 
-Not built yet (T53).
+`feature/ad-band` (T53), merged by `5521594`, rendered on `de1cfb6` and `4843399` in French and English at 320, 390, 768 and 1440 px with test instances never committed: every setting group changes the rendering (heights, phone ratios, insets, positions and backings per device, text widths, frame, display sizes); the art keeps its custom focal point; text on the backing at least 4.95:1; the heading's name includes the brand and category; the foot strip's facts, « Conseils » and the `tel:` link; two instances and one in the footer group render independently; long French headings stay inside the copy box and the phone number on one line at 320 px. The section's eager art only among the first sections. `npm run check:all` passed with two `UnusedDocParam` warnings on the plate snippet, accepted by Chris until T66 passes those parameters. Open: the fill-height mode (T66), the empty-phone foot strip, the render medians against `927b82d` and Impeccable.

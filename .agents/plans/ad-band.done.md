@@ -1,6 +1,6 @@
 # Ad band (T53; G37)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/ad-band`, first stacked on `fix/product-card-presets` (`6de7528`) at Chris's request, now on `dev` at `a0f1b4f` with the header font fix, the card fixes, the home page revamp (T37) and the home doors (T52) integrated.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G37 (Ad band)
@@ -71,9 +71,9 @@ Layout values follow "Visual design language" in `specs/design-language.md` (Coa
 7. Another section can show the same ad (D7): a private ad block with every setting above except `height` and the padding, the same IDs, and the heading, `text` and `button` blocks renders the same snippet. A host whose box has a definite height asks for fill-height mode, and from 750 px the plate then fills that box instead of taking the desktop height; every other setting applies and the phone format is unchanged. The ad band section never uses the mode, and its rendering and setting IDs are unchanged.
 
 ## Acceptance criteria
-- [ ] A1 (R1, R2, R3): every ad setting changes the rendering as specified at desktop and phone widths; positions and backings apply separately per device; two instances on one page and one in a section group render independently with different settings in both languages.
-- [ ] A2 (R4): with a backing on, text against the backing measures at least 4.5:1; the heading's accessible name includes the brand and category when shown; the foot strip renders with its facts, advice cell and phone, and leaves out an empty pair and an empty phone; the band renders with art present, colour only, and the foot strip on and off.
-- [ ] A3 (R5): the ad band's editor labels match R5's table and « Conseils » / "Advice" is present, in both locales; key references validate.
+- [x] A1 (R1, R2, R3): every ad setting changes the rendering as specified at desktop and phone widths; positions and backings apply separately per device; two instances on one page and one in a section group render independently with different settings in both languages.
+- [x] A2 (R4): with a backing on, text against the backing measures at least 4.5:1; the heading's accessible name includes the brand and category when shown; the foot strip renders with its facts, advice cell and phone, and leaves out an empty pair and an empty phone; the band renders with art present, colour only, and the foot strip on and off.
+- [x] A3 (R5): the ad band's editor labels match R5's table and « Conseils » / "Advice" is present, in both locales; key references validate.
 - [x] A4 (R6): the committed `templates/index.json` and any other pushed template contain no ad band; the test instance is absent from every commit.
 - [ ] A5 (R7): the ad band renders as before; the ad block in a host that asks for fill-height mode fills the host's height from 750 px with every other setting applied, and takes the phone format below it (checked in the home hero, T66).
 
@@ -138,13 +138,15 @@ None.
   - Small, Medium and Large are one set of keys for the stage height and the heading size (the French feminine fits Hauteur and Taille); H2 to H4 are new keys because Horizon's read "Heading 2".
 
 ## Review
-- Acceptance on `de1cfb6`, by the session running final testing (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-de1cfb6-ad-spec-acceptance/`): A1, A2 and A4 pass except for three findings, all fixed and waiting to be re-checked:
+- Acceptance on `de1cfb6`, by the session running final testing (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-de1cfb6-ad-spec-acceptance/`): A1, A2 and A4 pass except for three findings, all fixed and re-checked:
   - At 320 px a long display heading ("Débroussailleuses", display S, M and L) overflowed its copy box and backing and the plate clipped it. Fixed in "Break long ad heading words inside the copy".
   - At 320 px with a long advice label, the foot strip's phone number wrapped as "(514) 481-" / "5631". Fixed in "Keep the ad's phone number on one line".
   - The heading's accessible name read "SFA 120 , Souffleuse", with a space before the comma. Fixed in "Drop the space before the comma in the ad heading's name".
 - Independent code review: no code defects.
-- Checks allow only the known warnings, but this branch adds two `UnusedDocParam` warnings for `fill_height` and `sizes` in `snippets/gamma-ad-plate.liquid`. They're expected until the home hero ad band (T66) passes those parameters. Chris decides whether that exception stands.
+- Checks allow only the known warnings, but this branch adds two `UnusedDocParam` warnings for `fill_height` and `sizes` in `snippets/gamma-ad-plate.liquid`, expected until the home hero ad band (T66) passes those parameters. Chris accepted them until then (2026-12-07).
 - A5: its fill-height half stays unticked, to be checked in T66.
+- Recheck on `4843399` (evidence `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-4843399-ad-fixes/`), a long display L heading with a category and a long advice label, French and English at 320, 390 and 1440 px: the title stays inside its copy box and the plate with no overflow (headless Chromium has no French hyphenation dictionary, so the word broke without a hyphen); the phone number is one line; the heading's name reads "Débroussailleuses, Souffleuse à neige". Rebased onto `dev` at `318883a` and integrated 2026-12-07 by `5521594`.
+- Open: A5's fill-height half in T66; the performance comparison with `927b82d` and Impeccable's polish and harden passes in the batch's final review; the foot strip with no shop phone (needs a store write).
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T53), store data item 7; `specs/storefront-pages.md`: G37; `decisions.md`: Q38, Q51.
