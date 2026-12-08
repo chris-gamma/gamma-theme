@@ -1,7 +1,7 @@
 # Quick Add: no label showing when collapsed (T45)
 
-Status: draft
-Repository: gamma-theme · Branch: `fix/quick-add-collapsed-label` from current `dev`. It starts after the header font fix (T49, `fix/header-font-swap`) is integrated.
+Status: in review
+Repository: gamma-theme · Branch: `fix/quick-add-collapsed-label`, stacked on the header font fix (T49, `fix/header-font-swap` at `63fb445`) at Chris's request, and rebased onto `dev` once that fix is integrated.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/design-language.md`: G25 (Design language foundation)
 
@@ -43,7 +43,8 @@ AGENTS.md applies, including its pre-launch allowance.
 2. Finish. Run `npm run check:all`, then update G25's record in `specs/design-language.md` (A3).
 
 ## Progress
-Not started.
+- Step 1: the collapsed icon width subtracts 2 px instead of 3 in `assets/gamma-branding.css`. A1 and A2 not run yet: the rendered checks wait for the header font fix's session to free Gamma-Dev's development theme.
+- Step 2: G25's requirement 8 already names this; its verification note goes in with the integration, as AGENTS.md says.
 
 ## Review
 No review yet.
