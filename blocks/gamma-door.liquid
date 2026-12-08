@@ -17,6 +17,13 @@
     assign new_tab = true
   endif
 
+  # On phone rows the image covers a 120 px column as tall as the text, so it's drawn wider than the
+  # column: size it for a row up to 160 px tall.
+  if image != blank
+    assign row_width = image.aspect_ratio | times: 160 | ceil | at_least: 120
+    assign sizes = '(min-width: 750px) 33vw, (max-width: 299px) 100vw, ' | append: row_width | append: 'px'
+  endif
+
   assign tag = 'div'
   if link != blank
     assign tag = 'a'
@@ -39,7 +46,7 @@
         | image_url: width: 1200
         | image_tag:
           widths: '240, 360, 480, 720, 960, 1200',
-          sizes: '(min-width: 750px) 33vw, (max-width: 299px) 100vw, 120px',
+          sizes: sizes,
           loading: 'lazy',
           alt: ''
       -}}
