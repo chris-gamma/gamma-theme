@@ -1,6 +1,6 @@
 # Store hours as opening and closing times (T61)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `feature/store-hours-times` from current `dev`, after the sticky status row (T60). Gamma-Dev's `store_hours` definition and entries change with this branch; Primary's in S10, before the revamp release.
 Verified against: `dev` at `ea7c16b`; Gamma-Dev's nine `store_hours` entries read on 2026-12-07
 Specs: `specs/business-content.md`: G16 (Regular and holiday hours); `specs/header-footer.md`: G33 requirement 2 (today's hours), G38 (Hours table)
@@ -23,14 +23,14 @@ Live opening statuses (T63) need times a script can compare, but every day of a 
 8. **Cost.** The home page's median Liquid render rises by at most 2 ms against `dev` (the row and the footer table both write their text).
 
 ## Acceptance criteria
-- [ ] A1 (R1): Gamma-Dev's definition read back through the Admin API shows the 14 fields, their type, validation and storefront access; an entry saved with `7:00` or `25:00` is refused by Admin. Shown by: the read-back and a refused test save.
+- [x] A1 (R1): Gamma-Dev's definition read back through the Admin API shows the 14 fields, their type, validation and storefront access; an entry saved with `7:00` or `25:00` is refused by Admin. Shown by: the read-back and a refused test save.
 - [ ] A2 (R4, R5, R7): with only the time fields read, the footer table, the contact page table and the status row in French and English show exactly the text `dev` shows at the same fixed instants, 2026-12-09 10:00 (the regular entry) and 2026-12-24 10:00 (the Christmas entry), and no Liquid in the theme reads a `monday`…`sunday` text field. Shown by: rendered-check text comparison against `dev` on `/`, `/en`, the contact page in both languages; a search of the theme.
 - [ ] A3 (R4): a temporary override entry with `07:30`–`17:30`, `12:00`–`16:00` and a closed day shows "7:30 AM to 5:30 PM", "12 PM to 4 PM", « 7 h 30 à 17 h 30 », « 12 h à 16 h » and Closed / « Fermé » in the tables and the row. Shown by: rendered-check; the entry is deleted afterwards.
 - [ ] A4 (R2, R3): an override with one day holding only an opening time, and another with closing before opening, are skipped: the regular entry shows and the theme editor shows the note naming the day; an entry with every day closed is skipped too. Shown by: rendered-check in the editor on the development theme; the entries deleted afterwards.
 - [ ] A5 (R6): with the selection's evaluation time fixed (the `at` parameter, or the same fixed-instant method G16's verification used) at 2026-12-17 10:00, 2026-12-24 10:00, 2026-12-25 10:00, 2026-12-28 10:00, 2026-12-31 10:00 and 2027-01-04 10:00 shop time: the table shows the Christmas, Christmas, Christmas, New Year, New Year and regular week respectively, with the notice where an exception is selected; the row shows today's applicable hours: regular 7 AM to 5 PM on the 17th, 8 AM to 4 PM on the 24th, Closed on the 25th, regular on the 28th, 8 AM to 4 PM on the 31st and regular on 4 January. Also an exception without an end and one whose window ends exactly at a Monday 00:00. Shown by: a recorded run of each case in both languages.
-- [ ] A6 (R7): read-back of all eleven Gamma-Dev entries shows times matching their text, and the two December entries as specified, published, with their French notice translations. Shown by: the read-back.
+- [x] A6 (R7): read-back of all eleven Gamma-Dev entries shows times matching their text, and the two December entries as specified, published, with their French notice translations. Shown by: the read-back.
 - [ ] A7 (R8): `performance-check` on the home page in both languages: median Liquid render at most 2 ms above `dev`.
-- [ ] A8: `npm run check:all` passes.
+- [x] A8: `npm run check:all` passes.
 - [ ] A9 (R5, R7): after the definition and entry changes, Gamma-Dev's published theme shows its footer and contact tables and its status row with the same text as before the change, in both languages. Shown by: rendered captures of the published storefront before and after.
 
 ## Out of scope
@@ -73,7 +73,9 @@ AGENTS.md applies, including its pre-launch allowance: the definition and entry 
   - R6 check of the existing exceptions: every changed day falls in the week of its window's last moment, so none was split. Two past entries have windows a week off their holiday: `patriots-day-2026` ends 2026-05-05 (the holiday was 18 May) and `labour-day-2026` ends 2026-09-02 (Labour Day was 7 September). Both are in the past and were left as they were.
   - A9 (the published theme unchanged): the published theme reads only the text fields and the windows, which are unchanged apart from the two new entries, whose windows start on 14 December. The before and after captures of the published storefront wait for a preview slot; they're still valid until then.
 - Steps 2–4 written: `snippets/gamma-store-hours-day.liquid` writes a day from its times with the strings in `gamma_hours.time` (English 12-hour, French 24-hour with no-break spaces, matching the entries' French text), and the tables and the row use it; `snippets/gamma-store-hours-usable.liquid` applies R3, and the editor notes name the entry and its invalid days (`invalid_days`, `all_closed`); the selection outputs the entry whose times apply today and today's weekday, using the ISO week (`%G-%V`) of the window's last second. The week comparison formats a Unix time with `date`, which should use the shop's time zone as `'now'` does; A5's cases at 2026-12-28 00:00 and the Monday-00:00 window test that first.
-- Not run yet (the machine is held quiet): `npm run check:all`, the rendered checks (A2–A5, A9) and `performance-check` (A7). The spec updates (step 5) wait for them.
+- `npm run check:all` passes on `a78d313`: Theme Check has no errors and the same 53 warnings as `dev`; the only one in this branch's files is the unused `at` parameter of `gamma-store-hours-entry`, which is there for A5's fixed instants. Types, the 31 unit tests and whitespace pass (A8).
+- A4's theme editor notes done by Chris (2026-12-07); the storefront half of A4 (the regular entry showing) runs with the other rendered checks.
+- The rendered checks (A2–A5, A9) and `performance-check` (A7) run in the integration pass, after the rebase onto the header font fix. The spec updates (step 5) follow them.
 
 ## Review
 No review yet.
