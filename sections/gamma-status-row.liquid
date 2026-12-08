@@ -207,6 +207,42 @@
     {%- endif -%}
   </div>
 </gamma-status-row>
+<script>
+  // The module loads after first paint, so the row's step is settled here in the first frame, the
+  // same way gamma-status-row.js measures it, and the row doesn't move when the module takes over.
+  (() => {
+    const row = document.currentScript?.previousElementSibling;
+    const inner = row?.querySelector('.gamma-status-row__inner');
+    if (!row || !inner) return;
+    requestAnimationFrame(() => {
+      if (customElements.get('gamma-status-row')) return;
+      delete row.dataset.step;
+      delete row.dataset.cut;
+      const style = getComputedStyle(inner);
+      const usual = Number.parseInt(style.getPropertyValue('--gamma-status-step'), 10) || 0;
+      const room = inner.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
+      const width = () => {
+        let total = 0;
+        for (const cell of inner.children) {
+          const parts = cell.classList.contains('gamma-status-row__store-links') ? cell.children : [cell];
+          for (const part of parts) total += part.getBoundingClientRect().width;
+        }
+        return total;
+      };
+      row.dataset.measuring = '';
+      let step = 0;
+      for (; step <= 6; step++) {
+        row.dataset.step = String(step);
+        if (width() <= room + 0.5) break;
+      }
+      const cut = step > 6;
+      if (cut) step = 6;
+      delete row.dataset.measuring;
+      if (step === usual && !cut) delete row.dataset.step;
+      if (cut) row.dataset.cut = '';
+    });
+  })();
+</script>
 
 {% stylesheet %}
   /* Steps are cumulative: step N applies every change up to N. The script sets data-step when the

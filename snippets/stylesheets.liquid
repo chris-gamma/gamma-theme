@@ -1,5 +1,9 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+{%- comment -%} Gamma: preload the body font's regular face so text doesn't reflow when it arrives. {%- endcomment -%}
+{%- unless settings.type_body_font.system? %}
+  {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+{%- endunless %}
 {{ 'gamma-branding.css' | asset_url | stylesheet_tag }}
 {%- comment -%} Gamma: the design tokens that come from theme settings, which gamma-branding.css reads. {%- endcomment -%}
 {%- render 'gamma-tokens' %}

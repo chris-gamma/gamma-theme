@@ -354,6 +354,10 @@
   {% endif %}
   data-skip-node-update
   data-scroll-direction="none"
+  {% comment %} Gamma: tells the stylesheet before shopify-account is parsed that it will be, so the phone search icon doesn't move. {% endcomment %}
+  {% if shop.customer_accounts_enabled %}
+    data-gamma-account
+  {% endif %}
   {% if section.settings.menu_row == 'top' and bottom_row_blocks.size > 0 %}
     data-submenu-overlap-bottom-row
   {% endif %}
