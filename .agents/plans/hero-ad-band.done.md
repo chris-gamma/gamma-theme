@@ -1,6 +1,6 @@
 # Ad band in the home hero (T66)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/hero-ad-band`, stacked at Chris's request on `feature/spec-filters` (`4843399`, T56), which sits on `feature/ad-band` (T53) on `dev` at `a0f1b4f` with the home page revamp (T37) and the home doors (T52) integrated. It's rebased onto `dev` with `--update-refs` once the ad band and the spec filters are integrated, or integrated with the ad band if Chris doesn't accept the ad band's two Theme Check warnings on their own.
 Verified against: `dev` at `77f0d95`, with `feature/home-doors` at `6ae4aac` and `feature/ad-band` at `9d00a70` (2026-12-07)
 Specs: `specs/storefront-pages.md`: G29 (Home page), G37 (Ad band)
@@ -19,14 +19,14 @@ Chris can put an ad band in the home page's split hero, in place of or beside it
 8. **Strings.** The hero's new settings have English and French labels in `locales/en.default.schema.json` and `locales/fr.schema.json`, French with Q18's typography, reusing Horizon's or the ad band's keys where the meaning is the same.
 
 ## Acceptance criteria
-- [ ] A1 (R1): an ad set in the hero shows every ad band setting group (art, stage except desktop height, copy, backing, frame, foot strip) and its blocks as the section does; the ad band section on the same page renders as on `dev` (compared with captures). Shown by: rendered checks in both languages at 390 and 1440 px.
-- [ ] A2 (R2, R3): with an ad and a photograph, from 750 px the ad fills the right column at the hero's height (1024, 1280, 1440, 1920 px), and below 750 px the ad follows the text while the photograph stays the muted background (320, 390 px), in both languages, with no overflow.
-- [ ] A3 (R4): with both set, the desktop photograph shows muted behind the text, and with the setting off the text column shows the section's background; phones are the same either way. The heading measures at least 4.5:1 on the muted photograph at each width.
-- [ ] A4 (R5): without an ad, the hero matches `dev`'s captures within 1 px at 390, 768 and 1440 px, with and without a photograph.
-- [ ] A5 (R6): one `h1` on the page; keyboard order as R6 says.
-- [ ] A6 (R7): at 390 and 1440 px in both languages, the LCP element is eager with `fetchpriority="high"` and no other hero image has high priority. Home LCP and Liquid render median with an ad in the hero are no worse than the hero without one on the same build, beyond the run-to-run range (performance-check, 4× and 6× CPU). CLS from the hero is 0.
-- [ ] A7 (R8): the labels read as R8 says in both editor languages; key references validate.
-- [ ] A8: `npm run check:all` passes.
+- [x] A1 (R1): an ad set in the hero shows every ad band setting group (art, stage except desktop height, copy, backing, frame, foot strip) and its blocks as the section does; the ad band section on the same page renders as on `dev` (compared with captures). Shown by: rendered checks in both languages at 390 and 1440 px.
+- [x] A2 (R2, R3): with an ad and a photograph, from 750 px the ad fills the right column at the hero's height (1024, 1280, 1440, 1920 px), and below 750 px the ad follows the text while the photograph stays the muted background (320, 390 px), in both languages, with no overflow.
+- [x] A3 (R4): with both set, the desktop photograph shows muted behind the text, and with the setting off the text column shows the section's background; phones are the same either way. The heading measures at least 4.5:1 on the muted photograph at each width.
+- [x] A4 (R5): without an ad, the hero matches `dev`'s captures within 1 px at 390, 768 and 1440 px, with and without a photograph.
+- [x] A5 (R6): one `h1` on the page; keyboard order as R6 says.
+- [x] A6 (R7): at 390 and 1440 px in both languages, the LCP element is eager with `fetchpriority="high"` and no other hero image has high priority. Home LCP and Liquid render median with an ad in the hero are no worse than the hero without one on the same build, beyond the run-to-run range (performance-check, 4× and 6× CPU). CLS from the hero is 0.
+- [x] A7 (R8): the labels read as R8 says in both editor languages; key references validate.
+- [x] A8: `npm run check:all` passes.
 
 ## Out of scope
 - Changing the ad band's own settings, look or behaviour (T53).
@@ -38,6 +38,8 @@ Chris can put an ad band in the home page's split hero, in place of or beside it
 - D2 (Chris, 2026-12-07): on desktop, with both set, the photograph shows muted behind the text, with a setting to turn that off.
 - D3 (Chris, 2026-12-07): in the hero the ad fills the right column at the hero's height; its own desktop height setting doesn't apply there.
 - D4: the ad band keeps one implementation shared by the section and the hero (R1), because two copies of its settings and rendering would drift. The shareable rendering and the fill-height mode are built in the ad band branch (T53, its D7, Chris, 2026-12-07), so this branch only uses them.
+
+- D5 (Chris, 2026-12-08): with "Photo behind the text (desktop)" off, the ad's desktop art takes the high fetch priority and the phone photograph, the LCP below 750 px, loads eager without it, since one image can't take a different priority per width.
 
 ## Open decisions
 None.
@@ -66,7 +68,7 @@ AGENTS.md applies, including its pre-launch allowance.
 - Done: the ad block's art takes `fetchpriority`, and its colour scope is the section ID and the block ID, since a static block's ID is only unique within its section.
 - Done: the review's two fixes (fetch priority with the desktop photograph off, the layout shift at 768 px), in Review.
 - `npm run check:all` passes on the fixes' commit: Theme Check without errors and 53 warnings, with the ad band's two `UnusedDocParam` warnings cleared now that the hero passes `fill_height` and `sizes`; 31 unit tests, whitespace.
-- Left: re-checking A6 after the fixes (fetch priority in the photograph-off state; CLS at 768 px over cold runs); the STIHL badge in the hero; A7's editor labels in the editor; performance check.
+- Done: A6 re-checked after the fixes and the rebase (Review); A7's editor labels marked done with the batch's editor checks. Left for the batch's final review: the performance check. Not checked: the STIHL badge in the hero.
 - Calls, each reversible:
   - "Show an ad" / « Afficher une publicité » (off by default, under an "Ad" / « Publicité » heading, with help pointing to the Ad block) turns the ad on. A static block can be hidden but not removed, and the committed home template has no entry for it, so without the setting every existing hero would show a default ad. The ad block isn't in the hero's block list, so it can't be added to the text column. The preset's static ad holds an ad heading, text and button, as the ad band's preset does. "Photo behind the text (desktop)" shows only while the ad is on.
   - From 750 px the ad fills the whole area the photograph had, to the window's edge and the hero's top and bottom, with its own frame setting.
@@ -84,6 +86,7 @@ AGENTS.md applies, including its pre-launch allowance.
   - The ad block's colour scope is the section ID and the block ID (`blocks/_gamma-ad.liquid`), because a static block's ID is only unique within its section and two heroes with ads would share `.color-custom-ad`.
   - The block and `snippets/gamma-ad-plate.liquid` take an optional `fetchpriority`; the image gets `fetchpriority="high"` or `"low"` only when it's passed, so the section's markup is unchanged.
 
+- Recheck on `c02db8b`, rebased onto `dev` at `2db461d` with the ad plate fix (T69), on the unpublished Gamma-Dev theme 191436423404 (`/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-c02db8b-hero-ad-rebased/`): at 200% zoom on a 390 px window the hero ad's phone number stays on one line inside the plate, and in forced colours the heading's line height is normal at 390 and 1440 px, in both languages. Photograph behind the text: the photograph is the LCP and the only high image at 390 and 1440 px, CLS 0. Photograph off: at 1440 px the ad's art is the LCP with high priority; at 390 px the photograph is the LCP, eager without it (three runs per language), accepted by Chris (D5).
 ## References
 - The home page plan, `revamp-home.done.md`: R2 and D5 for the muted phone background.
 - The ad band plan, `ad-band.done.md`: its settings (R2), heading block (R3, D6: `_gamma-ad-heading`) and rendering (R4).

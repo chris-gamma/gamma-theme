@@ -99,7 +99,7 @@ The revamp (T39) is planned: [revamp-cart.md](../revamp-cart.md).
 
 ## G29 — Home page
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T11); revamp built on `feature/revamp-home` (T37) and integrated into `dev` on 2026-12-07 by the merge `156154f`. **Dependencies:** G13, G15, G19, G25, G36, G37. **Rows:** T11, T37.
+**Priority:** P3. **Status:** Implemented for the original rendering (T11); revamp built on `feature/revamp-home` (T37) and integrated into `dev` on 2026-12-07 by the merge `156154f`; the hero's ad (T66) by `bf0b89b`. **Dependencies:** G13, G15, G19, G25, G36, G37. **Rows:** T11, T37, T66.
 
 Within one screen the home page says that Location Gamma sells, rents and repairs equipment, offers search, and leads to each of the three; then it shows what's current.
 
@@ -114,6 +114,7 @@ Within one screen the home page says that Location Gamma sells, rents and repair
 7. Editorial panels (`blocks/gamma-editorial-panel.liquid` in Horizon's `section`): two framed panels (1 px Frame, 2 px) 20 px apart on Paper, each with 16:9 media, heading, lede and one secondary button (the rental button uses the rental site settings); panel labels only where they inform.
 8. Home text stays merchant content translated in Admin (G15).
 9. Edge cases: no live campaign, one campaign, campaigns without artwork, long French headings, a missing hero image, the hero moved or removed, a slow or unavailable rental service, and the theme editor's reordering.
+10. **Hero ad (T66).** The hero's "Show an ad" setting (off by default) adds one ad (G37) as a static block with every ad band setting except the desktop height. From 750 px it fills the right column at the hero's height (at least 520 px, 600 px below 990 px) and the photograph shows muted behind the text unless "Photo behind the text (desktop)" is off; below 750 px it follows the text and the photograph stays the phone background. Fetch priority: the photograph when it shows on desktop (the ad's art eager and low), otherwise the ad's desktop art, with the phone photograph eager without high priority (Chris, 2026-12-08).
 
 ### Acceptance criteria
 
@@ -127,6 +128,8 @@ Within one screen the home page says that Location Gamma sells, rents and repair
 `feature/design-home` (T11, `6ec0787`): the original rendering, whose promotions section, editorial panels and section heading block the revamp keeps.
 
 `feature/revamp-home` (T37), merged by `156154f`, rendered on `6ae4aac` and `7a99c5f` in French and English: hero, doors, promotions, products and panels in that order at 320 to 1920 px, the header's search icon and no ad band; from 750 px text and photograph side by side at least 520 px tall, on phones the photograph muted behind the text (heading at least 13.35:1); the hero photograph is the LCP element at 320, 390, 768 and 1440 px, eager with `fetchpriority="high"` and no fade; the home page preloads the `h1` font's face as well as the body font's (Chris, 2026-12-07), and cold-load CLS from the hero is 0 at 1440 and 768 px; at 200% zoom on a 390 px window the heading keeps its words whole. Expired campaigns drop out of a loaded page and the section hides when none is live. `npm run check:all` passed on `49b3a77` with the 53 known warnings and 31 tests. Open: LCP and the Liquid render median against `927b82d`, and Impeccable, in the batch's final review. [revamp-home.done.md](../revamp-home.done.md).
+
+`feature/hero-ad-band` (T66), merged by `bf0b89b`, rendered on `6b75013`, `491f6de` and `c02db8b` in French and English: the hero's ad shows every ad band setting group, fills the right column from 750 px and follows the text on phones; the photograph is muted behind the text or hidden by the setting; one `h1`; without an ad the hero is unchanged. LCP and fetch priority as requirement 10 says at 390, 768 and 1440 px, CLS 0 at 390 and 1440 px; at 768 px 32 quiet cold loads per state showed no hero shift. Open: the STIHL badge in the hero, and the performance check in the batch's final review.
 
 ## G31 — Business-information pages
 
@@ -185,7 +188,7 @@ The home page shows at its front door the three things Gamma does, buy, rent and
 
 ## G37 — Ad band
 
-**Priority:** P3. **Status:** Built on `feature/ad-band` (T53) and integrated into `dev` on 2026-12-07 by the merge `5521594`; the home hero hosts its ad in T66. **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.done.md](../ad-band.done.md)), T66.
+**Priority:** P3. **Status:** Built on `feature/ad-band` (T53) and integrated into `dev` on 2026-12-07 by the merge `5521594`; the home hero hosts its ad since T66 (`bf0b89b`). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.done.md](../ad-band.done.md)), T66.
 
 Chris can place any number of distinct ads on any page, each set on its art like a printed plate, within the design language. Each band is independent of every other.
 
@@ -219,6 +222,8 @@ Chris can place any number of distinct ads on any page, each set on its art like
 `feature/ad-band` (T53), merged by `5521594`, rendered on `de1cfb6` and `4843399` in French and English at 320, 390, 768 and 1440 px with test instances never committed: every setting group changes the rendering (heights, phone ratios, insets, positions and backings per device, text widths, frame, display sizes); the art keeps its custom focal point; text on the backing at least 4.95:1; the heading's name includes the brand and category; the foot strip's facts, « Conseils » and the `tel:` link; two instances and one in the footer group render independently; long French headings stay inside the copy box and the phone number on one line at 320 px. The section's eager art only among the first sections. `npm run check:all` passed with two `UnusedDocParam` warnings on the plate snippet, accepted by Chris until T66 passes those parameters. Open: the fill-height mode (T66), the empty-phone foot strip, the render medians against `927b82d` and Impeccable.
 
 `fix/ad-plate-narrow-screens` (T69), merged by `1d1beba`, rendered on `ee5a342`: at 200% zoom on a 390 px window the foot strip's phone number stays whole inside the plate, and in forced colours the display heading's backplate stays off the category line. [ad-plate-narrow-screens.done.md](../ad-plate-narrow-screens.done.md).
+
+`feature/hero-ad-band` (T66), merged by `bf0b89b`: the home hero renders one ad from the same block and plate as the section, with the fill-height mode and an optional fetch priority; the ad band section's output is unchanged, and its block's colours are scoped by section and block ID.
 
 ## G40 — Brands page
 
