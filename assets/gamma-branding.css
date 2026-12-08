@@ -1990,6 +1990,29 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/* From 750 px the status row sticks above a header that always sticks, to the end of the page. The
+   header sticks under it, keeping Horizon's 1 px overlap, from which its sticky-state observer counts
+   (assets/header.js). */
+@media screen and (min-width: 750px) {
+  .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']) {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-menu-drawer);
+  }
+
+  /* The open announcement drops across the header below it. */
+  .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']):has(
+      .gamma-status-row__toggle[aria-expanded='true']
+    ) {
+    z-index: calc(var(--layer-menu-drawer) + 1);
+  }
+
+  /* The row's 40 px less the overlap. */
+  .gamma-status-row-section + .header-section:has(> #header-component[sticky='always']) {
+    top: 39px;
+  }
+}
+
 /* Header: one row of logo, menu, search and icons. With Theme settings > Header > menu rows on,
    the menu is a plain list (blocks/_header-menu.liquid) that wraps onto two balanced lines
    instead of moving items into More. */

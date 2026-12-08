@@ -55,6 +55,13 @@ class HeaderComponent extends Component {
   #lastScrollTop = 0;
 
   /**
+   * Gamma: how far below the top of the window the header sticks, plus Horizon's 1 px overlap:
+   * 0 while it sticks at -1px, the status row's height while the row sticks above it.
+   * @type {number}
+   */
+  #stuckInset = 0;
+
+  /**
    * A timeout to allow for hiding animation, when sticky behavior is 'scroll-up'
    * @type {number | null}
    */
@@ -78,6 +85,9 @@ class HeaderComponent extends Component {
     const roundedHeaderHeight = Math.round(entry.borderBoxSize[0].blockSize);
     document.body.style.setProperty('--header-height', `${roundedHeaderHeight}px`);
 
+    // Gamma: the status row sticks above the header only from 750px, so a resize can move where the header sticks.
+    if (this.#intersectionObserver && this.#readStuckInset() !== this.#stuckInset) this.#handleBreakpointChange();
+
     // Check if the menu drawer should be hidden in favor of the header menu
     if (this.#menuDrawerHiddenWidth && window.innerWidth > this.#menuDrawerHiddenWidth) {
       this.#updateMenuVisibility(false);
@@ -91,9 +101,13 @@ class HeaderComponent extends Component {
   #observeStickyPosition = (alwaysSticky = true) => {
     if (this.#intersectionObserver) return;
 
+    // Gamma: the header counts as stuck once it passes under the status row, not the window's top.
+    this.#stuckInset = this.#readStuckInset();
+
     const config = {
       threshold: alwaysSticky ? 1 : 0,
       root: getIntersectionRoot(),
+      rootMargin: `${-this.#stuckInset}px 0px 0px 0px`,
     };
 
     this.#intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -111,6 +125,15 @@ class HeaderComponent extends Component {
 
     this.#intersectionObserver.observe(this);
   };
+
+  /**
+   * Gamma: reads the header section's sticky `top` (see `#stuckInset`).
+   * @returns {number}
+   */
+  #readStuckInset() {
+    const top = parseFloat(getComputedStyle(this.parentElement ?? this).top);
+    return Number.isFinite(top) ? Math.max(0, top + 1) : 0;
+  }
 
   /**
    * Handles the overflow minimum event from the header menu
@@ -178,7 +201,8 @@ class HeaderComponent extends Component {
     const scrollTop = getScrollTop();
     const headerTop = this.getBoundingClientRect().top;
     const isScrollingUp = scrollTop < this.#lastScrollTop;
-    const isAtTop = headerTop >= 0;
+    // Gamma: measured from where the header sticks (0 without the status row above it).
+    const isAtTop = headerTop >= this.#stuckInset;
 
     if (this.#timeout) {
       clearTimeout(this.#timeout);
