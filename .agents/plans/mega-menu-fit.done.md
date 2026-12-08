@@ -1,6 +1,6 @@
 # Mega menu panels fit the window (T64)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/mega-menu-fit` from current `dev`, after the live hours (T63), the sticky status row (T60) and the Rentals menu store task (S12), whose content the panels must fit. Its design review comes first, in its own session.
 Verified against: `dev` at `df48a46` (2026-12-08)
 Specs: `specs/header-footer.md`: G30 requirements 12–14 and their criteria
@@ -18,14 +18,14 @@ A customer opening Tools, Parts or Rentals sees the whole panel without scrollin
 7. **Cost.** The mega menu's Liquid cost per page rises by at most 1 ms against `dev`.
 
 ## Acceptance criteria
-- [ ] A1 (R1): each panel's content height against the space under the header, at the top of the page and scrolled, in French and English: no inner scrolling at 1280×680, 1366×680, 1440×680, 1280×800 and 1920×1080 (all panels), at 1024×680 (Tools) and at 1024×800 (Parts and Rentals). At 1024×680 and 1024×600 a taller panel scrolls inside and ends inside the window, with no link covered. Shown by: rendered-check measurements recorded in Progress.
-- [ ] A2 (R2): link text 16 px and rows at least 36 px in every panel; no hyphenated or cut label in either language; at 200% zoom on a 1280×800 window every link is reachable. Shown by: computed styles and captures.
-- [ ] A3 (R3): no « Tout voir » / "See all" rows in any panel; each heading links to its group's page with the arrow cue, and its accessible name is the group's name (with the new-tab text for rental groups). Shown by: the accessibility tree and captures.
-- [ ] A4 (R4): Tools shows no note; Rentals shows it at 1024, 1180, 1280 and 1440 px without covering any link, at the top and scrolled. Shown by: captures and an element-overlap check.
-- [ ] A5 (R5): every panel matches the approved direction (four columns below a 1180 px panel, five from it), groups whole and in menu order within their column. Shown by: captures beside the mock-up and the recorded column contents per panel and language.
-- [ ] A6 (R6): `menu-test.mjs megamenu`, the T44 pointer paths, the T57 bar checks, Tab through every link of each panel at 1024×680 and 1440×900 in both languages, Enter, Escape and focus return all match `dev`. Shown by: the recorded runs.
-- [ ] A7 (R7): `performance-check` on the home page and a collection page: the mega menu snippet adds at most 1 ms. Shown by: the profile.
-- [ ] A8: `npm run check:all` passes.
+- [x] A1 (R1): each panel's content height against the space under the header, at the top of the page and scrolled, in French and English: no inner scrolling at 1280×680, 1366×680, 1440×680, 1280×800 and 1920×1080 (all panels), at 1024×680 (Tools) and at 1024×800 (Parts and Rentals). At 1024×680 and 1024×600 a taller panel scrolls inside and ends inside the window, with no link covered. Shown by: rendered-check measurements recorded in Progress.
+- [x] A2 (R2): link text 16 px and rows at least 36 px in every panel; no hyphenated or cut label in either language; at 200% zoom on a 1280×800 window every link is reachable. Shown by: computed styles and captures.
+- [x] A3 (R3): no « Tout voir » / "See all" rows in any panel; each heading links to its group's page with the arrow cue, and its accessible name is the group's name (with the new-tab text for rental groups). Shown by: the accessibility tree and captures.
+- [x] A4 (R4): Tools shows no note; Rentals shows it at 1024, 1180, 1280 and 1440 px without covering any link, at the top and scrolled. Shown by: captures and an element-overlap check.
+- [x] A5 (R5): every panel matches the approved direction (four columns below a 1180 px panel, five from it), groups whole and in menu order within their column. Shown by: captures beside the mock-up and the recorded column contents per panel and language.
+- [x] A6 (R6): `menu-test.mjs megamenu`, the T44 pointer paths, the T57 bar checks, Tab through every link of each panel at 1024×680 and 1440×900 in both languages, Enter, Escape and focus return all match `dev`. Shown by: the recorded runs.
+- [x] A7 (R7): `performance-check` on the home page and a collection page: the mega menu snippet adds at most 1 ms. Shown by: the profile.
+- [x] A8: `npm run check:all` passes.
 
 ## Out of scope
 - The menus' content, apart from what S12 changes in Rentals and clearing the note's collection setting.
