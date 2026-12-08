@@ -57,6 +57,7 @@ Layout values follow "Visual design language" in `specs/design-language.md` (Coa
     | `fact_2_label`, `fact_2_text` | Fact 2 label, Fact 2 text | Fait 2 : étiquette, Fait 2 : texte |
     | `advice_label` | Advice label | Étiquette Conseils |
     | `advice_label` help | Empty shows “Advice”. The store’s phone number follows it. | Vide : affiche « Conseils ». Le numéro de téléphone de la boutique suit. |
+    | Ad block name (R7) | Ad | Publicité |
     | Heading block name | Ad heading | Titre publicitaire |
     | `heading` | Heading | Titre |
     | `role` | Role; Display, Page title, Section, Group | Rôle; Vedette, Titre de page, Section, Groupe |
@@ -67,12 +68,14 @@ Layout values follow "Visual design language" in `specs/design-language.md` (Coa
     | `category`, `show_category` | Category, Show the category | Catégorie, Afficher la catégorie |
     | Storefront string | Advice | Conseils |
 6. The test instance (store data item 7: STIHL badge, "Souffleuse à neige" / "Snow blower", "SFA 120" in display L, one sentence, "Voir la SFA 120" / "See the SFA 120" linking to a search, foot strip on) exists only in the local template for rendered checks; its art is a marked stand-in from Gamma-Dev's files.
+7. Another section can show the same ad (D7): a private ad block with every setting above except `height` and the padding, the same IDs, and the heading, `text` and `button` blocks renders the same snippet. A host whose box has a definite height asks for fill-height mode, and from 750 px the plate then fills that box instead of taking the desktop height; every other setting applies and the phone format is unchanged. The ad band section never uses the mode, and its rendering and setting IDs are unchanged.
 
 ## Acceptance criteria
 - [ ] A1 (R1, R2, R3): every ad setting changes the rendering as specified at desktop and phone widths; positions and backings apply separately per device; two instances on one page and one in a section group render independently with different settings in both languages.
 - [ ] A2 (R4): with a backing on, text against the backing measures at least 4.5:1; the heading's accessible name includes the brand and category when shown; the foot strip renders with its facts, advice cell and phone, and leaves out an empty pair and an empty phone; the band renders with art present, colour only, and the foot strip on and off.
 - [ ] A3 (R5): the ad band's editor labels match R5's table and « Conseils » / "Advice" is present, in both locales; key references validate.
 - [ ] A4 (R6): the committed `templates/index.json` and any other pushed template contain no ad band; the test instance is absent from every commit.
+- [ ] A5 (R7): the ad band renders as before; the ad block in a host that asks for fill-height mode fills the host's height from 750 px with every other setting applied, and takes the phone format below it (checked in the home hero, T66).
 
 ## Out of scope
 - A real ad band on any template, and any ad band content on Primary: it waits for its product, copy and photograph (Q38).
@@ -86,6 +89,7 @@ Layout values follow "Visual design language" in `specs/design-language.md` (Coa
 - D4: The test ad band is never committed; Chris adds the first real one in the theme editor when its content exists (Q38).
 - D5 (Q51, Chris, 2026-12-04): the ad band's small and large stage heights are as R2 gives them, one step of about 100 px and 8vw either side of medium.
 - D6 (Chris, 2026-12-07): the ad heading is the private block `_gamma-ad-heading`, so only the ad band offers it; as a public theme block every section that takes theme blocks would list it.
+- D7 (Chris, 2026-12-07): the ad is made shareable and able to fill its host's height for the home hero (T66), as R7 gives it.
 
 ## Open decisions
 None.
@@ -116,8 +120,10 @@ None.
 ## Progress
 - Done: step 2's code. `sections/gamma-ad-band.liquid` (disabled in the header group, taking only the ad heading, `text` and `button` blocks) renders `snippets/gamma-ad-plate.liquid`; `blocks/_gamma-ad-heading.liquid` is the ad heading, private to the ad band (D6). Each component keeps its CSS in its own `{% stylesheet %}`; `assets/gamma-branding.css` is unchanged. Strings are in a `gamma_ad_band` group in both schema locales and `gamma_ad_band.advice` in both storefront locales; R5's table is followed, with Horizon's keys reused for the background and text colours, the heading, size, padding, top and bottom, start, centre and end and the nine positions.
 - Done: step 3's `README.md` note, in "Updating Horizon".
+- Done: R7. `blocks/_gamma-ad.liquid` is the private ad block, rendered with `content_for 'block'` and its `fill_height` parameter; it can also take `sizes` for the art's column width and `loading`. The snippet's `fill_height` makes the plate a column filling its container from 750 px, the stage growing to fill it above the foot strip. The block's schema repeats the section's settings (Shopify can't share schema) with the same strings.
+- `npm run check:all` passes on the R7 commit: Theme Check without errors and 55 warnings, the base's 53 plus two `UnusedDocParam` warnings for the snippet's `sizes` and `fill_height`. Theme Check counts only render calls from files a template reaches, and no section hosts the ad block until the home hero (T66) lists it, which clears them. 31 unit tests, whitespace.
 - Left: the local test instance and step 2's rendered checks; step 3's performance check, Impeccable, `get_change_risk`, and the roadmap and spec updates. Another session runs the rendered checks, review and integration for this branch.
-- `npm run check:all` passes on `2e7ea90`: Theme Check without errors and the base's 53 warnings in the same files, 31 unit tests, whitespace.
+- `npm run check:all` passed on `2e7ea90`: Theme Check without errors and the base's 53 warnings in the same files, 31 unit tests, whitespace.
 - Revamp check 6 (the theme editor): Chris marked it done on 2026-12-07, as relayed by the session running final testing.
 - The performance check's baseline is the branch base `6de7528`, not `927b82d`, because the branch is stacked.
 - Verify in the rendered checks: the art's `image_tag` gets `object-position: inherit` (as `snippets/image.liquid` does) so the picture's per-device focal point replaces the Admin one; the button arrow's mask; backing contrast.

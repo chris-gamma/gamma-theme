@@ -3,10 +3,13 @@
   of facts with the store's phone. Every value comes from the settings passed in and is written on the
   plate's own element, so each instance is independent of every other.
 
-  @param {object} ad - The ad's settings (the ad band section's settings).
-  @param {string} id - Unique ID for scoping the colour overrides, such as the section ID.
+  @param {object} ad - The ad's settings (the ad band section's or the ad block's settings).
+  @param {string} id - Unique ID for scoping the colour overrides, such as the section or block ID.
   @param {string} [content] - The copy's rendered blocks (ad heading, text and button).
   @param {string} [loading] - `eager` or `lazy` (default) for the art.
+  @param {string} [sizes] - The desktop art's `sizes` (default: the page width).
+  @param {boolean} [fill_height] - From 750px the plate fills its container's height instead of
+    taking the desktop height setting; the container must have a definite height.
 
   @example
   {% render 'gamma-ad-plate', ad: section.settings, id: section.id, content: blocks_content, loading: 'lazy' %}
@@ -97,7 +100,9 @@
     else
       assign content_width = '1440px'
   endcase
-  assign sizes = '(min-width: 750px) min(calc(100vw - 80px), ' | append: content_width | append: '), calc(100vw - 32px)'
+  if sizes == blank
+    assign sizes = '(min-width: 750px) min(calc(100vw - 80px), ' | append: content_width | append: '), calc(100vw - 32px)'
+  endif
   assign widths = '750, 1000, 1250, 1500, 2000, 2500, 3000'
   assign loading = loading | default: 'lazy'
 
@@ -139,7 +144,7 @@
 
 {% render 'contrast-override', background_color: ad.background_color, text_color: ad.text_color, section_id: id %}
 <div
-  class="gamma-ad-plate{% if ad.show_frame %} gamma-ad-plate--framed{% endif %}"
+  class="gamma-ad-plate{% if ad.show_frame %} gamma-ad-plate--framed{% endif %}{% if fill_height %} gamma-ad-plate--fill{% endif %}"
   style="
     --gamma-ad-height: {{ height }};
     --gamma-ad-ratio-desktop: {{ ratio }};
@@ -370,6 +375,18 @@
 
     .gamma-ad-plate__art--phone {
       display: none;
+    }
+
+    .gamma-ad-plate--fill {
+      display: flex;
+      flex-direction: column;
+      block-size: 100%;
+    }
+
+    .gamma-ad-plate--fill .gamma-ad-plate__stage {
+      flex: 1 0 auto;
+      aspect-ratio: auto;
+      min-block-size: 0;
     }
 
     .gamma-ad-plate__copy {
