@@ -206,6 +206,9 @@
     "call": "Appelez-nous",
     "new_tab": "(nouvel onglet)"
   },
+  "gamma_ad_band": {
+    "advice": "Conseils"
+  },
   "gamma_map": {
     "show": "Afficher la carte interactive",
     "hide": "Désactiver la carte interactive",
