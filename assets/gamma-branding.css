@@ -2000,13 +2000,21 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     z-index: var(--layer-menu-drawer);
   }
 
-  /* The row's open panels drop across the header below it (without scripts, the store links' panel
-     opens on hover and focus). */
+  /* The row's open panels drop across the header below it. */
   .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']):has(
-      .gamma-status-row [aria-expanded='true'],
-      .gamma-status-row__store:is(:hover, :focus-within)
+      .gamma-status-row [aria-expanded='true']
     ) {
     z-index: calc(var(--layer-menu-drawer) + 1);
+  }
+
+  /* Without scripts, the store links' list opens on hover and focus. */
+  @media (scripting: none) {
+    .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']):has(
+        .gamma-status-row__store-toggle:is(:hover, :focus),
+        .gamma-status-row__store-list:is(:hover, :focus-within)
+      ) {
+      z-index: calc(var(--layer-menu-drawer) + 1);
+    }
   }
 
   /* The row's 40 px less the overlap. */

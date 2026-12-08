@@ -494,7 +494,7 @@
   }
 
   /* A panel opens under the row from its button, one at a time, across the header below. */
-  .gamma-status-row-section:has(.gamma-status-row [aria-expanded='true'], .gamma-status-row__store:is(:hover, :focus-within)) {
+  .gamma-status-row-section:has(.gamma-status-row [aria-expanded='true']) {
     position: relative;
     z-index: calc(var(--layer-menu-drawer) + 1);
   }
@@ -751,13 +751,19 @@
     }
   }
 
-  /* Without scripts the folded store links open while their button is hovered or focused, and the
-     announcement is its text, cut with an ellipsis. */
+  /* Without scripts the folded store links open while their button or their list is hovered or
+     focused, and the announcement is its text, cut with an ellipsis. */
   @media (scripting: none) {
-    .gamma-status-row__store:is(:hover, :focus-within) .gamma-status-row__panel {
+    .gamma-status-row__store-toggle:is(:hover, :focus) + .gamma-status-row__panel,
+    .gamma-status-row__store-list:is(:hover, :focus-within) {
       visibility: visible;
       clip-path: inset(0 -32px -32px);
       transition-delay: 0s;
+    }
+
+    .gamma-status-row-section:has(.gamma-status-row__store-toggle:is(:hover, :focus), .gamma-status-row__store-list:is(:hover, :focus-within)) {
+      position: relative;
+      z-index: calc(var(--layer-menu-drawer) + 1);
     }
 
     .gamma-status-row .gamma-status-row__inner .gamma-status-row__announcement-toggle {

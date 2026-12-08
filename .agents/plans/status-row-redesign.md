@@ -103,6 +103,11 @@ AGENTS.md applies, including its pre-launch allowance.
   4. Visible labels missing from accessible names: « Avis » / "Notice" now leads the cut announcement's name on phones, and the phone's « Appeler » / "Call" form is named "Appeler (514) …". « FR » / "EN" are the start of « Français » / "English", so they stay.
   5. The panel's link had no hover or pressed state and its focus ring crossed its text: it is padded and takes the controls' states.
   6. Without scripts the folded store links were unreachable from 750 to 999 px: their list now opens while the button is hovered or focused, above the header.
+- Round 2 (fresh reviewer on `89f236d` with round 1's findings): all six fixes confirmed. New findings:
+  - A: without scripts from 1000 px, hovering or focusing a whole store link opened a copy of the list and Tab met each link twice. Fixed: the list opens only from its button or while it's itself hovered or focused. Checked: at 1280 px a hovered link opens nothing and Tab meets each link once; at 900 px hover, focus and Tab into the list still work (`noscript-store.mjs`, both languages).
+  - B: the hover and focus stacking applied with scripts on as well. Fixed: it's in the no-script rules only.
+  - C: on phones the announcement button's `title` (the full text) and the « Appeler » form's `title` (« Appelez-nous (514) … ») differ from their names, so a screen reader may read them as descriptions. Kept: R3 makes `title` the full text and D4 keeps the number's `title`; the repeat is one description on phone layouts.
+  - Focus through a re-measure, which the reviewer couldn't judge outside Chromium: Firefox and WebKit (Safari 27.2) keep focus on the store button and its list open through `fit()` at 900 px.
 
 ## References
 - Chris's feedback C03–C06 with screenshots S01, S02, S04, S06 and S07: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`. At 1669 px with a long French announcement the row was at step 5 with Directions icon-only.
