@@ -123,7 +123,7 @@ No review yet.
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T38), store data item 9; `specs/storefront-pages.md`: G27; `decisions.md`: Q49.
-- Typed specifications and filters: [spec-filters.md](spec-filters.md) (T56). Its typed table facts render as rows from `snippets/gamma-typed-specifications.liquid` (product and variant), which the information row's table already uses; the key specifications read the same facts.
+- Typed specifications and filters: [spec-filters.done.md](spec-filters.done.md) (T56). Its typed table facts render as rows from `snippets/gamma-typed-specifications.liquid` (product and variant), which the information row's table already uses; the key specifications read the same facts.
 - Revision G captures: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-01-39dda4d-theme-revamp-directions/mock/g/after/product-{fr,en}-{390,1440}.png` and `product-set-*.png`.
 - Findings on `4e6c37f` (evidence, not instructions), in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-04-4e6c37f-revamp-completion/facts-t38-t39.md`:
   - The details group's phone padding rule is in `blocks/_product-details.liquid`; the plate's top edge would sit on `.product-information .product-details > .group-block`, a class above Horizon's rule; the price and title rules today are the `.product-details` ones in `assets/gamma-branding.css`; pickup is `.product__pickup-availabilities`.

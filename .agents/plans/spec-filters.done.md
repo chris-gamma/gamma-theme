@@ -1,6 +1,6 @@
 # Typed specifications and filters (T56; G39)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/spec-filters`, stacked at Chris's request on `feature/ad-band` (T53), which is on `dev` at `a0f1b4f` with the header font fix, the card fixes, the home page revamp and the home doors integrated. It's integrated before the product page revamp (T38), whose key specifications read the typed facts this branch adds.
 Verified against: `dev` at `3158dff` (when written)
 Specs: `specs/products.md`: G39 (Typed specifications and filters)
@@ -66,14 +66,14 @@ Presentation
 16. Card specification lines (F4, `custom.card_spec_line`) are unchanged.
 
 ## Acceptance criteria
-- [ ] A1 (R5, R6): every definition and metaobject in R5 exists on Gamma-Dev with the stated owner, type, access, translations and filter capability.
+- [x] A1 (R5, R6): every definition and metaobject in R5 exists on Gamma-Dev with the stated owner, type, access, translations and filter capability.
 - [ ] A2 (R8, R10): every filter in R8 shows on a collection and on search in French and English with French labels and values on `/`, values sorted as set, and none shows a decimal.
-- [ ] A3 (R2, R9): filtering by configuration returns both a separate set product and the set variant of a product with a bare-tool variant, and that card links to the set variant.
-- [ ] A4 (R9): filters combine (battery, a battery system, set, on sale), pills remove each value, Clear all works, and G12's hidden filters stay hidden on its specialized templates.
-- [ ] A5 (R11, R12): the table shows typed rows first with localized labels and values, then the same text rows as the baseline, for every route under Checks.
-- [ ] A6 (R13, R14): a product with no specifications renders no table; a variant without its own bar length shows the product's; changing variant updates the typed rows.
+- [x] A3 (R2, R9): filtering by configuration returns both a separate set product and the set variant of a product with a bare-tool variant, and that card links to the set variant.
+- [x] A4 (R9): filters combine (battery, a battery system, set, on sale), pills remove each value, Clear all works, and G12's hidden filters stay hidden on its specialized templates.
+- [x] A5 (R11, R12): the table shows typed rows first with localized labels and values, then the same text rows as the baseline, for every route under Checks.
+- [x] A6 (R13, R14): a product with no specifications renders no table; a variant without its own bar length shows the product's; changing variant updates the typed rows.
 - [ ] A7 (R1): on the migrated products no fact appears both typed and as text.
-- [ ] A8 (R15): a shared rendering of the typed facts is available for T38's key specifications, and T38's plan reads it.
+- [x] A8 (R15): a shared rendering of the typed facts is available for T38's key specifications, and T38's plan reads it.
 
 ## Out of scope
 - Theme changes to the filter UI beyond what Horizon renders; G26's styling stays.
@@ -135,6 +135,8 @@ None.
   - Search results for "chainsaw" and "stihl" show no engine size, pitch or gauge filters, though the collection does. This looks like Gamma-Dev's search filter index.
   - "Gasoline" stays English: it's Shopify taxonomy data.
   - Horizon upstream: `snippets/checkbox.liquid:30` writes `data-label` unescaped. Reported only, not fixed.
+- Measured there: the R8 filters on the chainsaws collection in R8's order with French labels and values on `/` (« 50 à 59 cm³ », « Longueur du guide (po) », « 0,043 po (1,1 mm) »), no decimals and no drive links; Ensemble returns the set product and the fixture's set variant, whose card links to that variant; battery, AS system, set and on sale combine to one item, « Tout effacer » restores 121, Back and Forward restore each state, and the specialized templates' hidden filters stay hidden; GTA 26 and MS 271 show typed rows first (« 50,2 cm³ », « 4 po », `1/4" P`) then their remaining text rows, with no overflow; a product with no specifications renders no table, and bar length follows the variant with the product's as fallback. Independent code review: no findings. Rebased onto `dev` at `318883a` and integrated 2026-12-07 by `a0af485`.
+- Open: A2's search filters (engine size, pitch and gauge missing from search on Gamma-Dev, a store index matter to recheck once it rebuilds); A7 across every migrated product (seen on GTA 26 and MS 271 only); the engine-size range order with more than one range in use.
 
 ## References
 - `specs/products.md`: G39, G07 (requirements 6–8), G09, G12; `specs/foundation.md`: G02 (requirement 6); `specs/storefront-pages.md`: G27; `specs/design-language.md`: F2 and F4 (the gate 2 features), store data item 9; `decisions.md`: Q54–Q56, Q37; the roadmap: S11.
