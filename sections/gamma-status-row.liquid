@@ -5,23 +5,29 @@
   endcapture
   assign parts = selection | strip | split: '|'
   assign hours_handle = parts[1]
-  assign hours = nil
+  assign today_handle = hours_handle
+  assign today = 'now' | date: '%A' | downcase
+
+  assign notice = blank
   if hours_handle != blank
     assign hours = metaobjects.store_hours[hours_handle]
-  endif
-
-  assign today = 'now' | date: '%A' | downcase
-  assign today_value = blank
-  assign closed = false
-  assign notice = blank
-  if hours
-    assign today_value = hours[today].value | strip
-    assign today_key = today_value | downcase
-    if today_key == 'fermé' or today_key == 'closed'
-      assign closed = true
-    endif
     if hours.show_holiday_hours_notice.value == true
       assign notice = hours.holiday_hours_notice.value | strip
+    endif
+  endif
+
+  assign today_value = blank
+  assign closed = false
+  if today_handle != blank
+    assign today_hours = metaobjects.store_hours[today_handle]
+    capture today_value
+      render 'gamma-store-hours-day', hours: today_hours, day: today
+    endcapture
+    capture today_state
+      render 'gamma-store-hours-day', hours: today_hours, day: today, check: true
+    endcapture
+    if today_state == 'closed'
+      assign closed = true
     endif
   endif
 

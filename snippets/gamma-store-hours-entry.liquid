@@ -4,13 +4,15 @@
   Precedence: a usable override from Theme settings > Store hours, then the dated exception whose
   display window contains the evaluation time, then the configured regular entry. `source` is
   `override`, `exception`, `regular` or `none` (show the contact message). `notes` is a
-  comma-separated list of editor warnings.
+  comma-separated list of editor warnings; `invalid_days:<handle>:<day+day>` and
+  `all_closed:<handle>` name the entry they're about.
 
-  An entry is usable when it is published, Force off isn't on and all seven days have text. A window
-  starts at Display start (inclusive) and ends at Display end (exclusive), or 7 days after the start
-  without an end. Of overlapping windows the shortest wins, then the later start, then the handle in
-  A–Z order. A dated exception must show a notice, which states its dates. When the loop may not
-  include every entry, exceptions can't be checked safely and the contact message is shown.
+  An entry is usable when it is published, Force off isn't on, no day is invalid and at least one
+  day is open (gamma-store-hours-usable). A window starts at Display start (inclusive) and ends at
+  Display end (exclusive), or 7 days after the start without an end. Of overlapping windows the
+  shortest wins, then the later start, then the handle in A–Z order. A dated exception must show a
+  notice, which states its dates. When the loop may not include every entry, exceptions can't be
+  checked safely and the contact message is shown.
 
   @param {number} [at] - Evaluation time in Unix seconds. Defaults to the render time; set it only to verify timing.
 {%- enddoc -%}
@@ -26,7 +28,6 @@
     assign now = 'now' | date: '%s' | plus: 0
   endif
 
-  assign days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ','
   assign digits = '0,1,2,3,4,5,6,7,8,9' | split: ','
   assign source = 'none'
   assign handle = ''
@@ -36,23 +37,20 @@
   # 1. Manual override, regardless of its dates.
   assign entry = settings.gamma_hours_override
   if entry != blank
-    assign usable = true
     if entry.force_off.value == true
-      assign usable = false
-    else
-      for day in days
-        if entry[day].value == blank
-          assign usable = false
-          break
-        endif
-      endfor
-    endif
-
-    if usable
-      assign source = 'override'
-      assign handle = entry.system.handle
-    else
       assign notes = notes | append: ',override_unused'
+    else
+      capture check
+        render 'gamma-store-hours-usable', hours: entry
+      endcapture
+      if check == 'usable'
+        assign source = 'override'
+        assign handle = entry.system.handle
+      elsif check == 'all_closed'
+        assign notes = notes | append: ',all_closed:' | append: entry.system.handle
+      else
+        assign notes = notes | append: ',invalid_days:' | append: entry.system.handle | append: ':' | append: check
+      endif
     endif
   endif
 
@@ -98,17 +96,17 @@
         continue
       endif
 
-      assign usable = true
-      for day in days
-        if entry[day].value == blank
-          assign usable = false
-          break
+      capture check
+        render 'gamma-store-hours-usable', hours: entry
+      endcapture
+      if check != 'usable'
+        if check == 'all_closed'
+          assign notes = notes | append: ',all_closed:' | append: entry.system.handle
+        else
+          assign notes = notes | append: ',invalid_days:' | append: entry.system.handle | append: ':' | append: check
         endif
-      endfor
-      unless usable
-        assign notes = notes | append: ',invalid_entry'
         continue
-      endunless
+      endif
 
       assign matches = matches | plus: 1
       assign length = finish | minus: start
@@ -170,27 +168,27 @@
   # 3. Regular schedule.
   if source == 'none' and blocked == false
     assign entry = settings.gamma_hours_regular
+    assign regular_handle = ''
     if entry == blank
       assign notes = notes | append: ',regular_missing'
+    elsif entry.force_off.value == true
+      assign notes = notes | append: ',regular_unusable'
     else
-      assign usable = true
-      if entry.force_off.value == true
-        assign usable = false
+      capture check
+        render 'gamma-store-hours-usable', hours: entry
+      endcapture
+      if check == 'usable'
+        assign regular_handle = entry.system.handle
+      elsif check == 'all_closed'
+        assign notes = notes | append: ',all_closed:' | append: entry.system.handle
       else
-        for day in days
-          if entry[day].value == blank
-            assign usable = false
-            break
-          endif
-        endfor
+        assign notes = notes | append: ',invalid_days:' | append: entry.system.handle | append: ':' | append: check
       endif
+    endif
 
-      if usable
-        assign source = 'regular'
-        assign handle = entry.system.handle
-      else
-        assign notes = notes | append: ',regular_unusable'
-      endif
+    if regular_handle != blank
+      assign source = 'regular'
+      assign handle = regular_handle
     endif
   endif
 

@@ -1,0 +1,32 @@
+{%- doc -%}
+  Checks a store_hours entry's days for gamma-store-hours-entry. Writes `usable` when no day is
+  invalid and at least one is open, `all_closed` when every day is closed, or the invalid days
+  joined by `+` (`monday+friday`). Force off and publishing are checked by the caller.
+
+  @param {object} hours - The store_hours metaobject entry
+{%- enddoc -%}
+
+{%- liquid
+  assign days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ','
+  assign invalid = ''
+  assign open_days = 0
+
+  for day in days
+    capture state
+      render 'gamma-store-hours-day', hours: hours, day: day, check: true
+    endcapture
+    if state == 'open'
+      assign open_days = open_days | plus: 1
+    elsif state == 'invalid'
+      assign invalid = invalid | append: '+' | append: day
+    endif
+  endfor
+
+  if invalid != blank
+    echo invalid | remove_first: '+'
+  elsif open_days == 0
+    echo 'all_closed'
+  else
+    echo 'usable'
+  endif
+-%}

@@ -78,7 +78,7 @@
                 <span class="visually-hidden"> {{ 'gamma_hours.changed' | t }}</span>
               {%- endif -%}
             </th>
-            <td class="gamma-hours__value">{{ hours[day].value | escape }}</td>
+            <td class="gamma-hours__value">{% render 'gamma-store-hours-day', hours: hours, day: day %}</td>
           </tr>
         {%- endfor -%}
       </tbody>
@@ -96,8 +96,26 @@
         <p>{{ 'gamma_hours.editor.showing_none' | t }}</p>
       {%- endif -%}
       {%- for note in notes -%}
-        {%- assign note_key = 'gamma_hours.editor.' | append: note -%}
-        <p>{{ note_key | t }}</p>
+        {%- liquid
+          # invalid_days:<handle>:<day+day> and all_closed:<handle> name their entry.
+          assign note_parts = note | split: ':'
+          assign note_key = 'gamma_hours.editor.' | append: note_parts[0]
+          assign note_entry = nil
+          if note_parts[1] != blank
+            assign note_entry = metaobjects.store_hours[note_parts[1]]
+          endif
+          assign note_days = ''
+          if note_parts[2] != blank
+            assign note_day_keys = note_parts[2] | split: '+'
+            for note_day in note_day_keys
+              assign note_day_key = 'gamma_hours.days.' | append: note_day
+              assign note_day_name = note_day_key | t
+              assign note_days = note_days | append: ', ' | append: note_day_name
+            endfor
+            assign note_days = note_days | remove_first: ', '
+          endif
+        -%}
+        <p>{{ note_key | t: name: note_entry.name.value, days: note_days }}</p>
       {%- endfor -%}
     </div>
   {%- endif -%}

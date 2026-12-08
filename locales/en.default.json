@@ -188,6 +188,15 @@
       "sunday": "Sunday"
     },
     "changed": "(changed hours)",
+    "time": {
+      "clock": "12",
+      "hour": "{{ hour }} {{ period }}",
+      "hour_minutes": "{{ hour }}:{{ minutes }} {{ period }}",
+      "am": "AM",
+      "pm": "PM",
+      "range": "{{ opens }} to {{ closes }}",
+      "closed": "Closed"
+    },
     "fallback": "Our hours aren’t available right now. Please contact us before visiting.",
     "editor": {
       "showing": "Showing “{{ name }}” ({{ source }}). This note appears only in the theme editor.",
@@ -197,11 +206,12 @@
         "exception": "dated exception",
         "regular": "regular hours"
       },
-      "override_unused": "The override entry isn’t shown: it’s a draft, its Force off is on or a day is empty.",
+      "override_unused": "The override entry isn’t shown: it’s a draft or its Force off is on.",
       "regular_missing": "Select regular hours in Theme settings > Store hours.",
-      "regular_unusable": "The regular hours entry isn’t shown: it’s a draft, its Force off is on or a day is empty.",
+      "regular_unusable": "The regular hours entry isn’t shown: it’s a draft or its Force off is on.",
       "invalid_window": "An entry has a Display end without a Display start, or ends before it starts, so it’s ignored.",
-      "invalid_entry": "A dated exception in effect has an empty day, so it’s ignored.",
+      "invalid_days": "“{{ name }}” isn’t shown. Days to fix: {{ days }}. An open day needs an opening time and a later closing time; a closed day has neither.",
+      "all_closed": "“{{ name }}” isn’t shown: every day is closed.",
       "overlap": "More than one dated exception is in effect; the shortest is shown.",
       "no_notice": "The dated exception in effect has no holiday notice, so customers see the contact message. Turn on its notice and state the affected dates.",
       "notice_dates": "The holiday notice shown doesn’t include a date. State the affected dates so customers know when these hours apply.",

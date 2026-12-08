@@ -109,7 +109,7 @@
       "regular_info": "Affiché lorsqu’aucun remplacement ni aucune exception datée ne s’applique.",
       "override": "Remplacement",
       "override_info": "Facultatif. Affiché partout, peu importe ses dates, jusqu’à ce que vous le retiriez ici ou que vous activiez Force off dans l’entrée.",
-      "exceptions_info": "Exceptions datées : une entrée qui a un Display start s’affiche à partir de ce moment jusqu’à son Display end, ou pendant 7 jours s’il n’y en a pas. Activez son avis de congé et précisez-y les dates touchées; une exception sans avis affiche plutôt le message de contact. Si des exceptions se chevauchent, la plus courte s’affiche. Force off ou l’état Brouillon masque une entrée. Jusqu’à 49 entrées publiées peuvent être vérifiées : mettez les exceptions passées en brouillon."
+      "exceptions_info": "Exceptions datées : une entrée qui a un Display start s’affiche à partir de ce moment jusqu’à son Display end, ou pendant 7 jours s’il n’y en a pas. Activez son avis de congé et précisez-y les dates touchées; une exception sans avis affiche plutôt le message de contact. Si des exceptions se chevauchent, la plus courte s’affiche. Force off ou l’état Brouillon masque une entrée. Jusqu’à 49 entrées publiées peuvent être vérifiées : mettez les exceptions passées en brouillon. Chaque jour prend une heure d’ouverture et une heure de fermeture sur 24 heures (07:00, 17:30), ou aucune s’il est fermé. Les heures d’une exception ne s’appliquent que pendant la semaine du lundi au dimanche où se termine sa période; d’ici là, ses heures sont affichées à l’avance et la barre d’état montre l’horaire régulier."
     }
   },
   "gamma_status": {
