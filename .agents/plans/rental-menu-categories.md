@@ -1,6 +1,6 @@
 # Rentals menu from the rental site's categories (S12)
 
-Status: ready
+Status: in review
 Repository: none. Store task on Gamma-Dev (`gamma-dev-2318.myshopify.com`): the Rentals item of the English main menu `main-menu` and the French `main-menu-fr`. Primary gets the same change in S10 with the revamp release. The record of the change (this plan's Progress, item 1 of [Store data and content for the revamp](specs/design-language.md#store-data-and-content-for-the-revamp), the roadmap row) is committed on `dev` as "Update development plan".
 Verified against: the rental site's REST API on 2026-12-07 (`/wp-json/wp/v2/collections`, the `gamma_product_cat` taxonomy: 48 English and 49 French terms); Gamma-Dev's Rentals panel as Chris saw it on 2026-12-07 (S09 in the feedback)
 Specs: `specs/design-language.md`: Store data and content for the revamp, item 1 (Main menu, the Rentals row); `specs/header-footer.md`: G30 requirement 12 (the rental panel's balancing once real groups exist)
@@ -59,7 +59,7 @@ French menu, then English menu, with the slug each links to (English / French).
 | Single | Génératrices | Generators | `generators` / `generateurs` |
 | Single | Levage | Hoisting | `hoist` / `grue` |
 | Single | Maçonnerie | Masonry | `masonry` / `maconnerie` |
-| Single | Mécanique et métal | Mechanics and metalwork | `mechanic` / `mecanicien-metal` |
+| Single | Mécanique et métal | Mechanics and metalwork | `mechanic` / `mechanicien-metal` |
 | Single | Menuiserie et niveaux | Carpentry and levels | `carpentry` / `menuiserie-niveau` |
 | Single | Nettoyage | Cleaning | `cleaning` / `lavage-laveuse-a-pression` |
 | Single | Peinture | Painting | `painting` / `peinture` |
@@ -75,11 +75,11 @@ The table is in French order; the English menu sorts the same items by their Eng
 Evidence (the saved menus, read-backs and URL run) goes in `/home/chris/shopify/gamma-scs-handoff/design-review/<date>-<dev's short commit>-rental-menu/`.
 
 ## Acceptance criteria
-- [ ] A1 (R5): the current Rentals subtree of `main-menu` and `main-menu-fr` is saved as JSON in the evidence folder before any change. Shown by: the file.
-- [ ] A2 (R1, R2): a read-back of both menus through the Admin API shows the Rentals item with exactly the 6 groups (20 children) and 22 single links of the table, labelled and ordered as required, and nothing else in it. Shown by: the read-back saved beside A1.
-- [ ] A3 (R3): every one of the 48 English and 48 French URLs returns HTTP 200 and its page's heading matches the category the label names (the English–French pairing was made by hand from names, parents and counts, so this check confirms it). Shown by: a spaced request run (about 1.5 s apart) with each URL, status and page heading.
-- [ ] A4 (R3, R4): on the development theme, the Rentals panel in French and English at 1280 px shows the new groups and links; every link opens a new tab with the hidden new-tab text, and the group headings carry the external-link icon; the other five items and the store-links menu are unchanged (compared with captures taken before the change). The phone menu with touch at 390 and 1024 px in both languages shows Rentals' groups with their subcategories and the single categories, and its rental links open a new tab. Shown by: rendered-check, with the panel's height at 1024×768, 1280×800 and 1440×900 recorded as input for the mega menu fit (T64).
-- [ ] A5: item 1 of Store data and content for the revamp in `specs/design-language.md` describes the new Rentals structure (pointing at this plan's table) so S10 repeats it on Primary.
+- [x] A1 (R5): the current Rentals subtree of `main-menu` and `main-menu-fr` is saved as JSON in the evidence folder before any change. Shown by: the file.
+- [x] A2 (R1, R2): a read-back of both menus through the Admin API shows the Rentals item with exactly the 6 groups (20 children) and 22 single links of the table, labelled and ordered as required, and nothing else in it. Shown by: the read-back saved beside A1.
+- [x] A3 (R3): every one of the 48 English and 48 French URLs returns HTTP 200 and its page's heading matches the category the label names (the English–French pairing was made by hand from names, parents and counts, so this check confirms it). Shown by: a spaced request run (about 1.5 s apart) with each URL, status and page heading.
+- [x] A4 (R3, R4): on the development theme, the Rentals panel in French and English at 1280 px shows the new groups and links; every link opens a new tab with the hidden new-tab text, and the group headings carry the external-link icon; the other five items and the store-links menu are unchanged (compared with captures taken before the change). The phone menu with touch at 390 and 1024 px in both languages shows Rentals' groups with their subcategories and the single categories, and its rental links open a new tab. Shown by: rendered-check, with the panel's height at 1024×768, 1280×800 and 1440×900 recorded as input for the mega menu fit (T64).
+- [x] A5: item 1 of Store data and content for the revamp in `specs/design-language.md` describes the new Rentals structure (pointing at this plan's table) so S10 repeats it on Primary.
 
 ## Out of scope
 - Making the panel fit the window: the new panel may scroll until the mega menu fit (T64).
@@ -111,7 +111,19 @@ AGENTS.md applies, including its pre-launch allowance: the menu change on Gamma-
 4. Render the panel in both languages and record its heights (A4); update item 1 of the store data in `specs/design-language.md` (A5).
 
 ## Progress
-Not started.
+Done on Gamma-Dev (shop 81927143660), 2026-12-07. Evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-2dd5e92-rental-menu/`.
+- A1: both menus saved before the change (`before/menus.json`).
+- A2: one `menuUpdate` per menu replaced only the Rentals item's children, keeping every other item with its ID (`menu-update.graphql`, its variables and result). The read-back (`after/menus.json`) shows 6 groups (20 children) and 22 single links in both menus, French in the table's order and English sorted by its own labels; outside Rentals the two menus are identical to the saved copy.
+- A3: all 96 URLs return 200 and each page's title names the category its label does (`url-check.tsv`). The run caught one wrong French slug: « Mécanique et métal » is `mechanicien-metal` on the rental site (its own spelling), not `mecanicien-metal`, which returns 404. The table is corrected and the menu was written with the right slug.
+- A4: rendered on a copy of the development theme (the status row review theme) with the menu check (`after/menu/`) and a phone menu run with touch (`after/drawer/`). At 1280 px the panel shows the six groups and the single categories in both languages, headings with the external-link icon. The phone menu at 390 and 1024 px shows the groups with their subcategories, and all 49 rental links in the Rentals submenu, the title included, have `target="_blank"` and the hidden new-tab text. No before captures were taken; the other five items are shown unchanged by the read-back instead. Panel heights for the mega menu fit (T64), none of which fit the window and none of which scroll:
+
+  | Window | French | English |
+  | --- | --- | --- |
+  | 1024×768 | 1024 px (top 168) | 969 px (top 168) |
+  | 1280×800 | 881 px (top 144) | 849 px (top 144) |
+  | 1440×900 | 881 px (top 144) | 849 px (top 144) |
+
+- A5: item 1 of the store data in `specs/design-language.md` now points at this plan's table.
 
 ## Review
 No review yet.

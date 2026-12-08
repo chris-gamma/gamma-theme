@@ -58,6 +58,7 @@ The theme track (this repository), one row per branch: the integrated rows by th
 | T37 | [`feature/revamp-home`](revamp-home.md) | G29: the split hero, promotions band, products and editorial panels (Q48) | T34, T35 | Soft launch; 2027-01-04 to 2027-01-12 | draft |
 | T52 | [`feature/home-doors`](home-doors.md) | G36: the three doors under the home hero | T37 | Soft launch; after T37, within its dates | draft |
 | T53 | [`feature/ad-band`](ad-band.md) | G37: the ad band section, placed by Chris in the theme editor (Q51) | T34 | Soft launch; after T52, within T37's dates | draft |
+| T66 | [`feature/hero-ad-band`](hero-ad-band.md) | G29, G37: an ad band in the home hero's right column, following the text on phones, with the photograph muted behind the text | T37, T52, T53 | Soft launch; after T53 | ready |
 | T56 | [`feature/spec-filters`](spec-filters.md) | G39: typed specification fields and Search & Discovery filters on Gamma-Dev, typed rows in the specification table shared with T38's key specifications (Q54–Q56) | Current `dev` | Soft launch; after T53, before T38 | ready |
 | T40 | [`feature/revamp-footer`](revamp-footer.md) | G30's footer (the approved spec-plate footer) and G38: the footer and the hours table | T34, T35 | Soft launch; 2027-01-13 to 2027-01-22 | draft |
 | T54 | [`feature/revamp-business-pages`](revamp-business-pages.md) | G31: the contact page and the business pages | T40 | Soft launch; after T40, within its dates | draft |
