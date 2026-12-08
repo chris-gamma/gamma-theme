@@ -88,7 +88,11 @@ AGENTS.md applies, including its pre-launch allowance.
 - Fixed along the way: without scripts the hours summary sat in a 16 px strip at the top of its cell, since the `noscript` wrapper didn't stretch; it now fills the cell.
 
 ## Review
-No review yet.
+- Round 1 (independent reviewer, reading only, on the tree committed as `cead621`): no correctness defect. It traced the entry caching against `gamma-store-hours-entry`'s window rules, the browser state choice against its Liquid mirror at each R1 boundary, the disclosure and no-script paths, the locale keys and the footer table, and found them consistent. Its other points:
+  - A8's performance part had no evidence when it read the plan; the profiles are now in Progress, and the criterion isn't met (Chris to decide).
+  - A4 asks for a DevTools trace; the evidence is a count of the row's timer calls. Recorded as a difference in method, not run again.
+  - On a highlighted holiday day, today's row has the same weight as the other changed days, so only its hidden « (aujourd'hui) » sets it apart (as D5 and D7 specify). For Chris: whether today needs its own visible cue in a holiday week.
+  - A stale mention of a `part` parameter in Progress: already corrected (the snippet's new mode is `times`).
 
 ## References
 - Chris's feedback C01 with screenshots S02 and S03: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`.
