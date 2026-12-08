@@ -1,6 +1,6 @@
 # Status row sticks with the header (T60)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `feature/sticky-status-row` from current `dev`, after the header font fix (T49, `fix/header-font-swap`) is integrated, since both change how the status row and header paint.
 Verified against: `dev` at `ea7c16b` (2026-12-07)
 Specs: `specs/header-footer.md`: G33 (Store status row), G30 (Header, mega menu and footer)
@@ -20,11 +20,11 @@ From 750 px, customers keep the store's status, phone and store links in view wh
 ## Acceptance criteria
 - [ ] A1 (R1): at 750, 768, 1024, 1280, 1440 and 1920 px wide in French and English, on the home page, a collection page and a product page, scrolling from the top to the bottom keeps the row directly above the header at the top of the window, footer included, with no gap or overlap (measured: row bottom equals header top within 1 px). Shown by: rendered-check screenshots at the top, mid-page and at the footer, with the measurements.
 - [ ] A2 (R1): at 390 px and 749 px in both languages the row scrolls away and the header sticks as on `dev`. Shown by: rendered-check at both widths.
-- [ ] A3 (R2): with the header's sticky setting changed to "scroll-up" in the theme editor on the development theme, the row scrolls away and the header behaves as on `dev`; the setting is restored afterwards. Shown by: the editor check and a read-back of the setting.
+- [x] A3 (R2): with the header's sticky setting changed to "scroll-up" in the theme editor on the development theme, the row scrolls away and the header behaves as on `dev`; the setting is restored afterwards. Shown by: the editor check and a read-back of the setting.
 - [ ] A4 (R3): with the page scrolled to the middle, each mega menu panel opens directly under the header, and a panel taller than the window ends inside it, at 1024×768, 1366×768 and 1440×900 in both languages; the product page's sticky column and the collection filters sit under the header, not under the row; following the skip links (to `#MainContent`, and to `#ResultsList` on a collection and the search page) and tabbing to a link low on the page leave the target and the focused link visible below the header. The header's `data-sticky-state` changes as on `dev` when the page scrolls. Shown by: rendered-check measurements of each element's top against the header's bottom.
 - [ ] A5 (R4): with the page scrolled, the cart drawer, menu drawer (touch at 1024 px), search dialog and privacy preferences cover the row and its backdrop dims it; a long test announcement cut at 1024 px opens across the stuck row and closes by Escape and a click elsewhere. Shown by: rendered-check interaction with real input.
 - [ ] A6 (R5): layout shift attributed to the row or header is 0 on cold loads at 768, 1024 and 1440 px in both languages, and a performance trace while scrolling shows no new script tasks from the row. Shown by: the T49 cold-load scripts and a DevTools trace.
-- [ ] A7 (R6): `npm run check:all` passes; any Horizon file edit carries a `Gamma:` comment and is listed in `README.md`.
+- [x] A7 (R6): `npm run check:all` passes; any Horizon file edit carries a `Gamma:` comment and is listed in `README.md`.
 
 ## Out of scope
 - The status row's look, collapse and announcement behaviour (T62), live hours (T63) and the mega menu's fit (T64).
@@ -55,10 +55,22 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Finish: cold loads and the scroll trace (A6), `npm run check:all` (A7), then update G33 and G30 in `specs/header-footer.md` with the behaviour and verification.
 
 ## Progress
-Not started.
+- Step 1 done (`b3575a0`). The row's section sticks at `top: 0` from 750 px while the header's setting is "always", and the header section at `top: 39px` under it, both at `--layer-menu-drawer`; the row goes one layer up while its announcement is open, so the open text drops across the header. Horizon's sticky-state observer needs the header 1 px outside its root (threshold 1), which a header stuck at 39 px never is, so `assets/header.js` carries a marked edit: it reads the header section's `top` and sets the observer's `rootMargin` and the scroll state's `isAtTop` (which drives `data-scroll-direction` and the logo hidden on the home page) from it, rebuilding the observer when a resize moves it. On `dev` the inset is 0, so nothing changes without the row. Listed in README.md.
+- Step 2 written. Consumers of `--header-height` and whether they now add the row (`--gamma-stuck-row`, 40 px on the page while the row sticks, unset otherwise):
+  - Added: the product page's sticky details and media (`--sticky-header-offset`, `snippets/product-information-content.liquid`), media limited to the window's height (`--viewport-offset`, `snippets/product-media-container-styles.liquid`, also used by `sections/featured-product.liquid`), the cart page's summary (`blocks/_cart-summary.liquid`), the promotion page's anchors (`sections/gamma-promotion.liquid`, three rules) and the blower chart heading (`sections/gamma-blower-chart.liquid`). Horizon's three are re-declared in `assets/gamma-branding.css` with higher specificity; the Gamma sections add the variable in place.
+  - New: `#MainContent` and `#ResultsList` get a scroll margin of the row and header, so the skip links land below both (on `dev` they land under the header).
+  - Unchanged: the mega menu panels (inside the header; T44's cap already counts the row), `blocks/_header-menu.liquid`'s clip and 80vh cap (relative to the header), the account dialog (placed from the header's measured bottom by `assets/header.js`), `snippets/section.liquid` and `sections/hero.liquid` (`--header-group-height`, which includes the row), `assets/base.css`'s transparent-header offsets (Gamma's header isn't transparent), the transparent header's pagination rule, and the quick-add dialog's sticky details (inside the dialog, not under the page's header).
+  - The collection filters don't stick on `dev` (only the phone drawer's title row and the foot actions do, inside the drawer), so nothing changes there. The search dialog, cart drawer and privacy banner are top-layer dialogs; the menu drawer is inside the header section, which paints after the row at the same layer.
+- `npm run check:all` passes on `56da014`: Theme Check has no errors and the same 53 warnings as `dev`, none in this branch's files; types, the 31 unit tests and whitespace pass (A7).
+- A3 done by Chris in the theme editor (2026-12-07).
+- The rendered checks (A1, A2, A4, A5) and the cold loads and trace (A6) run in the integration pass, after the rebase onto the header font fix. The spec update (step 3) follows them.
 
 ## Review
-No review yet.
+Review and rendered acceptance on `c98cdce` (evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-09685a4-status-hours-acceptance/`): A1 and A2 pass, and most of A4 and A5. Fixes, checked on the unpublished Gamma-Dev theme 191435735276 (`fixes/` in the same folder):
+- R3/A4, focus under the bars: moving backwards with Shift+Tab scrolled controls to the window's top, under the row and header (the filter's « Choisir », search cards, the footer's phone and e-mail links). Every link, button, field, summary and `tabindex` element below the header now gets the row and header as its scroll margin, at no specificity so a section's own margin wins, and none inside dialogs. Sixty Shift+Tab steps from the bottom of a product, collection and search page at 1024 and 768 px leave no control under the bars. The one exception is focus inside the footer map's cross-origin frame: the browser scrolls the page to the frame's inner element and ignores the frame's margin. A scroll padding on the scroller would cover it, but below 990 px the document scrolls and its root can't read `--header-height`, which `body` holds.
+- With the header set to stick on scroll-up, `#readStuckInset` read the relative section's `top: 0px` as an inset of 1, so the header stayed active at the top without the row. The inset is now 0 unless the section is sticky; scroll-up mode returns to inactive at the top, with and without the row, at 1024 and 800 px.
+- Theme editor, 750–989 px: the implicit root ignores `rootMargin` in a cross-origin frame, so the header never turned active under the row. With an inset, the observer now uses the document as its root, where the margin applies: in a cross-origin frame at 800 px the header is inactive at the top and active, stuck at 39 px, while scrolled, in both languages. The editor's section load, unload and reorder events recheck the inset, so adding, removing or moving the row needs no reload; removing it live moved the header to stick at -1 px. Afterwards, back at the top, the frame test left the state active. With no row the observer runs exactly as Horizon's, so this is probably Horizon's own behaviour in a cross-origin frame, not checked further; editor only.
+- Still to check on the next tip: A5's search dialog, touch menu drawer and privacy banner. The collection page's header growing from 60 to 100 px about 1 s after load shows on `dev` too and isn't this branch's.
 
 ## References
 - Chris's feedback C02 with screenshots S01 and S05: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`.

@@ -1990,6 +1990,77 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/* From 750 px the status row sticks above a header that always sticks, to the end of the page. The
+   header sticks under it, keeping Horizon's 1 px overlap, from which its sticky-state observer counts
+   (assets/header.js). Page rules that place something under the stuck header add --gamma-stuck-row. */
+@media screen and (min-width: 750px) {
+  .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']) {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-menu-drawer);
+  }
+
+  /* The open announcement drops across the header below it. */
+  .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']):has(
+      .gamma-status-row__toggle[aria-expanded='true']
+    ) {
+    z-index: calc(var(--layer-menu-drawer) + 1);
+  }
+
+  /* The row's 40 px less the overlap. */
+  .gamma-status-row-section + .header-section:has(> #header-component[sticky='always']) {
+    top: 39px;
+  }
+
+  #header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always']) ~ * {
+    --gamma-stuck-row: 40px;
+  }
+
+  /* Skip links land below the row and header. */
+  #header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always']) ~ #MainContent,
+  #header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always'])
+    ~ *
+    #ResultsList {
+    scroll-margin-block-start: calc(var(--gamma-stuck-row) + var(--header-height, 0px));
+  }
+
+  /* A control focused by the keyboard scrolls into view below the row and header. Without specificity,
+     so a section's own scroll margin wins; dialogs scroll on their own and keep none. */
+  :where(#header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always']) ~ *)
+    :where(a[href], button, input, select, textarea, summary, [tabindex]):not(:where(dialog *)) {
+    scroll-margin-block-start: calc(var(--gamma-stuck-row) + var(--header-height, 0px));
+  }
+
+  /* Product media limited to the window's height leaves room for the row as well as the header. */
+  #header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always'])
+    ~ *
+    .product-media-container.constrain-height {
+    --viewport-offset: calc(var(--header-height, 100px) + var(--gamma-stuck-row));
+  }
+}
+
+/* Horizon's sticky product column and cart summary sit under the stuck header; they also clear the row. */
+html
+  #header-group:has(> .header-section > #header-component[data-sticky-state='active'])
+  ~ *
+  .product-details.sticky-content--desktop {
+  --sticky-header-offset: calc(var(--header-height) + var(--gamma-stuck-row, 0px));
+}
+
+@media screen and (min-width: 750px) {
+  html
+    #header-group:has(> .header-section > #header-component[data-sticky-state='active'])
+    ~ *
+    .product-information__media
+    .sticky-content {
+    --sticky-header-offset: calc(var(--header-height) + var(--gamma-stuck-row, 0px));
+  }
+}
+
+html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-summary__inner {
+  top: calc(var(--header-height, 0px) + var(--gamma-stuck-row, 0px));
+}
+
 /* Header: one row of logo, menu, search and icons. With Theme settings > Header > menu rows on,
    the menu is a plain list (blocks/_header-menu.liquid) that wraps onto two balanced lines
    instead of moving items into More. */
