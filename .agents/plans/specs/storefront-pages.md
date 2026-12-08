@@ -1,6 +1,6 @@
 # Storefront pages
 
-The revamp of the collection, search, product, cart, home and business-information pages, with the home doors and the ad band.
+The revamp of the collection, search, product, cart, home and business-information pages, with the home doors, the ad band, the brands page and the partner brands band.
 
 ## G26 — Collections, search and the collection list
 
@@ -217,3 +217,52 @@ Chris can place any number of distinct ads on any page, each set on its art like
 ### Verification
 
 `feature/ad-band` (T53), merged by `5521594`, rendered on `de1cfb6` and `4843399` in French and English at 320, 390, 768 and 1440 px with test instances never committed: every setting group changes the rendering (heights, phone ratios, insets, positions and backings per device, text widths, frame, display sizes); the art keeps its custom focal point; text on the backing at least 4.95:1; the heading's name includes the brand and category; the foot strip's facts, « Conseils » and the `tel:` link; two instances and one in the footer group render independently; long French headings stay inside the copy box and the phone number on one line at 320 px. The section's eager art only among the first sections. `npm run check:all` passed with two `UnusedDocParam` warnings on the plate snippet, accepted by Chris until T66 passes those parameters. Open: the fill-height mode (T66), the empty-phone foot strip, the render medians against `927b82d` and Impeccable.
+
+## G40 — Brands page
+
+**Priority:** P3. **Status:** Planned (T68). **Dependencies:** G12, G25, G31, G36, G39 (the brand filter), G41. **Rows:** T68 ([brands-page.md](../brands-page.md)).
+
+The home page's Buy door leads to a page showing what Gamma sells: each brand it sells online, with links into that brand's products, then the partner brands band.
+
+### Requirements
+
+1. A page, « Nos marques » / "Our brands" unless T67's design review approves another title, on a `page.brands` template: Horizon's `main-page` section, a brand directory section and a partner brands band (G41). The Buy door (G36) links to it in place of the Tools & equipment collection.
+2. The directory lists the Brand entries chosen in its settings, in Chris's order. A brand shows only when its entry is active and its `collection` points to a published collection with products (Q68); otherwise it's skipped.
+3. Each brand shows its name as a heading, its logo (`logo`), its brand collection's image and description, and links (Q67): the brand collection with its product count; each category collection from the directory's category list that holds the brand's products, filtered to the brand with Search & Discovery's brand filter; and its battery systems' collections. The brand's vendor is its brand collection's single vendor; a collection with several vendors gives no category links.
+4. A filtered link shows only the brand's products in that category, with a removable brand filter. On Primary, S11's brand filter and the page's data (store data item 14) precede the release that carries the page.
+5. The look is the direction approved in T67's design review; manufacturer colours stay inside Brand badges, and logos follow G41's treatment.
+6. Holds for brands without a logo, photograph, description, categories or battery systems, a Draft or empty brand, vendors with spaces, long French names at 320 px, 200% zoom and the theme editor. The page's Liquid render median is no higher than the Tools & equipment collection's.
+
+### Acceptance criteria
+
+- [ ] Only brands with products online show, in the chosen order, each with its photograph, line and logo or their fallbacks.
+- [ ] Every link on the page lands on a non-empty list of that brand's products, filtered where it says so, in both languages.
+- [ ] The Buy door links to the page, and the revamp checks pass on it.
+
+### Verification
+
+Not built yet (T68).
+
+## G41 — Partner brands band
+
+**Priority:** P3. **Status:** Planned (T67). **Dependencies:** G25. **Rows:** T67 ([partner-brands-band.md](../partner-brands-band.md)).
+
+A band of the manufacturers Gamma works with, including brands it rents or services but doesn't sell online, such as Kubota and Rhino.
+
+### Requirements
+
+1. A `gamma-partner-brands` section usable on every template and in every section group except the header group, any number of times, each instance with its own heading and its own ordered choice of Brand entries (up to 50).
+2. Each brand shows its `logo` uncropped in a box of fixed height, or its name where there's no logo. A brand with a `website` links to it in a new tab and says so in hidden text (Q69); one without isn't a link.
+3. With no heading, the list is still named for assistive technology; with no brand to show, the band renders nothing. Nothing in it moves on its own.
+4. The look, including whether logos keep their manufacturers' colours, is the direction approved in T67's design review. The home page shows a band where that review places it.
+5. Holds for missing logos and websites, Draft entries, many brands, long French headings at 320 px, 200% zoom and the theme editor; CLS from the band is 0.
+
+### Acceptance criteria
+
+- [ ] Two bands on a page and one in a section group render independently in both languages.
+- [ ] Linked logos open the manufacturer's site in a new tab and are named with the brand and the new-tab note; unlinked ones take no focus.
+- [ ] The revamp checks pass on the home page with the band.
+
+### Verification
+
+Not built yet (T67).
