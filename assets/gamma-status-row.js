@@ -43,6 +43,8 @@ class GammaStatusRow extends Component {
   #step;
   /** @type {{ left: number, width: number }[]} The cells' boxes at the last fit. */
   #boxes = [];
+  /** @type {ReturnType<typeof setTimeout> | undefined} The opening status's next change. */
+  #hoursTimer;
 
   connectedCallback() {
     super.connectedCallback();
@@ -62,6 +64,11 @@ class GammaStatusRow extends Component {
 
     this.addEventListener('click', this.#onClick);
     this.addEventListener('focusout', this.#onFocusOut);
+
+    // The opening status updates at its next change, and when the page is shown again.
+    this.#showHours();
+    document.addEventListener('visibilitychange', this.#showHours);
+    window.addEventListener('pageshow', this.#showHours);
   }
 
   disconnectedCallback() {
@@ -72,6 +79,9 @@ class GammaStatusRow extends Component {
     this.removeEventListener('focusout', this.#onFocusOut);
     document.removeEventListener('click', this.#onDocumentClick);
     document.removeEventListener('keydown', this.#onKeydown);
+    document.removeEventListener('visibilitychange', this.#showHours);
+    window.removeEventListener('pageshow', this.#showHours);
+    clearTimeout(this.#hoursTimer);
   }
 
   /**
@@ -125,6 +135,18 @@ class GammaStatusRow extends Component {
   }
 
   #refit = () => this.fit();
+
+  /** Writes the current opening status (gamma-hours-status.js) and waits for its next change. */
+  #showHours = () => {
+    clearTimeout(this.#hoursTimer);
+    if (document.visibilityState === 'hidden') return;
+    const result = /** @type {any} */ (globalThis).gammaHoursStatus?.showHours(this, Date.now() / 1000);
+    if (!result) return;
+    if (result.changed && this.#step !== undefined) this.fit();
+    if (result.next !== null) {
+      this.#hoursTimer = setTimeout(this.#showHours, result.next * 1000 - Date.now() + 250);
+    }
+  };
 
   #cellsWidth() {
     let width = 0;

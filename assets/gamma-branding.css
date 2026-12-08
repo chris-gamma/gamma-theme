@@ -2007,11 +2007,12 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     z-index: calc(var(--layer-menu-drawer) + 1);
   }
 
-  /* Without scripts, the store links' list opens on hover and focus. */
+  /* Without scripts, the store links' list opens on hover and focus, and the hours as a disclosure. */
   @media (scripting: none) {
     .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']):has(
         .gamma-status-row__store-toggle:is(:hover, :focus),
-        .gamma-status-row__store-list:is(:hover, :focus-within)
+        .gamma-status-row__store-list:is(:hover, :focus-within),
+        .gamma-status-row__hours-details[open]
       ) {
       z-index: calc(var(--layer-menu-drawer) + 1);
     }

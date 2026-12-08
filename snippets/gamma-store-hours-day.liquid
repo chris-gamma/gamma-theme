@@ -4,11 +4,13 @@
   Closed / « Fermé » when the day has neither time. Writes nothing for an invalid day: one time,
   a time that isn't `HH:MM` (a translation can replace one), or closing not after opening.
 
-  With `check`, writes the day's state instead: `open`, `closed` or `invalid`.
+  With `check`, writes the day's state instead: `open`, `closed` or `invalid`. With `times`, writes
+  the state followed, on an open day, by its two times: `open|7 AM|5 PM`, « open|7 h|17 h ».
 
   @param {object} hours - The store_hours metaobject entry
   @param {string} day - The day: monday … sunday
   @param {boolean} [check] - Write the day's state instead of its text
+  @param {boolean} [times] - Write the day's state with an open day's times
 
   @example
   {% render 'gamma-store-hours-day', hours: hours, day: 'monday' %}
@@ -55,7 +57,7 @@
     endif
   endif
 
-  if check
+  if check or times and state != 'open'
     echo state
   elsif state == 'closed'
     echo 'gamma_hours.time.closed' | t
@@ -93,7 +95,11 @@
       assign written = written | append: time | append: '|'
     endfor
 
-    assign times = written | split: '|'
-    echo 'gamma_hours.time.range' | t: opens: times[0], closes: times[1]
+    if times
+      echo 'open|' | append: written | remove_last: '|'
+    else
+      assign written = written | split: '|'
+      echo 'gamma_hours.time.range' | t: opens: written[0], closes: written[1]
+    endif
   endif
 -%}

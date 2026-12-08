@@ -7,7 +7,6 @@
   assign parts = selection | strip | split: '|'
   assign hours_handle = parts[1]
   assign today_handle = parts[3]
-  assign today = parts[4]
 
   assign notice = blank
   if hours_handle != blank
@@ -17,24 +16,259 @@
     endif
   endif
 
-  assign today_value = blank
-  assign closed = false
+  # The status the browser keeps current comes from the render date and the eight days after it,
+  # as Unix seconds in shop time: each day's midnight and noon (taken at their own UTC offsets, so
+  # DST days are right) and the times that apply on it, the entry selection evaluated at its noon
+  # (now for the render date). The server writes the status for the render time.
+  assign now = 'now' | date: '%s' | plus: 0
+  assign today_date = 'now' | date: '%Y-%m-%d'
+  assign offset = 'now' | date: '%z'
+  assign noon = today_date | append: ' 12:00 ' | append: offset | date: '%s' | plus: 0
+  assign noon_offset = noon | date: '%z'
+  if noon_offset != offset
+    assign noon = today_date | append: ' 12:00 ' | append: noon_offset | date: '%s' | plus: 0
+  endif
+
+  assign hours_days = ''
+  assign hours_end = 0
+  assign day_states = ''
+  assign day_opens = ''
+  assign day_closes = ''
+  assign day_noons = ''
+  assign day_keys = ''
+  assign day_opens_text = ''
+  assign day_closes_text = ''
   if today_handle != blank
-    assign today_hours = metaobjects.store_hours[today_handle]
-    capture today_value
-      render 'gamma-store-hours-day', hours: today_hours, day: today
-    endcapture
-    capture today_state
-      render 'gamma-store-hours-day', hours: today_hours, day: today, check: true
-    endcapture
-    if today_state == 'closed'
-      assign closed = true
+    # The selection changes only with the dated windows that hold a moment and, while one does, with
+    # its week, so a day that matches an earlier one in both reuses its entry; the windows are read
+    # once here, as gamma-store-hours-entry reads them.
+    assign windows = ''
+    for entry in metaobjects.store_hours.values
+      if entry.force_off.value == true or entry.display_start.value == blank
+        continue
+      endif
+      assign start = entry.display_start.value | date: '%s' | plus: 0
+      if entry.display_end.value == blank
+        assign finish = start | plus: 604800
+      else
+        assign finish = entry.display_end.value | date: '%s' | plus: 0
+      endif
+      if start > 0 and finish > start
+        assign windows = windows | append: start | append: '-' | append: finish | append: ','
+      endif
+    endfor
+    assign windows = windows | split: ','
+    assign selections = ''
+    # Each entry's day, as `state|opens|closes`, is written once.
+    assign day_cache = ''
+
+    for k in (0..9)
+      assign guess = k | times: 86400 | plus: noon
+      assign day_date = guess | date: '%Y-%m-%d'
+      assign day_offset = guess | date: '%z'
+      assign day_noon = day_date | append: ' 12:00 ' | append: day_offset | date: '%s' | plus: 0
+      assign midnight_offset = day_noon | minus: 43200 | date: '%z'
+      assign day_start = day_date | append: ' 00:00 ' | append: midnight_offset | date: '%s' | plus: 0
+      if k == 9
+        assign hours_end = day_start
+        break
+      endif
+
+      assign day_key = day_noon | date: '%A' | downcase
+      assign at = now
+      if k > 0
+        assign at = day_noon
+      endif
+      assign signature = ''
+      for window in windows
+        assign bounds = window | split: '-'
+        assign window_start = bounds[0] | plus: 0
+        assign window_finish = bounds[1] | plus: 0
+        if at >= window_start and at < window_finish
+          assign signature = signature | append: '+' | append: window
+        endif
+      endfor
+      if signature != blank
+        assign signature = at | date: '%G-%V' | append: signature
+      endif
+      assign selection_key = ';' | append: signature | append: '='
+      if k == 0
+        assign day_handle = today_handle
+      elsif selections contains selection_key
+        assign day_handle = selections | split: selection_key | last | split: ';' | first
+      else
+        capture day_selection
+          render 'gamma-store-hours-entry', at: day_noon
+        endcapture
+        assign day_handle = day_selection | strip | split: '|' | slice: 3 | first
+      endif
+      unless selections contains selection_key
+        assign selections = selections | append: selection_key | append: day_handle
+      endunless
+
+      assign weekday_key = 'gamma_status.weekdays.' | append: day_key
+      assign weekday_short_key = 'gamma_status.weekdays_short.' | append: day_key
+      assign weekday = weekday_key | t | json
+      assign weekday_short = weekday_short_key | t | json
+      assign day_json = '"start":' | append: day_start | append: ',"noon":' | append: day_noon
+      assign day_json = day_json | append: ',"key":"' | append: day_key | append: '","weekday":' | append: weekday
+      assign day_json = day_json | append: ',"weekdayShort":' | append: weekday_short
+      if day_handle == hours_handle
+        assign day_json = day_json | append: ',"table":true'
+      endif
+
+      assign day_state = 'unknown'
+      assign day_open = 0
+      assign day_close = 0
+      assign opens_text = ''
+      assign closes_text = ''
+      if day_handle != blank
+        assign cache_key = ';' | append: day_handle | append: ':' | append: day_key | append: '='
+        if day_cache contains cache_key
+          assign day_times = day_cache | split: cache_key | last | split: ';' | first
+        else
+          assign day_hours = metaobjects.store_hours[day_handle]
+          capture day_times
+            render 'gamma-store-hours-day', hours: day_hours, day: day_key, times: true
+          endcapture
+          assign day_times = day_times | strip
+          assign day_cache = day_cache | append: cache_key | append: day_times
+        endif
+        assign day_times = day_times | split: '|'
+        assign day_state = day_times[0]
+        if day_state == 'open'
+          assign opens_key = day_key | append: '_opens'
+          assign closes_key = day_key | append: '_closes'
+          assign day_hours = metaobjects.store_hours[day_handle]
+          assign day_open = day_date | append: ' ' | append: day_hours[opens_key].value | append: ' ' | append: day_offset | date: '%s' | plus: 0
+          assign day_close = day_date | append: ' ' | append: day_hours[closes_key].value | append: ' ' | append: day_offset | date: '%s' | plus: 0
+          assign opens_text = day_times[1]
+          assign closes_text = day_times[2]
+          assign opens_json = opens_text | json
+          assign closes_json = closes_text | json
+          assign day_json = day_json | append: ',"opens":' | append: day_open | append: ',"closes":' | append: day_close
+          assign day_json = day_json | append: ',"opensText":' | append: opens_json | append: ',"closesText":' | append: closes_json
+        elsif day_state == 'closed'
+          assign day_json = day_json | append: ',"closed":true'
+        else
+          assign day_state = 'unknown'
+        endif
+      endif
+
+      assign hours_days = hours_days | append: ',{' | append: day_json | append: '}'
+      assign day_states = day_states | append: day_state | append: ','
+      assign day_opens = day_opens | append: day_open | append: ','
+      assign day_closes = day_closes | append: day_close | append: ','
+      assign day_noons = day_noons | append: day_noon | append: ','
+      assign day_keys = day_keys | append: day_key | append: ','
+      assign day_opens_text = day_opens_text | append: opens_text | append: '|'
+      assign day_closes_text = day_closes_text | append: closes_text | append: '|'
+    endfor
+  endif
+
+  # The status at render time, by the rules of gamma-hours-status.js: open until closing, closing
+  # soon in its last hour, opening later today, or after closing (and on a closed day from noon) the
+  # next opening within a week, else closed today.
+  assign hours_state = 'unknown'
+  assign status_day = 0
+  if hours_days != blank
+    assign states = day_states | split: ','
+    assign opens_list = day_opens | split: ','
+    assign closes_list = day_closes | split: ','
+    assign noons_list = day_noons | split: ','
+    assign today_open = opens_list[0] | plus: 0
+    assign today_close = closes_list[0] | plus: 0
+    assign today_noon = noons_list[0] | plus: 0
+    assign closing_soon = today_close | minus: 3600
+    assign find_next = false
+    if states[0] == 'open'
+      if now < today_open
+        assign hours_state = 'opens'
+      elsif now < closing_soon
+        assign hours_state = 'open'
+      elsif now < today_close
+        assign hours_state = 'closing'
+      else
+        assign find_next = true
+      endif
+    elsif states[0] == 'closed'
+      if now < today_noon
+        assign hours_state = 'closed'
+      else
+        assign find_next = true
+      endif
     endif
+    if find_next
+      assign hours_state = 'closed'
+      for k in (1..7)
+        if states[k] == 'unknown'
+          assign hours_state = 'unknown'
+          break
+        elsif states[k] == 'open'
+          assign hours_state = 'later'
+          if k == 1
+            assign hours_state = 'tomorrow'
+          endif
+          assign status_day = k
+          break
+        endif
+      endfor
+    endif
+  endif
+
+  # Each state's long and short text, with {time} and {day} for the browser to fill.
+  assign state_keys = 'open:open_until,closing:closing_soon,opens:opens_at,tomorrow:opens_tomorrow,later:opens_on' | split: ','
+  assign hours_texts = ''
+  assign hours_long = ''
+  assign hours_short = ''
+  if hours_days != blank
+    assign opens_texts = day_opens_text | split: '|'
+    assign closes_texts = day_closes_text | split: '|'
+    assign status_time = opens_texts[status_day]
+    if hours_state == 'open' or hours_state == 'closing'
+      assign status_time = closes_texts[status_day]
+    endif
+    assign status_key = day_keys | split: ',' | slice: status_day | first
+    assign status_weekday_key = 'gamma_status.weekdays.' | append: status_key
+    assign status_weekday_short_key = 'gamma_status.weekdays_short.' | append: status_key
+    assign status_weekday = status_weekday_key | t
+    assign status_weekday_short = status_weekday_short_key | t
+
+    for pair in state_keys
+      assign pair_parts = pair | split: ':'
+      assign long_key = 'gamma_status.' | append: pair_parts[1]
+      assign short_key = long_key | append: '_short'
+      assign long_template = long_key | t: time: '{time}', day: '{day}' | json
+      assign short_template = short_key | t: time: '{time}', day: '{day}' | json
+      assign hours_texts = hours_texts | append: ',"' | append: pair_parts[0] | append: '":[' | append: long_template | append: ',' | append: short_template | append: ']'
+      if pair_parts[0] == hours_state
+        assign hours_long = long_key | t: time: status_time, day: status_weekday
+        assign hours_short = short_key | t: time: status_time, day: status_weekday_short
+      endif
+    endfor
+
+    assign closed_long = 'gamma_status.closed_today' | t
+    assign closed_short = 'gamma_status.closed' | t
+    assign unknown_text = 'gamma_hours.caption' | t
+    assign closed_long_json = closed_long | json
+    assign closed_short_json = closed_short | json
+    assign hours_texts = hours_texts | append: ',"closed":[' | append: closed_long_json
+    assign unknown_json = unknown_text | json
+    assign hours_texts = hours_texts | append: ',' | append: closed_short_json | append: '],"unknown":[' | append: unknown_json | append: ',' | append: unknown_json | append: ']'
+    if hours_state == 'closed'
+      assign hours_long = closed_long
+      assign hours_short = closed_short
+    elsif hours_state == 'unknown'
+      assign hours_long = unknown_text
+      assign hours_short = unknown_text
+    endif
+    assign hours_texts = hours_texts | remove_first: ','
+    assign label_template = 'gamma_status.hours_label' | t: status: '{status}' | json
   endif
 
   # The information page is read only when the row links to it.
   assign hours_url = blank
-  if notice != blank or today_value == blank
+  if notice != blank or hours_days == blank
     assign hours_url = section.settings.hours_page.url
   endif
 
@@ -98,28 +332,65 @@
           {{- 'icon-gamma-clock.svg' | inline_asset_content -}}
         </span>
       {%- endcapture -%}
-      {%- if today_value != blank -%}
+      {%- if hours_days != blank -%}
         {%- liquid
-          if closed
-            assign full_text = 'gamma_status.closed_today' | t
-          else
-            assign open_today = 'gamma_status.open_today' | t
-            assign full_text = open_today | append: ' ' | append: today_value
+          assign hours_label = 'gamma_status.hours_label' | t: status: hours_long
+          if hours_state == 'unknown'
+            assign hours_label = hours_long
+          endif
+          assign marked_day = ''
+          assign today_table = hours_days | split: '},' | first
+          if today_table contains '"table":true'
+            assign marked_day = day_keys | split: ',' | first
           endif
         -%}
-        <span class="gamma-status-row__static" title="{{ full_text | escape }}">
+        {%- capture hours_status -%}
           {{- clock -}}
-          <span class="visually-hidden">{{ full_text | escape }}</span>
+          <span class="visually-hidden gamma-status-row__hours-label">{{ hours_label | escape }}</span>
           <span aria-hidden="true">
-            {%- if closed -%}
-              <span class="gamma-status-row__long">{{ 'gamma_status.closed_today' | t }}</span>
-              <span class="gamma-status-row__short">{{ 'gamma_status.closed' | t }}</span>
-            {%- else -%}
-              <span class="gamma-status-row__long">{{ open_today }} </span>
-              <span class="gamma-status-row__figures">{{ today_value | escape }}</span>
-            {%- endif -%}
+            <span class="gamma-status-row__long">{{ hours_long | escape }}</span>
+            <span class="gamma-status-row__short">{{ hours_short | escape }}</span>
           </span>
-        </span>
+          <span class="svg-wrapper gamma-status-row__caret" aria-hidden="true">
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </span>
+        {%- endcapture -%}
+        {%- liquid
+          assign hours_title_id = 'GammaStatusRowHoursTitle-' | append: section.id
+          capture hours_table
+            render 'gamma-store-hours-table', hours: hours, title_id: hours_title_id, mark_today: true, today: marked_day
+          endcapture
+          assign details_title_id = hours_title_id | append: '-details'
+          assign details_table = hours_table | replace: hours_title_id, details_title_id
+        -%}
+        <button
+          type="button"
+          class="gamma-status-row__control gamma-status-row__hours-toggle"
+          aria-expanded="false"
+          aria-controls="GammaStatusRowHours-{{ section.id }}"
+          title="{{ hours_long | escape }}"
+        >
+          {{- hours_status -}}
+        </button>
+        <div
+          id="GammaStatusRowHours-{{ section.id }}"
+          class="gamma-status-row__panel gamma-status-row__hours-panel"
+        >
+          {{- hours_table -}}
+        </div>
+        <noscript>
+          <details class="gamma-status-row__hours-details">
+            <summary class="gamma-status-row__control" title="{{ hours_long | escape }}">
+              {{- hours_status -}}
+            </summary>
+            <div class="gamma-status-row__panel gamma-status-row__hours-panel">
+              {{- details_table -}}
+            </div>
+          </details>
+        </noscript>
+        <script type="application/json" class="gamma-status-row__hours-data">
+          {"days":[{{ hours_days | remove_first: ',' }}],"end":{{ hours_end }},"texts":{ {{- hours_texts -}} },"label":{{ label_template }}}
+        </script>
       {%- elsif hours_url != blank -%}
         <a class="gamma-status-row__control" href="{{ hours_url }}">
           {{- clock -}}
@@ -267,12 +538,17 @@
   </div>
 </gamma-status-row>
 <script>
-  // The module loads after first paint, so the row's step is settled here in the first frame, the
-  // same way gamma-status-row.js measures it, and the row doesn't move when the module takes over.
+  {{ 'gamma-hours-status.js' | inline_asset_content }}
+</script>
+<script>
+  // The module loads after first paint, so a cached page's opening status is corrected and the
+  // row's step settled here in the first frame, the same way gamma-status-row.js does it, and the
+  // row doesn't move when the module takes over.
   (() => {
-    const row = document.currentScript?.previousElementSibling;
+    const row = document.currentScript?.previousElementSibling?.previousElementSibling;
     const inner = row?.querySelector('.gamma-status-row__inner');
     if (!row || !inner) return;
+    globalThis.gammaHoursStatus?.showHours(row, Date.now() / 1000);
     requestAnimationFrame(() => {
       if (customElements.get('gamma-status-row')) return;
       delete row.dataset.step;
@@ -474,7 +750,8 @@
     font-weight: 600;
   }
 
-  .gamma-status-row__store {
+  .gamma-status-row__store,
+  .gamma-status-row__hours {
     position: relative;
   }
 
@@ -532,6 +809,48 @@
 
   .gamma-status-row__store-list > li + li {
     border-block-start: 1px solid var(--gamma-status-rule);
+  }
+
+  /* The week's hours open in a Paper dropdown under their button, framed in Coal, scrolling inside
+     when the window is short. */
+  .gamma-status-row__hours-panel {
+    --gamma-status-ink: var(--gamma-color-coal);
+
+    inset-inline-start: 0;
+    inline-size: 340px;
+    max-inline-size: 100vw;
+    max-block-size: calc(100dvh - 56px);
+    padding: 14px 16px 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--gamma-color-coal);
+    background: var(--gamma-color-paper);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    color: var(--gamma-color-coal);
+    container-type: inline-size;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .gamma-status-row__hours-panel .gamma-hours__row:last-child > * {
+    border-block-end: 0;
+  }
+
+  .gamma-status-row__hours-details {
+    display: flex;
+  }
+
+  .gamma-status-row__hours-details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .gamma-status-row__hours-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .gamma-status-row__hours-details[open] > summary > .gamma-status-row__caret {
+    rotate: 180deg;
   }
 
   /* The announcement is centred in the free space and shrinks first. */
@@ -672,6 +991,16 @@
       --gamma-status-first: 3;
     }
 
+    /* On phones the hours span the bar. */
+    .gamma-status-row__hours {
+      position: static;
+    }
+
+    .gamma-status-row__hours-panel {
+      inset-inline: 0;
+      inline-size: auto;
+    }
+
     .gamma-status-row__store,
     .gamma-status-row__icon,
     .gamma-status-row__words {
@@ -751,9 +1080,30 @@
     }
   }
 
-  /* Without scripts the folded store links open while their button or their list is hovered or
-     focused, and the announcement is its text, cut with an ellipsis. */
+  /* Without scripts the hours open as a native disclosure, the folded store links open while their
+     button or their list is hovered or focused, and the announcement is its text, cut with an
+     ellipsis. */
   @media (scripting: none) {
+    .gamma-status-row .gamma-status-row__hours-toggle,
+    .gamma-status-row .gamma-status-row__hours-toggle + .gamma-status-row__panel {
+      display: none;
+    }
+
+    .gamma-status-row__hours > noscript {
+      display: contents;
+    }
+
+    .gamma-status-row__hours-details[open] > .gamma-status-row__panel {
+      visibility: visible;
+      clip-path: inset(0 -32px -32px);
+      transition-delay: 0s;
+    }
+
+    .gamma-status-row-section:has(.gamma-status-row__hours-details[open]) {
+      position: relative;
+      z-index: calc(var(--layer-menu-drawer) + 1);
+    }
+
     .gamma-status-row__store-toggle:is(:hover, :focus) + .gamma-status-row__panel,
     .gamma-status-row__store-list:is(:hover, :focus-within) {
       visibility: visible;
