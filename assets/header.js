@@ -18,6 +18,9 @@ import {
  * @typedef {CustomEvent<{ minimumReached: boolean }>} OverflowMinimumEvent
  */
 
+/** Gamma: theme editor events that can move the status row above the header. */
+const GAMMA_SECTION_EVENTS = ['shopify:section:load', 'shopify:section:unload', 'shopify:section:reorder'];
+
 /**
  * A custom element that manages the site header.
  *
@@ -86,7 +89,7 @@ class HeaderComponent extends Component {
     document.body.style.setProperty('--header-height', `${roundedHeaderHeight}px`);
 
     // Gamma: the status row sticks above the header only from 750px, so a resize can move where the header sticks.
-    if (this.#intersectionObserver && this.#readStuckInset() !== this.#stuckInset) this.#handleBreakpointChange();
+    this.#recheckStuckInset();
 
     // Check if the menu drawer should be hidden in favor of the header menu
     if (this.#menuDrawerHiddenWidth && window.innerWidth > this.#menuDrawerHiddenWidth) {
@@ -104,9 +107,11 @@ class HeaderComponent extends Component {
     // Gamma: the header counts as stuck once it passes under the status row, not the window's top.
     this.#stuckInset = this.#readStuckInset();
 
+    // Gamma: with an inset, the document stands in for the implicit root, which ignores rootMargin in the
+    // theme editor's cross-origin frame.
     const config = {
       threshold: alwaysSticky ? 1 : 0,
-      root: getIntersectionRoot(),
+      root: getIntersectionRoot() ?? (this.#stuckInset ? document : null),
       rootMargin: `${-this.#stuckInset}px 0px 0px 0px`,
     };
 
@@ -131,9 +136,25 @@ class HeaderComponent extends Component {
    * @returns {number}
    */
   #readStuckInset() {
-    const top = parseFloat(getComputedStyle(this.parentElement ?? this).top);
+    const style = getComputedStyle(this.parentElement ?? this);
+    if (style.position !== 'sticky') return 0;
+    const top = parseFloat(style.top);
     return Number.isFinite(top) ? Math.max(0, top + 1) : 0;
   }
+
+  /**
+   * Gamma: rebuilds the observer when where the header sticks has changed.
+   */
+  #recheckStuckInset = () => {
+    if (this.#intersectionObserver && this.#readStuckInset() !== this.#stuckInset) this.#handleBreakpointChange();
+  };
+
+  /**
+   * Gamma: the theme editor can add, remove or move the status row without reloading the page.
+   */
+  #handleSectionChange = () => {
+    requestAnimationFrame(this.#recheckStuckInset);
+  };
 
   /**
    * Handles the overflow minimum event from the header menu
@@ -261,6 +282,11 @@ class HeaderComponent extends Component {
 
       scrollContainerMediaQuery.addEventListener('change', this.#handleBreakpointChange);
     }
+
+    // Gamma: see #handleSectionChange.
+    if (window.Shopify?.designMode) {
+      for (const type of GAMMA_SECTION_EVENTS) document.addEventListener(type, this.#handleSectionChange);
+    }
   }
 
   disconnectedCallback() {
@@ -269,6 +295,7 @@ class HeaderComponent extends Component {
     this.#intersectionObserver?.disconnect();
     this.removeEventListener('overflowMinimum', this.#handleOverflowMinimum);
     scrollContainerMediaQuery.removeEventListener('change', this.#handleBreakpointChange);
+    for (const type of GAMMA_SECTION_EVENTS) document.removeEventListener(type, this.#handleSectionChange);
     this.#scrollContainer?.removeEventListener('scroll', this.#handleWindowScroll);
     this.#scrollContainer = null;
     if (this.#scrollRafId !== null) {
