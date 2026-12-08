@@ -77,7 +77,7 @@ Review on `4e6c37f`: a straight pointer path from « Outils et équipement » or
 
 ## G33 — Store status row
 
-**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03, G16, G25; G34 supplies its store-link cells. Gate 2 feature F1. **Rows:** T35; T49 fixes its font-swap shift; T60 makes it stick with the header.
+**Priority:** P3. **Status:** Revamp built on `feature/revamp-header` (T35) and integrated into `dev` on 2026-12-03 by the merge `0f9a408`. **Dependencies:** G03, G16, G25; G34 supplies its store-link cells. Gate 2 feature F1. **Rows:** T35; T49 fixes its font-swap shift; T60 makes it stick with the header; T62 redesigns its controls and collapse; T63 makes the opening status live and adds the hours dropdown.
 
 Every page answers "are they open today, how do I call, how do I get there" before anything else, for customers who phone or visit. The row also carries one short announcement that never displaces those facts.
 
@@ -116,6 +116,8 @@ T35, merged by `0f9a408`; reviewed on `4e6c37f` (2026-12-04) with Gamma-Dev's st
 `feature/sticky-status-row` (T60), merged by `25da442`: from 750 to 1920 px in both languages, on the home, a collection and a product page, the row stays directly above the header to the footer; at 390 and 749 px it scrolls away. Mega menu panels open under the header and fit the window at 1024×768, 1366×768 and 1440×900; skip links and keyboard focus land below both bars. The cart drawer, the touch menu drawer and the cut announcement open over the row; the menu drawer's backdrop leaves the row undimmed, as it does the header. No row or header shift on cold loads of the home page. Open: the privacy preferences over the row, to check on the store's domain.
 
 `feature/status-row-redesign` (T62), merged by `2885a80`, rendered on `086571d` in French and English: a 10 px sweep from 1920 to 320 px with no, a short and a long announcement keeps one 40 or 44 px line, gives way in requirement 6's order and never leaves a control icon-only or an icon clipped; the whole announcement is centred within 1 px; the store button and the cut announcement open and close by click, Enter, Space, Escape, a second activation, a click elsewhere and tabbing out; no row shift on cold loads at the eight widths, unthrottled and on Fast 4G; no-script, accessibility-tree, 200% zoom and forced-colours checks pass, and focus survives a re-measure in Firefox and WebKit. Six collapse steps and 78 style rules replace eight forms and 235. Open: a screen reader pass, and the performance and Impeccable checks in the batch's final review.
+
+`feature/status-row-live-hours` (T63), merged by `e3efb71`, rendered on `526ad4f` and `b8c415e` in French and English: the status matches requirement 2 at Monday 06:30, 15:59, 16:00 and 17:00, Saturday 14:00, Sunday 11:00 and 13:00, 2026-12-17, 24 and 25, a page rendered on Sunday and shown on Monday, and past the data, in New York, Vancouver and Paris browser time zones, with the row fitting at 320 px; the text changes at 16:00 and 17:00 without a reload, with one pending timeout and no interval (counted timer calls, not a DevTools trace); a stale cached status is corrected before first paint at the eight widths. The dropdown passes its disclosure checks with real input at 1440, 1024, 768 and 390 px, matches the footer's table, and marks today with « (aujourd'hui) » / "(today)" in small type, also among a holiday week's bold days; without scripts it opens as a native disclosure. Accepted cost: the row's median Liquid render goes from about 12 to 22 ms (+10 ms against a 2 ms budget, page totals within noise); Chris accepted it on 2026-12-08. Open: a screen reader pass; with a long announcement, shifts of 0.0001 to 0.0007 on the cut announcement at 1440 and 1920 px, which come from T62 and reproduce on `4e59b06`.
 
 ## G34 — Store-links menu
 
@@ -168,7 +170,7 @@ T35, merged by `0f9a408`; reviewed on `4e6c37f` (2026-12-04) at 320, 390, 768, 1
 
 ## G38 — Hours table
 
-**Priority:** P3. **Status:** Built on `feature/revamp-footer` (T40) and integrated into `dev` on 2026-12-07 by the merge `80c88e8`. **Dependencies:** G16, G25. **Rows:** T40 ([revamp-footer.done.md](../revamp-footer.done.md)).
+**Priority:** P3. **Status:** Built on `feature/revamp-footer` (T40) and integrated into `dev` on 2026-12-07 by the merge `80c88e8`. **Dependencies:** G16, G25. **Rows:** T40 ([revamp-footer.done.md](../revamp-footer.done.md)); T63 moves the table into `snippets/gamma-store-hours-table.liquid`, which the status row's hours dropdown renders too.
 
 The week's hours on the contact page and in the footer take the status row's design language, so the schedule reads as one fact wherever it appears. Only the presentation changes.
 
@@ -190,3 +192,5 @@ The week's hours on the contact page and in the footer take the status row's des
 ### Verification
 
 `feature/revamp-footer` (T40), merged by `80c88e8`, rendered on `e6eb9b8` and `36283d2` in French and English: both placements in the one style (Oswald 22 px caption on its Coal rule, Inter 16 px rows on Frame rules, hours right-aligned in tabular figures, all Coal; 17.33:1 on Concrete and 18.88:1 on the Coal strip); long French closure text wraps without overflow at 320 px; the table is named by its title alone, with a notice showing. Open: the holiday notice, highlighted days and the match with the status row's entry, once the store hours times branch (T61) brings holiday entries to Gamma-Dev.
+
+`feature/status-row-live-hours` (T63), merged by `e3efb71`: the footer's and contact page's tables render the same markup as before the move into the snippet, in both languages; with Gamma-Dev's December entries the status row's dropdown shows the same entry, holiday notice and highlighted days as the footer.

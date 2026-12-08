@@ -1,6 +1,6 @@
 # Live opening status and hours dropdown (T63)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/status-row-live-hours`, from `dev` at `4e59b06` (T62 integrated); it needs T61's times and T62's controls.
 Verified against: `dev` at `ea7c16b` (2026-12-07)
 Specs: `specs/header-footer.md`: G33 (Store status row), G38 (Hours table)
@@ -33,14 +33,14 @@ The row tells a visitor what's true right now ("Open until 5 PM", "Opens tomorro
 9. **Tested.** The state choice (given the days' instants and the current time) is an exported function with unit tests.
 
 ## Acceptance criteria
-- [ ] A1 (R1, R9): unit tests cover each state and its boundaries: exactly at opening, 61 and 60 minutes before closing (open, then closing soon), at closing (after closing), 11:59 and 12:00 on a closed day, Saturday after 1 PM (Monday next), a holiday Thursday with 8 AM to 4 PM, a week with every day closed, the days around both 2027 DST changes, and data that has run out. Shown by: `npm test`.
-- [ ] A2 (R1, R2): with the browser clock set (Playwright's clock) to Monday 06:30, Monday 15:59, Monday 16:00, Monday 17:00, Saturday 14:00, Sunday 11:00 and Sunday 13:00 shop time, and to Thursday 2026-12-17 10:00, 2026-12-24 15:30 and 2026-12-25 13:00 with Gamma-Dev's December entries, the control shows the matching state in French and English, and a page rendered on Sunday and shown on Monday with the clock moved shows Monday's state. Shown by: rendered-check text captures.
-- [ ] A3 (R2): with the browser's own time zone set to America/Vancouver and to Europe/Paris, the states in A2 are unchanged. Shown by: the same run with the time-zone emulation.
-- [ ] A4 (R3): with the clock advanced across 16:00 and 17:00 without reloading, the state changes at each boundary; a trace shows one timer and no interval. Shown by: the run and a DevTools trace.
-- [ ] A5 (R4): cold loads at the eight widths in both languages, with the clock set so the cached state is stale, attribute no layout shift to the row. Shown by: the T49 cold-load scripts with the clock set.
-- [ ] A6 (R5, R6, R7): at 1440, 1024, 768 and 390 px in both languages, the button opens the dropdown with the table, notice and highlights matching the footer's, today's row marked; Escape returns focus to the button; a second activation, a click elsewhere and tabbing out close it; opening the announcement closes it and the reverse; it stays inside the window at 1366×768 and 390×664, stuck and at the top; without scripts it still opens. The accessibility tree gives the button its full name. With the clock at 2026-12-17 10:00 the dropdown shows the Christmas week with its notice and no row marked as today; at 2026-12-24 Thursday is marked. With no usable entry the cell is the « Voir nos heures » link. At 320 px in both languages the row still fits on one line with the longest status, "Closing soon, at 5 PM" / « Ferme bientôt, à 17 h » (or its short form, per T62's collapse). Shown by: rendered-check with real input, and a screen reader pass where available.
-- [ ] A7 (R8): the button and dropdown match the approved direction. Shown by: captures beside the design review's mock-up.
-- [ ] A8: `npm run check:all` passes; `performance-check` shows the home page's median Liquid render at most 2 ms above `dev`.
+- [x] A1 (R1, R9): unit tests cover each state and its boundaries: exactly at opening, 61 and 60 minutes before closing (open, then closing soon), at closing (after closing), 11:59 and 12:00 on a closed day, Saturday after 1 PM (Monday next), a holiday Thursday with 8 AM to 4 PM, a week with every day closed, the days around both 2027 DST changes, and data that has run out. Shown by: `npm test`.
+- [x] A2 (R1, R2): with the browser clock set (Playwright's clock) to Monday 06:30, Monday 15:59, Monday 16:00, Monday 17:00, Saturday 14:00, Sunday 11:00 and Sunday 13:00 shop time, and to Thursday 2026-12-17 10:00, 2026-12-24 15:30 and 2026-12-25 13:00 with Gamma-Dev's December entries, the control shows the matching state in French and English, and a page rendered on Sunday and shown on Monday with the clock moved shows Monday's state. Shown by: rendered-check text captures.
+- [x] A3 (R2): with the browser's own time zone set to America/Vancouver and to Europe/Paris, the states in A2 are unchanged. Shown by: the same run with the time-zone emulation.
+- [x] A4 (R3): with the clock advanced across 16:00 and 17:00 without reloading, the state changes at each boundary; a trace shows one timer and no interval. Shown by: the run and a DevTools trace.
+- [x] A5 (R4): cold loads at the eight widths in both languages, with the clock set so the cached state is stale, attribute no layout shift to the row. Shown by: the T49 cold-load scripts with the clock set.
+- [x] A6 (R5, R6, R7): at 1440, 1024, 768 and 390 px in both languages, the button opens the dropdown with the table, notice and highlights matching the footer's, today's row marked; Escape returns focus to the button; a second activation, a click elsewhere and tabbing out close it; opening the announcement closes it and the reverse; it stays inside the window at 1366×768 and 390×664, stuck and at the top; without scripts it still opens. The accessibility tree gives the button its full name. With the clock at 2026-12-17 10:00 the dropdown shows the Christmas week with its notice and no row marked as today; at 2026-12-24 Thursday is marked. With no usable entry the cell is the « Voir nos heures » link. At 320 px in both languages the row still fits on one line with the longest status, "Closing soon, at 5 PM" / « Ferme bientôt, à 17 h » (or its short form, per T62's collapse). Shown by: rendered-check with real input, and a screen reader pass where available.
+- [x] A7 (R8): the button and dropdown match the approved direction. Shown by: captures beside the design review's mock-up.
+- [x] A8: `npm run check:all` passes; `performance-check` shows the home page's median Liquid render at most 2 ms above `dev`.
 
 ## Out of scope
 - The hours data and its week rule (T61), the row's controls and collapse (T62), sticking (T60).
