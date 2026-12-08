@@ -1,30 +1,35 @@
 import { Component } from '@theme/component';
 
 /**
- * The store status row keeps to one line by compacting its cells one step at a time
- * (shorter hours label, number without "Call us", language code, directions icon, short hours,
- * phone icon) and only then cutting the announcement. Container queries in the section set the
- * usual step for each width; this element corrects it when the actual text is wider or narrower.
+ * The store status row keeps to one line by giving way one item at a time, in this order: the store
+ * links fold into one button (step 1), the language name becomes its code (2), the announcement is
+ * cut to a button that opens it (3), the phone drops "Call us" (4), the hours take their short form
+ * (5) and, on a phone with an announcement, the number gives way to "Call" (6). Container queries in
+ * the section set the usual step for each width; this element corrects it when the actual text is
+ * wider or narrower. The store links, the cut announcement and any other button with
+ * `aria-controls` in the row open a panel under it, one at a time.
  */
 
 export const LAST_STEP = 6;
 
 /**
  * Picks the least compaction that fits.
- * @param {(step: number) => boolean} fits - Whether the row fits at a step with the announcement whole.
- * @returns {{ step: number, cut: boolean }} The step, and whether the announcement must still be cut.
+ * @param {(step: number) => boolean} fits - Whether the row fits at a step.
+ * @param {number} [first] - The first step to try.
+ * @returns {number} The first step that fits, or the last step when none does.
  */
-export function chooseStep(fits) {
-  for (let step = 0; step <= LAST_STEP; step++) {
-    if (fits(step)) return { step, cut: false };
+export function chooseStep(fits, first = 0) {
+  for (let step = first; step < LAST_STEP; step++) {
+    if (fits(step)) return step;
   }
-  return { step: LAST_STEP, cut: true };
+  return LAST_STEP;
 }
+
+const MOTION_MS = 150;
 
 /**
  * @typedef {object} StatusRowRefs
  * @property {HTMLElement} inner
- * @property {HTMLButtonElement} [toggle] - A cut announcement; expanded, it covers the row with the whole text.
  */
 
 /** @extends {Component<StatusRowRefs>} */
@@ -34,7 +39,10 @@ class GammaStatusRow extends Component {
   /** @type {ResizeObserver | undefined} */
   #observer;
   #width = 0;
-  #fitPending = false;
+  /** @type {number | undefined} The step of the last fit. */
+  #step;
+  /** @type {{ left: number, width: number }[]} The cells' boxes at the last fit. */
+  #boxes = [];
 
   connectedCallback() {
     super.connectedCallback();
@@ -42,126 +50,170 @@ class GammaStatusRow extends Component {
     this.#observer = new ResizeObserver(([entry]) => {
       const width = entry?.contentRect.width ?? 0;
       if (width === this.#width) return;
+      const resized = this.#width > 0;
       this.#width = width;
-      this.fit();
+      this.fit(resized);
     });
     this.#observer.observe(this);
-    document.fonts?.ready.then(() => this.fit());
+    // `ready` may settle before the body font is even requested, so each font that loads later
+    // refits too.
+    document.fonts?.ready.then(this.#refit);
+    document.fonts?.addEventListener('loadingdone', this.#refit);
 
-    this.refs.toggle?.addEventListener('click', this.#toggle);
-    this.addEventListener('keydown', this.#onKeydown);
+    this.addEventListener('click', this.#onClick);
     this.addEventListener('focusout', this.#onFocusOut);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.#observer?.disconnect();
-    this.refs.toggle?.removeEventListener('click', this.#toggle);
-    this.removeEventListener('keydown', this.#onKeydown);
+    document.fonts?.removeEventListener('loadingdone', this.#refit);
+    this.removeEventListener('click', this.#onClick);
     this.removeEventListener('focusout', this.#onFocusOut);
     document.removeEventListener('click', this.#onDocumentClick);
+    document.removeEventListener('keydown', this.#onKeydown);
   }
 
-  /** Measures every step in one task, so nothing paints in between. */
-  fit() {
-    // Measuring hides the announcement's buttons for a moment, which would drop their keyboard
-    // focus; wait until focus leaves the announcement.
-    if (this.#isOpen || this.#announcement?.contains(document.activeElement)) {
-      this.#fitPending = true;
-      return;
-    }
-    this.#fitPending = false;
-
+  /**
+   * Measures every step in one task, so nothing paints in between.
+   * @param {boolean} [animate] - Whether to animate the change, as when the window is resized.
+   */
+  fit(animate = false) {
     const { inner } = this.refs;
-    const previousStep = this.dataset.step;
-    const previousCut = this.dataset.cut;
 
-    // The usual step comes from the container queries; it is read back through a custom property.
+    // The usual step comes from the container queries, read back through a custom property, as is
+    // the first step to try (a phone row with an announcement always cuts it).
     delete this.dataset.step;
-    delete this.dataset.cut;
-    const usual = Number.parseInt(getComputedStyle(inner).getPropertyValue('--gamma-status-step'), 10) || 0;
+    const style = getComputedStyle(inner);
+    const usual = Number.parseInt(style.getPropertyValue('--gamma-status-step'), 10) || 0;
+    const first = Number.parseInt(style.getPropertyValue('--gamma-status-first'), 10) || 0;
 
     // The row clips its overflow, so scrollWidth can't show it; the cells' widths are compared with
-    // the room inside the page margins instead (the announcement at its whole width while measuring).
-    const style = getComputedStyle(inner);
+    // the room inside the page margins instead (a whole announcement at its whole width, a cut one
+    // at the width the section keeps for its first words).
     const room = inner.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
     this.dataset.measuring = '';
-    const result = chooseStep((step) => {
+    const step = chooseStep((step) => {
       this.dataset.step = String(step);
       return this.#cellsWidth() <= room + 0.5;
-    });
+    }, first);
     delete this.dataset.measuring;
 
-    if (result.step === usual && !result.cut) {
+    if (step === usual) {
       delete this.dataset.step;
     } else {
-      this.dataset.step = String(result.step);
+      this.dataset.step = String(step);
     }
-    if (result.cut) this.dataset.cut = '';
 
-    if (previousStep === this.dataset.step && previousCut === this.dataset.cut) return;
-    this.dispatchEvent(new CustomEvent('gamma-status-row:fit', { detail: result }));
+    // The container queries may already have changed the step as the width changed, so the change
+    // is judged against the last fit, and the cells slide from where they were then.
+    const boxes = this.#cellBoxes();
+    const previous = this.#step;
+    this.#step = step;
+
+    // A panel whose button the new step hides closes with it.
+    const toggle = this.#openToggle;
+    if (toggle && !toggle.getClientRects().length) this.#setOpen(null);
+
+    if (step === previous) {
+      this.#boxes = boxes;
+      return;
+    }
+    if (animate && previous !== undefined) this.#slideFrom(this.#boxes, boxes);
+    this.#boxes = boxes;
+    this.dispatchEvent(new CustomEvent('gamma-status-row:fit', { detail: { step } }));
   }
 
-  /** The row's cells side by side; store links count one by one. */
+  #refit = () => this.fit();
+
   #cellsWidth() {
     let width = 0;
-    for (const cell of this.refs.inner.children) {
-      const cells = cell.classList.contains('gamma-status-row__store-links') ? cell.children : [cell];
-      for (const part of cells) width += part.getBoundingClientRect().width;
-    }
+    for (const cell of this.refs.inner.children) width += cell.getBoundingClientRect().width;
     return width;
   }
 
-  get #announcement() {
-    return this.querySelector('.gamma-status-row__announcement');
+  /** Layout boxes, which a running slide doesn't move. */
+  #cellBoxes() {
+    return [...this.refs.inner.children].map((cell) =>
+      cell instanceof HTMLElement ? { left: cell.offsetLeft, width: cell.offsetWidth } : { left: 0, width: 0 }
+    );
   }
 
-  get #isOpen() {
-    return this.refs.toggle?.getAttribute('aria-expanded') === 'true';
+  /**
+   * Cells slide from where they were, and those whose content changed fade in.
+   * @param {{ left: number, width: number }[]} before
+   * @param {{ left: number, width: number }[]} after
+   */
+  #slideFrom(before, after) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    [...this.refs.inner.children].forEach((cell, index) => {
+      const old = before[index];
+      const now = after[index];
+      if (!old || !now) return;
+      const dx = old.left - now.left;
+      /** @type {Keyframe} */
+      const from = {};
+      if (Math.abs(dx) >= 1) from.transform = `translateX(${dx}px)`;
+      if (Math.abs(old.width - now.width) >= 1) from.opacity = 0.3;
+      if (!Object.keys(from).length) return;
+      for (const animation of cell.getAnimations()) animation.cancel();
+      cell.animate([from, {}], { duration: MOTION_MS, easing: 'ease-out' });
+    });
   }
 
-  /** @param {boolean} open */
-  #setOpen(open) {
-    const { toggle } = this.refs;
-    if (!toggle) return;
+  /** @returns {HTMLButtonElement | null} */
+  get #openToggle() {
+    return this.querySelector('button[aria-controls][aria-expanded="true"]');
+  }
 
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open) {
+  /** @param {HTMLButtonElement | null} toggle - The toggle to open, or null to close the open one. */
+  #setOpen(toggle) {
+    for (const button of this.querySelectorAll('button[aria-controls]')) {
+      button.setAttribute('aria-expanded', String(button === toggle));
+    }
+    if (toggle) {
       document.addEventListener('click', this.#onDocumentClick);
+      document.addEventListener('keydown', this.#onKeydown);
     } else {
       document.removeEventListener('click', this.#onDocumentClick);
-      this.fit();
+      document.removeEventListener('keydown', this.#onKeydown);
     }
   }
 
-  #toggle = () => {
-    this.#setOpen(!this.#isOpen);
+  /** @param {MouseEvent} event */
+  #onClick = (event) => {
+    const target = /** @type {Element} */ (event.target);
+    const toggle = target.closest?.('button[aria-controls]');
+    if (!(toggle instanceof HTMLButtonElement) || !this.contains(toggle)) return;
+    this.#setOpen(toggle.getAttribute('aria-expanded') === 'true' ? null : toggle);
   };
 
   /** @param {KeyboardEvent} event */
   #onKeydown = (event) => {
-    if (event.key !== 'Escape' || !this.#isOpen) return;
-    event.stopPropagation();
-    this.#setOpen(false);
-    this.refs.toggle?.focus();
+    const toggle = this.#openToggle;
+    if (event.key !== 'Escape' || !toggle) return;
+    this.#setOpen(null);
+    toggle.focus();
   };
 
   /** @param {FocusEvent} event */
   #onFocusOut = (event) => {
     const next = /** @type {Node | null} */ (event.relatedTarget);
-    if (this.#isOpen) {
-      if (next && this.contains(next)) return;
-      this.#setOpen(false);
-    } else if (this.#fitPending && !(next && this.#announcement?.contains(next))) {
-      queueMicrotask(() => this.fit());
-    }
+    const toggle = this.#openToggle;
+    // Focus that goes nowhere, as when the open panel's text is clicked, keeps it open; a click
+    // elsewhere closes it through the document.
+    if (toggle && next && !toggle.parentElement?.contains(next)) this.#setOpen(null);
   };
 
-  /** @param {MouseEvent} event */
+  /**
+   * A click anywhere but the open panel and its button closes it.
+   * @param {MouseEvent} event
+   */
   #onDocumentClick = (event) => {
-    if (this.contains(/** @type {Node} */ (event.target))) return;
-    this.#setOpen(false);
+    const toggle = this.#openToggle;
+    if (toggle?.parentElement?.contains(/** @type {Node} */ (event.target))) return;
+    this.#setOpen(null);
   };
 }
 

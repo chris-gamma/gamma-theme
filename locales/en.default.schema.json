@@ -129,7 +129,7 @@
     "announcement_highlight": "Highlight the announcement",
     "announcement_link": "Announcement link",
     "announcement_link_label": "Link label",
-    "announcement_link_label_info": "Names the link when the announcement is too long for the row and its link becomes an icon.",
+    "announcement_link_label_info": "Names the link when the announcement is too long for the row and its link moves into the opened announcement.",
     "hours_page": "Store information page",
     "hours_page_info": "Linked from the holiday notice and when hours aren't available."
   },

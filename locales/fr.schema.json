@@ -120,7 +120,7 @@
     "announcement_highlight": "Mettre l’annonce en évidence",
     "announcement_link": "Lien de l’annonce",
     "announcement_link_label": "Libellé du lien",
-    "announcement_link_label_info": "Nomme le lien lorsque l’annonce est trop longue pour la barre et que son lien devient une icône.",
+    "announcement_link_label_info": "Nomme le lien lorsque l’annonce est trop longue pour la barre et que son lien passe dans l’annonce ouverte.",
     "hours_page": "Page d’information du magasin",
     "hours_page_info": "Liée depuis l’avis de congé et lorsque les heures ne sont pas disponibles."
   },

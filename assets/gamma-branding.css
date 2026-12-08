@@ -2000,9 +2000,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     z-index: var(--layer-menu-drawer);
   }
 
-  /* The open announcement drops across the header below it. */
+  /* The row's open panels drop across the header below it (without scripts, the store links' panel
+     opens on hover and focus). */
   .gamma-status-row-section:has(+ .header-section > #header-component[sticky='always']):has(
-      .gamma-status-row__toggle[aria-expanded='true']
+      .gamma-status-row [aria-expanded='true'],
+      .gamma-status-row__store:is(:hover, :focus-within)
     ) {
     z-index: calc(var(--layer-menu-drawer) + 1);
   }

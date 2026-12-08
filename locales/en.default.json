@@ -229,11 +229,13 @@
   "gamma_status": {
     "label": "Store status",
     "open_today": "Open today",
-    "today": "Today",
     "closed_today": "Closed today",
     "closed": "Closed",
     "hours_fallback": "See our hours",
-    "see_hours": "See the hours"
+    "see_hours": "See the hours",
+    "store": "The store",
+    "notice": "Notice",
+    "call_short": "Call"
   },
   "gamma_store": {
     "call": "Call us",
