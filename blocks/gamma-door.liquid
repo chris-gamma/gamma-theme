@@ -1,7 +1,8 @@
 {%- doc -%}
   Door: one link with a 3:2 photograph, a title, a line and an arrow, for the doors under the home hero.
   From 750 px doors sit side by side, a third of the row each; below that they're rows with a 120 px
-  image. A door to the rental site opens it in a new tab for the storefront's language.
+  image, and below 300 px (a phone at 200% zoom) the image sits above the text again. A door to the
+  rental site opens it in a new tab for the storefront's language.
 {%- enddoc -%}
 
 {%- liquid
@@ -38,7 +39,7 @@
         | image_url: width: 1200
         | image_tag:
           widths: '240, 360, 480, 720, 960, 1200',
-          sizes: '(min-width: 750px) 33vw, 120px',
+          sizes: '(min-width: 750px) 33vw, (max-width: 299px) 100vw, 120px',
           loading: 'lazy',
           alt: ''
       -}}
@@ -182,6 +183,19 @@
 
     .gamma-door__arrow {
       margin: 18px 18px 0 12px;
+    }
+  }
+
+  /* Below 300 CSS px a 120 px image would leave the text a few letters wide: the image goes above it. */
+  @media screen and (max-width: 299px) {
+    .gamma-door {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'media media' 'body arrow';
+    }
+
+    .gamma-door__media {
+      aspect-ratio: 3 / 2;
+      min-block-size: 0;
     }
   }
 
