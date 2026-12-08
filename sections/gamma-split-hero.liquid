@@ -146,6 +146,14 @@
     }
   }
 
+  /* Below 300 CSS px (a phone at 200% zoom) the heading's longest words keep whole. */
+  @media screen and (max-width: 299px) {
+    .gamma-split-hero .text-block.h1,
+    .gamma-split-hero .text-block.h1 > :is(h1, h2, p) {
+      font-size: 1.75rem;
+    }
+  }
+
   .gamma-split-hero .gamma-search-entry {
     width: 100%;
   }
