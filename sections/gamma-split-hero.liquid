@@ -18,13 +18,16 @@
   endif
 
   # The photograph keeps the high priority when there is one, since it's the larger image on phones,
-  # unless it shows on phones only: the ad's art is then the larger image from 750px.
+  # unless it shows on phones only: the ad's art is then the larger image from 750px. Behind the text,
+  # the photograph stays the LCP image, so the ad's art takes low priority and leaves the fonts room.
   assign ad_loading = 'lazy'
   assign ad_fetchpriority = 'auto'
   if priority
     assign ad_loading = 'eager'
     if image == blank or section.settings.photo_behind == false
       assign ad_fetchpriority = 'high'
+    else
+      assign ad_fetchpriority = 'low'
     endif
   endif
 -%}

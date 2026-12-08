@@ -6,7 +6,8 @@
   @param {boolean} [fill_height] - Fill the host's height from 750px.
   @param {string} [sizes] - The desktop art's `sizes` (default: the page width).
   @param {string} [loading] - `eager` or `lazy` for the art (default: eager in the first two sections).
-  @param {string} [fetchpriority] - `high` when the art is the page's likely LCP element.
+  @param {string} [fetchpriority] - `high` when the art is the page's likely LCP element, `low` when
+    another image is and the art shouldn't compete with it.
 
   @example
   {% content_for 'block', type: '_gamma-ad', id: 'ad', fill_height: true %}
