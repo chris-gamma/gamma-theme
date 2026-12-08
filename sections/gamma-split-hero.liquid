@@ -3,6 +3,10 @@
   viewport's edge. On phones the photograph fills the hero behind the text, muted by the section's
   background. The layout is fixed;
   merchants choose the photograph, the background and the padding around the text.
+
+  An optional ad (the ad band's block) takes the right half in place of the photograph, at the hero's
+  height, and follows the text on phones. The photograph then shows muted behind the text, on desktop
+  only when the merchant leaves that on.
 {%- endcomment -%}
 
 {%- liquid
@@ -12,11 +16,48 @@
   if section.index > 1 and request.design_mode == false
     assign priority = false
   endif
+
+  # The photograph keeps the high priority when there is one, since it's the larger image on phones.
+  assign ad_loading = 'lazy'
+  assign ad_fetchpriority = 'auto'
+  if priority
+    assign ad_loading = 'eager'
+    if image == blank
+      assign ad_fetchpriority = 'high'
+    endif
+  endif
+-%}
+
+{%- capture ad -%}
+  {%- if section.settings.show_ad -%}
+    {% content_for 'block',
+      type: '_gamma-ad',
+      id: 'ad',
+      fill_height: true,
+      sizes: '(min-width: 750px) 50vw, calc(100vw - 32px)',
+      loading: ad_loading,
+      fetchpriority: ad_fetchpriority
+    %}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign ad = ad | strip
+  assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+  assign hero_class = ''
+  if ad != blank
+    assign hero_class = ' gamma-split-hero--ad'
+    unless section.settings.photo_behind
+      # The photograph shows on phones only, so desktop fetches its smallest width.
+      assign hero_class = hero_class | append: ' gamma-split-hero--photo-phones'
+      assign image_sizes = '(min-width: 750px) 1px, 100vw'
+    endunless
+  endif
 -%}
 
 {% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
 <div class="section-background color-custom-{{ section.id }}"></div>
-<div class="section gamma-split-hero color-custom-{{ section.id }}">
+<div class="section gamma-split-hero color-custom-{{ section.id }}{{ hero_class }}">
   <div class="gamma-split-hero__content">
     <div
       class="gamma-split-hero__blocks spacing-style"
@@ -33,7 +74,7 @@
           | image_url: width: 2400
           | image_tag:
             widths: '600, 900, 1200, 1600, 2000, 2400',
-            sizes: '(min-width: 750px) 50vw, 100vw',
+            sizes: image_sizes,
             loading: 'eager',
             fetchpriority: 'high'
         -}}
@@ -41,11 +82,19 @@
         {{-
           image
           | image_url: width: 2400
-          | image_tag: widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 750px) 50vw, 100vw'
+          | image_tag: widths: '600, 900, 1200, 1600, 2000, 2400', sizes: image_sizes
         -}}
       {%- endif -%}
     {%- endif -%}
   </div>
+  {%- if ad != blank -%}
+    <div
+      class="gamma-split-hero__ad spacing-style"
+      style="{% render 'spacing-style', settings: section.settings %}"
+    >
+      {{ ad }}
+    </div>
+  {%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -102,6 +151,55 @@
     .gamma-split-hero > .gamma-split-hero__media {
       grid-area: media;
       min-block-size: 520px;
+    }
+  }
+
+  /* With an ad: on phones it follows the text, spaced from the next section by the bottom padding. */
+  .gamma-split-hero > .gamma-split-hero__ad {
+    grid-area: ad;
+    min-width: 0;
+  }
+
+  .gamma-split-hero.gamma-split-hero--ad > .gamma-split-hero__media:not(:has(> img)) {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .section.gamma-split-hero--ad {
+      grid-template-areas:
+        'margin-left content margin-right'
+        'margin-left ad margin-right';
+    }
+
+    .gamma-split-hero > .gamma-split-hero__ad {
+      padding-block-start: 0;
+    }
+  }
+
+  /* From 750px the ad fills the right half at the hero's height and the photograph moves behind the text. */
+  @media screen and (min-width: 750px) {
+    .gamma-split-hero > .gamma-split-hero__ad {
+      grid-area: media;
+      min-block-size: 520px;
+      padding-block: 0;
+    }
+
+    .gamma-split-hero.gamma-split-hero--ad > .gamma-split-hero__media {
+      grid-area: content;
+      grid-column: 1 / 3;
+      min-block-size: 0;
+    }
+
+    .gamma-split-hero.gamma-split-hero--ad > .gamma-split-hero__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-background);
+      opacity: 0.85;
+    }
+
+    .gamma-split-hero.gamma-split-hero--photo-phones > .gamma-split-hero__media {
+      display: none;
     }
   }
 
@@ -172,7 +270,7 @@
   }
 
   @media (forced-colors: active) and (min-width: 750px) {
-    .gamma-split-hero > .gamma-split-hero__media {
+    .gamma-split-hero:not(.gamma-split-hero--ad) > .gamma-split-hero__media {
       border: 1px solid CanvasText;
     }
   }
@@ -212,6 +310,24 @@
       "id": "background_color",
       "label": "t:settings.background_color",
       "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "t:gamma_ad_band.ad_name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ad",
+      "label": "t:gamma_split_hero.show_ad",
+      "info": "t:gamma_split_hero.show_ad_info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "photo_behind",
+      "label": "t:gamma_split_hero.photo_behind",
+      "default": true,
+      "visible_if": "{{ section.settings.show_ad }}"
     },
     {
       "type": "header",
@@ -263,6 +379,16 @@
             "text_color": "#111111",
             "border_color": "#111111"
           }
+        },
+        "ad": {
+          "type": "_gamma-ad",
+          "static": true,
+          "blocks": {
+            "ad_heading": { "type": "_gamma-ad-heading" },
+            "ad_text": { "type": "text" },
+            "ad_button": { "type": "button" }
+          },
+          "block_order": ["ad_heading", "ad_text", "ad_button"]
         }
       },
       "block_order": ["heading", "search"]

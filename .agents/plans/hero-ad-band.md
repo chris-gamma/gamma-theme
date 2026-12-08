@@ -1,7 +1,7 @@
 # Ad band in the home hero (T66)
 
-Status: ready
-Repository: gamma-theme · Branch: `feature/hero-ad-band` from current `dev`, once the home page revamp (T37), the home doors (T52) and the ad band (T53) are integrated.
+Status: in review
+Repository: gamma-theme · Branch: `feature/hero-ad-band`, stacked at Chris's request on `feature/spec-filters` (`4843399`, T56), which sits on `feature/ad-band` (T53) on `dev` at `a0f1b4f` with the home page revamp (T37) and the home doors (T52) integrated. It's rebased onto `dev` with `--update-refs` once the ad band and the spec filters are integrated, or integrated with the ad band if Chris doesn't accept the ad band's two Theme Check warnings on their own.
 Verified against: `dev` at `77f0d95`, with `feature/home-doors` at `6ae4aac` and `feature/ad-band` at `9d00a70` (2026-12-07)
 Specs: `specs/storefront-pages.md`: G29 (Home page), G37 (Ad band)
 
@@ -61,7 +61,16 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Finish: rendered checks, performance (A6), README, `npm run check:all` (A8), and the plan's Progress.
 
 ## Progress
-Not started.
+- Done: step 1's code check. The ad band's ad block (`blocks/_gamma-ad.liquid`) and the plate's fill-height mode are on the stack below this branch; the captures of `dev` are left to the rendered checks.
+- Done: step 2's code. `sections/gamma-split-hero.liquid` renders the ad block as a static block (`id: 'ad'`) when "Show an ad" is on, passing `fill_height`, the art's `sizes` (half the window from 750 px, the page width less its margins below) and its loading. With an ad the section gets `gamma-split-hero--ad`: below 750 px a second grid row holds the ad under the text, with the hero's bottom padding below it; from 750 px the ad takes the photograph's grid area at least 520 px high and fills it, and the photograph moves behind the text column (margin and content columns) with the phone wash. "Photo behind the text (desktop)" off adds `gamma-split-hero--photo-phones`, which hides it from 750 px. Without an ad the markup and CSS output are as on `dev`.
+- Done: the ad block's art takes `fetchpriority`, and its colour scope is the section ID and the block ID, since a static block's ID is only unique within its section.
+- `npm run check:all` passes on the code commit: Theme Check without errors and 53 warnings, with the ad band's two `UnusedDocParam` warnings cleared now that the hero passes `fill_height` and `sizes`; 31 unit tests, whitespace.
+- Left: step 1's captures and step 3's rendered checks (A1–A6) and performance check, run by the session coordinating the batch; A7's editor labels in both languages.
+- Calls, each reversible:
+  - "Show an ad" / « Afficher une publicité » (off by default, under an "Ad" / « Publicité » heading, with help pointing to the Ad block) turns the ad on. A static block can be hidden but not removed, and the committed home template has no entry for it, so without the setting every existing hero would show a default ad. The ad block isn't in the hero's block list, so it can't be added to the text column. The preset's static ad holds an ad heading, text and button, as the ad band's preset does. "Photo behind the text (desktop)" shows only while the ad is on.
+  - From 750 px the ad fills the whole area the photograph had, to the window's edge and the hero's top and bottom, with its own frame setting.
+  - Priority when the hero is first: with no photograph, the ad's art is eager with `fetchpriority="high"`; with a photograph, the photograph keeps it (eager, high) and the ad's art is eager. With "Photo behind the text (desktop)" off, the photograph's `sizes` gives 1 px from 750 px, so desktop fetches its smallest width for the hidden image; in that state the 1440 px LCP is probably the ad's art, eager but not high, which A6 should measure.
+  - The forced-colours border on the photograph's area applies only without an ad.
 
 ## Review
 No review yet.
