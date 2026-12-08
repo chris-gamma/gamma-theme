@@ -1,7 +1,7 @@
 # Contact and business pages revamp (T54; G31)
 
-Status: draft
-Repository: gamma-theme · Branch: `feature/revamp-business-pages` from current `dev`. It starts after the footer revamp (T40, `feature/revamp-footer`) is integrated, because the contact page uses its hours table style.
+Status: in review
+Repository: gamma-theme · Branch: `feature/revamp-business-pages`, stacked on `feature/revamp-footer` (T40, not integrated yet) at Chris's request of 2026-12-07, because the contact page uses its hours table style; it is integrated after the footer and rebased onto `dev` before its review.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G31 (Business-information pages)
 
@@ -66,7 +66,12 @@ None.
 3. Finishing: revamp checks 1–5, Impeccable, the plan's row and feature updates in the same branch. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A5.
 
 ## Progress
-Not started.
+Built in the worktree `.claude/worktrees/heuristic-gates-bccdcf`. The coordinating session runs the rendered checks, Impeccable and review.
+
+- Step 1: Chris approved a live preview for the mock-up on 2026-12-07. To leave the shared development theme alone, the branch's starting tree (`c6314ce`) was pushed to a new unpublished Gamma-Dev theme, `gamma-theme/business-pages mock-up` (191434785004), served by `shopify theme dev` on port 9294. Baseline captures, the mock-ups and the review note are in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-c6314ce-revamp-business-pages/` (`before/`, `mock/`, `PLAN.md`). A3: Chris chose contact A (the plate beside the framed map, today's layout) and About A (no lede) on 2026-12-07, both the recommendations.
+- Step 2: built. The contact page's details group takes the plate through its own settings (1 px border in the palette's Frame, 2 px radius, 28 px padding, no grey fill) with the 3 px Coal top edge in `assets/gamma-page-content.css`; the map there is a framed tile; department cards are Paper with a Frame border; the map's chip and off button use the 2 px radius everywhere; page titles in the page-title role; h2 at the section role's 1.05, h3 the group role's 1.15, h4 joins h5 and h6 as bold reading text; column labels in the label role. Calls: a row's own header cell (the municipality on the leaf-blower page) stays bold at the body size, since it is the row's subject rather than a label; bold reading text, not 16 px body text, for h4–h6, so a heading is never smaller than its prose. Disclosure rows already meet R2 (20 px group-role titles on Frame rules, Horizon's 44 px minimum height), so they're unchanged.
+- Sanity captures on the 9294 preview (not the acceptance matrix): all eight pages under Checks in both languages at 390 and 1440 px, and the contact page at 320 px (`after/`), with no horizontal overflow; the only clipped text flagged is in the closed phone menu's items, the same as on the baseline. The plate measures a 3 px Coal top edge and 2 px radius at 320, 768, 1024 and 1440 px with the hours in two columns (`after-fix/`). That preview found two footer-branch defects, fixed there: the hours stacked inside the plate and the stacked caption's rule shrank to the title.
+- Step 3: `npm run check:all` passed on the branch tip (53 Theme Check warnings, the same count as `6de7528`; 31 tests). Not run here: revamp checks 1–7 and 9 at the full matrix, the R4 states, real input for the disclosure rows and directions link, `get_change_risk`, and the theme editor check (Chris). A1, A2 and A4 need those; A5 is open.
 
 ## Review
 No review yet.
