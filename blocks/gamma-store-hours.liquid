@@ -22,18 +22,42 @@
 
 <div
   class="gamma-hours gamma-hours--{{ block.settings.layout }}"
-  style="--gamma-hours-accent: {{ settings.color_palette.brand }};"
   {{ block.shopify_attributes }}
 >
   {%- if hours != blank -%}
-    {%- if show_notice -%}
-      {%- assign notice_message = notice | escape -%}
-      {%- render 'gamma-notice', icon: 'icon-info.svg', message: notice_message, variant: 'compact' -%}
-    {%- endif -%}
-    <table class="gamma-hours__table">
-      <caption class="gamma-hours__caption{% unless block.settings.show_caption %} visually-hidden{% endunless %}">
-        {{- 'gamma_hours.caption' | t -}}
-      </caption>
+    {%- liquid
+      assign notice_html = ''
+      if show_notice
+        assign notice_message = notice | escape
+        capture notice_html
+          render 'gamma-notice', icon: 'icon-info.svg', message: notice_message, variant: 'compact'
+        endcapture
+      endif
+    -%}
+    {%- comment -%}
+      A visible caption holds the notice under its title, so the title's rule stays level with the
+      footer's menu headings; the table takes its name from the title alone. With the caption hidden,
+      the notice sits above the table.
+    {%- endcomment -%}
+    {%- unless block.settings.show_caption -%}
+      {{- notice_html -}}
+    {%- endunless -%}
+    <table
+      class="gamma-hours__table"
+      {% if block.settings.show_caption %}
+        aria-labelledby="GammaHoursTitle-{{ block.id }}"
+      {% endif %}
+    >
+      {%- if block.settings.show_caption -%}
+        <caption class="gamma-hours__caption">
+          <span class="gamma-hours__title" id="GammaHoursTitle-{{ block.id }}">
+            {{- 'gamma_hours.caption' | t -}}
+          </span>
+          {{- notice_html -}}
+        </caption>
+      {%- else -%}
+        <caption class="visually-hidden">{{ 'gamma_hours.caption' | t }}</caption>
+      {%- endif -%}
       <tbody>
         {%- for day in days -%}
           {%- liquid
@@ -80,12 +104,18 @@
 </div>
 
 {% stylesheet %}
+  /*
+    One style for every placement: the caption in the group role on a 1 px rule in the text colour,
+    the box the footer's menu headings use, then rows on 1 px Frame rules with the days left and the
+    hours right. Highlighted days are bold and carry hidden "changed" text.
+  */
   .gamma-hours {
     display: flex;
     flex-direction: column;
     gap: var(--gap-xs);
     width: 100%;
     min-width: 0;
+    container-type: inline-size;
   }
 
   .gamma-hours__table {
@@ -94,67 +124,65 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* The caption takes the label role. */
-  .gamma-hours__caption:not(.visually-hidden) {
+  .gamma-hours__caption {
     caption-side: top;
-    padding-block: var(--padding-xs) var(--padding-2xs);
-    font-family: var(--font-h6--family);
-    font-style: var(--font-h6--style);
-    font-weight: var(--font-h6--weight);
-    font-size: var(--gamma-type-label-size);
-    line-height: 1.35;
-    letter-spacing: normal;
-    text-transform: none;
     text-align: start;
+  }
+
+  .gamma-hours__title {
+    display: block;
+    margin-block-end: 6px;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--color-foreground);
+    font-family: var(--font-h4--family);
+    font-style: var(--font-h4--style);
+    font-weight: var(--font-h4--weight);
+    font-size: var(--gamma-type-group-size);
+    line-height: 1.15;
+    letter-spacing: var(--font-h4--letter-spacing);
+    text-transform: var(--font-h4--case);
+    text-wrap: balance;
+  }
+
+  .gamma-hours__caption > .gamma-notice {
+    margin-block-end: 6px;
   }
 
   .gamma-hours__day,
   .gamma-hours__value {
-    padding-block: var(--padding-2xs);
-    border-block-end: var(--style-border-width) solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
-    text-align: start;
+    padding-block: 9px;
+    border-block-end: 1px solid var(--gamma-color-frame);
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: var(--font-body--weight);
+    line-height: 1.3;
     vertical-align: top;
-    font-weight: inherit;
   }
 
   .gamma-hours__day {
-    padding-inline: var(--padding-xs) var(--padding-sm);
+    padding-inline: 0 var(--padding-sm);
+    text-align: start;
     white-space: nowrap;
   }
 
   .gamma-hours__value {
     width: 100%;
+    padding-inline: 0;
+    text-align: end;
     overflow-wrap: anywhere;
   }
 
-  .gamma-hours__row:last-child > * {
-    border-block-end: 0;
-  }
-
   .gamma-hours__row--highlighted > * {
-    color: var(--gamma-hours-accent);
     font-weight: var(--font-weight-bold, 700);
   }
 
-  /* A bar beside the day marks the change without relying on colour, including in forced colours. */
-  .gamma-hours__row--highlighted .gamma-hours__day {
-    box-shadow: inset 3px 0 0 var(--gamma-hours-accent);
-  }
-
-  @media (forced-colors: active) {
-    .gamma-hours__row--highlighted .gamma-hours__day {
-      border-inline-start: 3px solid CanvasText;
-      box-shadow: none;
-    }
-  }
-
-  /* Very narrow columns, such as 320 px at 200% zoom, stack each day above its hours. */
-  .gamma-hours {
-    container-type: inline-size;
-  }
-
-  @container (max-width: 16rem) {
+  /*
+    Very narrow columns, such as 320 px at 200% zoom, stack each day above its hours. The caption stays a
+    full-width block so its rule spans the column.
+  */
+  @container (max-width: 14rem) {
     .gamma-hours__table,
+    .gamma-hours__caption,
     .gamma-hours__table tbody,
     .gamma-hours__row,
     .gamma-hours__day,
@@ -162,34 +190,26 @@
       display: block;
     }
 
-    .gamma-hours__day {
-      padding-block-end: 0;
+    .gamma-hours__row {
+      padding-block: 9px;
+      border-block-end: 1px solid var(--gamma-color-frame);
+    }
+
+    .gamma-hours__day,
+    .gamma-hours__value {
+      padding-block: 0;
       border-block-end: 0;
+    }
+
+    .gamma-hours__day {
       white-space: normal;
     }
 
     .gamma-hours__value {
       width: auto;
-      padding-inline-start: var(--padding-xs);
+      text-align: start;
       overflow-wrap: break-word;
     }
-
-    .gamma-hours__row--highlighted .gamma-hours__day {
-      box-shadow: none;
-    }
-
-    .gamma-hours__row--highlighted {
-      box-shadow: inset 3px 0 0 var(--gamma-hours-accent);
-    }
-  }
-
-  .gamma-hours--compact {
-    font-size: var(--font-size--xs);
-  }
-
-  .gamma-hours--compact .gamma-hours__day,
-  .gamma-hours--compact .gamma-hours__value {
-    padding-block: 0.125rem;
   }
 
   .gamma-hours__fallback,

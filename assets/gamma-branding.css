@@ -1653,149 +1653,255 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   border-block-start: 1px solid var(--gamma-color-rule);
 }
 
-/* Footer bands: visit, menus, then the logo, newsletter and social links, found by what they hold. */
+/*
+  Footer: the plate at page scale. The footer section's background is Concrete and the utilities' Coal
+  (their colour settings); a 3 px Coal line opens it. Three bands, found by what they hold: the store
+  (contact text, hours, map), the menus, then the newsletter, social links and payment marks.
+*/
+.shopify-section-group-footer-group:has(.footer-content) {
+  border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+}
+
 .shopify-section-group-footer-group .footer-content {
   grid-template-columns: minmax(0, 1fr);
 }
 
 .shopify-section-group-footer-group .footer-content > * + * {
-  padding-block-start: var(--footer-gap);
-  border-block-start: 1px solid var(--gamma-color-rule);
+  padding-block-start: 32px;
+  border-block-start: 1px solid var(--gamma-color-frame);
 }
 
-/* Footer headings take the group role, 20 px on phones; Horizon sizes the text block's own heading too. */
+/* Store: the name in bold, the address, then the phone and e-mail as underlined links. */
+.shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .text-block {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .text-block a {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A holiday notice in the hours is Paper, as panels on Concrete are. */
+.shopify-section-group-footer-group .gamma-hours .gamma-notice {
+  background: var(--gamma-color-tile);
+}
+
+.shopify-section-group-footer-group gamma-map-component .gamma-map__media {
+  border: 1px solid var(--gamma-color-frame);
+  border-radius: var(--gamma-radius-card);
+}
+
+/*
+  Headings in the group role. The menu headings sit on a 1 px rule in the box the hours caption uses,
+  so their rules line up; the newsletter and social headings have no rule.
+*/
 .shopify-section-group-footer-group :is(.text-block.h4, .text-block.h4 > :is(h2, h3, p), .menu__heading.h4) {
   font-size: var(--gamma-type-group-size);
+  line-height: 1.15;
 }
 
-/* The address's phone and e-mail links on their own lines are 24 px targets, as on the contact page. */
-.shopify-section-group-footer-group .text-block p:has(> a[href^='tel:'] + br) {
-  line-height: 1.75;
+.shopify-section-group-footer-group .menu__heading {
+  text-wrap: balance;
+}
 
-  > a {
-    display: inline-block;
-    min-block-size: 24px;
-    padding-block: 3px;
-    line-height: 18px;
+.shopify-section-group-footer-group .menu__item {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.shopify-section-group-footer-group .menu__item a {
+  display: flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding-block: 4px;
+  color: var(--color-foreground);
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+.shopify-section-group-footer-group .menu__item a:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Newsletter: a 48 px Paper field with the primary button joined to its end. */
+.shopify-section-group-footer-group .email-signup__input-group--integrated {
+  min-block-size: 48px;
+}
+
+/* The field keeps its height when the button wraps under it (below 300 px). */
+.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
+  inline-size: 0;
+  min-block-size: 46px;
+  padding-block: 0;
+  padding-inline: 14px;
+  font-size: 1rem;
+}
+
+.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+  margin: 0;
+  padding-inline: 20px;
+  border-radius: 0;
+  font-weight: var(--font-weight-bold, 700);
+}
+
+@media (forced-colors: active) {
+  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+    border: 1px solid ButtonText;
   }
 }
 
-/* The e-mail field's intrinsic width would push the sign-up past a narrow column. */
-.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
-  inline-size: 0;
+/* Social links: Coal glyphs in 44 px targets, the first glyph's edge on the heading's. */
+.shopify-section-group-footer-group .social-icons__wrapper {
+  justify-content: flex-start;
+  gap: 0;
+  margin-inline-start: calc((var(--icon-size-lg) - var(--minimum-touch-target, 44px)) / 2);
 }
 
-/* The smaller phone heading would take the accordion's tap height under 44 px. */
-.shopify-section-group-footer-group .menu__heading {
-  min-block-size: var(--minimum-touch-target, 44px);
+.shopify-section-group-footer-group .social-icons__wrapper .social-icons__icon-wrapper {
+  inline-size: auto;
+  block-size: auto;
 }
 
-/* Accordion dividers take the footer's hairline; the band's own rule follows the last one. */
-.shopify-section-group-footer-group .menu--dividers .menu__details {
-  border-block-end-color: var(--gamma-color-rule);
+.shopify-section-group-footer-group .social-icons__icon-wrapper a {
+  display: grid;
+  place-items: center;
+  inline-size: var(--minimum-touch-target, 44px);
+  block-size: var(--minimum-touch-target, 44px);
+  color: var(--color-foreground);
+  transition: color var(--gamma-motion-control) ease;
 }
 
-.shopify-section-group-footer-group .group-block-content > .menu--dividers:last-child .menu__details {
-  border-block-end: 0;
+.shopify-section-group-footer-group .social-icons__icon-wrapper a:hover {
+  color: var(--gamma-color-ink);
+}
+
+/* The closing strip: Paper text at 13 px, and the policy links in its popover at the same size. */
+.shopify-section-group-footer-group .utilities :is(.footer-utilities__group-copyright, .footer-utilities__group-copyright > *, .policy-list-trigger, .policy_list a) {
+  font-size: 0.8125rem;
+}
+
+/* Horizon opens the policy popover from the trigger's start edge; at the end of the strip that runs
+   past the window, so it opens towards the page instead. */
+@media screen and (min-width: 750px) {
+  @supports (position-try-fallbacks: flip-inline) {
+    .shopify-section-group-footer-group .terms-policies-popover {
+      position-try-fallbacks: flip-inline;
+    }
+  }
+}
+
+/* Phones: the menus are Horizon's accordions in even 48 px rows on Coal rules; links are 44 px rows. */
+@media screen and (max-width: 749px) {
+  .shopify-section-group-footer-group .menu__heading {
+    min-block-size: 48px;
+    padding-block: 0;
+  }
+
+  .shopify-section-group-footer-group .menu--dividers .menu__details {
+    border-block-end-color: var(--color-foreground);
+  }
+
+  .shopify-section-group-footer-group .menu__item a {
+    min-block-size: var(--minimum-touch-target, 44px);
+  }
 }
 
 @media screen and (min-width: 750px) {
-  /* Visit: the heading across the top, the address with the map under it, and the hours filling the rest (above their 16rem stacking point). */
+  .shopify-section-group-footer-group .menu__heading {
+    margin-block-end: 6px;
+    padding-block: 0 10px;
+    border-block-end: 1px solid var(--color-foreground);
+  }
+
+  .shopify-section-group-footer-group .menu__heading:hover {
+    color: inherit;
+  }
+
+  /* Store: contact and map in the first column, the hours in the second. */
   .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) {
     display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(17rem, 1fr);
-    gap: var(--gap-md, 1rem) var(--footer-gap);
-    align-items: start;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .text-block:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > gamma-map-component {
-    grid-area: 3 / 1;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .gamma-hours {
-    grid-area: 2 / 2 / span 2;
-  }
-
-  /* Menus: two columns, four from 990 px. */
-  .shopify-section-group-footer-group .group-block-content:has(> .menu) {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--footer-gap);
+    gap: 24px 40px;
     align-items: start;
   }
 
-  /* Logo, newsletter, social links and payment marks: each heading above its control. */
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--gap-sm, 0.75rem) var(--footer-gap);
-    align-items: center;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .logo-block {
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .text-block {
     grid-area: 1 / 1;
   }
 
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .text-block:has(+ .email-signup-block) {
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > gamma-map-component {
     grid-area: 2 / 1;
   }
 
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .gamma-hours {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  /* Menus: two across. */
+  .shopify-section-group-footer-group .group-block-content:has(> .menu) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 40px;
+    align-items: start;
+  }
+
+  /* Newsletter and social links side by side, the payment marks under them. */
+  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 40px;
+    align-items: center;
+  }
+
+  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .text-block:has(+ .email-signup-block) {
+    grid-area: 1 / 1;
+  }
+
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .email-signup-block {
-    grid-area: 3 / 1;
+    grid-area: 2 / 1;
   }
 
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .text-block:has(+ .social-icons__wrapper) {
-    grid-area: 2 / 2;
+    grid-area: 1 / 2;
   }
 
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .social-icons__wrapper {
-    grid-area: 3 / 2;
+    grid-area: 2 / 2;
   }
 
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .payment-icons {
-    grid-area: 4 / 1 / auto / -1;
+    grid-area: 3 / 1 / auto / -1;
   }
 }
 
+/* 990 to 1279 px: the store in three columns (contact, hours, map), the four menus across under it. */
 @media screen and (min-width: 990px) {
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .gamma-hours {
+    grid-area: 1 / 2;
+  }
+
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > gamma-map-component {
+    grid-area: 1 / 3;
+  }
+
   .shopify-section-group-footer-group .group-block-content:has(> .menu) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  /* The lower band in 5/12, 3/12 and 4/12, the payment marks at the end. */
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) {
-    grid-template-columns: auto minmax(0, 26rem) auto minmax(0, 1fr);
-    align-items: end;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .logo-block {
-    grid-area: 1 / 1 / span 2;
-    align-self: center;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .text-block:has(+ .email-signup-block) {
-    grid-area: 1 / 2;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .email-signup-block {
-    grid-area: 2 / 2;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .text-block:has(+ .social-icons__wrapper) {
-    grid-area: 1 / 3;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .social-icons__wrapper {
-    grid-area: 2 / 3;
-    align-self: center;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
   }
 
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .payment-icons {
-    grid-area: 2 / 4;
-    align-self: center;
+    grid-area: 2 / 3;
   }
 
   .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) .payment-icons__list {
@@ -1803,35 +1909,24 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
-/* Below 1280 px the payment marks don't fit beside the sign-up; they sit under the social links. */
-@media screen and (min-width: 990px) and (max-width: 1279px) {
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) > .payment-icons {
-    grid-area: 3 / 3 / auto / -1;
-  }
-
-  .shopify-section-group-footer-group .group-block-content:has(> .email-signup-block) .payment-icons__list {
-    justify-content: flex-start;
-  }
-}
-
 /*
-  From 1280 px: visit (address and map beside the hours) and the menus share the first row; the logo,
-  newsletter and social band runs below. The menus' last two share a column.
+  From 1280 px: a 12-column grid. The store takes six columns (contact and map, then the hours) and the
+  menus the other six, three across with the fourth under the third; the lower band runs full width.
 */
 @media screen and (min-width: 1280px) {
   .shopify-section-group-footer-group .footer-content {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: calc(1.5 * var(--footer-gap));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 40px;
   }
 
   .shopify-section-group-footer-group .footer-content > :has(> .group-block-content > .gamma-hours) {
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / auto / span 6;
     padding-block-start: 0;
     border-block-start: 0;
   }
 
   .shopify-section-group-footer-group .footer-content > :has(> .group-block-content > .menu) {
-    grid-area: 1 / 2;
+    grid-area: 1 / 7 / auto / span 6;
     padding-block-start: 0;
     border-block-start: 0;
   }
@@ -1840,9 +1935,16 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     grid-area: 2 / 1 / auto / -1;
   }
 
-  /* Level with the menu headings, which sit in Horizon's padded summaries. */
-  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .text-block:first-child {
-    padding-block-start: var(--padding-sm);
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > gamma-map-component {
+    grid-area: 2 / 1;
+  }
+
+  .shopify-section-group-footer-group .group-block-content:has(> .gamma-hours) > .gamma-hours {
+    grid-area: 1 / 2 / span 2;
   }
 
   .shopify-section-group-footer-group .group-block-content:has(> .menu) {
