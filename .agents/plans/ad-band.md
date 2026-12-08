@@ -116,7 +116,9 @@ None.
 ## Progress
 - Done: step 2's code. `sections/gamma-ad-band.liquid` (disabled in the header group, taking only the ad heading, `text` and `button` blocks) renders `snippets/gamma-ad-plate.liquid`; `blocks/_gamma-ad-heading.liquid` is the ad heading, private to the ad band (D6). Each component keeps its CSS in its own `{% stylesheet %}`; `assets/gamma-branding.css` is unchanged. Strings are in a `gamma_ad_band` group in both schema locales and `gamma_ad_band.advice` in both storefront locales; R5's table is followed, with Horizon's keys reused for the background and text colours, the heading, size, padding, top and bottom, start, centre and end and the nine positions.
 - Done: step 3's `README.md` note, in "Updating Horizon".
-- Left: the local test instance and step 2's rendered checks; step 3's performance check, Impeccable, `get_change_risk`, and the roadmap and spec updates; Chris's theme editor check. `npm run check:all` hasn't run on these commits yet (the machine was reserved for lab measurements); run it on the branch tip.
+- Left: the local test instance and step 2's rendered checks; step 3's performance check, Impeccable, `get_change_risk`, and the roadmap and spec updates. Another session runs the rendered checks, review and integration for this branch.
+- `npm run check:all` passes on `2e7ea90`: Theme Check without errors and the base's 53 warnings in the same files, 31 unit tests, whitespace.
+- Revamp check 6 (the theme editor): Chris marked it done on 2026-12-07, as relayed by the session running final testing.
 - The performance check's baseline is the branch base `6de7528`, not `927b82d`, because the branch is stacked.
 - Verify in the rendered checks: the art's `image_tag` gets `object-position: inherit` (as `snippets/image.liquid` does) so the picture's per-device focal point replaces the Admin one; the button arrow's mask; backing contrast.
 - Calls, each reversible:
@@ -128,7 +130,6 @@ None.
   - A phone image without a desktop image shows on phones only; desktop shows the colour.
   - A primary button spans the copy on phones, as primary buttons do elsewhere.
   - Small, Medium and Large are one set of keys for the stage height and the heading size (the French feminine fits Hauteur and Taille); H2 to H4 are new keys because Horizon's read "Heading 2".
-  - The ad heading keeps the spec's name, so as a public theme block it is also offered in other sections that take theme blocks.
 
 ## Review
 No review yet.
