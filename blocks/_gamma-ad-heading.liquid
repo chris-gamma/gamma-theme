@@ -119,6 +119,13 @@
       --gamma-ad-display-size: clamp(3rem, 14vw, 4rem);
     }
   }
+
+  /* Forced colours paint a backplate as tall as the font: tight lines would cover the line above. */
+  @media (forced-colors: active) {
+    .gamma-ad-heading .gamma-ad-heading__title {
+      line-height: normal;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

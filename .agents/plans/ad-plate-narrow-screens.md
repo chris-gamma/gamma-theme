@@ -1,6 +1,6 @@
 # Ad plate on narrow screens (T69)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `fix/ad-plate-narrow-screens` from current `dev` (`46484cb`), with the ad band (T53) integrated.
 Specs: `specs/storefront-pages.md`: G37 (Ad band)
 
@@ -40,7 +40,9 @@ AGENTS.md applies, including its pre-launch allowance.
 2. Rendered checks (A1, A2).
 
 ## Progress
-Not started.
+- Done: step 1. The foot strip's cells wrap (`flex-wrap`, 4 px between lines): the label takes a basis of 10ch and grows, the value keeps its natural width and sits at the end, so a value that doesn't fit beside the label moves to its own line, and the phone link no longer has `white-space: nowrap`, so it breaks only when that line is too narrow. From 990 px the cells are blocks, as before. In forced colours the ad heading's title, in every role, takes `line-height: normal`, so its backplate stays within its own line.
+- `npm run check:all` passes on this commit: Theme Check without errors and 55 warnings, including the ad band's two accepted `UnusedDocParam` warnings that the hero ad band (T66) clears; 31 unit tests, whitespace.
+- Left: step 2's rendered checks (A1, A2), run by the session coordinating the batch.
 
 ## Review
 No review yet.
