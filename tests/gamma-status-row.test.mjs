@@ -5,23 +5,45 @@ import { LAST_STEP, chooseStep } from '../assets/gamma-status-row.js';
 
 describe('chooseStep', () => {
   it('keeps the full row when it fits', () => {
-    assert.deepEqual(chooseStep(() => true), { step: 0, cut: false });
+    assert.equal(
+      chooseStep(() => true),
+      0
+    );
   });
 
   it('takes the first step that fits, trying them in order', () => {
     /** @type {number[]} */
     const tried = [];
-    const result = chooseStep((step) => {
+    const step = chooseStep((step) => {
       tried.push(step);
       return step >= 3;
     });
 
-    assert.deepEqual(result, { step: 3, cut: false });
+    assert.equal(step, 3);
     assert.deepEqual(tried, [0, 1, 2, 3]);
   });
 
-  it('cuts the announcement only after the last step', () => {
-    assert.deepEqual(chooseStep((step) => step === LAST_STEP), { step: LAST_STEP, cut: false });
-    assert.deepEqual(chooseStep(() => false), { step: LAST_STEP, cut: true });
+  it('starts from the given step', () => {
+    /** @type {number[]} */
+    const tried = [];
+    const step = chooseStep((step) => {
+      tried.push(step);
+      return true;
+    }, 3);
+
+    assert.equal(step, 3);
+    assert.deepEqual(tried, [3]);
+  });
+
+  it('settles on the last step when nothing fits', () => {
+    assert.equal(LAST_STEP, 6);
+    assert.equal(
+      chooseStep((step) => step === LAST_STEP),
+      LAST_STEP
+    );
+    assert.equal(
+      chooseStep(() => false),
+      LAST_STEP
+    );
   });
 });

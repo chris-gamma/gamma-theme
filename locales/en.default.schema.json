@@ -125,10 +125,11 @@
     "name": "Store status row",
     "info": "Shows today's hours from Theme settings > Store hours, the phone number from Settings > Store details, the store links from Theme settings > Store links and the language switch. While the hours shown have their holiday notice on, the notice replaces the announcement.",
     "announcement": "Announcement",
+    "announcement_info": "Write it in the store's primary language and translate it in Translate & Adapt. For holiday hours, use the holiday notice of a dated store hours entry instead.",
     "announcement_highlight": "Highlight the announcement",
     "announcement_link": "Announcement link",
     "announcement_link_label": "Link label",
-    "announcement_link_label_info": "Names the link when the announcement is too long for the row and its link becomes an icon.",
+    "announcement_link_label_info": "Names the link when the announcement is too long for the row and its link moves into the opened announcement.",
     "hours_page": "Store information page",
     "hours_page_info": "Linked from the holiday notice and when hours aren't available."
   },

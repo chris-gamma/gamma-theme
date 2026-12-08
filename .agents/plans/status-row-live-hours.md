@@ -1,7 +1,7 @@
 # Live opening status and hours dropdown (T63)
 
-Status: draft (waits for the status row design review)
-Repository: gamma-theme · Branch: `feature/status-row-live-hours` from current `dev`, after the status row redesign (T62) is integrated; it needs T61's times and T62's controls.
+Status: ready
+Repository: gamma-theme · Branch: `feature/status-row-live-hours`, stacked on the status row redesign (T62, `feature/status-row-redesign`) until it is integrated; it needs T61's times and T62's controls.
 Verified against: `dev` at `ea7c16b` (2026-12-07)
 Specs: `specs/header-footer.md`: G33 (Store status row), G38 (Hours table)
 
@@ -54,9 +54,10 @@ The row tells a visitor what's true right now ("Open until 5 PM", "Opens tomorro
 - D4: The dropdown shows the selected entry's week, as the footer does, while the status follows today's real hours (Chris, 2026-12-07: the dropdown may preview the holiday week).
 - D5: Today's row is marked by weight and hidden text, not colour, so it doesn't rely on colour alone (G16's highlighted days stay as they are).
 - D6: The dropdown renders the hours table from `blocks/gamma-store-hours.liquid`'s markup rather than a copy, so the footer revamp's restyle of the table (G38, T40) reaches the dropdown too; T40 checks the dropdown with the footer and contact page.
+- D7: The look (M39, Chris 2026-12-07, from the status row design review): the hours cell is a button in T62's ruled-cell look, the status then a 10 px chevron. The dropdown is a Paper panel under the row, aligned to the button's start and 340 px wide (the bar's full width under 750 px), with a 1 px Coal frame and a soft shadow, holding the hours table with the holiday notice above it and today's row in bold. Under 750 px the clock icon goes and the short statuses are the hours' last collapse form; at 320 px the short form, the phone number and the language must fit on one line (checked with A6).
 
 ## Open decisions
-- **The look of the hours button and dropdown**, settled by the status row design review (T62's Open decisions), which covers both. When Chris approves it, record it here, move this item to Decisions and set Status to ready.
+None.
 
 ## Boundaries
 AGENTS.md applies, including its pre-launch allowance.

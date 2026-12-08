@@ -41,6 +41,11 @@
   assign phone = shop.phone | strip
   assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
 
+  capture store_links
+    render 'gamma-store-links', placement: 'row'
+  endcapture
+  assign store_links = store_links | strip
+
   # The holiday notice of the selected entry takes precedence over the merchant's announcement.
   assign announcement = section.settings.announcement | strip
   assign announcement_link = section.settings.announcement_link
@@ -88,9 +93,11 @@
     ref="inner"
   >
     <div class="gamma-status-row__cell gamma-status-row__hours">
-      <span class="svg-wrapper gamma-status-row__icon" aria-hidden="true">
-        {{- 'icon-gamma-clock.svg' | inline_asset_content -}}
-      </span>
+      {%- capture clock -%}
+        <span class="svg-wrapper gamma-status-row__icon" aria-hidden="true">
+          {{- 'icon-gamma-clock.svg' | inline_asset_content -}}
+        </span>
+      {%- endcapture -%}
       {%- if today_value != blank -%}
         {%- liquid
           if closed
@@ -100,96 +107,141 @@
             assign full_text = open_today | append: ' ' | append: today_value
           endif
         -%}
-        <span class="gamma-status-row__text" title="{{ full_text | escape }}">
+        <span class="gamma-status-row__static" title="{{ full_text | escape }}">
+          {{- clock -}}
           <span class="visually-hidden">{{ full_text | escape }}</span>
-          <span class="gamma-status-row__visible" aria-hidden="true">
+          <span aria-hidden="true">
             {%- if closed -%}
-              <span class="gamma-status-row__full">{{ 'gamma_status.closed_today' | t }}</span>
+              <span class="gamma-status-row__long">{{ 'gamma_status.closed_today' | t }}</span>
               <span class="gamma-status-row__short">{{ 'gamma_status.closed' | t }}</span>
             {%- else -%}
-              <span class="gamma-status-row__full gamma-status-row__open-long">{{ open_today }} </span>
-              <span class="gamma-status-row__open-short">{{ 'gamma_status.today' | t }} </span>
+              <span class="gamma-status-row__long">{{ open_today }} </span>
               <span class="gamma-status-row__figures">{{ today_value | escape }}</span>
             {%- endif -%}
           </span>
         </span>
+      {%- elsif hours_url != blank -%}
+        <a class="gamma-status-row__control" href="{{ hours_url }}">
+          {{- clock -}}
+          {{- 'gamma_status.hours_fallback' | t -}}
+        </a>
       {%- else -%}
-        {%- if hours_url != blank -%}
-          <a class="gamma-status-row__link" href="{{ hours_url }}">{{ 'gamma_status.hours_fallback' | t }}</a>
-        {%- else -%}
-          <span>{{ 'gamma_status.hours_fallback' | t }}</span>
-        {%- endif -%}
+        <span class="gamma-status-row__static">
+          {{- clock -}}
+          {{- 'gamma_status.hours_fallback' | t -}}
+        </span>
       {%- endif -%}
     </div>
 
     {%- if phone != blank -%}
       {%- assign call = 'gamma_store.call' | t -%}
       <div class="gamma-status-row__cell gamma-status-row__phone">
-        <a class="gamma-status-row__link" href="tel:{{ phone_digits }}" title="{{ call }} {{ phone | escape }}">
-          <span class="svg-wrapper gamma-status-row__icon gamma-status-row__phone-icon" aria-hidden="true">
+        <a class="gamma-status-row__control" href="tel:{{ phone_digits }}" title="{{ call }} {{ phone | escape }}">
+          <span class="svg-wrapper gamma-status-row__icon" aria-hidden="true">
             {{- 'icon-gamma-phone.svg' | inline_asset_content -}}
           </span>
-          <span class="visually-hidden">{{ call }} {{ phone | escape }}</span>
-          <span class="gamma-status-row__visible" aria-hidden="true">
+          <span class="visually-hidden gamma-status-row__phone-name">{{ call }} {{ phone | escape }}</span>
+          <span class="visually-hidden gamma-status-row__call-name">
+            {{- 'gamma_status.call_short' | t }} {{ phone | escape -}}
+          </span>
+          <span aria-hidden="true">
             <span class="gamma-status-row__call">{{ call }} </span>
             <span class="gamma-status-row__figures gamma-status-row__number">{{ phone | escape }}</span>
+            <span class="gamma-status-row__call-short">{{ 'gamma_status.call_short' | t }}</span>
           </span>
         </a>
       </div>
     {%- endif -%}
 
-    <ul class="gamma-status-row__store-links" role="list">
-      {%- render 'gamma-store-links', placement: 'row' -%}
-    </ul>
+    {%- if store_links != blank -%}
+      <div class="gamma-status-row__cell gamma-status-row__store">
+        <ul class="gamma-status-row__store-links" role="list">
+          {{- store_links -}}
+        </ul>
+        <button
+          type="button"
+          class="gamma-status-row__control gamma-status-row__store-toggle"
+          aria-expanded="false"
+          aria-controls="GammaStatusRowStore-{{ section.id }}"
+        >
+          {{- 'gamma_status.store' | t -}}
+          <span class="svg-wrapper gamma-status-row__caret" aria-hidden="true">
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </span>
+        </button>
+        <ul
+          id="GammaStatusRowStore-{{ section.id }}"
+          class="gamma-status-row__panel gamma-status-row__store-list"
+          role="list"
+        >
+          {{- store_links -}}
+        </ul>
+      </div>
+    {%- endif -%}
 
     {%- if announcement != blank -%}
+      {%- capture new_tab -%}
+        {%- if announcement_external -%}
+          <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
+        {%- endif -%}
+      {%- endcapture -%}
       <div class="gamma-status-row__cell gamma-status-row__announcement">
         {%- if announcement_link != blank -%}
           <a
-            class="gamma-status-row__announcement-text gamma-status-row__link"
+            class="gamma-status-row__control gamma-status-row__announcement-text"
             href="{{ announcement_link }}"
+            title="{{ announcement | escape }}"
             {% if announcement_external %}
               target="_blank" rel="noopener"
             {% endif %}
           >
             {{- announcement | escape -}}
-            {%- if announcement_external -%}
-              <span class="visually-hidden"> {{ 'gamma_store.new_tab' | t }}</span>
-            {%- endif -%}
+            {{- new_tab -}}
           </a>
         {%- else -%}
-          <span class="gamma-status-row__announcement-text">{{ announcement | escape }}</span>
+          <span class="gamma-status-row__announcement-text" title="{{ announcement | escape }}">
+            {{- announcement | escape -}}
+          </span>
         {%- endif -%}
         <button
           type="button"
-          class="gamma-status-row__toggle"
+          class="gamma-status-row__control gamma-status-row__announcement-toggle"
           aria-expanded="false"
-          ref="toggle"
+          aria-controls="GammaStatusRowAnnouncement-{{ section.id }}"
+          title="{{ announcement | escape }}"
+        >
+          <span class="gamma-status-row__words" aria-hidden="true">{{ announcement | escape }}</span>
+          <span class="gamma-status-row__notice">{{ 'gamma_status.notice' | t }}</span>
+          <span class="visually-hidden">{{ announcement | escape }}</span>
+          <span class="svg-wrapper gamma-status-row__caret" aria-hidden="true">
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </span>
+        </button>
+        <div
+          id="GammaStatusRowAnnouncement-{{ section.id }}"
+          class="gamma-status-row__panel gamma-status-row__announcement-panel"
         >
           {{- announcement | escape -}}
-        </button>
-        {%- if announcement_link != blank -%}
-          <a
-            class="gamma-status-row__announcement-link"
-            href="{{ announcement_link }}"
-            title="{{ announcement_label | escape }}"
-            {% if announcement_external %}
-              target="_blank" rel="noopener"
-            {% endif %}
-          >
-            <span class="svg-wrapper gamma-status-row__icon" aria-hidden="true">
-              {%- if announcement_external -%}
-                {{- 'icon-external.svg' | inline_asset_content -}}
-              {%- else -%}
-                {{- 'icon-arrow.svg' | inline_asset_content -}}
-              {%- endif -%}
-            </span>
-            <span class="visually-hidden">
+          {%- if announcement_link != blank %}
+            <a
+              class="gamma-status-row__announcement-link"
+              href="{{ announcement_link }}"
+              {% if announcement_external %}
+                target="_blank" rel="noopener"
+              {% endif %}
+            >
               {{- announcement_label | escape -}}
-              {%- if announcement_external %} {{ 'gamma_store.new_tab' | t }}{% endif -%}
-            </span>
-          </a>
-        {%- endif -%}
+              <span class="svg-wrapper gamma-status-row__link-icon" aria-hidden="true">
+                {%- if announcement_external -%}
+                  {{- 'icon-external.svg' | inline_asset_content -}}
+                {%- else -%}
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                {%- endif -%}
+              </span>
+              {{- new_tab -}}
+            </a>
+          {%- endif -%}
+        </div>
       </div>
     {%- endif -%}
 
@@ -199,12 +251,12 @@
           <input type="hidden" name="language_code" value="{{ other_language.iso_code }}">
           <button
             type="submit"
-            class="gamma-status-row__language-button"
+            class="gamma-status-row__control"
             lang="{{ other_language.iso_code }}"
             title="{{ other_language.endonym_name | capitalize | escape }}"
           >
             <span class="visually-hidden">{{ other_language.endonym_name | capitalize | escape }}</span>
-            <span class="gamma-status-row__visible" aria-hidden="true">
+            <span aria-hidden="true">
               <span class="gamma-status-row__language-name">{{ other_language.endonym_name | capitalize | escape }}</span>
               <span class="gamma-status-row__language-code">{{ other_language.iso_code | split: '-' | first | upcase }}</span>
             </span>
@@ -224,29 +276,26 @@
     requestAnimationFrame(() => {
       if (customElements.get('gamma-status-row')) return;
       delete row.dataset.step;
-      delete row.dataset.cut;
       const style = getComputedStyle(inner);
       const usual = Number.parseInt(style.getPropertyValue('--gamma-status-step'), 10) || 0;
+      let step = Number.parseInt(style.getPropertyValue('--gamma-status-first'), 10) || 0;
       const room = inner.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
       const width = () => {
         let total = 0;
-        for (const cell of inner.children) {
-          const parts = cell.classList.contains('gamma-status-row__store-links') ? cell.children : [cell];
-          for (const part of parts) total += part.getBoundingClientRect().width;
-        }
+        for (const cell of inner.children) total += cell.getBoundingClientRect().width;
         return total;
       };
       row.dataset.measuring = '';
-      let step = 0;
-      for (; step <= 6; step++) {
+      for (; step < 6; step++) {
         row.dataset.step = String(step);
         if (width() <= room + 0.5) break;
       }
-      const cut = step > 6;
-      if (cut) step = 6;
       delete row.dataset.measuring;
-      if (step === usual && !cut) delete row.dataset.step;
-      if (cut) row.dataset.cut = '';
+      if (step === usual) {
+        delete row.dataset.step;
+      } else {
+        row.dataset.step = String(step);
+      }
     });
   })();
 </script>
@@ -256,11 +305,12 @@
      usual step for the width (from the container queries below) doesn't fit the actual text. */
   .gamma-status-row {
     --gamma-status-rule: color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
+    --gamma-status-ink: var(--gamma-color-paper);
 
     display: block;
     position: relative;
     /* Screen-reader text is positioned against the row, outside the inner list's clip; this keeps
-       it from widening the page while the open announcement can still drop below the row. */
+       it from widening the page while the panels can still drop below the row. */
     overflow-x: clip;
     container: gamma-status / inline-size;
     background: var(--gamma-color-coal);
@@ -272,15 +322,17 @@
 
   .gamma-status-row__inner {
     --gamma-status-step: 0;
+    --gamma-status-first: 0;
     --gamma-status-pad: 12px;
 
     display: flex;
-    align-items: stretch;
     block-size: 44px;
     max-inline-size: var(--page-width);
     margin-inline: auto;
-    padding-inline: var(--page-margin);
-    overflow: clip;
+    /* The end cells keep their padding inside the page margin, so their text sits on the margin and
+       their buttons are as wide as any other. */
+    padding-inline: max(0px, calc(var(--page-margin) - var(--gamma-status-pad)));
+    overflow-x: clip;
     white-space: nowrap;
   }
 
@@ -296,499 +348,383 @@
     }
   }
 
-  .gamma-status-row__cell,
-  .gamma-status-row .gamma-store-links__item {
+  /* Each cell's padding is taken by its control, so the whole cell is the target. */
+  .gamma-status-row__inner > *,
+  .gamma-status-row__store-links > li,
+  .gamma-status-row__store-list > li {
     display: flex;
     flex: none;
-    align-items: center;
-    padding-inline: var(--gamma-status-pad);
   }
 
-  .gamma-status-row__cell + .gamma-status-row__cell,
-  .gamma-status-row__cell + .gamma-status-row__store-links .gamma-store-links__item,
-  .gamma-status-row .gamma-store-links__item + .gamma-store-links__item,
-  .gamma-status-row__store-links + .gamma-status-row__cell {
+  .gamma-status-row__inner > * + *,
+  .gamma-status-row__store-links > li + li {
     border-inline-start: 1px solid var(--gamma-status-rule);
   }
 
   /* The flexible space takes its rule on the near side, after the last fact, so the space never
-     reads as part of the cell before it; the cell after the space has no rule of its own. */
-  .gamma-status-row .gamma-status-row__inner > .gamma-status-row__announcement,
-  .gamma-status-row .gamma-status-row__inner > .gamma-status-row__store-links + .gamma-status-row__language {
+     reads as part of the cell before it. */
+  .gamma-status-row__inner > :is(.gamma-status-row__announcement, .gamma-status-row__language) {
     border-inline-start: 0;
   }
 
-  .gamma-status-row .gamma-status-row__store-links .gamma-store-links__item:last-child,
-  .gamma-status-row :is(.gamma-status-row__hours, .gamma-status-row__phone):has(+ .gamma-status-row__store-links:empty) {
+  .gamma-status-row__inner > :not(.gamma-status-row__announcement):has(+ :is(.gamma-status-row__announcement, .gamma-status-row__language)) {
     border-inline-end: 1px solid var(--gamma-status-rule);
   }
 
-  @container gamma-status (width < 750px) {
-    .gamma-status-row :is(.gamma-status-row__hours, .gamma-status-row__phone):has(+ .gamma-status-row__store-links) {
-      border-inline-end: 1px solid var(--gamma-status-rule);
-    }
+  .gamma-status-row__static,
+  .gamma-status-row__control,
+  .gamma-status-row .gamma-store-links__link {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding-block: 0;
+    padding-inline: var(--gamma-status-pad);
   }
 
-  .gamma-status-row__inner > :first-child {
-    padding-inline-start: 0;
-  }
-
-  .gamma-status-row__inner > :last-child {
-    padding-inline-end: 0;
-  }
-
-  .gamma-status-row__store-links {
-    display: none;
+  .gamma-status-row__control,
+  .gamma-status-row .gamma-store-links__link {
+    position: relative;
+    justify-content: center;
+    min-inline-size: 44px;
     margin: 0;
-    padding: 0;
-    list-style: none;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--gamma-motion-frame);
   }
 
-  @media screen and (min-width: 750px) {
-    .gamma-status-row__store-links:not(:empty) {
-      display: flex;
+  /* The header menu's bar, in the row's ink. */
+  .gamma-status-row__control::after,
+  .gamma-status-row .gamma-store-links__link::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--gamma-status-pad);
+    inset-block-end: 0;
+    block-size: 2px;
+    background: var(--gamma-status-ink);
+    transform: scaleX(0);
+    transition: transform var(--gamma-motion-frame) ease;
+  }
+
+  @media (hover: hover) {
+    .gamma-status-row__control:hover,
+    .gamma-status-row .gamma-store-links__link:hover,
+    .gamma-status-row__announcement-link:hover {
+      background: color-mix(in srgb, var(--gamma-status-ink) 9%, transparent);
     }
+
+    .gamma-status-row__control:hover::after,
+    .gamma-status-row .gamma-store-links__link:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .gamma-status-row__control[aria-expanded='true']::after {
+    transform: scaleX(1);
+  }
+
+  .gamma-status-row .gamma-status-row__control:active,
+  .gamma-status-row .gamma-store-links__link:active,
+  .gamma-status-row .gamma-status-row__announcement-link:active {
+    background: color-mix(in srgb, var(--gamma-status-ink) 14%, transparent);
+  }
+
+  .gamma-status-row :is(a, button):focus-visible {
+    outline: var(--gamma-focus-width, 2px) solid var(--gamma-status-ink);
+    outline-offset: -4px;
   }
 
   .gamma-status-row__icon,
   .gamma-status-row .gamma-store-links__icon,
-  .gamma-status-row .gamma-store-links__new-tab {
+  .gamma-status-row .gamma-store-links__new-tab,
+  .gamma-status-row__link-icon {
     inline-size: 16px;
     block-size: 16px;
     flex: none;
   }
 
-  .gamma-status-row__hours,
-  .gamma-status-row__link,
-  .gamma-status-row .gamma-store-links__link {
-    gap: 6px;
+  .gamma-status-row__caret {
+    inline-size: 10px;
+    block-size: 10px;
+    flex: none;
+    transition: rotate var(--gamma-motion-frame) ease;
   }
 
-  .gamma-status-row__link,
-  .gamma-status-row .gamma-store-links__link,
-  .gamma-status-row__language-button,
-  .gamma-status-row__toggle,
-  .gamma-status-row__announcement-link {
-    display: flex;
-    align-items: center;
-    block-size: 100%;
-    min-inline-size: 44px;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .gamma-status-row .gamma-store-links__link,
-  .gamma-status-row__language-button {
-    font-weight: 600;
-  }
-
-  .gamma-status-row__language-button {
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .gamma-status-row__cell > :is(a, form),
-  .gamma-status-row__announcement > :is(a, button) {
-    align-self: stretch;
-  }
-
-  .gamma-status-row__language-form {
-    display: flex;
-  }
-
-  .gamma-status-row__language {
-    margin-inline-start: auto;
-    padding-inline-end: 0;
-  }
-
-  .gamma-status-row__announcement + .gamma-status-row__language {
-    margin-inline-start: 0;
+  [aria-expanded='true'] > .gamma-status-row__caret {
+    rotate: 180deg;
   }
 
   .gamma-status-row__figures {
     font-variant-numeric: tabular-nums;
   }
 
-  /* The icon alone sits in the middle of its 44 px target. */
-  .gamma-status-row .gamma-status-row__phone .gamma-status-row__link {
-    justify-content: center;
-  }
-
-  .gamma-status-row__open-short,
   .gamma-status-row__short,
-  .gamma-status-row__language-code {
+  .gamma-status-row__call-short,
+  .gamma-status-row__call-name,
+  .gamma-status-row__language-code,
+  .gamma-status-row__notice {
     display: none;
   }
 
-  /* The announcement takes the free space, stays on the right and is cut last. */
+  .gamma-status-row .gamma-store-links__link,
+  .gamma-status-row__store-toggle {
+    font-weight: 600;
+  }
+
+  .gamma-status-row__store {
+    position: relative;
+  }
+
+  .gamma-status-row__store-links,
+  .gamma-status-row__store-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gamma-status-row__store-links {
+    display: flex;
+  }
+
+  .gamma-status-row__store-toggle {
+    display: none;
+  }
+
+  /* A panel opens under the row from its button, one at a time, across the header below. */
+  .gamma-status-row-section:has(.gamma-status-row [aria-expanded='true']) {
+    position: relative;
+    z-index: calc(var(--layer-menu-drawer) + 1);
+  }
+
+  .gamma-status-row__panel {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 100%;
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    background: var(--gamma-color-coal);
+    transition: clip-path var(--gamma-motion-link) var(--gamma-motion-ease), visibility 0s var(--gamma-motion-link);
+  }
+
+  [aria-expanded='true'] + .gamma-status-row__panel {
+    visibility: visible;
+    clip-path: inset(0 -32px -32px);
+    transition-delay: 0s;
+  }
+
+  .gamma-status-row__store-list {
+    display: grid;
+    inset-inline-start: 0;
+    min-inline-size: 100%;
+  }
+
+  .gamma-status-row__store-list > li {
+    block-size: 44px;
+  }
+
+  .gamma-status-row__store-list .gamma-store-links__link {
+    flex-grow: 1;
+    justify-content: start;
+  }
+
+  .gamma-status-row__store-list > li + li {
+    border-block-start: 1px solid var(--gamma-status-rule);
+  }
+
+  /* The announcement is centred in the free space and shrinks first. */
   .gamma-status-row__announcement {
     flex: 0 1 auto;
     min-inline-size: 0;
-    margin-inline-start: auto;
+    margin-inline: auto;
     color: color-mix(in srgb, var(--gamma-color-paper) 82%, transparent);
+  }
+
+  .gamma-status-row__language {
+    margin-inline-start: auto;
+  }
+
+  .gamma-status-row__announcement + .gamma-status-row__language {
+    margin-inline-start: 0;
+  }
+
+  .gamma-status-row__language-form {
+    display: flex;
   }
 
   .gamma-status-row__announcement-text {
     display: block;
     align-content: center;
     overflow: hidden;
+    padding-inline: var(--gamma-status-pad);
     text-overflow: ellipsis;
   }
 
-  .gamma-status-row__announcement-text.gamma-status-row__link {
+  a.gamma-status-row__announcement-text,
+  .gamma-status-row__announcement-link {
     text-decoration: underline;
     text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
   }
 
+  .gamma-status-row__announcement-toggle {
+    display: none;
+    min-inline-size: 0;
+  }
+
+  .gamma-status-row__words {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The open announcement spans the bar, its text on the page margin, with its link after it. */
+  .gamma-status-row__announcement-panel {
+    inset-inline: 0;
+    padding-block: 11px;
+    padding-inline: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin)));
+    white-space: normal;
+  }
+
+  /* Padded for its hover box and focus ring; the negative margins keep the text's line. */
+  .gamma-status-row__announcement-link {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin-block: -8px;
+    margin-inline-start: 2px;
+    padding: 8px;
+    color: inherit;
+    vertical-align: bottom;
+    transition: background-color var(--gamma-motion-frame) ease;
+  }
+
   [data-highlight] .gamma-status-row__announcement {
+    --gamma-status-ink: var(--gamma-color-coal);
+
     background: var(--gamma-color-signal);
     color: var(--gamma-color-coal);
     font-weight: 700;
-    padding-inline-end: var(--gamma-status-pad);
   }
 
-  [data-highlight] .gamma-status-row__announcement,
-  [data-highlight] .gamma-status-row__announcement + .gamma-status-row__cell {
-    border-inline-start: 0;
+  [data-highlight] .gamma-status-row__announcement-panel {
+    background: var(--gamma-color-signal);
   }
 
-  .gamma-status-row__toggle,
-  .gamma-status-row__announcement-link {
-    display: none;
-  }
-
+  /* While measuring, a whole announcement counts at its whole width and a cut one at the width kept
+     for its first words. */
   .gamma-status-row[data-measuring] .gamma-status-row__announcement {
     flex-shrink: 0;
   }
 
-  /* A cut announcement becomes a disclosure: the button opens over the whole row. */
-  .gamma-status-row[data-cut] .gamma-status-row__announcement-text {
+  .gamma-status-row[data-measuring]:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__announcement {
+    max-inline-size: 13em;
+  }
+
+  /* Step 1: the store links fold into their button. */
+  .gamma-status-row[data-step]:not([data-step='0']) .gamma-status-row__store-links {
     display: none;
   }
 
-  .gamma-status-row[data-cut] .gamma-status-row__toggle {
-    display: block;
-    min-inline-size: 0;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    text-overflow: ellipsis;
-    cursor: pointer;
-  }
-
-  .gamma-status-row[data-cut] .gamma-status-row__announcement-link {
+  .gamma-status-row[data-step]:not([data-step='0']) .gamma-status-row__store-toggle {
     display: flex;
-    justify-content: center;
-    flex: none;
-    position: relative;
-    z-index: 2;
   }
 
-  .gamma-status-row[data-cut] .gamma-status-row__toggle[aria-expanded='true'] {
-    position: absolute;
-    z-index: 1;
-    inset: 0 0 auto;
-    min-block-size: 100%;
-    padding-block: 11px;
-    padding-inline: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin))) calc(max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin))) + 52px);
-    background: var(--gamma-color-coal);
-    white-space: normal;
-  }
-
-  /* While open, the link button keeps its place at the row's end, beside the open text. */
-  .gamma-status-row[data-cut]:has(.gamma-status-row__toggle[aria-expanded='true']) .gamma-status-row__announcement-link {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin)));
-    block-size: 44px;
-    inline-size: 44px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .gamma-status-row[data-cut]:has(.gamma-status-row__toggle[aria-expanded='true']) .gamma-status-row__announcement-link {
-      block-size: 40px;
-    }
-  }
-
-  [data-highlight][data-cut] .gamma-status-row__toggle[aria-expanded='true'] {
-    background: var(--gamma-color-signal);
-  }
-
-  .gamma-status-row :is(a, button):focus-visible {
-    outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-paper);
-    outline-offset: -4px;
-  }
-
-  [data-highlight] .gamma-status-row__announcement :is(a, button):focus-visible {
-    outline-color: var(--gamma-color-coal);
-  }
-
-  /* Step 1: shorter hours label. */
-  .gamma-status-row:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__open-long {
+  /* Step 2: the language code. */
+  .gamma-status-row[data-step]:not([data-step='0'], [data-step='1']) .gamma-status-row__language-name {
     display: none;
   }
 
-  .gamma-status-row:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4']) .gamma-status-row__open-short {
+  .gamma-status-row[data-step]:not([data-step='0'], [data-step='1']) .gamma-status-row__language-code {
     display: inline;
   }
 
-  /* Step 2: the number without "Call us". */
-  .gamma-status-row:is([data-step='2'], [data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__call {
+  /* Step 3: the announcement cut to its button. */
+  .gamma-status-row:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__announcement-text {
     display: none;
   }
 
-  /* Step 3: language code. */
-  .gamma-status-row:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__language-name {
+  .gamma-status-row:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__announcement-toggle {
+    display: flex;
+  }
+
+  /* Step 4: the number without "Call us". */
+  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__call {
     display: none;
   }
 
-  .gamma-status-row:is([data-step='3'], [data-step='4'], [data-step='5'], [data-step='6']) .gamma-status-row__language-code {
+  /* Step 5: the hours' short form. */
+  .gamma-status-row:is([data-step='5'], [data-step='6']) .gamma-status-row__long {
+    display: none;
+  }
+
+  .gamma-status-row:is([data-step='5'], [data-step='6']) .gamma-status-row__short {
     display: inline;
   }
 
-  /* Step 4: external store links (directions) to their icon; the label stays for screen readers. */
-  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .gamma-status-row:is([data-step='4'], [data-step='5'], [data-step='6']) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-    display: none;
-  }
-
-  /* Step 5: the clock with the hours only. */
-  .gamma-status-row:is([data-step='5'], [data-step='6']) .gamma-status-row__hours .gamma-status-row__full {
-    display: none;
-  }
-
-  .gamma-status-row:is([data-step='5'], [data-step='6']) .gamma-status-row__hours .gamma-status-row__short {
-    display: inline;
-  }
-
-  /* Step 6: the phone to its icon. */
-  .gamma-status-row[data-step='6'] .gamma-status-row__phone .gamma-status-row__visible {
-    display: none;
-  }
-
-  /* The phone keeps its icon: « Appelez-nous » and the number, then the number (step 2), then the
-     icon alone (step 6). */
-
-
-  /* The usual step per row width, measured in each language with the store's real text and fonts
-     (evidence r3.mjs, written by r3-generate.py), used until the script measures. Without scripts
-     these are the only steps, and a long announcement is cut with an ellipsis. Below 750 px the
-     store links leave the row, so the steps restart. */
-
-  @container gamma-status (width < 319px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 6;
+  /* Under 750 px the store links leave the row for the phone menu, the clock and phone icons go
+     (the status and the number are the labels), a cut announcement is its "Notice" label and, with
+     one, the row starts from step 3; step 6 then shows "Call" for the number. */
+  @container gamma-status (width < 750px) {
+    .gamma-status-row__inner:has(> .gamma-status-row__announcement) {
+      --gamma-status-first: 3;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
+    .gamma-status-row__store,
+    .gamma-status-row__icon,
+    .gamma-status-row__words {
       display: none;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
+    .gamma-status-row__notice {
       display: inline;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    .gamma-status-row__inner > :not(.gamma-status-row__announcement):has(+ .gamma-status-row__store) {
+      border-inline-end: 1px solid var(--gamma-status-rule);
     }
 
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
+    .gamma-status-row[data-step='6'] .gamma-status-row__inner:has(> .gamma-status-row__announcement) :is(.gamma-status-row__number, .gamma-status-row__phone-name) {
       display: none;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: none;
-    }
-  }
-
-  @container gamma-status (319px <= width < 393px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 5;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
+    .gamma-status-row[data-step='6'] .gamma-status-row__inner:has(> .gamma-status-row__announcement) :is(.gamma-status-row__call-short, .gamma-status-row__call-name) {
       display: inline;
     }
   }
 
-  @container gamma-status (393px <= width < 395px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 3;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
-      display: inline;
+  @container gamma-status (width < 400px) {
+    .gamma-status-row__inner {
+      --gamma-status-pad: 8px;
     }
   }
 
-  @container gamma-status (395px <= width < 485px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 2;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-  }
-
-  @container gamma-status (485px <= width < 529px) {
+  /* The usual step per row width, measured in both languages with three store links and no
+     announcement, used until the script measures; without scripts these are the only steps. */
+  @container gamma-status (750px <= width < 1000px) {
     .gamma-status-row:not([data-step]) .gamma-status-row__inner {
       --gamma-status-step: 1;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
+    .gamma-status-row:not([data-step]) .gamma-status-row__store-links {
       display: none;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
+    .gamma-status-row:not([data-step]) .gamma-status-row__store-toggle {
+      display: flex;
     }
   }
 
-  @container gamma-status (750px <= width < 789px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 5;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (789px <= width < 850px) {
+  @container gamma-status (width < 490px) {
     .gamma-status-row:not([data-step]) .gamma-status-row__inner {
       --gamma-status-step: 4;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
+    .gamma-status-row:not([data-step]) .gamma-status-row__language-name,
+    .gamma-status-row:not([data-step]) .gamma-status-row__announcement-text,
     .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
       display: none;
     }
 
@@ -796,582 +732,67 @@
       display: inline;
     }
 
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: none;
+    .gamma-status-row:not([data-step]) .gamma-status-row__announcement-toggle {
+      display: flex;
     }
   }
 
-  @container gamma-status (850px <= width < 857px) {
+  @container gamma-status (width < 370px) {
     .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 3;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (857px <= width < 953px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 2;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-  }
-
-  @container gamma-status (953px <= width < 1000px) {
-    .gamma-status-row:not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 1;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (width < 344px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 6;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: none;
-    }
-  }
-
-  @container gamma-status (344px <= width < 385px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
       --gamma-status-step: 5;
     }
 
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
+    .gamma-status-row:not([data-step]) .gamma-status-row__long {
       display: none;
     }
 
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
+    .gamma-status-row:not([data-step]) .gamma-status-row__short {
       display: inline;
     }
   }
 
-  @container gamma-status (385px <= width < 396px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 3;
+  /* Without scripts the folded store links open while their button or their list is hovered or
+     focused, and the announcement is its text, cut with an ellipsis. */
+  @media (scripting: none) {
+    .gamma-status-row__store-toggle:is(:hover, :focus) + .gamma-status-row__panel,
+    .gamma-status-row__store-list:is(:hover, :focus-within) {
+      visibility: visible;
+      clip-path: inset(0 -32px -32px);
+      transition-delay: 0s;
     }
 
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
+    .gamma-status-row-section:has(.gamma-status-row__store-toggle:is(:hover, :focus), .gamma-status-row__store-list:is(:hover, :focus-within)) {
+      position: relative;
+      z-index: calc(var(--layer-menu-drawer) + 1);
+    }
+
+    .gamma-status-row .gamma-status-row__inner .gamma-status-row__announcement-toggle {
       display: none;
     }
 
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
+    .gamma-status-row .gamma-status-row__inner .gamma-status-row__announcement-text {
+      display: block;
     }
   }
 
-  @container gamma-status (396px <= width < 441px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 2;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (441px <= width < 474px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 1;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (474px <= width < 750px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 0;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (750px <= width < 819px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 4;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (819px <= width < 833px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 3;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (833px <= width < 882px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 2;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (882px <= width < 918px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 1;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
-    }
-  }
-
-  @container gamma-status (width >= 918px) {
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__inner {
-      --gamma-status-step: 0;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-long {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__open-short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__call {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-name {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__language-code {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__label {
-      position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-store-links__link[data-kind='external'] .gamma-store-links__new-tab {
-      display: flex;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__full:not(.gamma-status-row__open-long) {
-      display: inline;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__hours .gamma-status-row__short {
-      display: none;
-    }
-
-    .gamma-status-row:lang(en):not([data-step]) .gamma-status-row__phone .gamma-status-row__visible {
-      display: inline;
+  @media (prefers-reduced-motion: reduce) {
+    .gamma-status-row__control::after,
+    .gamma-status-row .gamma-store-links__link::after,
+    .gamma-status-row__caret,
+    .gamma-status-row__panel {
+      transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .gamma-status-row__inner {
+    .gamma-status-row__inner,
+    .gamma-status-row__panel {
       border-block-end: 1px solid CanvasText;
+    }
+
+    .gamma-status-row__control::after,
+    .gamma-status-row .gamma-store-links__link::after {
+      background: CanvasText;
     }
   }
 {% endstylesheet %}
@@ -1391,13 +812,14 @@
     {
       "type": "text",
       "id": "announcement",
-      "label": "t:gamma_status.announcement"
+      "label": "t:gamma_status.announcement",
+      "info": "t:gamma_status.announcement_info"
     },
     {
       "type": "checkbox",
       "id": "announcement_highlight",
       "label": "t:gamma_status.announcement_highlight",
-      "default": false
+      "default": true
     },
     {
       "type": "url",
