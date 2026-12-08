@@ -57,6 +57,7 @@ States and performance
 - D3: No Horizon file is edited.
 - D4 (Q48, Chris, 2026-12-04): the split hero is a new Gamma section. Horizon's `media-with-content` puts the media first on phones, has no 520 px height or 4:3 phone ratio (its height is in `svh` only) and sets no `loading`, `fetchpriority` or `sizes` on its image.
 - D5 (Chris, 2026-12-07): on phones the hero photograph becomes a muted background behind the heading and search, instead of a 4:3 photograph below them. The wash is an overlay, not the image's opacity, so the photograph stays the LCP element.
+- D6 (Chris, 2026-12-07): the home page preloads the `h1` font's face (Oswald 500) beside the body font's, in `snippets/stylesheets.liquid` and with the same system-font guard, because the hero heading re-wrapped when Oswald arrived (CLS 0.0258 in French at 1440 px). The preload's lab cost is measured in the batch session's final performance pass.
 
 ## Open decisions
 None.
@@ -98,6 +99,7 @@ None.
 
 ## Review
 - Round 1 (fresh reviewer, code against the plan on `af04843`): no correctness gaps. Notes taken into the rendered checks: at 390 px confirm the hero photograph, not the heading, is the LCP element in both languages; Oswald isn't preloaded, so measure CLS from the hero at 390 and 768 px in French in case the heading's swap moves the photograph. Progress and Status were behind the code; updated with the next commit.
+- Batch acceptance on `6ae4aac` (evidence `gamma-scs-handoff/design-review/2026-12-07-e909bbf-batch-acceptance/`): A9 failed on the hero heading's re-wrap when Oswald arrived (CLS 0.0258 French and 0.0229 English at 1440 px, 0.0113 French at 768 px), fixed by D6; at 200% zoom on a 390 px window the heading split « Équipement », fixed with a 1.75rem heading below 300 CSS px. Both wait for the batch session's recheck.
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T37), store data item 9; `specs/storefront-pages.md`: G29; `decisions.md`: Q48.

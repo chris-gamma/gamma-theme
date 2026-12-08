@@ -126,7 +126,7 @@ Within one screen the home page says that Location Gamma sells, rents and repair
 
 `feature/design-home` (T11, `6ec0787`): the original rendering, whose promotions section, editorial panels and section heading block the revamp keeps.
 
-The revamp (T37) is planned: [revamp-home.md](../revamp-home.md), with its hero LCP measured after the font preload (T49).
+The revamp (T37) is in review: [revamp-home.md](../revamp-home.md). The home page preloads the `h1` font's face as well as the body font's (Chris, 2026-12-07), so the hero heading doesn't re-wrap when Oswald arrives; its LCP and that preload's cost are measured after the body font preload (T49).
 
 ## G31 — Business-information pages
 
