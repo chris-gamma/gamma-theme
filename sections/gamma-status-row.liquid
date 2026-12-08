@@ -1,12 +1,13 @@
 {%- liquid
-  # Today's hours come from the same entry as the hours tables.
+  # The notice comes from the entry the hours tables show; today's hours from the entry whose times
+  # apply today, which is the regular one while a dated exception previews a later week.
   capture selection
     render 'gamma-store-hours-entry'
   endcapture
   assign parts = selection | strip | split: '|'
   assign hours_handle = parts[1]
-  assign today_handle = hours_handle
-  assign today = 'now' | date: '%A' | downcase
+  assign today_handle = parts[3]
+  assign today = parts[4]
 
   assign notice = blank
   if hours_handle != blank

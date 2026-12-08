@@ -1,5 +1,6 @@
 {%- doc -%}
-  Selects the store_hours entry that every hours placement shows and outputs `source|handle|notes`.
+  Selects the store_hours entry that every hours placement shows and outputs
+  `source|handle|notes|today_handle|today`.
 
   Precedence: a usable override from Theme settings > Store hours, then the dated exception whose
   display window contains the evaluation time, then the configured regular entry. `source` is
@@ -14,6 +15,11 @@
   notice, which states its dates. When the loop may not include every entry, exceptions can't be
   checked safely and the contact message is shown.
 
+  The selected entry is what the hours tables show. Its times apply today unless it's a dated
+  exception and today isn't in the Monday-to-Sunday week (shop time) holding its window's last
+  moment: then the regular entry's times apply. `today_handle` is the entry whose times apply on
+  the evaluation date (blank when none is usable) and `today` that date's weekday (`monday` …).
+
   @param {number} [at] - Evaluation time in Unix seconds. Defaults to the render time; set it only to verify timing.
 {%- enddoc -%}
 
@@ -24,8 +30,12 @@
 
   if at != blank
     assign now = at | plus: 0
+    assign today = now | date: '%A' | downcase
+    assign this_week = now | date: '%G-%V'
   else
     assign now = 'now' | date: '%s' | plus: 0
+    assign today = 'now' | date: '%A' | downcase
+    assign this_week = 'now' | date: '%G-%V'
   endif
 
   assign digits = '0,1,2,3,4,5,6,7,8,9' | split: ','
@@ -33,6 +43,7 @@
   assign handle = ''
   assign notes = ''
   assign blocked = false
+  assign best_finish = 0
 
   # 1. Manual override, regardless of its dates.
   assign entry = settings.gamma_hours_override
@@ -128,6 +139,7 @@
         assign best_handle = entry_handle
         assign best_length = length
         assign best_start = start
+        assign best_finish = finish
       endif
     endfor
 
@@ -165,8 +177,21 @@
     endif
   endif
 
-  # 3. Regular schedule.
+  # The exception's times apply only in the week of its window's last moment.
+  assign today_handle = handle
+  assign needs_regular = false
   if source == 'none' and blocked == false
+    assign needs_regular = true
+  elsif source == 'exception'
+    assign last_week = best_finish | minus: 1 | date: '%G-%V'
+    if last_week != this_week
+      assign today_handle = ''
+      assign needs_regular = true
+    endif
+  endif
+
+  # 3. Regular schedule.
+  if needs_regular
     assign entry = settings.gamma_hours_regular
     assign regular_handle = ''
     if entry == blank
@@ -186,12 +211,15 @@
       endif
     endif
 
-    if regular_handle != blank
-      assign source = 'regular'
-      assign handle = regular_handle
+    if source == 'none'
+      if regular_handle != blank
+        assign source = 'regular'
+        assign handle = regular_handle
+      endif
     endif
+    assign today_handle = regular_handle
   endif
 
   assign notes = notes | remove_first: ','
-  echo source | append: '|' | append: handle | append: '|' | append: notes
+  echo source | append: '|' | append: handle | append: '|' | append: notes | append: '|' | append: today_handle | append: '|' | append: today
 -%}
