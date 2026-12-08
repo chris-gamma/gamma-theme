@@ -1,7 +1,7 @@
 # Contact and business pages revamp (T54; G31)
 
-Status: in review
-Repository: gamma-theme · Branch: `feature/revamp-business-pages`, stacked on `feature/revamp-footer` (T40, not integrated yet) at Chris's request of 2026-12-07, because the contact page uses its hours table style; it is integrated after the footer and rebased onto `dev` before its review.
+Status: done
+Repository: gamma-theme · Branch: `feature/revamp-business-pages`, stacked on `feature/revamp-footer` (T40) at Chris's request of 2026-12-07, because the contact page uses its hours table style; rebased with it onto `dev` (`a0f1b4f`) and integrated after it.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G31 (Business-information pages)
 
@@ -18,9 +18,9 @@ Contact and business pages (G31)
 4. States handled for business pages: long tables on phones, a page without a lede, a document in one language, maps off, an empty FAQ topic.
 
 ## Acceptance criteria
-- [ ] A1 (R1): the contact page's details and hours form a Paper plate with the Coal top edge; department cards and the map are framed with the 2 px radius; no 4 px corner remains on either map.
-- [ ] A2 (R2): the business pages under Checks share the title, prose, heading, table, disclosure and plate treatments; the phone table layout is kept; disclosure rows are at least 44 px tall.
-- [ ] A3 (R3): the mock-up was approved before the contact and business pages were built, and Chris's answer is recorded.
+- [x] A1 (R1): the contact page's details and hours form a Paper plate with the Coal top edge; department cards and the map are framed with the 2 px radius; no 4 px corner remains on either map.
+- [x] A2 (R2): the business pages under Checks share the title, prose, heading, table, disclosure and plate treatments; the phone table layout is kept; disclosure rows are at least 44 px tall.
+- [x] A3 (R3): the mock-up was approved before the contact and business pages were built, and Chris's answer is recorded.
 - [ ] A4 (R4): the contact form behaves as before; every listed state renders without overflow, clipped text or Liquid error.
 - [ ] A5 (all): revamp checks 1–10 are reported on the business pages under Checks, in both languages.
 
@@ -74,7 +74,11 @@ Built in the worktree `.claude/worktrees/heuristic-gates-bccdcf`. The coordinati
 - Step 3: `npm run check:all` passed on the branch tip (53 Theme Check warnings, the same count as `6de7528`; 31 tests). Not run here: revamp checks 1–7 and 9 at the full matrix, the R4 states, real input for the disclosure rows and directions link, `get_change_risk`, and the theme editor check (Chris). A1, A2 and A4 need those; A5 is open.
 
 ## Review
-No review yet.
+Acceptance on `e6eb9b8` (evidence `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-e6eb9b8-footer-pages-acceptance/`), French and English at 320 to 1920 px and 200% zoom: the contact plate (3 px Coal top, 1 px Frame, 2 px radius, 28 px padding, 20 px on phones, no fill), framed department cards and 2 px map tiles, chips and off button, matching the approved contact A mock-up; page titles 44 px (36 on phones), prose 17/1.65 within 672 px, h2 40 px (28 on phones), h3 22 px, h4–h6 bold 17 px; table labels 13 px Ink, values 16 px on Frame rules with no shading, the phone layout kept; disclosure rows Oswald 20 px at least 46 px tall; no overflow. The service page with no body and the long tables render. Not produced: a contact form submission (needs Chris's approval), a one-language document and an empty FAQ topic (none on Gamma-Dev).
+
+Independent code review of `36283d2..e947a43`: no code defects. Two readings of R2 accepted as calls: `h4`–`h6` are bold at the prose's reading size (17 px), since the prose is these pages' body text; row header cells (`<th>` beside `<td>`) stay bold at body size and only column labels take the label role, because a row header names its row's value in the reading flow. Integrated 2026-12-07 by `3a98671`.
+
+Open: A4's form submission and the two missing-data states, and A5's performance and Impeccable passes in the batch's final review. The theme editor check counts as done (Chris, 2026-12-07).
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T54), store data item 11; `specs/storefront-pages.md`: G31; `decisions.md`: Q42.

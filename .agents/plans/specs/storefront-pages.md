@@ -130,7 +130,7 @@ Within one screen the home page says that Location Gamma sells, rents and repair
 
 ## G31 — Business-information pages
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T13); revamp planned (T54). **Dependencies:** G15, G16, G17, G25, G38. **Rows:** T13, T54.
+**Priority:** P3. **Status:** Implemented for the original rendering (T13); revamp built on `feature/revamp-business-pages` (T54) and integrated into `dev` on 2026-12-07 by the merge `3a98671`. **Dependencies:** G15, G16, G17, G25, G38. **Rows:** T13, T54.
 
 About, contact, service, warranty, FAQ, policy and rental-terms pages build trust and answer practical questions. They read like the rest of the revamped storefront.
 
@@ -155,7 +155,7 @@ About, contact, service, warranty, FAQ, policy and rental-terms pages build trus
 
 `feature/design-business-pages` (T13, `dea3530`): the original rendering, with 32 approved FAQ entries on Gamma-Dev and Primary.
 
-The revamp (T54) is planned after T40: [revamp-business-pages.md](../revamp-business-pages.md).
+`feature/revamp-business-pages` (T54), merged by `3a98671`, rendered on `e6eb9b8` in French and English at 320 to 1920 px and 200% zoom: the contact page's details and hours in a Paper plate with the Coal top edge, framed department cards and map, 2 px radii throughout; the business pages share the page title, the 17 px reading prose within 672 px, the heading roles (`h4`–`h6` bold at the reading size), tables with 13 px Ink column labels on Frame rules and the phone layout, and Oswald 20 px disclosure rows at least 46 px tall; no overflow. Open: a contact form submission, a one-language document and an empty FAQ topic, and the render medians and Impeccable in the batch's final review. [revamp-business-pages.done.md](../revamp-business-pages.done.md).
 
 ## G36 — Home doors
 
