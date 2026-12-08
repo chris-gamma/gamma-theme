@@ -1731,8 +1731,10 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   min-block-size: 48px;
 }
 
+/* The field keeps its height when the button wraps under it (below 300 px). */
 .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
   inline-size: 0;
+  min-block-size: 46px;
   padding-block: 0;
   padding-inline: 14px;
   font-size: 1rem;
