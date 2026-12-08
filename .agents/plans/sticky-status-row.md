@@ -1,6 +1,6 @@
 # Status row sticks with the header (T60)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `feature/sticky-status-row` from current `dev`, after the header font fix (T49, `fix/header-font-swap`) is integrated, since both change how the status row and header paint.
 Verified against: `dev` at `ea7c16b` (2026-12-07)
 Specs: `specs/header-footer.md`: G33 (Store status row), G30 (Header, mega menu and footer)
@@ -20,11 +20,11 @@ From 750 px, customers keep the store's status, phone and store links in view wh
 ## Acceptance criteria
 - [ ] A1 (R1): at 750, 768, 1024, 1280, 1440 and 1920 px wide in French and English, on the home page, a collection page and a product page, scrolling from the top to the bottom keeps the row directly above the header at the top of the window, footer included, with no gap or overlap (measured: row bottom equals header top within 1 px). Shown by: rendered-check screenshots at the top, mid-page and at the footer, with the measurements.
 - [ ] A2 (R1): at 390 px and 749 px in both languages the row scrolls away and the header sticks as on `dev`. Shown by: rendered-check at both widths.
-- [ ] A3 (R2): with the header's sticky setting changed to "scroll-up" in the theme editor on the development theme, the row scrolls away and the header behaves as on `dev`; the setting is restored afterwards. Shown by: the editor check and a read-back of the setting.
+- [x] A3 (R2): with the header's sticky setting changed to "scroll-up" in the theme editor on the development theme, the row scrolls away and the header behaves as on `dev`; the setting is restored afterwards. Shown by: the editor check and a read-back of the setting.
 - [ ] A4 (R3): with the page scrolled to the middle, each mega menu panel opens directly under the header, and a panel taller than the window ends inside it, at 1024×768, 1366×768 and 1440×900 in both languages; the product page's sticky column and the collection filters sit under the header, not under the row; following the skip links (to `#MainContent`, and to `#ResultsList` on a collection and the search page) and tabbing to a link low on the page leave the target and the focused link visible below the header. The header's `data-sticky-state` changes as on `dev` when the page scrolls. Shown by: rendered-check measurements of each element's top against the header's bottom.
 - [ ] A5 (R4): with the page scrolled, the cart drawer, menu drawer (touch at 1024 px), search dialog and privacy preferences cover the row and its backdrop dims it; a long test announcement cut at 1024 px opens across the stuck row and closes by Escape and a click elsewhere. Shown by: rendered-check interaction with real input.
 - [ ] A6 (R5): layout shift attributed to the row or header is 0 on cold loads at 768, 1024 and 1440 px in both languages, and a performance trace while scrolling shows no new script tasks from the row. Shown by: the T49 cold-load scripts and a DevTools trace.
-- [ ] A7 (R6): `npm run check:all` passes; any Horizon file edit carries a `Gamma:` comment and is listed in `README.md`.
+- [x] A7 (R6): `npm run check:all` passes; any Horizon file edit carries a `Gamma:` comment and is listed in `README.md`.
 
 ## Out of scope
 - The status row's look, collapse and announcement behaviour (T62), live hours (T63) and the mega menu's fit (T64).
@@ -61,7 +61,9 @@ AGENTS.md applies, including its pre-launch allowance.
   - New: `#MainContent` and `#ResultsList` get a scroll margin of the row and header, so the skip links land below both (on `dev` they land under the header).
   - Unchanged: the mega menu panels (inside the header; T44's cap already counts the row), `blocks/_header-menu.liquid`'s clip and 80vh cap (relative to the header), the account dialog (placed from the header's measured bottom by `assets/header.js`), `snippets/section.liquid` and `sections/hero.liquid` (`--header-group-height`, which includes the row), `assets/base.css`'s transparent-header offsets (Gamma's header isn't transparent), the transparent header's pagination rule, and the quick-add dialog's sticky details (inside the dialog, not under the page's header).
   - The collection filters don't stick on `dev` (only the phone drawer's title row and the foot actions do, inside the drawer), so nothing changes there. The search dialog, cart drawer and privacy banner are top-layer dialogs; the menu drawer is inside the header section, which paints after the row at the same layer.
-- Not run yet, because the machine is held quiet for the header font fix's sweeps: `npm run check:all`, the rendered checks (A1–A5) and the cold loads and trace (A6). The spec update (step 3) waits for them.
+- `npm run check:all` passes on `56da014`: Theme Check has no errors and the same 53 warnings as `dev`, none in this branch's files; types, the 31 unit tests and whitespace pass (A7).
+- A3 done by Chris in the theme editor (2026-12-07).
+- The rendered checks (A1, A2, A4, A5) and the cold loads and trace (A6) run in the integration pass, after the rebase onto the header font fix. The spec update (step 3) follows them.
 
 ## Review
 No review yet.
