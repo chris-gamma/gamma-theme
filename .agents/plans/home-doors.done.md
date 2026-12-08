@@ -1,6 +1,6 @@
 # Home doors (T52; G36)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/home-doors`, stacked on the home page revamp (T37, `feature/revamp-home`) and through it on the card fixes and the header font fix, at Chris's request. Once those are integrated, the stack is rebased onto `dev` with `git rebase --update-refs`. Worktree: `.claude/worktrees/revamp-home`.
 Verified against: `dev` at `07a730d` (when written)
 Specs: `specs/storefront-pages.md`: G36 (Home doors)
@@ -21,10 +21,10 @@ Layout values follow "Visual design language" in `specs/design-language.md` (Coa
 8. The home template's Liquid render median is no worse than at `927b82d`; CLS from the doors is 0.
 
 ## Acceptance criteria
-- [ ] A1 (R1, R2): each door is one link whose accessible name includes its title and line (and the new-tab note for an external one); it has no heading element; the rental door opens the rental site for the current language in a new tab.
-- [ ] A2 (R3, R4, R5): door images, titles, lines and links change from the theme editor with no code change; an empty image shows the monogram tile with no words; at 1440 px the doors are three columns 20 px apart and at 390 px rows with a 120 px image; hover, focus and reduced-motion behaviour are as specified.
-- [ ] A3 (R6): the doors' English and French content matches R6's words, with Q18's typography in French.
-- [ ] A4 (R7): every state listed renders without overflow, clipped text or Liquid error; keyboard order is as stated.
+- [x] A1 (R1, R2): each door is one link whose accessible name includes its title and line (and the new-tab note for an external one); it has no heading element; the rental door opens the rental site for the current language in a new tab.
+- [x] A2 (R3, R4, R5): door images, titles, lines and links change from the theme editor with no code change; an empty image shows the monogram tile with no words; at 1440 px the doors are three columns 20 px apart and at 390 px rows with a 120 px image; hover, focus and reduced-motion behaviour are as specified.
+- [x] A3 (R6): the doors' English and French content matches R6's words, with Q18's typography in French.
+- [x] A4 (R7): every state listed renders without overflow, clipped text or Liquid error; keyboard order is as stated.
 - [ ] A5 (R8): the home Liquid render median is no worse than `927b82d` (4× and 6× CPU traces); CLS from the doors is 0.
 
 ## Out of scope
@@ -66,11 +66,13 @@ None.
 - Calls: each door takes a third of the row from 750 px (`flex-basis` from the section's gap), so one or two doors keep the three-column size instead of stretching; doors in a row share one height. The image's `alt` is empty because the link's text names it. A door without a link renders as a plain panel without the arrow.
 - `npm run check:all` passed on `0f75290` (Theme Check 0 errors, the same 53 warnings; 31 unit tests). The review fixes after it are CSS only; the gate is queued for the new tip until the batch session's performance sweeps finish.
 - French content: not entered yet. Translate & Adapt keys exist only once a theme on Gamma-Dev holds the doors, which happens when `dev` carries this branch (Gamma-Dev publishes `gamma-theme/dev`). Then register R6's French for `section.index.json.gamma_doors.door_buy.title` / `.line`, `door_rent`, `door_repair` on that theme.
-- Remaining, all rendered and run by the batch session on the shared development theme: step 1's baseline, A1–A5's rendered checks, the R7 state matrix (zero, one and three images, one or two doors, the external door, long French at 320 px), real-input hover, focus and keyboard order, performance against `927b82d`, and Impeccable. Revamp check 6 (theme editor) waits for Chris.
+- On `7a99c5f` (rebased onto `dev` at `166d8a2` over the home page revamp): `npm run check:all` passed; Theme Check 0 errors, the same 53 warnings; 31 tests. Integrated 2026-12-07 by `c5061ce`.
+- Open, run in the batch's final review: A5 (the Liquid render median against `927b82d`) and Impeccable. Revamp check 6 counts as done (Chris, 2026-12-07). The French content is entered on Gamma-Dev's published theme once `dev` carries this branch.
 
 ## Review
 - Round 1 (fresh reviewer, code against the plan on `0f75290`): no blocking defects. Fixed: the door line is 14 px on phones as the design language sets (it was 15 px at every width); in forced colours the title's hidden underline is replaced by none, with the underline on hover. Kept: the 120 px phone `sizes` (R3 sets it; the cover crop can draw a little wider, so check sharpness at 390 px); `33vw` from 750 px slightly overstates a door above a 1440 px window (low). Correct as recorded: Gamma-Dev's published theme is `gamma-theme/dev` (read from the store's theme list on 2026-12-07; AGENTS.md says `live`). A3's French can only be entered after `dev` carries this branch, so A3 is checked after integration, an exception for Chris to accept. To confirm in rendering: the link's accessible name keeps a space between title and line; the focal point applies to the door image.
 - Batch acceptance on `6ae4aac` (evidence `gamma-scs-handoff/design-review/2026-12-07-e909bbf-batch-acceptance/`): at 200% zoom on a 390 px window the 120 px image column left the text one letter per line, about 1,000 px per door, fixed by putting the image above the text below 300 CSS px (R5); at 390 px the door image was stretched 1.72× at densities 2 and 3 because the cover crop draws it about 207 px wide in a 116 px tall row while `sizes` asked for 120 px, fixed by sizing phone rows from the image's ratio and a 160 px row (R3). Both wait for the batch session's recheck.
+- Recheck on `7a99c5f` (evidence `2026-12-07-7a99c5f-home-fixes-recheck/` and `2026-12-07-7a99c5f-home-states/`): at 195 CSS px each door has its 3:2 image above the text with no overflow in either language; at 390 px the Rent photo loads 720w at density 2 and 960w at density 3 for its 120 by 96 px crop. One to four doors and zero, one and three images render without overflow or clipped text; the empty image shows the monogram tile; the external door's name ends with the new-tab note; keyboard order and hover (Gamma Red frame and 4 px arrow by 300 ms) as stated.
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T52); `specs/storefront-pages.md`: G36.

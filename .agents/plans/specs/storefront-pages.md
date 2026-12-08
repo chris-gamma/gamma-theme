@@ -159,7 +159,7 @@ The revamp (T54) is planned after T40: [revamp-business-pages.md](../revamp-busi
 
 ## G36 — Home doors
 
-**Priority:** P3. **Status:** Planned (T52). **Dependencies:** G15, G25. Gate 2 feature F5. **Rows:** T52 ([home-doors.md](../home-doors.md)).
+**Priority:** P3. **Status:** Built on `feature/home-doors` (T52) and integrated into `dev` on 2026-12-07 by the merge `c5061ce`. **Dependencies:** G15, G25. Gate 2 feature F5. **Rows:** T52 ([home-doors.done.md](../home-doors.done.md)).
 
 The home page shows at its front door the three things Gamma does, buy, rent and repair, as photographs a customer can follow.
 
@@ -181,7 +181,7 @@ The home page shows at its front door the three things Gamma does, buy, rent and
 
 ### Verification
 
-Not built yet (T52).
+`feature/home-doors` (T52), merged by `c5061ce`, rendered on `6ae4aac` and `7a99c5f` in French and English: each door is one link named by its title and line (with the new-tab note for the rental site, which opens in the current language), with no heading; the product card's 3 px Coal top line and frame, turning Gamma Red with the title underlined, the arrow moving 4 px and the image zooming on hover, still under reduced motion; three columns 20 px apart at 1440 px, rows with a 120 px image at 390 px, and the image above the text at 200% zoom on a 390 px window; the phone image sized for its cover crop (720w at density 2); one to four doors and zero to three images without overflow; the monogram tile without an image. `npm run check:all` passed on `7a99c5f` with the 53 known warnings and 31 tests. Open: the Liquid render median against `927b82d`, and Impeccable, in the batch's final review.
 
 ## G37 — Ad band
 
