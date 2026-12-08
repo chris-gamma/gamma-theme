@@ -1,6 +1,6 @@
 # Header and status row: no shift on a cold load (T49)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/header-font-swap` from `dev`; it lands before the home page (T37), whose LCP check needs the font preload.
 Verified against: `dev` at `ea7c16b`, the branch at `86cabb1` (2026-12-07)
 Specs: `specs/header-footer.md`: G30 (requirement 10 and the "CLS 0 from the header" criterion), G33 (requirement 10 and the row's layout-shift criterion)
