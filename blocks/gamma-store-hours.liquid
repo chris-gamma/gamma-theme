@@ -168,9 +168,13 @@
     font-weight: var(--font-weight-bold, 700);
   }
 
-  /* Very narrow columns, such as 320 px at 200% zoom, stack each day above its hours. */
-  @container (max-width: 16rem) {
+  /*
+    Very narrow columns, such as 320 px at 200% zoom, stack each day above its hours. The caption stays a
+    full-width block so its rule spans the column.
+  */
+  @container (max-width: 14rem) {
     .gamma-hours__table,
+    .gamma-hours__caption,
     .gamma-hours__table tbody,
     .gamma-hours__row,
     .gamma-hours__day,
