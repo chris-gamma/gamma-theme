@@ -47,7 +47,9 @@
 
 {%- liquid
   assign ad = ad | strip
-  assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+  # On phones the photograph is washed behind the text, so half the viewport's width is sharp enough
+  # and keeps the LCP download small.
+  assign image_sizes = '(min-width: 750px) 50vw, 50vw'
   assign image_fetchpriority = 'high'
   assign hero_class = ''
   if ad != blank
@@ -55,7 +57,7 @@
     unless section.settings.photo_behind
       # The photograph shows on phones only, so desktop fetches its smallest width.
       assign hero_class = hero_class | append: ' gamma-split-hero--photo-phones'
-      assign image_sizes = '(min-width: 750px) 1px, 100vw'
+      assign image_sizes = '(min-width: 750px) 1px, 50vw'
       if ad contains 'class="gamma-ad-plate__art"'
         assign image_fetchpriority = 'auto'
       endif
