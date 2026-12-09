@@ -1437,6 +1437,34 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   --icon-opacity: 1;
 }
 
+/* The bar's More button opens the drawer, so it is framed like a filter but has no caret. */
+.facets--horizontal .facets__overflow-list::part(more-button) {
+  box-sizing: border-box;
+  min-block-size: var(--gamma-buy-control-height);
+  padding-block: 0;
+  padding-inline: 16px;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-tile);
+  font-family: var(--font-body--family);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold, 700);
+  line-height: inherit;
+  letter-spacing: inherit;
+  transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control);
+}
+
+.facets--horizontal .facets__overflow-list::part(more-button):hover {
+  border-color: var(--gamma-color-coal);
+  background-color: var(--gamma-color-concrete);
+}
+
+.facets--horizontal .facets__overflow-list::part(more-button):focus-visible {
+  outline: var(--focus-outline-width) solid currentcolor;
+  outline-offset: var(--focus-outline-offset);
+}
+
 /* The drawer's sort row is one framed control: its label, then the native select. */
 .facets--drawer .sorting-filter__container {
   min-block-size: var(--gamma-buy-control-height);
@@ -1472,6 +1500,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 @media (forced-colors: active) {
   .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
+  .facets--horizontal .facets__overflow-list::part(more-button),
   .facets--drawer .sorting-filter__container {
     border-color: ButtonText;
   }
