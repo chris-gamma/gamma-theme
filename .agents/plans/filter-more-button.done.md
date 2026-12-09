@@ -1,6 +1,6 @@
 # The filter bar's « Plus » button framed like the filters (T71)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/filter-more-button` from current `dev`
 Verified against: `dev` at `1a1cbef` (2026-12-08)
 Specs: `specs/products.md`: G39's filters; `specs/design-language.md`: filter controls

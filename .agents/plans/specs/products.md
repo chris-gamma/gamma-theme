@@ -227,7 +227,7 @@ Prototype: `templates/collection.json` and five specialized templates hid vendor
 
 ## G39 — Typed specifications and filters
 
-**Priority:** P1. **Status:** Built on `feature/spec-filters` (T56) and integrated into `dev` on 2026-12-07 by the merge `a0af485`. **Dependencies:** G02, G07, G09, G12. **Rows:** T56, S11; plan [spec-filters.done.md](../spec-filters.done.md).
+**Priority:** P1. **Status:** Built on `feature/spec-filters` (T56) and integrated into `dev` on 2026-12-07 by the merge `a0af485`. **Dependencies:** G02, G07, G09, G12. **Rows:** T56, T71, S11; plan [spec-filters.done.md](../spec-filters.done.md).
 
 Customers narrow a collection or search by the facts that decide a purchase: gas or battery, the battery system, engine size, tool only or set, on sale, and the fit of chains and bars. Those facts are stored once as typed fields, so the same values drive the filters, the specification table and the key specifications in both languages.
 
@@ -254,3 +254,5 @@ Customers narrow a collection or search by the facts that decide a purchase: gas
 ### Verification
 
 `feature/spec-filters` (T56), merged by `a0af485`, rendered on `de1cfb6` in French and English at 320, 390, 768 and 1440 px: the collection filters in R8's order with French labels and values, configuration filtering to set products and set variants, combined filters, clearing and history, the specialized templates' hidden filters, and typed rows first in the specification table (« 50,2 cm³ », « 4 po ») following the variant with the product's as fallback. Open: search shows no engine size, pitch or gauge filter on Gamma-Dev (its search filter index). [spec-filters.done.md](../spec-filters.done.md). Gamma-Dev on 2026-12-05: `custom.battery_system` and the category metafields `shopify.power-source` and `shopify.battery-type` exist; specifications are text only, and the reference product `stihl-gta-26-battery-pruning-saw-set` has its bar length, gauge and pitch as text entries.
+
+`fix/filter-more-button` (T71), merged by `e481e0a`: the desktop filter bar's « Plus » / "More" button is framed like the filter buttons (the same border, Tile background, bold 17 px Inter and 52 px height, the whole box clickable, the same hover and focus ring) at 990, 1280 and 1440 px in French and English; click, Enter and Space open the drawer and Escape returns focus to it; it is absent when every filter fits. At 990 px the bar shows one filter fewer than before (availability and price), since the framed button is wider.
