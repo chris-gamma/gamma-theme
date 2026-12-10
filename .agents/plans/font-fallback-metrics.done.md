@@ -1,6 +1,6 @@
 # Metric-matched fallback fonts instead of preloads (T70)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/font-fallback-metrics` from current `dev`
 Verified against: `dev` at `eadca79` (2026-12-08)
 Specs: `specs/header-footer.md`: G30 requirement 10 and G33 requirement 10, with their layout-shift criteria
