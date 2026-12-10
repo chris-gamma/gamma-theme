@@ -1,0 +1,173 @@
+{%- doc -%}
+  Declares local fallback faces sized to the theme's web fonts and puts them in Horizon's font stacks,
+  between each web font and its fallback families, so text painted before a web font arrives takes the
+  same room as the web font. `snippets/stylesheets.liquid` renders it once on every layout. A family
+  with no entry below keeps Horizon's stack.
+
+  @example
+  {% render 'gamma-font-fallbacks' %}
+{%- enddoc -%}
+
+{%- comment -%}
+  One entry per web font face and local font: family | weight | local font | size-adjust |
+  ascent-override | descent-override | line-gap-override | the zero's size-adjust | its
+  ascent-override | their descent-override | the local font's full and PostScript names.
+  size-adjust is the web font's width over the local font's for the theme's English and French strings,
+  as Chromium lays them out at 16px (Inter's optical sizing makes it narrower at larger sizes). The
+  overrides are the web font's ascent, descent and line gap (its OS/2 typo metrics, which it flags for
+  use) divided by size-adjust, which scales them, then raised by a few hundredths of a percent where
+  needed so the line box rounds to the same pixel height as the web font's. Liberation Sans and Nimbus
+  Sans share Arial's widths, and their Narrow cuts Arial Narrow's. The local font's weight is the nearest
+  to the web font's look; Oswald falls back to a wide font only where no narrow one exists.
+
+  Each local font also gets a face for `0` alone, first in the stack after the web font, sized so its `0`
+  matches the web font's. `ch` units take the width of that `0`, so a box measured in `ch` keeps its
+  width while the web font loads; other digits keep the face sized for average width. Its overrides keep
+  the same ascent and descent as the other face.
+
+  Inter is wider for its size below 16px, so small text such as the status row's has its own faces, sized
+  on the row's strings at 13 and 14px, in `--gamma-font-body-small--family`. Same fields, without the zero.
+{%- endcomment -%}
+{%- capture gamma_font_fallbacks -%}
+  Inter | 400 | Arial | 105.69% | 91.68% | 22.83% | 0% | 113.11% | 85.65% | 21.33% | Arial, ArialMT, Liberation Sans, LiberationSans, Nimbus Sans, NimbusSans-Regular;
+  Inter | 400 | Roboto | 106.08% | 91.35% | 22.74% | 0% | 111.93% | 86.55% | 21.56% | Roboto, Roboto Regular, Roboto-Regular;
+  Inter | 700 | Arial | 101.46% | 95.52% | 23.78% | 0% | 120.83% | 80.18% | 19.97% | Arial Bold, Arial-BoldMT, Liberation Sans Bold, LiberationSans-Bold, Nimbus Sans Bold, NimbusSans-Bold;
+  Inter | 700 | Roboto | 107.87% | 89.86% | 22.38% | 0% | 117.13% | 82.71% | 20.6% | Roboto Bold, Roboto-Bold;
+  Oswald | 500 | Arial Narrow | 98.91% | 120.63% | 29.21% | 0% | 117.13% | 101.86% | 24.67% | Arial Narrow Bold, ArialNarrow-Bold, Liberation Sans Narrow Bold, LiberationSansNarrow-Bold, Nimbus Sans Narrow Bold, NimbusSansNarrow-Bold;
+  Oswald | 500 | Roboto Condensed | 97.27% | 122.67% | 29.7% | 0% | 106.83% | 111.68% | 27.05% | Roboto Condensed Medium, RobotoCondensed-Medium;
+  Oswald | 500 | Arial | 81.07% | 147.18% | 35.65% | 0% | 96.04% | 124.22% | 30.1% | Arial Bold, Arial-BoldMT, Liberation Sans Bold, LiberationSans-Bold, Nimbus Sans Bold, NimbusSans-Bold;
+  Oswald | 500 | Roboto | 86.2% | 138.41% | 33.52% | 0% | 93.1% | 128.15% | 31.05% | Roboto Bold, Roboto-Bold
+{%- endcapture -%}
+{%- capture gamma_font_fallbacks_small -%}
+  Inter | 400 | Arial | 104.75% | 92.48% | 23.03% | 0% | Arial, ArialMT, Liberation Sans, LiberationSans, Nimbus Sans, NimbusSans-Regular;
+  Inter | 400 | Roboto | 105.91% | 91.47% | 22.78% | 0% | Roboto, Roboto Regular, Roboto-Regular;
+  Inter | 700 | Arial | 102.41% | 94.59% | 23.55% | 0% | Arial Bold, Arial-BoldMT, Liberation Sans Bold, LiberationSans-Bold, Nimbus Sans Bold, NimbusSans-Bold;
+  Inter | 700 | Roboto | 108.68% | 89.14% | 22.19% | 0% | Roboto Bold, Roboto-Bold
+{%- endcapture -%}
+
+{%- liquid
+  assign entries = gamma_font_fallbacks | split: ';'
+  assign small_entries = gamma_font_fallbacks_small | split: ';'
+  assign roles = 'body,subheading,heading,accent' | split: ','
+  assign used_families = '|'
+  for role in roles
+    assign font_setting = 'type_[role]_font' | replace: '[role]', role
+    assign used_families = used_families | append: settings[font_setting].family | append: '|'
+  endfor
+-%}
+
+{% style %}
+  {%- for entry in entries -%}
+    {%- liquid
+      assign fields = entry | split: '|'
+      assign family = fields[0] | strip
+      assign family_key = '|' | append: family | append: '|'
+      assign local_names = fields[10] | split: ','
+      capture src
+        for local_name in local_names
+          assign name = local_name | strip
+          echo 'local("' | append: name | append: '")'
+          unless forloop.last
+            echo ', '
+          endunless
+        endfor
+      endcapture
+    -%}
+    {%- if used_families contains family_key %}
+    @font-face {
+      font-family: "{{ family }} fallback {{ fields[2] | strip }}";
+      font-style: normal;
+      font-weight: {{ fields[1] | strip }};
+      src: {{ src }};
+      size-adjust: {{ fields[3] | strip }};
+      ascent-override: {{ fields[4] | strip }};
+      descent-override: {{ fields[5] | strip }};
+      line-gap-override: {{ fields[6] | strip }};
+    }
+    @font-face {
+      font-family: "{{ family }} zero {{ fields[2] | strip }}";
+      font-style: normal;
+      font-weight: {{ fields[1] | strip }};
+      src: {{ src }};
+      unicode-range: U+0030;
+      size-adjust: {{ fields[7] | strip }};
+      ascent-override: {{ fields[8] | strip }};
+      descent-override: {{ fields[9] | strip }};
+      line-gap-override: {{ fields[6] | strip }};
+    }
+    {%- endif -%}
+  {%- endfor %}
+  {%- for entry in small_entries -%}
+    {%- liquid
+      assign fields = entry | split: '|'
+      assign family = fields[0] | strip
+      assign local_names = fields[7] | split: ','
+      capture src
+        for local_name in local_names
+          assign name = local_name | strip
+          echo 'local("' | append: name | append: '")'
+          unless forloop.last
+            echo ', '
+          endunless
+        endfor
+      endcapture
+    -%}
+    {%- if family == settings.type_body_font.family %}
+    @font-face {
+      font-family: "{{ family }} small {{ fields[2] | strip }}";
+      font-style: normal;
+      font-weight: {{ fields[1] | strip }};
+      src: {{ src }};
+      size-adjust: {{ fields[3] | strip }};
+      ascent-override: {{ fields[4] | strip }};
+      descent-override: {{ fields[5] | strip }};
+      line-gap-override: {{ fields[6] | strip }};
+    }
+    {%- endif -%}
+  {%- endfor %}
+
+  :root:root {
+    {%- for role in roles -%}
+      {%- liquid
+        assign font_setting = 'type_[role]_font' | replace: '[role]', role
+        assign font = settings[font_setting]
+        assign zeros = ''
+        assign stack = ''
+        for entry in entries
+          assign fields = entry | split: '|'
+          assign family = fields[0] | strip
+          if family == font.family
+            assign local_font = fields[2] | strip
+            assign zero_face = '"[family] zero [local]", ' | replace: '[family]', family | replace: '[local]', local_font
+            assign fallback = '"[family] fallback [local]", ' | replace: '[family]', family | replace: '[local]', local_font
+            unless stack contains fallback
+              assign zeros = zeros | append: zero_face
+              assign stack = stack | append: fallback
+            endunless
+          endif
+        endfor
+      -%}
+      {%- if stack != blank %}
+    --font-{{ role }}--family: {{ font.family }}, {{ zeros }}{{ stack }}{{ font.fallback_families }};
+      {%- endif -%}
+    {%- endfor %}
+    {%- liquid
+      assign font = settings.type_body_font
+      assign stack = ''
+      for entry in small_entries
+        assign fields = entry | split: '|'
+        assign family = fields[0] | strip
+        if family == font.family
+          assign local_font = fields[2] | strip
+          assign small_face = '"[family] small [local]", ' | replace: '[family]', family | replace: '[local]', local_font
+          unless stack contains small_face
+            assign stack = stack | append: small_face
+          endunless
+        endif
+      endfor
+    -%}
+    {%- if stack != blank %}
+    --gamma-font-body-small--family: {{ font.family }}, {{ stack }}{{ font.fallback_families }};
+    {%- endif %}
+  }
+{% endstyle %}
