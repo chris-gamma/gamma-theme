@@ -134,7 +134,15 @@ for (const [pname, p] of Object.entries(PROFILES)) {
     for (let i = 1; i <= runs; i++) {
       const load1 = +os.loadavg()[0].toFixed(2);
       const sep = page.includes('?') ? '&' : '?';
-      const r = await measure(p, `${STORE}${page}${sep}preview_theme_id=${THEME}&pb=0`);
+      let r;
+      try {
+        r = await measure(p, `${STORE}${page}${sep}preview_theme_id=${THEME}&pb=0`);
+      } catch (err) {
+        // A load that never finishes is recorded and left out of the medians; the pass carries on.
+        results.push({ profile: pname, path: page, run: i, cpu: p.cpu, load1, busy: load1 > LOAD_MAX, error: err.message });
+        console.log(pname, page, i, 'failed:', err.message);
+        continue;
+      }
       const rec = { profile: pname, path: page, run: i, cpu: p.cpu, load1, busy: load1 > LOAD_MAX, ...r };
       results.push(rec);
       console.log(pname, page, i, JSON.stringify({ title: r.title.slice(0, 30), ttfb: r.ttfb, fcp: r.fcp, lcp: r.lcp, cls: r.cls, tbt: r.tbt, kb: r.kb, waited: r.waited, hitLimit: r.hitLimit, load1, lcpEl: (r.lcpEl || '').slice(0, 90) }));
@@ -151,11 +159,13 @@ const ended = new Date();
 console.log(`\nSummary: ${started.toTimeString().slice(0, 8)}–${ended.toTimeString().slice(0, 8)}, ${Math.round((ended - started) / 1000)} s, phone CPU ${PROFILES.phone.cpu}x, load limit ${LOAD_MAX}`);
 for (const [pname] of Object.entries(PROFILES)) {
   for (const page of paths) {
-    const rs = results.filter((r) => r.profile === pname && r.path === page);
+    const rs = results.filter((r) => r.profile === pname && r.path === page && !r.error);
+    if (!rs.length) continue;
     const kb = rs.map((r) => Object.entries(r.kb).filter(([t]) => t !== 'prefetch').reduce((a, [, x]) => a + x, 0));
     console.log(`${pname} ${page}: ${rs.length} loads; FCP ${span(rs.map((r) => r.fcp))}, LCP ${span(rs.map((r) => r.lcp))}, CLS ${median(rs.map((r) => r.cls * 1000)) / 1000}, TBT ${median(rs.map((r) => r.tbt))}, KB ${median(kb)} plus ${median(rs.map((r) => r.kb.prefetch || 0))} prefetched`);
   }
 }
 const limited = results.filter((r) => r.hitLimit).length;
 const busy = results.filter((r) => r.busy).length;
-console.log(`Flagged: ${limited} of ${results.length} loads hit their limit; ${busy} of ${results.length} ran above load ${LOAD_MAX}.`);
+const failed = results.filter((r) => r.error).length;
+console.log(`Flagged: ${limited} of ${results.length} loads hit their limit; ${busy} of ${results.length} ran above load ${LOAD_MAX}${failed ? `; ${failed} failed` : ''}.`);
