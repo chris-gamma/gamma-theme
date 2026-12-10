@@ -41,16 +41,31 @@ node scripts/lab-perf.mjs <evidence>/lab-after.json 10 / /products/<handle> /col
 ```
 
 Loads each page from Shopify's CDN (`preview_theme_id` of the development theme, not the preview's proxy)
-in a fresh browser profile, as a phone (390x844, touch, 4x CPU, 562 ms RTT, 1.26 Mbps) and as a desktop
-(1440x900, no throttling). It records FCP, LCP and its element, CLS, total blocking time, requests and
-bytes by type. `STORE` and `THEME` default to Gamma-Dev and the preview's theme; the storefront password
-comes from `SHOPIFY_FLAG_STORE_PASSWORD` and is never printed.
+as a phone (390x844, touch, 4x CPU, 562 ms RTT, 1.26 Mbps) and as a desktop (1440x900, no throttling). It
+records FCP, LCP and its element, CLS, total blocking time, requests and bytes by type, then prints the
+medians, the flagged loads and how long the pass took. `STORE` and `THEME` default to Gamma-Dev and the
+preview's theme; the storefront password comes from `SHOPIFY_FLAG_STORE_PASSWORD` and is never printed.
+
+One browser serves the pass, but every load is cold: a new tab, no cache, and only the cookies the password
+unlock left. A load ends once the network, LCP and long tasks have been quiet for 2 s (phone) or 1 s
+(desktop), and at most 12 s or 5 s after the load event; a load that reaches that limit is flagged
+(`hitLimit`). `CPU=6` slows the phone's CPU 6x instead of 4x. Each load records the 1-minute load average
+and is flagged (`busy`) above `LOAD_MAX`, half the logical cores by default. The checkout's scripts,
+styles and fonts that the page prefetches arrive long after the load, so their bytes are counted apart as
+`prefetch` and depend on when the load ended; compare the other types.
 
 - Server timing is noisy: take medians of 10 runs per page and profile before comparing; three runs
   mislead.
 - The phone network profile is harsher than Lighthouse's mobile one, so absolute numbers sit above
   Lighthouse's. Keep the settings fixed between baseline and branch and compare only like with like.
 - A load that returns the password page or a 401 isn't a measurement: check the recorded `title`.
+- Run passes on a quiet machine, one at a time, and rerun a pass with busy loads.
+- An earlier baseline can stand in for measuring it again when it was taken the same day with the same
+  script and settings and its load was recorded. Measure the baseline build once more at the end as a
+  drift check: if its medians land within the earlier runs' range plus the plan's allowance, keep the
+  earlier runs; if not, measure both builds again back to back.
+- A comparison can stop at 5 runs per build when the two builds' ranges don't overlap and their medians
+  are more than twice the allowance apart. Otherwise take 10.
 
 ## Images
 
