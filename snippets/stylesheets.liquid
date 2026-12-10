@@ -1,19 +1,7 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
-{%- comment -%} Gamma: preload the body font's regular face so text doesn't reflow when it arrives. {%- endcomment -%}
-{%- unless settings.type_body_font.system? %}
-  {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
-{%- endunless %}
-{%- comment -%} Gamma: on the home page, also preload the h1 font's face so the hero heading doesn't re-wrap when it arrives. {%- endcomment -%}
-{%- if request.page_type == 'index' -%}
-  {%- liquid
-    assign h1_font_setting = 'type_[font]_font' | replace: '[font]', settings.type_font_h1
-    assign h1_font = settings[h1_font_setting]
-  -%}
-  {%- unless h1_font.system? or h1_font == blank or h1_font_setting == 'type_body_font' %}
-    {{ h1_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
-  {%- endunless %}
-{%- endif %}
+{%- comment -%} Gamma: local fallback faces sized to the web fonts, so text doesn't move when the fonts arrive. {%- endcomment -%}
+{%- render 'gamma-font-fallbacks' %}
 {{ 'gamma-branding.css' | asset_url | stylesheet_tag }}
 {%- comment -%} Gamma: the design tokens that come from theme settings, which gamma-branding.css reads. {%- endcomment -%}
 {%- render 'gamma-tokens' %}
