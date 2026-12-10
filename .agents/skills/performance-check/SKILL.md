@@ -59,6 +59,13 @@ styles and fonts that the page prefetches arrive long after the load, so their b
 - The phone network profile is harsher than Lighthouse's mobile one, so absolute numbers sit above
   Lighthouse's. Keep the settings fixed between baseline and branch and compare only like with like.
 - A load that returns the password page or a 401 isn't a measurement: check the recorded `title`.
+- Run passes on a quiet machine, one at a time, and rerun a pass with busy loads.
+- An earlier baseline can stand in for measuring it again when it was taken the same day with the same
+  script and settings and its load was recorded. Measure the baseline build once more at the end as a
+  drift check: if its medians land within the earlier runs' range plus the plan's allowance, keep the
+  earlier runs; if not, measure both builds again back to back.
+- A comparison can stop at 5 runs per build when the two builds' ranges don't overlap and their medians
+  are more than twice the allowance apart. Otherwise take 10.
 
 ## Images
 

@@ -1,6 +1,6 @@
 # Faster lab runs (T65)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `chore/faster-lab-runs` from current `dev`, after the header font fix (T49) is integrated.
 Verified against: `dev` at `b1aa254` (2026-12-07)
 Specs: none
@@ -53,7 +53,17 @@ AGENTS.md applies, including its pre-launch allowance.
 3. Update the skill's guidance (A6), then run `npm run check:all` (A7).
 
 ## Progress
-Not started.
+Implemented and in review. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-10-855dc9b-faster-lab-runs/` (`times.log` for each pass's start, end and load; a JSON file and log per pass; `summarize.mjs`; `lab-perf-old.mjs`, `lab-perf-old-split.mjs` and `lab-perf-new.mjs`, the copies run). All on `dev` at `855dc9b`, theme 190789222636, load 0.1–1.1 throughout.
+- The new script reuses the open connections between loads, as the old one did after its unlock. Shop's sign-in frame keeps its document request open, so frame documents don't count toward "quiet". The page prefetches the checkout's scripts, styles and fonts after the load event, and on the phone profile they arrive for more than 14 s; the old script's `js` and `css` bytes held however much of that arrived before its fixed wait ended (desktop `css` 77–132 KB on one build). Prefetched requests are now counted as `prefetch`, apart from the page's own bytes.
+- A1 (met, with the byte comparison against the old script with only that split added, `old-2`): FCP and LCP medians, old → new, phone 3502 → 3558 and 3742 → 3826 ms, desktop 536 → 562 and 672 → 688 ms. Page bytes by type equal (`other` 48 → 47 KB); page total 1293 phone, 989 → 988 desktop. Without the split (`old-1`), `js` and `css` aren't comparable: 947 and 1336 KB of `js` against the page's 437.
+- A2 (met): 574 s (`old-2`; 578 s `old-1`) → 183 s for 10 runs of `/` on both profiles, no load hitting its limit.
+- A3 (met): `LIMIT=300`, 20 of 20 loads flagged, and the summary says so.
+- A4 (met): `CPU=6`, 5 runs, `cpu: 6` on every phone load; phone FCP 3604 against 3558 ms at 4×, LCP 4060 against 3826, TBT 2004 against 1100.
+- A5 (met): `LOAD_MAX=0.01`, 4 of 4 loads flagged busy, counted in the summary.
+- A6: guidance written in the skill; read-back is for review.
+- A7 (met): `npm run check:all` passed after the script change (Theme Check 52 warnings, no errors; 48 tests).
+- `CPU` sets the phone's rate only, as R4 says; the copy used on the header font fix slowed desktop too, so its desktop figures at 6× aren't comparable with this script's.
+- The preview was stopped; the development theme holds `dev`'s files.
 
 ## Review
 No review yet.
