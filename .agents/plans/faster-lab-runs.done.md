@@ -1,6 +1,6 @@
 # Faster lab runs (T65)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `chore/faster-lab-runs` from current `dev`, after the header font fix (T49) is integrated.
 Verified against: `dev` at `b1aa254` (2026-12-07)
 Specs: none
