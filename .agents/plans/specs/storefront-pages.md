@@ -70,7 +70,7 @@ T9, T25, T26 and T28, merged into `dev` (T9 as `286a4d8`, T26 as `ebcef59`, T28 
 
 ## G28 — Cart
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T10, T29); revamp planned (T39). **Dependencies:** G11, G20, G25. **Rows:** T10, T29, T39.
+**Priority:** P3. **Status:** Implemented; revamp integrated (T39). **Dependencies:** G11, G20, G25. **Rows:** T10, T29, T39.
 
 The cart confirms what the customer is buying and what it earns. In the drawer, the total and Payer stay in view however long the cart is.
 
@@ -81,21 +81,21 @@ The cart confirms what the customer is buying and what it earns. In the drawer, 
 3. One scroller in the drawer: the lines, then the note, the discount field and the ship-together notice in one framed group, then a summary pinned to the foot holding the total (label Inter 18 px bold, value in the figure role at 30 px), the tax line and Payer as the one primary button (56 px, Inter 19 px bold). With a cart-level discount, the subtotal and discount lines sit above the total. The pinned Paper summary replaces the original Concrete summary band.
 4. Cart page: the same line and summary treatment, the summary as a plate beside the lines from 990 px and below them on narrower screens. The page wasn't mocked in revision G: a short mock-up precedes its build. The empty cart keeps its compact notice of menu links (Theme settings > Cart: `gamma_empty_cart_menu`, `_en`, `_fr`).
 5. The discount button is secondary. Native cart sections, section re-rendering, quantity rules, discount display, the note field and accelerated checkout stay; no new cart state.
-6. `snippets/cart-summary.liquid` (`.cart-actions` at `:44-218`, the notice at `:255`), rendered by both drawer and page, takes a marked `part` parameter rendering either the actions and notice or the totals and checkout (everything when absent, so the cart page is unchanged), and `snippets/cart-drawer.liquid` renders the two parts in the scroller and the pinned summary. These two marked edits are justified because CSS can't reorder them without breaking reading order; everything else is scoped CSS and the existing marks in `snippets/cart-products.liquid` and `snippets/cart-summary.liquid`.
+6. `snippets/cart-summary.liquid` (`.cart-actions` at `:44-218`, the notice at `:255`), rendered by both drawer and page, takes a marked `part` parameter rendering either the actions and notice or the totals and checkout (everything when absent, so the cart page is unchanged), and `snippets/cart-drawer.liquid` renders the two parts in the scroller and the pinned summary. These two marked edits, and the docking threshold in the existing marked drawer edits (M38), are justified because CSS can't reorder them without breaking reading order; everything else is scoped CSS and the existing marks in `snippets/cart-products.liquid` and `snippets/cart-summary.liquid`.
 7. Edge cases: mixed in-stock and backordered lines, several notices on one line, discounts and compare-at prices, long French product and option names, more than 50 lines, the note open, the empty cart with and without its menu, the drawer at 320 px and docked at 1440 px.
 
 ### Acceptance criteria
 
-- [ ] In the drawer the total and Payer stay visible while the lines, note and discount scroll, at every width and at 200% zoom.
-- [ ] Line notices keep their order under their line; remove is a named 44 px button; the stepper is 52 px.
-- [ ] Quantity changes, removal, discounts, notes, Quick Add into the cart and the checkout handoff behave as before.
-- [ ] The revamp checks pass on the nine-line test cart, a one-line cart and the empty cart, page and drawer.
+- [x] In the drawer the total and Payer stay visible while the lines, note and discount scroll, at every width and at 200% zoom.
+- [x] Line notices keep their order under their line; remove is a named 44 px button; the stepper is 52 px.
+- [x] Quantity changes, removal, discounts, notes, Quick Add into the cart and the checkout handoff behave as before.
+- [x] The revamp checks pass on the nine-line test cart, a one-line cart and the empty cart, page and drawer.
 
 ### Verification
 
 `feature/design-cart` (T10, `6c40706`) and `feature/design-controls` (T29, `152ed8a`): the original rendering, which the revamp replaces in place.
 
-The revamp (T39) is planned: [revamp-cart.md](../revamp-cart.md).
+`feature/revamp-cart` (T39), integrated as `8030111`, whose tree `e911b73` passed `npm run check:all` (no Theme Check errors, 52 known Horizon warnings, 59 tests); its theme files are those reviewed at `783e17d`. Passed on Gamma-Dev in both languages from 320 to 1920 px and at 200% zoom, on the nine-line, one-line, 51-line and empty carts: the drawer's summary pinned whenever it fits below the header and reachable when it doesn't, including after a resize, zoom or discount with the drawer open (Chromium, Firefox and WebKit); no horizontal scroll at 320 px; quantity, removal, note, discount (valid and invalid), Quick Add into the cart and the section re-render with unique IDs; the checkout handoff without submission; keyboard order; forced colours; cart render time no slower than `927b82d` (31 against 33 ms on nine lines); Impeccable's detector, polish and harden with nothing to change. Drawers dock beside the page from 1294 px, so the page beside the 34rem drawer stays at least 750 px wide (M38). Accepted limitations: the theme editor check is Chris's and still open; the cart page's phone LCP and blocking time are later than `927b82d`, a gap already on `dev` (the branch matches `dev`); the empty cart's render time can't be read with the lab script; when the summary is taller than the drawer allows (400% zoom), the keyboard scrolls it with Page Up or the arrows; Horizon's note and discount toggles keep their "+" when open, and its drawer slides under reduced motion. Kept on Gamma-Dev: the order discount code `REVAMPCART10` (until 2027-03-01). Plan: [revamp-cart.done.md](../revamp-cart.done.md).
 
 ## G29 — Home page
 

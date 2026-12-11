@@ -129,7 +129,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 7. Storefront design language | [G25](design-language.md#g25--design-language-foundation) | Design language foundation | P3 | G04, G08, G19 | Implemented; revamp foundation integrated (T34) |
 | 7. Storefront design language | [G26](storefront-pages.md#g26--collections-search-and-the-collection-list) | Collections, search and the collection list | P3 | G12, G14, G25 | Implemented; revamp integrated (T36) |
 | 7. Storefront design language | [G27](storefront-pages.md#g27--product-page) | Product page | P3 | G07, G08, G09, G10, G20, G25 | Implemented; revamp integrated (T38) |
-| 7. Storefront design language | [G28](storefront-pages.md#g28--cart) | Cart | P3 | G11, G20, G25 | Implemented; revamp planned (T39) |
+| 7. Storefront design language | [G28](storefront-pages.md#g28--cart) | Cart | P3 | G11, G20, G25 | Implemented; revamp integrated (T39) |
 | 7. Storefront design language | [G29](storefront-pages.md#g29--home-page) | Home page | P3 | G13, G15, G19, G25, G36, G37 | Implemented; revamp planned (T37) |
 | 7. Storefront design language | [G30](header-footer.md#g30--header-mega-menu-and-footer) | Header, mega menu and footer | P3 | G03, G04, G05, G13, G15, G16, G17, G25, G33–G35, G38 | Implemented; header revamp integrated (T35), its fixes T43, T44, T47–T49 and T57; footer revamp planned (T40) |
 | 7. Storefront design language | [G31](storefront-pages.md#g31--business-information-pages) | Business-information pages | P3 | G15, G16, G17, G25, G38 | Implemented; revamp planned (T54) |
