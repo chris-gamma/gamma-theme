@@ -75,15 +75,17 @@ class ProductInformationAccordion extends Component {
   }
 
   /**
-   * Whether this accordion reports loading, restores and failures for its product: the first one showing,
-   * or the first one when none shows, so the customer sees one message.
+   * Whether this accordion reports loading, restores and failures for its product: the last one showing,
+   * or the last one when none shows, so the customer sees one message where the variant's rows change,
+   * below Gamma's advice, which stays in place.
    */
   #reports() {
     const scope = this.#owner?.closest('.shopify-section') ?? this.#owner;
     const accordions = Array.from(scope?.querySelectorAll('product-information-accordion') ?? []).filter(
       (node) => informationOwner(node) === this.#owner
     );
-    const reporter = accordions.find((node) => node instanceof HTMLElement && !node.hidden) ?? accordions[0];
+    const fromLast = accordions.reverse();
+    const reporter = fromLast.find((node) => node instanceof HTMLElement && !node.hidden) ?? fromLast[0];
     return !reporter || reporter === this;
   }
 
