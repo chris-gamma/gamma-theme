@@ -1155,10 +1155,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 /*
   Cart page: a Concrete section (its background setting) with the lines in one Paper panel and the
   summary as a plate beside them from 990 px, below them on narrower screens. Paper is the palette's
-  background here, since the section's own background is Concrete. The empty cart's notice turns Paper
-  so it stays its own shell.
+  background here, since the section's own background is Concrete. The panel follows the lines' table
+  rather than the empty class, which Horizon's empty-cart template lacks while it stands in after the last
+  removal. The empty cart's notice turns Paper so it stays its own shell.
 */
-.cart-page:not(.cart-page--empty) .cart-page__items {
+.cart-page .cart-page__items:has(.cart-items__table) {
   padding: 4px 24px;
   border: 1px solid var(--gamma-color-frame);
   border-radius: var(--gamma-radius-card);
@@ -1166,7 +1167,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 @media screen and (max-width: 749px) {
-  .cart-page:not(.cart-page--empty) .cart-page__items {
+  .cart-page .cart-page__items:has(.cart-items__table) {
     padding-inline: 16px;
   }
 }
