@@ -116,7 +116,10 @@ None.
 7. Finishing: the state matrix, revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A14–A16.
 
 ## Progress
-Not started.
+Step 1 started; no theme changes yet. Branch from `dev` at `2496928`, where `npm run check:all` passed (48 tests). No preview is running.
+- Fixture `t38-fixture-variant-specs` on Gamma-Dev (product 15701105246444, published): variants A 50 (seven entries, a repeated "Weight" label and one entry without a label) and B 45 (three entries), product-level specifications, two images and an external video. Still to add: its 3D model. An external URL is refused, so it needs a staged upload (`stagedUploadsCreate`, resource `MODEL_3D`, POST to the target), then `productCreateMedia` with the `resourceUrl`.
+- Remaining in step 1: the other states Checks lists as missing (two promotion notices with a backorder notice), then the baseline captures and information tables from `dev`.
+- Both scripts to be tested import `@shopify/events`, which Node can't load. Planned call: no runtime import there. The event name `shopify:product:select` is a literal, the type comes from a JSDoc `import()`, and a `@theme/morph` stub is added for the accordion. The accordion block is public, and the section accepts `@theme` blocks, so the rows can move to the section (D2).
 
 ## Review
 No review yet.
