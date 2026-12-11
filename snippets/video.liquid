@@ -106,10 +106,9 @@
   {% capture video_tag %}
     {% if video.host == 'youtube' %}
       {%- liquid
-        # Gamma: use YouTube's privacy-enhanced host while keeping Shopify's player parameters.
-        assign youtube_url = video | external_video_url: autoplay: true, loop: video_loop, playlist: video.external_id, mute: '1', controls: controls, enablejsapi: enable_js_api
-        assign youtube_url = youtube_url | replace_first: 'https://www.youtube.com/embed/', 'https://www.youtube-nocookie.com/embed/'
-        echo youtube_url | external_video_tag: data-video-type: 'youtube'
+        # Gamma: use YouTube's privacy-enhanced host in Shopify's player tag, keeping its parameters.
+        assign youtube_tag = video | external_video_url: autoplay: true, loop: video_loop, playlist: video.external_id, mute: '1', controls: controls, enablejsapi: enable_js_api | external_video_tag: data-video-type: 'youtube'
+        echo youtube_tag | replace_first: 'https://www.youtube.com/embed/', 'https://www.youtube-nocookie.com/embed/'
       -%}
     {% elsif video.host == 'vimeo' %}
       {{
