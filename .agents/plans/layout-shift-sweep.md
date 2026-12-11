@@ -1,6 +1,6 @@
 # Layout shift sweep (T76)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `chore/layout-shift-sweep` from current `dev`.
 Verified against: `dev` at `67762a9` (2026-12-11)
 Specs: none
@@ -17,12 +17,12 @@ Cold-load layout shift has been measured three times with scripts written for th
 6. **Guidance.** The skill says when to run the sweep (changes that can move content during load: fonts, the header and status row, heroes, images without fixed dimensions, late-injected blocks), how to compare a baseline with the branch (the rendered-check skill's `PREVIEW_PATH` baseline), and that it doesn't replace the lab script's CLS on the slow profile.
 
 ## Acceptance criteria
-- [ ] A1 (R1, R2): run against the preview of current `dev` with defaults on `/` and `/en`: one JSON and one summary file in the named folder; the script contains no store domain, theme ID, fixed port other than the default or evidence path. Shown by: the files and a grep.
-- [ ] A2 (R3): loads are cold (cache disabled, fresh profile or cleared storage per load) and spaced 1.5 s or more. Shown by: the load timestamps in the JSON and a read of the code.
-- [ ] A3 (R4): with a deliberate shift (a 200 ms delayed spacer injected through a page script option, or a known shifting page), the source selector and rectangles of that element appear in the output. Shown by: that run's output.
-- [ ] A4 (R4): an optional selector that doesn't move is reported with a zero contribution. Shown by: the output.
-- [ ] A5 (R5): a path that returns 404 or times out is listed as failed, and the summary still covers the others. Shown by: that run's output.
-- [ ] A6 (R6): the skill's text reads as R6 says, in the skill's voice. Shown by: read-back.
+- [x] A1 (R1, R2): run against the preview of current `dev` with defaults on `/` and `/en`: one JSON and one summary file in the named folder; the script contains no store domain, theme ID, fixed port other than the default or evidence path. Shown by: the files and a grep.
+- [x] A2 (R3): loads are cold (cache disabled, fresh profile or cleared storage per load) and spaced 1.5 s or more. Shown by: the load timestamps in the JSON and a read of the code.
+- [x] A3 (R4): with a deliberate shift (a 200 ms delayed spacer injected through a page script option, or a known shifting page), the source selector and rectangles of that element appear in the output. Shown by: that run's output.
+- [x] A4 (R4): an optional selector that doesn't move is reported with a zero contribution. Shown by: the output.
+- [x] A5 (R5): a path that returns 404 or times out is listed as failed, and the summary still covers the others. Shown by: that run's output.
+- [x] A6 (R6): the skill's text reads as R6 says, in the skill's voice. Shown by: read-back.
 - [ ] A7: `npm run check:all` passes.
 
 ## Out of scope
@@ -38,4 +38,14 @@ Cold-load layout shift has been measured three times with scripts written for th
 None.
 
 ## Progress
-Not started.
+Branch `chore/layout-shift-sweep` from `dev` at `682a97f`. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-11-682a97f-layout-shift-sweep/`, run against the branch's preview of Gamma-Dev's development theme on port 9293 (the branch changes no theme files, so it serves `dev`'s theme).
+
+- A1: `a1/` holds `cls-sweep.json` and `cls-sweep.txt` from the defaults on `/` and `/en` (24 loads, all HTTP 200 with the storefront's titles; median CLS 0 at every width, one-off shifts of 0.0002 and 0.016 at 1440 px). The script names no store domain, theme ID or evidence path; its only port is the default origin's 9293.
+- A2: each load opens a new tab with the cache disabled, after clearing the browser cache, cookies and the origin's storage; `startedAt` in `a1/` shows starts at least 3.4 s apart, and the script waits for 1.5 s since the previous start.
+- A3: `a3-a5/` with `--script shift.js` (a 120 px spacer put at the top of `main` 200 ms after DOMContentLoaded): the hero, doors and promotions sections are named as sources in both runs, with the hero's rectangle at 1440 px moving from y 117 to 237; median CLS 0.1178 at 390 px and 0.0725 at 1440 px.
+- A4: in the same run, `--watch header-component` reports 0 in every load, and a selector that matches nothing reports 0 and says it wasn't on the page.
+- A5: the same run's 404 path is listed as four failed loads (HTTP 404) under the summary of `/en`; `a5-timeout/` (`--timeout 2000 --net slow`) lists both loads as failed with no load event.
+- A6: the skill's Layout shift sweep section and its description, read back.
+- A7: `npm run check:all` passes (Theme Check 52 warnings, no errors, as on `dev`; 59 tests).
+
+Calls the plan left open: CLS is reported as Chrome's largest session window, with the plain sum of shifts beside it in the JSON; a shift's value counts toward every source it names, since Chrome doesn't split it; touch or pointer per width is a `t` or `p` suffix on `--widths`; the summary also names the largest source that moved in only one load.

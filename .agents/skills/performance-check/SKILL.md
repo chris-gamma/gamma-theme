@@ -1,6 +1,6 @@
 ---
 name: performance-check
-description: Measure the storefront cost of a theme change on Gamma-Dev - Liquid render profiles per page and per template file, cart render time for test carts, and image bytes and requested widths - comparing a baseline with the branch. Use for changes to Liquid loops and lookups, the product page, cart, campaign pages, images or anything that renders on every page.
+description: Measure the storefront cost of a theme change on Gamma-Dev - Liquid render profiles per page and per template file, cart render time for test carts, image bytes and requested widths, and which elements shift while a page loads - comparing a baseline with the branch. Use for changes to Liquid loops and lookups, the product page, cart, campaign pages, images or anything that renders on every page.
 ---
 
 # Performance check
@@ -66,6 +66,30 @@ styles and fonts that the page prefetches arrive long after the load, so their b
   earlier runs; if not, measure both builds again back to back.
 - A comparison can stop at 5 runs per build when the two builds' ranges don't overlap and their medians
   are more than twice the allowance apart. Otherwise take 10.
+
+## Layout shift sweep
+
+```sh
+node scripts/cls-sweep.mjs <evidence>/cls-after / /en /products/<handle> /en/products/<handle>
+node scripts/cls-sweep.mjs <evidence>/cls-after / /en --widths 750,1024p --watch 'gamma-status-row,#header-component'
+```
+
+Run it for changes that can move content while a page loads: fonts, the header and status row, heroes,
+images without fixed dimensions and blocks that scripts add or resize after the first paint. It loads each
+path cold from the preview at 320, 390, 768 and 1440 px (touch below 990 px; `--widths 768p,1024t` forces
+pointer or touch), three runs each, and records every layout shift with the elements that moved, as a
+selector path with their rectangles before and after. `cls-sweep.txt` gives the median CLS per path and
+width and the elements that moved in more than one load; `cls-sweep.json` holds every load. `--watch`
+reports named elements on every load, with zero when they held still. Failed loads (an error status, a
+timeout) are listed apart and the rest are still summarized. `--net slow` uses the lab script's phone
+network; `--script <file>` runs a script in every page first, for example to inject a known shift and
+check that the sweep catches it.
+
+Compare a baseline with the branch: sweep the baseline served from a copy with `PREVIEW_PATH` (the
+`rendered-check` skill), stop that preview, start the branch's and sweep again with the same options;
+`--origin` points at another preview if one is already running. The sweep says which elements move and
+where; it doesn't replace the lab script's CLS on the slow phone profile, which measures the whole load
+as a phone sees it.
 
 ## Images
 
