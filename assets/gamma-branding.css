@@ -846,6 +846,13 @@ dialog.theme-drawer__dialog.theme-drawer__dialog--closing::backdrop {
   border-top: var(--gamma-plate-edge) solid var(--gamma-color-coal);
 }
 
+/* Quick Add copies the details group with its settings; the plate's frame and padding stay on the page. */
+.quick-add-modal__content .product-details > .group-block.group-block {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+
 @media screen and (max-width: 749px) {
   .product-information.section--page-width .product-details > .group-block.group-block {
     padding: 20px 16px;
