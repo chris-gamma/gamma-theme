@@ -3,13 +3,30 @@
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
   @param {string} [section_id] - The section ID for cart discount component.
+  @param {string} [part] - { 'actions' | 'totals' } Renders one part of the summary instead of all of it.
 {%- enddoc -%}
+
+{%- comment -%}
+  Gamma: the cart drawer renders the summary in two parts, the note, discount field and ship-together
+  notice with its lines, and the subtotal, totals and checkout pinned below them. 'actions' and 'totals'
+  each render one part; without `part`, everything renders in Horizon's order, as on the cart page.
+{%- endcomment -%}
+{%- liquid
+  assign gamma_show_actions = true
+  assign gamma_show_totals = true
+  if part == 'actions'
+    assign gamma_show_totals = false
+  elsif part == 'totals'
+    assign gamma_show_actions = false
+  endif
+-%}
 
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
+  {%- if gamma_show_totals -%}
   <div class="cart-totals__original-container cart-primary-typography">
     {%- if cart.cart_level_discount_applications.size > 0 -%}
       <span class="cart-totals__item cart-totals__original">
@@ -40,8 +57,9 @@
       </ul>
     {%- endif -%}
   </div>
+  {%- endif -%}
 
-  {% if settings.show_cart_note or settings.show_add_discount_code %}
+  {% if gamma_show_actions and settings.show_cart_note or gamma_show_actions and settings.show_add_discount_code %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
         <cart-note style="display: flex;">
@@ -217,6 +235,7 @@
     </div>
   {% endif %}
 
+  {%- if gamma_show_totals -%}
   {%- liquid
     capture total_price
       render 'gamma-money', price: cart.total_price, with_currency: settings.currency_code_enabled_cart_total
@@ -251,10 +270,14 @@
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
   </div>
+  {%- endif -%}
 
-  {% render 'gamma-availability-cart-notice' %}
+  {%- if gamma_show_actions -%}
+    {% render 'gamma-availability-cart-notice' %}
+  {%- endif -%}
 </div>
 
+{%- if gamma_show_totals -%}
 <div class="cart__ctas">
   <button
     type="submit"
@@ -282,6 +305,7 @@
     </div>
   {% endif %}
 </div>
+{%- endif -%}
 
 {% stylesheet %}
   .cart-actions {

@@ -114,11 +114,19 @@
                   {% render 'cart-products', context: 'drawer' %}
                 </scroll-hint>
 
-                {%- comment -%} Gamma: `gamma-tokens` resolves the panel colour in the drawer's colour scheme. {%- endcomment -%}
-                <div class="cart-drawer__summary gamma-tokens">
-                  {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                {%- comment -%}
+                  Gamma: the note, discount field and ship-together notice scroll with the lines in one framed
+                  group; the summary below the scroller holds only the totals and checkout, so they stay in view.
+                  `gamma-tokens` resolves the Gamma colours in the drawer's colour scheme.
+                {%- endcomment -%}
+                <div class="gamma-cart-drawer__actions gamma-tokens">
+                  {% render 'cart-summary', section_id: 'cart-drawer-section', part: 'actions' %}
                 </div>
               </scroll-hint>
+
+              <div class="cart-drawer__summary gamma-tokens">
+                {% render 'cart-summary', section_id: 'cart-drawer-section', part: 'totals' %}
+              </div>
             {%- endif -%}
           {% endcapture %}
           {% render 'cart-items-component',
