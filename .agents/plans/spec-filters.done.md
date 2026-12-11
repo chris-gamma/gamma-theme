@@ -140,6 +140,6 @@ None.
 
 ## References
 - `specs/products.md`: G39, G07 (requirements 6–8), G09, G12; `specs/foundation.md`: G02 (requirement 6); `specs/storefront-pages.md`: G27; `specs/design-language.md`: F2 and F4 (the gate 2 features), store data item 9; `decisions.md`: Q54–Q56, Q37; the roadmap: S11.
-- Product page revamp plan: [revamp-product-page.md](revamp-product-page.md) (key specifications, R5–R8).
+- Product page revamp plan: [revamp-product-page.done.md](revamp-product-page.done.md) (key specifications, R5–R8).
 - Shopify: [Storefront filtering](https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering), [the `filter` object](https://shopify.dev/docs/api/liquid/objects/filter), [Search & Discovery filters](https://help.shopify.com/en/manual/online-store/search-and-discovery/filters).
 - Reference product: `stihl-gta-26-battery-pruning-saw-set` on Gamma-Dev.

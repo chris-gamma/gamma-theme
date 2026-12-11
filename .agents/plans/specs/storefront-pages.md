@@ -36,7 +36,7 @@ Most shopping happens on collection and search pages. Their headers, filters and
 
 ## G27 — Product page
 
-**Priority:** P3. **Status:** Implemented for the original rendering (T9, T25, T26, T28); revamp planned (T38). **Dependencies:** G07, G08, G09, G10, G20, G25. **Rows:** T9, T25, T26, T28, T38.
+**Priority:** P3. **Status:** Implemented; revamp integrated (T38). **Dependencies:** G07, G08, G09, G10, G20, G25. **Rows:** T9, T25, T26, T28, T38, T72.
 
 The product page is where a purchase is decided. It reads as the equipment's data plate: brand, title, price and the key specifications first, then the choices and the purchase, with the full details and Gamma's advice below at reading width.
 
@@ -56,17 +56,17 @@ The product page is where a purchase is decided. It reads as the equipment's dat
 
 ### Acceptance criteria
 
-- [ ] The buy box order and spacing hold for every combination of battery row, promotion notices, key specifications and availability notice; the purchase controls move at most once per variant change (Q25, T28).
-- [ ] Key specifications follow variant changes on the page and in Quick Add, and the link opens and focuses the full table; without scripts it jumps to the table.
-- [ ] The description, Gamma's advice and information rows sit full width below the buy box; rows update on variant change and keep their open state.
-- [ ] Price, media, availability, pickup and promotion updates behave as before on the page and in Quick Add.
-- [ ] The revamp checks pass on seven products (the fixtures and the review's products), in both languages.
+- [x] The buy box order and spacing hold for every combination of battery row, promotion notices, key specifications and availability notice; the purchase controls move at most once per variant change (Q25, T28).
+- [x] Key specifications follow variant changes on the page and in Quick Add, and the link opens and focuses the full table; without scripts it jumps to the table.
+- [x] The description, Gamma's advice and information rows sit full width below the buy box; rows update on variant change and keep their open state.
+- [x] Price, media, availability, pickup and promotion updates behave as before on the page and in Quick Add.
+- [x] The revamp checks pass on seven products (the fixtures and the review's products), in both languages.
 
 ### Verification
 
 T9, T25, T26 and T28, merged into `dev` (T9 as `286a4d8`, T26 as `ebcef59`, T28 as `0a5ccff`): the original rendering, which the revamp replaces. Fixtures kept on Gamma-Dev: `t9-fixture-two-available` and the complementary-products metafield on `stihl-gta-40-battery-pruning-saw-set`. Accepted limitation: Gamma-Dev can't make combined listings (its plan refuses them), so they can't be checked there.
 
-The revamp (T38) is planned: [revamp-product-page.md](../revamp-product-page.md).
+`feature/revamp-product-page` (T38), integrated as `bcdeae1`, whose tree is the branch's final `3ebe79c` (`npm run check:all` passed there: no Theme Check errors, 52 known Horizon warnings, 59 tests). Passed on Gamma-Dev in both languages from 320 to 1920 px: the state matrix (no overflow; clipped text identical to `dev`), the information tables identical to `dev` on every route, key specifications and their link with real input on the page and from desktop Quick Add, variant updates and the failure state of the information rows, the keyboard pass, 200% zoom, reduced motion, forced colours, contrast, Liquid medians no slower than `dev` and Impeccable's detector, polish and harden. Accepted limitations: phone LCP is 350–540 ms later than `927b82d`, a gap already on `dev` (the branch is within noise of `dev`); the theme editor check was waived; a YouTube video renders a Liquid error from `snippets/video.liquid`, already on `dev`, fixed by T72; dragging the scrollbar before `load` may not cancel the arrival reveal in Firefox. Fixtures kept on Gamma-Dev: `t38-fixture-variant-specs` (variant specifications, video and 3D media, in T33's companion collections). Plan: [revamp-product-page.done.md](../revamp-product-page.done.md).
 
 ## G28 — Cart
 
