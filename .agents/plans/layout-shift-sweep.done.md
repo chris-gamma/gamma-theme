@@ -1,6 +1,6 @@
 # Layout shift sweep (T76)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `chore/layout-shift-sweep` from current `dev`.
 Verified against: `dev` at `67762a9` (2026-12-11)
 Specs: none
