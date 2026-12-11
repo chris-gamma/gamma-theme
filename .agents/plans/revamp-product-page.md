@@ -1,6 +1,6 @@
 # Product page revamp (T38; G27)
 
-Status: draft
+Status: in progress
 Repository: gamma-theme · Branch: `feature/revamp-product-page` from current `dev`. It starts after the ad band (T53, `feature/ad-band`) and typed specifications and filters (T56, `feature/spec-filters`) are integrated, as the [roadmap](roadmap.md) sets.
 Verified against: `dev` at `3158dff` (when written)
 Specs: `specs/storefront-pages.md`: G27 (Product page)
@@ -116,9 +116,11 @@ None.
 7. Finishing: the state matrix, revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A14–A16.
 
 ## Progress
-Step 1 started; no theme changes yet. Branch from `dev` at `2496928`, where `npm run check:all` passed (48 tests). No preview is running.
-- Fixture `t38-fixture-variant-specs` on Gamma-Dev (product 15701105246444, published): variants A 50 (seven entries, a repeated "Weight" label and one entry without a label) and B 45 (three entries), product-level specifications, two images and an external video. Still to add: its 3D model. An external URL is refused, so it needs a staged upload (`stagedUploadsCreate`, resource `MODEL_3D`, POST to the target), then `productCreateMedia` with the `resourceUrl`.
-- Remaining in step 1: the other states Checks lists as missing (two promotion notices with a backorder notice), then the baseline captures and information tables from `dev`.
+Steps 1 done, step 2 in progress. Branch from `dev` at `2496928`, where `npm run check:all` passed (48 tests; 52 known Theme Check warnings).
+- Fixtures on Gamma-Dev (product 15701105246444, `t38-fixture-variant-specs`, published): variants A 50 (seven entries, a repeated "Weight" label and one entry without a label; available) and B 45 (three entries; tracked with no stock, so backordered), product-level specifications, two images, an external video and a 3D model (a small GLB cube, staged upload). It's in `t33-fixture-tools-a` and `-b`, so it shows the companion campaign's two gift notices: variant B is the "two promotion notices with a backorder notice" state. Removing it from those collections restores T33's fixtures.
+- No-battery-system state: every fixture without a Brand battery system shows it (`t9-fixture-two-available`).
+- Baseline from `dev` (theme files identical to `870697d`): 136 captures with each route's information table in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-10-870697d-revamp-product-page/before/` (`jobs.json` beside it). The baseline already flags `CLIPPED` on most routes (1 at 750 px and up, 6–7 at 320 and 390 px).
+- Step 2: Concrete is the sections' native background setting; the plate's Paper, frame, radius and 28 px padding are the details group's settings, its top edge and phone padding scoped CSS. The brand line is a text block (vendor, custom 14 px, Ink, bold). Title and price sizes apply in Quick Add too, since it copies both blocks. Still to check: every R16 buy box state in both languages.
 - Both scripts to be tested import `@shopify/events`, which Node can't load. Planned call: no runtime import there. The event name `shopify:product:select` is a literal, the type comes from a JSDoc `import()`, and a `@theme/morph` stub is added for the accordion. The accordion block is public, and the section accepts `@theme` blocks, so the rows can move to the section (D2).
 
 ## Review

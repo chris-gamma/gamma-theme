@@ -10,6 +10,8 @@
   --gamma-type-page-size: clamp(2.25rem, 3.8vw, 2.75rem);
   --gamma-type-section-size: clamp(1.75rem, 3.2vw, 2.5rem);
   --gamma-type-group-size: 1.375rem;
+  --gamma-type-product-title-size: clamp(2rem, 3vw, 2.5rem);
+  --gamma-type-price-size: 2.5rem;
   --gamma-type-label-size: 0.8125rem;
   --gamma-type-lede-size: 1.125rem;
   --gamma-type-reading-size: 1.0625rem;
@@ -836,18 +838,32 @@ dialog.theme-drawer__dialog.theme-drawer__dialog--closing::backdrop {
 }
 
 /*
-  A price block in the group-heading role (the product page's, which Quick Add copies) follows the
-  role's phone size; Horizon's h4 preset stays 24px at every width. The product title takes the
-  section-title role's 26px the same way. The price's tax, unit-price and instalment lines keep body type.
+  The product page's buy box is a plate: the details group's frame, padding and Paper come from its
+  settings, and the top edge from here. On phones the plate takes 20 by 16px, one class above Horizon's
+  rule that drops the group's inline padding.
 */
-@media screen and (max-width: 749px) {
-  product-price.text-block.h4 {
-    --font-h4--size: var(--gamma-type-group-size);
-  }
+.product-information .product-details > .group-block {
+  border-top: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+}
 
-  .product-details .text-block.h3:has(> h1) {
-    --font-h3--size: var(--gamma-type-section-size);
+@media screen and (max-width: 749px) {
+  .product-information.section--page-width .product-details > .group-block.group-block {
+    padding: 20px 16px;
   }
+}
+
+/*
+  The product title takes the page-title role and the price the figure role, at every width, on the
+  page and in Quick Add, which copies both. The price's tax, unit-price and instalment lines keep body type.
+*/
+:is(.product-details, .quick-add-modal__content) .text-block.h3:has(> h1) {
+  --font-h3--size: var(--gamma-type-product-title-size);
+  --font-h3--line-height: 1.05;
+}
+
+:is(.product-details, .quick-add-modal__content) product-price.text-block.h4 {
+  --font-h4--size: var(--gamma-type-price-size);
+  --font-h4--line-height: 1;
 }
 
 /* A collection card title in the h4 preset takes the group role at every width. */
@@ -931,7 +947,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .product-details .text-block:not(.custom-typography) > h1 {
-  text-wrap: wrap;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
