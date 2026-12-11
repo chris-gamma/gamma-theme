@@ -8,7 +8,7 @@ The project overview, the requirements every feature shares, how a feature is sp
 - [Phase 4 — Search and rental discovery](search-rental.md) (G13, G14)
 - [Phase 5 — Business content and location](business-content.md) (G15–G17)
 - [Phase 6 — Promotions and integrations](promotions.md) (G18–G23)
-- Phase 7 — Storefront design language: [Design language](design-language.md) (the visual design language, the revamp and G25), [Header and footer](header-footer.md) (G30, G33–G35, G38) and [Storefront pages](storefront-pages.md) (G26–G29, G31, G36, G37, G40, G41)
+- Phase 7 — Storefront design language: [Design language](design-language.md) (the visual design language, the revamp, G25 and G42), [Header and footer](header-footer.md) (G30, G33–G35, G38) and [Storefront pages](storefront-pages.md) (G26–G29, G31, G36, G37, G40, G41)
 - [Phase 8 — Integrated acceptance](acceptance.md) (G24)
 - [Releases and the live theme](releases.md)
 
@@ -97,7 +97,7 @@ Useful starting points are Shopify's [theme architecture](https://shopify.dev/do
 
 ## Roadmap and feature index
 
-Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery, P2 for complete business-information and promotional workflows and P3 for the visual design language across the storefront (G25–G31, the revamp's G33–G38, and G40 and G41), all of which are integrated before the soft launch (Q17; the revamp's schedule is in the [roadmap](../roadmap.md#rules-of-order)). G24 is a required final gate. G01's foundation is established; its compatibility requirements continue throughout development. An **Implemented** status records local code; feature acceptance remains pending until its criteria are verified.
+Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery, P2 for complete business-information and promotional workflows and P3 for the visual design language across the storefront (G25–G31, the revamp's G33–G38, G40, G41 and G42), all of which are integrated before the soft launch (Q17; the revamp's schedule is in the [roadmap](../roadmap.md#rules-of-order)). G24 is a required final gate. G01's foundation is established; its compatibility requirements continue throughout development. An **Implemented** status records local code; feature acceptance remains pending until its criteria are verified.
 
 | Phase | ID | Feature | Priority | Dependencies | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -141,6 +141,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 7. Storefront design language | [G38](header-footer.md#g38--hours-table) | Hours table | P3 | G16, G25 | Planned (T40) |
 | 7. Storefront design language | [G40](storefront-pages.md#g40--brands-page) | Brands page | P3 | G12, G25, G31, G36, G39, G41 | Planned (T68) |
 | 7. Storefront design language | [G41](storefront-pages.md#g41--partner-brands-band) | Partner brands band | P3 | G25 | Planned (T67) |
+| 7. Storefront design language | [G42](design-language.md#g42--dark-appearance) | Dark appearance | P3 | G25, G33, G35 | Planned (T73, T74) |
 | 8. Integrated acceptance | [G24](acceptance.md#g24--complete-storefront-verification) | Complete storefront verification | Required gate | All required features | Planned |
 
 Phases group related work; they need not be rigidly sequential. Once language and data contracts are settled, branding and money presentation can proceed independently. Product details, media and home search can also proceed independently when their dependencies are ready. Hours and map development can run alongside campaigns after shared content/privacy requirements are established. Coordinate changes to shared product templates, cards, cart snippets and locale files before local integration.

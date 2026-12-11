@@ -149,6 +149,30 @@ Review on `4e6c37f`: « Sur commande » rendered on cards, cart lines, the produ
 
 `fix/quick-add-collapsed-label` (T45, `8061520`), `fix/backorder-wording` (T50, `6d0fc4c`) and `fix/product-card-presets` (T51, `be5e053`), rendered together on `6ae4aac`: the collapsed Quick Add shows only its icon at densities 1–3 and opens to its label on hover and focus; the backorder wording shows « sur commande » on cart lines and notices in French, with English unchanged; new product list and recommendation sections get the plate and status line (theme editor check by Chris). Not shown on Gamma-Dev's data: the partial label on a product page, the cart notice without the order note and the gift strings, which use the same keys. `npm run check:all` passed on each merged tree.
 
+## G42 — Dark appearance
+
+**Priority:** P3. **Status:** Planned (T73, T74). **Dependencies:** G25, G33, G35. **Rows:** T73 ([dark-mode-palette.md](../dark-mode-palette.md)), T74 ([dark-mode-toggle.md](../dark-mode-toggle.md)).
+
+Visitors whose device is set to dark see the storefront in a dark version of the Spec sheet, and anyone can choose light or dark for themselves. Only the colours change: the layout, type and components are the same in both appearances.
+
+### Requirements
+
+1. **Which appearance (M42).** The visitor's choice is System (the default), Light or Dark. The page is dark when the choice is Dark, or when it's System and the device prefers dark; otherwise it's light. A Light or Dark choice is carried by the root element's `data-gamma-appearance` attribute (`light` or `dark`), absent for System, so the device's preference applies through CSS alone and the attribute overrides it. The page declares the appearance it shows, so native controls and scrollbars follow. Printing uses the light appearance, and forced colours override both.
+2. **Dark palette (T73).** Every colour role in [Visual design language](#visual-design-language) has a dark value, as approved in T73's design review. The dark values are theme settings in their own group, beside an on/off setting; off, everyone sees the light appearance and no choice is offered. Gamma's surfaces take their colours from the role tokens, Horizon's palette variables take the dark values, and a Horizon section or block colour that equals a palette role's light value takes that role's dark value, while a colour matching no role stays as set (M42). Each dark text and background pair and each control boundary meets the revamp's contrast check, with the Gamma Red and Brand badge exceptions recorded.
+3. **Media (T73).** Images and artwork are never filtered or recoloured; the header and password-page logos use Horizon's inverse logo setting in dark. The design review settles the product-photo tiles and the rest of the media.
+4. **The choice (T74; Q71, Q72).** From 750 px the status row has one icon-only button between the announcement and the language control, the row's one exception to Q64, which moves through System, Light and Dark; under 750 px the phone menu offers the same three choices beside its language select. The choice is kept on the device for both languages and applied before first paint, so a page never shows the other appearance first; System forgets it. Without scripts neither control shows and the page follows the device.
+5. Holds for: switching without a reload, movement or colour fades; pages from the cache and restored with Back; unavailable storage (the choice lasts for the page); the theme editor; 200% zoom; forced colours; every page the revamp checks name, in both languages at their widths. Checkout, customer accounts, Shopify's privacy banner, accelerated checkout buttons and emails stay as Shopify renders them.
+
+### Acceptance criteria
+
+- [ ] With the device set to dark, every page the revamp checks name renders dark in both languages at the eight widths, with no light remnant or unreadable pair, and the light appearance is unchanged.
+- [ ] A Light or Dark choice made in the status row or the phone menu applies at once, survives navigation, a language change, a reload and Back, and never shows the other appearance first.
+- [ ] The status row stays one line from 750 to 1920 px with the toggle, with no layout shift, and the toggle and the menu choice are named with their current choice.
+
+### Verification
+
+Not built yet (T73, T74).
+
 ## Store data and content for the revamp
 
 These are the store data changes and additions the design needs. On Gamma-Dev they run in S9 with the branch that needs them, after the store identity check. On Primary they run in S10 with the release that carries the revamp, because menus are shared by every theme and changing them earlier would change the published header. Before each change, read the current value and record it.

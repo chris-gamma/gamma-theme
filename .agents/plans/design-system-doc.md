@@ -1,7 +1,7 @@
 # Design system document (T46)
 
 Status: draft
-Repository: gamma-theme · Branch: `chore/design-system-doc` from current `dev`. It starts after the business pages revamp (T54, `feature/revamp-business-pages`) is integrated, the last of the revamp's branches; Chris chose on 2026-12-04 to write the document (Q50).
+Repository: gamma-theme · Branch: `chore/design-system-doc` from current `dev`. It starts after the business pages revamp (T54, `feature/revamp-business-pages`) is integrated, the last of the revamp's branches, and after the dark mode toggle (T74) (Q73); Chris chose on 2026-12-04 to write the document (Q50).
 Verified against: `dev` at `07a730d` (when written)
 Specs: none
 
@@ -9,7 +9,7 @@ Specs: none
 `PRODUCT.md` says "Visual design language" in `specs/design-language.md` wins where `PRODUCT.md` or `DESIGN.md` disagree, but there is no `DESIGN.md`, and the design-review skill still says neither file exists. Impeccable reads `DESIGN.md` as its design context when it exists; without it every critique, audit, polish and harden run rebuilds that context from the plan and the code. Once the revamp's surfaces exist, a `DESIGN.md` taken from the shipped theme gives those runs one accurate source.
 
 ## Requirements
-1. `DESIGN.md` at the repository root and its sidecar `.impeccable/design.json` describe the theme as built: colour, type-role, radius and spacing tokens, components and their rules.
+1. `DESIGN.md` at the repository root and its sidecar `.impeccable/design.json` describe the theme as built: colour (light and dark, G42), type-role, radius and spacing tokens, components and their rules.
 2. Every value in them is one the theme defines (`assets/gamma-branding.css`, `snippets/gamma-tokens.liquid`, `config/settings_data.json`); nothing is invented or taken from the mock-ups alone.
 3. Its overview says "Visual design language" in `specs/design-language.md` and AGENTS.md's brand rules win where it disagrees; its do's and don'ts carry the Gamma Red and Brand badge contrast exceptions as AGENTS.md states them.
 4. The design-review skill (`.agents/skills/design-review/SKILL.md`) says `PRODUCT.md` and `DESIGN.md` exist and are read as context; that `init`, `shape` and `extract` still aren't run; and that `document` runs only to refresh `DESIGN.md` after a change to the visual design language.
