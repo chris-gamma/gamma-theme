@@ -894,6 +894,39 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
+  The product page's gallery sets its tiles on Paper: from 990px five columns with the first image across
+  them all, each tile framed; below, the carousel in one framed tile.
+*/
+.product-information .product-information__media media-gallery.media-gallery--grid :is(slideshow-component, .product-media-container) {
+  background: var(--gamma-color-paper);
+}
+
+@media screen and (max-width: 989px) {
+  .product-information .product-information__media media-gallery.media-gallery--grid slideshow-component {
+    border: 1px solid var(--gamma-color-frame);
+    border-radius: var(--gamma-radius-card);
+    overflow: clip;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .product-information .product-information__media media-gallery.media-gallery--grid .media-gallery__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .product-information .product-information__media media-gallery.media-gallery--grid .media-gallery__grid > .product-media-container {
+    grid-column: span 1;
+    border: 1px solid var(--gamma-color-frame);
+    border-radius: var(--gamma-radius-card);
+    overflow: clip;
+  }
+
+  .product-information .product-information__media media-gallery.media-gallery--grid .media-gallery__grid > .product-media-container:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/*
   Between 750 and 989px the product page's grid gallery is a column of about 300px, so it shows
   Horizon's phone carousel and its phone controls (`desktop:hidden`) in place of the grid, as Horizon
   does below 750px. Its slides' image sizes follow in `snippets/product-media-gallery-content.liquid`.
