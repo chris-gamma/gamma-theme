@@ -1,6 +1,6 @@
 # Ready-time estimates for availability (T75)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/availability-estimates` from current `dev`, once the cart revamp (T39) and the YouTube fix (T72) are integrated (Q74)
 Verified against: `dev` at `27f0da3`, with the cart revamp in progress on `feature/revamp-cart` (`62e97eb`); Gamma-Dev's Brand definition, Brand entries, product metafield definitions and special-order products read on 2026-12-11
 Specs: `specs/products.md`: G08 (Availability and fulfillment information), G11 (Cart experience) requirements 3 and 4; `specs/design-language.md`: the Cards and Notices entries of the visual design language, and G25 requirement 6 (the card status line)
