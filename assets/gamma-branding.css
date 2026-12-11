@@ -1033,6 +1033,126 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
+  Cart lines, in the drawer and on the page: 20 px rows on Frame rules, a 96 px tile with the image
+  contained, the title in Inter 17 px bold, options, unit price and notices in 15 px Ink, and the line
+  price in the figure role at 22 px. `tbody` keeps these above Horizon's row rules, which load after this
+  file. On phones the price moves under the title so the title keeps its width beside the tile.
+*/
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row {
+  grid-template-columns: 96px minmax(0, 1fr) minmax(var(--cart-item-price-width), auto);
+  column-gap: 20px;
+  margin-block: 0;
+  padding-block: 20px;
+  border-block-end: 1px solid var(--gamma-color-frame);
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row--full-width-variants {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row:has(+ .cart-items__nested-line) {
+  padding-block-end: 0;
+  border-block-end: none;
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row:last-child {
+  border-block-end: none;
+}
+
+@container cart-items (min-width: 720px) {
+  :is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row {
+    grid-template-columns: 96px 1fr 1fr minmax(var(--cart-item-price-width), auto);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  :is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+      'media details'
+      'media price'
+      'media quantity'
+      'media error';
+  }
+
+  :is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row--full-width-variants {
+    grid-template-areas:
+      'media details'
+      'media variants'
+      'media unit_price'
+      'media price'
+      'media quantity'
+      'media error';
+  }
+
+  :is(.cart-drawer__items, .cart-page__items) .cart-items__table-row .cart-items__price {
+    margin-block-start: 8px;
+  }
+
+  :is(.cart-drawer__items, .cart-page__items) .cart-items__table-row .cart-items__quantity {
+    margin-block-start: 12px;
+  }
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__media-container.cart-items__media-container {
+  align-items: center;
+  justify-content: center;
+  inline-size: 96px;
+  aspect-ratio: 1;
+  border: 1px solid var(--gamma-color-frame);
+  background-color: var(--gamma-color-paper);
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__media-image {
+  aspect-ratio: auto;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__title {
+  font-family: var(--font-body--family);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--gamma-color-coal);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table-row :is(.cart-items__details, .cart-items__unit-price-wrapper) {
+  font-size: 15px;
+  color: var(--gamma-color-ink);
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table-row .gamma-notice.gamma-notice--line {
+  font-size: 15px;
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__table-row .cart-items__price {
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--gamma-color-coal);
+}
+
+:is(.cart-drawer__items, .cart-page__items) .cart-items__price .cart-items__price-unit {
+  font-family: var(--font-body--family);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--gamma-color-ink);
+}
+
+/* A 52 px stepper, buttons included, from Horizon's own stepper sizes (50 px buttons inside its border). */
+.cart-items .cart-items__quantity .quantity-selector {
+  --button-size-md: 50px;
+  --minimum-touch-target: 50px;
+  --quantity-selector-width: 140px;
+}
+
+/*
   Order summary on the cart page: a Concrete panel. The ship-together notice inside turns Paper so it
   stays its own shell.
 */
