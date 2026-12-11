@@ -87,13 +87,14 @@ let lastStart = 0;
 async function load(b, view, page) {
   const wait = lastStart + GAP - Date.now();
   if (wait > 0) await sleep(wait);
-  await b.send('Network.enable', {});
-  await b.send('Network.clearBrowserCache', {});
-  await b.send('Network.clearBrowserCookies', {});
-  await b.send('Storage.clearDataForOrigin', { origin: ORIGIN, storageTypes: 'all' });
-  const t = await b.newTab();
   const rec = { path: page, width: view.w, input: view.touch ? 'touch' : 'pointer', net: opts.net };
+  let t;
   try {
+    await b.send('Network.enable', {});
+    await b.send('Network.clearBrowserCache', {});
+    await b.send('Network.clearBrowserCookies', {});
+    await b.send('Storage.clearDataForOrigin', { origin: ORIGIN, storageTypes: 'all' });
+    t = await b.newTab();
     await t.send('Network.enable', {});
     await t.send('Network.setCacheDisabled', { cacheDisabled: true });
     if (NETS[opts.net]) await t.send('Network.emulateNetworkConditions', { offline: false, ...NETS[opts.net] });
@@ -129,12 +130,15 @@ async function load(b, view, page) {
   } catch (err) {
     return { ...rec, error: err.message };
   } finally {
-    await t.close();
+    await t?.close().catch(() => {});
   }
 }
 
 const started = new Date();
 const results = [];
+// Written after every load, so a sweep that stops part way keeps what it measured.
+fs.mkdirSync(outDir, { recursive: true });
+const save = () => fs.writeFileSync(path.join(outDir, 'cls-sweep.json'), JSON.stringify({ origin: ORIGIN, options: opts, started: started.toISOString(), loads: results }, null, 1));
 // One browser per input type, since the fine pointer is set when the browser starts.
 for (const touch of [true, false]) {
   const views = VIEWS.filter((v) => v.touch === touch);
@@ -146,12 +150,11 @@ for (const touch of [true, false]) {
   for (const page of paths) for (const view of views) for (let run = 1; run <= RUNS; run++) {
     const rec = { run, ...(await load(b, view, page)) };
     results.push(rec);
+    save();
     console.log(rec.error ? `${page} ${view.w} ${rec.input} ${run} failed: ${rec.error}` : `${page} ${view.w} ${rec.input} ${run} CLS ${rec.cls} (${rec.shifts.length} shifts)${rec.settled ? '' : ' not settled'}`);
   }
   await b.close();
 }
-fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'cls-sweep.json'), JSON.stringify({ origin: ORIGIN, options: opts, started: started.toISOString(), loads: results }, null, 1));
 
 // Summary: per path and width, the median CLS and the sources that moved most, with how many loads they moved in.
 const median = (xs) => { const s = [...xs].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -164,7 +167,8 @@ for (const page of paths) for (const view of VIEWS) {
   const bySource = new Map();
   for (const r of ok) {
     const seen = new Map();
-    for (const s of r.shifts) for (const src of s.sources) seen.set(src.selector, (seen.get(src.selector) || 0) + s.value);
+    // Siblings without an id share a selector path, so each path counts once per shift.
+    for (const s of r.shifts) for (const sel of new Set(s.sources.map((src) => src.selector))) seen.set(sel, (seen.get(sel) || 0) + s.value);
     for (const [sel, v] of seen) { const e = bySource.get(sel) || { value: 0, loads: 0 }; e.value += v; e.loads++; bySource.set(sel, e); }
   }
   const top = [...bySource].filter(([, e]) => ok.length === 1 || e.loads > 1).sort((x, y) => y[1].value - x[1].value).slice(0, 5);

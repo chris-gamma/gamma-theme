@@ -23,7 +23,7 @@ Cold-load layout shift has been measured three times with scripts written for th
 - [x] A4 (R4): an optional selector that doesn't move is reported with a zero contribution. Shown by: the output.
 - [x] A5 (R5): a path that returns 404 or times out is listed as failed, and the summary still covers the others. Shown by: that run's output.
 - [x] A6 (R6): the skill's text reads as R6 says, in the skill's voice. Shown by: read-back.
-- [ ] A7: `npm run check:all` passes.
+- [x] A7: `npm run check:all` passes.
 
 ## Out of scope
 - Changing `lab-perf.mjs` or the rendered-check capture scripts.
@@ -40,12 +40,22 @@ None.
 ## Progress
 Branch `chore/layout-shift-sweep` from `dev` at `682a97f`. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-11-682a97f-layout-shift-sweep/`, run against the branch's preview of Gamma-Dev's development theme on port 9293 (the branch changes no theme files, so it serves `dev`'s theme).
 
-- A1: `a1/` holds `cls-sweep.json` and `cls-sweep.txt` from the defaults on `/` and `/en` (24 loads, all HTTP 200 with the storefront's titles; median CLS 0 at every width, one-off shifts of 0.0002 and 0.016 at 1440 px). The script names no store domain, theme ID or evidence path; its only port is the default origin's 9293.
-- A2: each load opens a new tab with the cache disabled, after clearing the browser cache, cookies and the origin's storage; `startedAt` in `a1/` shows starts at least 3.4 s apart, and the script waits for 1.5 s since the previous start.
-- A3: `a3-a5/` with `--script shift.js` (a 120 px spacer put at the top of `main` 200 ms after DOMContentLoaded): the hero, doors and promotions sections are named as sources in both runs, with the hero's rectangle at 1440 px moving from y 117 to 237; median CLS 0.1178 at 390 px and 0.0725 at 1440 px.
+Runs below are in `final/`, made with the script as committed after the review's fixes.
+
+- A1: `final/a1/` holds `cls-sweep.json` and `cls-sweep.txt` from the defaults on `/` and `/en` (24 loads, all HTTP 200 with the storefront's titles; median CLS 0 at every width). The script names no store domain, theme ID or evidence path; its only port is the default origin's 9293.
+- A2: each load opens a new tab with the cache disabled, after clearing the browser cache, cookies and the origin's storage; the script waits 1.5 s from the previous load's start, and `startedAt` shows starts at least 3.4 s apart.
+- A3: `final/a3-a5/` with `--script shift.js` (a 120 px spacer put at the top of `main` 200 ms after DOMContentLoaded): the hero, doors and promotions sections are named as sources in both runs, with the hero's rectangle at 1440 px moving from y 117 to 237; median CLS 0.1178 at 390 px and 0.0725 at 1440 px.
 - A4: in the same run, `--watch header-component` reports 0 in every load, and a selector that matches nothing reports 0 and says it wasn't on the page.
-- A5: the same run's 404 path is listed as four failed loads (HTTP 404) under the summary of `/en`; `a5-timeout/` (`--timeout 2000 --net slow`) lists both loads as failed with no load event.
+- A5: the same run's 404 path is listed as four failed loads (HTTP 404) under the summary of `/en`; `final/a5-timeout/` (`--timeout 2000 --net slow`) lists both loads as failed with no load event.
 - A6: the skill's Layout shift sweep section and its description, read back.
 - A7: `npm run check:all` passes (Theme Check 52 warnings, no errors, as on `dev`; 59 tests).
+- Shared paths: `final/siblings/` (`shift-menu.js` puts a 200 px item at the start of the menu) moves three menu items that share one selector path in a single 0.0025 shift; the summary gives that path 0.0025 per load, the load's CLS.
 
 Calls the plan left open: CLS is reported as Chrome's largest session window, with the plain sum of shifts beside it in the JSON; a shift's value counts toward every source it names, since Chrome doesn't split it; touch or pointer per width is a `t` or `p` suffix on `--widths`; the summary also names the largest source that moved in only one load.
+
+## Review
+Independent review of `b320985` against the plan (read-only; it couldn't run the script or checks). Findings and dispositions:
+1. The A1 and A3–A5 outputs came from the script before its last summary change. Fixed: every run was made again into `final/` with the final script.
+2. A shift that moved several siblings sharing a selector path counted once per sibling, so a path could exceed the load's CLS. Fixed: each path counts once per shift; shown by `final/siblings/`.
+3. A failure clearing the browser or opening a tab escaped the per-load handling and lost the whole sweep. Fixed: those steps are inside the load's error handling, and the JSON is written after every load. Set aside: a DevTools call that never answers still hangs the run, since `cdp.mjs` has no call timeout and changing it is outside this plan.
+4. A7 was left unchecked. Fixed.
