@@ -116,6 +116,10 @@
     "view_range": "Voir la gamme",
     "empty": "Ce produit n’a aucun système de batterie publié."
   },
+  "gamma_key_specs": {
+    "caption": "Caractéristiques principales",
+    "all": "Toutes les caractéristiques"
+  },
   "gamma_information": {
     "headings": {
       "included_in_the_set": "Articles inclus",

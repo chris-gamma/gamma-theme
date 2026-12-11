@@ -63,6 +63,9 @@
     "empty_menu": "Empty cart links",
     "empty_menu_info": "Menu shown when the cart is empty, instead of the continue shopping button."
   },
+  "gamma_key_specs": {
+    "name": "Key specifications"
+  },
   "gamma_information": {
     "name": "Product information",
     "row": "Product information row",

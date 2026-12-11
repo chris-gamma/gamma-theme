@@ -54,6 +54,9 @@
     "empty_menu": "Liens du panier vide",
     "empty_menu_info": "Menu affiché quand le panier est vide, au lieu du bouton Continuer vos achats."
   },
+  "gamma_key_specs": {
+    "name": "Caractéristiques principales"
+  },
   "gamma_information": {
     "name": "Renseignements produit",
     "row": "Rubrique produit",

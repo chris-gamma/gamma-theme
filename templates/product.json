@@ -195,6 +195,14 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "key_specifications": {
+                  "type": "gamma-key-specifications",
+                  "settings": {
+                    "padding-block-start": 8,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -202,7 +210,8 @@
                 "text_xpVMaM",
                 "price_tVjtKg",
                 "battery_system",
-                "promotion_notices"
+                "promotion_notices",
+                "key_specifications"
               ]
             },
             "divider_VJhene": {
