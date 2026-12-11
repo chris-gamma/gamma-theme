@@ -112,9 +112,9 @@
     },
     "varies": "Varies",
     "cart_notice": {
-      "delay": "Shipping time for backordered and special-order items depends on supplier availability.",
-      "ship_together_with_note": "Backordered and special-order items depend on supplier availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, tell us in {{ note_label }}; extra shipping charges apply.",
-      "ship_together_without_note": "Backordered and special-order items depend on supplier availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, contact us; extra shipping charges apply."
+      "delay": "Shipping time for items we order from our suppliers depends on their availability.",
+      "ship_together_with_note": "Items we order from our suppliers depend on their availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, tell us in {{ note_label }}; extra shipping charges apply.",
+      "ship_together_without_note": "Items we order from our suppliers depend on their availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, contact us; extra shipping charges apply."
     }
   },
   "gamma_battery": {

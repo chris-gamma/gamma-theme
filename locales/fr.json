@@ -103,9 +103,9 @@
     },
     "varies": "Variable",
     "cart_notice": {
-      "delay": "Le délai d’expédition des articles sur commande ou en commande spéciale dépend de la disponibilité chez le fournisseur.",
-      "ship_together_with_note": "Les articles sur commande ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, indiquez-le sous « {{ note_label }} »; des frais de livraison supplémentaires s’appliquent.",
-      "ship_together_without_note": "Les articles sur commande ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, communiquez avec nous; des frais de livraison supplémentaires s’appliquent."
+      "delay": "Le délai d’expédition des articles que nous commandons chez nos fournisseurs dépend de leur disponibilité.",
+      "ship_together_with_note": "Les articles que nous commandons chez nos fournisseurs dépendent de leur disponibilité : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, indiquez-le sous « {{ note_label }} »; des frais de livraison supplémentaires s’appliquent.",
+      "ship_together_without_note": "Les articles que nous commandons chez nos fournisseurs dépendent de leur disponibilité : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, communiquez avec nous; des frais de livraison supplémentaires s’appliquent."
     }
   },
   "gamma_battery": {
