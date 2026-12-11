@@ -1100,7 +1100,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   inline-size: 96px;
   aspect-ratio: 1;
   border: 1px solid var(--gamma-color-frame);
-  background-color: var(--gamma-color-paper);
+  background-color: var(--gamma-color-tile);
 }
 
 :is(.cart-drawer__items, .cart-page__items) .cart-items__media-image {
@@ -1153,13 +1153,34 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
-  Order summary on the cart page: a Concrete panel. The ship-together notice inside turns Paper so it
-  stays its own shell.
+  Cart page: a Concrete section (its background setting) with the lines in one Paper panel and the
+  summary as a plate beside them from 990 px, below them on narrower screens. Paper is the palette's
+  background here, since the section's own background is Concrete. The empty cart's notice turns Paper
+  so it stays its own shell.
 */
-.cart-page .cart-summary__inner {
-  padding: var(--gamma-space-inner);
+.cart-page:not(.cart-page--empty) .cart-page__items {
+  padding: 4px 24px;
+  border: 1px solid var(--gamma-color-frame);
   border-radius: var(--gamma-radius-card);
-  background: var(--gamma-color-panel);
+  background-color: var(--gamma-color-tile);
+}
+
+@media screen and (max-width: 749px) {
+  .cart-page:not(.cart-page--empty) .cart-page__items {
+    padding-inline: 16px;
+  }
+}
+
+.cart-page .cart-summary__inner {
+  padding: 28px;
+  border: 1px solid var(--gamma-color-frame);
+  border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+  border-radius: var(--gamma-radius-card);
+  background-color: var(--gamma-color-tile);
+}
+
+.cart-page .gamma-empty-cart {
+  background-color: var(--gamma-color-tile);
 }
 
 /*
@@ -1280,10 +1301,6 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 .cart-page .cart-summary__inner .cart-actions {
   border-block-start: none;
   margin-block-start: 0;
-}
-
-.cart-summary .gamma-notice {
-  background: var(--gamma-color-paper);
 }
 
 /* The total: an Inter label and the figure role at 30 px, wrapping under the label when space is short. */
