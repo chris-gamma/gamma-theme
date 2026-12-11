@@ -101,6 +101,24 @@
         "other": "Habituellement expédié en {{ count }} jours ouvrables."
       }
     },
+    "estimate": {
+      "label": {
+        "one": "Prêt en {{ count }} jour ouvrable",
+        "other": "Prêt en {{ count }} jours ouvrables"
+      },
+      "label_range": "Prêt en {{ min }} à {{ max }} jours ouvrables",
+      "short": {
+        "one": "{{ count }} jour",
+        "other": "{{ count }} jours"
+      },
+      "short_range": "{{ min }} à {{ max }} jours",
+      "message": "Délai habituel avant l’expédition ou le retrait.",
+      "pickup": {
+        "one": "Habituellement prêt en {{ count }} jour ouvrable",
+        "other": "Habituellement prêt en {{ count }} jours ouvrables"
+      },
+      "pickup_range": "Habituellement prêt en {{ min }} à {{ max }} jours ouvrables"
+    },
     "pickup": {
       "backorder_html": "Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b>",
       "special_order_html": "En commande spéciale : pas encore prêt pour le retrait à <b>{{ location }}</b>",

@@ -110,6 +110,24 @@
         "other": "Usually ships in {{ count }} business days."
       }
     },
+    "estimate": {
+      "label": {
+        "one": "Ready in {{ count }} business day",
+        "other": "Ready in {{ count }} business days"
+      },
+      "label_range": "Ready in {{ min }} to {{ max }} business days",
+      "short": {
+        "one": "{{ count }} day",
+        "other": "{{ count }} days"
+      },
+      "short_range": "{{ min }} to {{ max }} days",
+      "message": "Usual time before it ships or is ready for pickup.",
+      "pickup": {
+        "one": "Usually ready in {{ count }} business day",
+        "other": "Usually ready in {{ count }} business days"
+      },
+      "pickup_range": "Usually ready in {{ min }} to {{ max }} business days"
+    },
     "pickup": {
       "backorder_html": "Backordered: not yet ready for pickup at <b>{{ location }}</b>",
       "special_order_html": "Special order: not yet ready for pickup at <b>{{ location }}</b>",

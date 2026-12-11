@@ -29,8 +29,16 @@
       assign label = 'gamma_availability.partial_backorder.label' | t
       assign icon = 'icon-gamma-backorder.svg'
     when 'special_order'
-      assign label = 'gamma_availability.special_order.label' | t
-      assign icon = 'icon-gamma-special-order.svg'
+      capture label
+        render 'gamma-availability-estimate', product: product, form: 'card'
+      endcapture
+      assign label = label | strip
+      if label != blank
+        assign icon = 'icon-gamma-clock.svg'
+      else
+        assign label = 'gamma_availability.special_order.label' | t
+        assign icon = 'icon-gamma-special-order.svg'
+      endif
     when 'varies'
       assign label = 'gamma_availability.varies' | t
       assign icon = 'icon-gamma-backorder.svg'

@@ -1,7 +1,8 @@
 {%- doc -%}
   Renders the selected variant's availability before purchase controls: an information line for an
-  item in stock, and the shared notice shell for a backorder or a special order. The element and its
-  panel are always present so selection can update or clear it.
+  item in stock or a special order with a lead time, and the shared notice shell for a backorder or a
+  special order without one. The element and its panel are always present so selection can update or
+  clear it.
 
   @param {object} product - Product owning the purchase form.
   @param {object} variant - Selected or first available variant.
@@ -35,9 +36,20 @@
       assign message = 'gamma_availability.partial_backorder.message' | t
     when 'special_order'
       assign shown = true
-      assign icon = 'icon-gamma-special-order.svg'
-      assign label = 'gamma_availability.special_order.label' | t
-      assign message = 'gamma_availability.special_order.message' | t
+      capture estimate
+        render 'gamma-availability-estimate', product: product
+      endcapture
+      assign estimate = estimate | strip
+      if estimate != blank
+        assign info = true
+        assign icon = 'icon-gamma-clock.svg'
+        assign label = estimate
+        assign message = 'gamma_availability.estimate.message' | t
+      else
+        assign icon = 'icon-gamma-special-order.svg'
+        assign label = 'gamma_availability.special_order.label' | t
+        assign message = 'gamma_availability.special_order.message' | t
+      endif
   endcase
 -%}
 <script

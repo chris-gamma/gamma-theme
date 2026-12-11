@@ -1,8 +1,8 @@
 {%- doc -%}
-  Renders Shopify's line status message and the backorder or special-order label for one cart line,
-  or nothing. The label carries the status; the summary's notice explains the delay once for the
-  cart. Uses all cart units of the line's variant so split lines share one stock check. The messages
-  use the notice shell's line markup, written here so a cart line adds no render.
+  Renders Shopify's line status message and the backorder, special-order or ready-time label for one
+  cart line, or nothing. The label carries the status; the summary's notice explains the delay once
+  for the cart. Uses all cart units of the line's variant so split lines share one stock check. The
+  messages use the notice shell's line markup, written here rather than rendered from it.
 
   @param {object} item - Cart line item.
 {%- enddoc -%}
@@ -29,8 +29,16 @@
       assign label = 'gamma_availability.partial_backorder.label' | t
     when 'special_order'
       assign shown = true
-      assign icon = 'icon-gamma-special-order.svg'
-      assign label = 'gamma_availability.special_order.label' | t
+      capture label
+        render 'gamma-availability-estimate', product: item.product
+      endcapture
+      assign label = label | strip
+      if label != blank
+        assign icon = 'icon-gamma-clock.svg'
+      else
+        assign icon = 'icon-gamma-special-order.svg'
+        assign label = 'gamma_availability.special_order.label' | t
+      endif
   endcase
 -%}
 {%- if item.error_message != blank -%}
