@@ -103,6 +103,13 @@
       "label": "Special order",
       "message": "This item is ordered specially for you."
     },
+    "in_stock": {
+      "label": "In stock",
+      "message": {
+        "one": "Usually ships in {{ count }} business day.",
+        "other": "Usually ships in {{ count }} business days."
+      }
+    },
     "pickup": {
       "backorder_html": "Backordered: not yet ready for pickup at <b>{{ location }}</b>",
       "special_order_html": "Special order: not yet ready for pickup at <b>{{ location }}</b>",

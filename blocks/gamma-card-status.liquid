@@ -19,6 +19,9 @@
 
   assign availability = availability | strip
   case availability
+    when 'in_stock'
+      assign label = 'gamma_availability.in_stock.label' | t
+      assign icon = 'icon-checkmark.svg'
     when 'backorder'
       assign label = 'gamma_availability.backorder.badge' | t
       assign icon = 'icon-gamma-backorder.svg'

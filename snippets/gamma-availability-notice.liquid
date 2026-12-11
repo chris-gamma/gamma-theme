@@ -1,6 +1,7 @@
 {%- doc -%}
-  Renders the selected-variant backorder/special-order notice before purchase controls, in the shared
-  notice shell. The element and its panel are always present so selection can update or clear it.
+  Renders the selected variant's availability before purchase controls: an information line for an
+  item in stock, and the shared notice shell for a backorder or a special order. The element and its
+  panel are always present so selection can update or clear it.
 
   @param {object} product - Product owning the purchase form.
   @param {object} variant - Selected or first available variant.
@@ -14,7 +15,14 @@
   endcapture
   assign status = status | strip
   assign shown = false
+  assign info = false
   case status
+    when 'in_stock'
+      assign shown = true
+      assign info = true
+      assign icon = 'icon-checkmark.svg'
+      assign label = 'gamma_availability.in_stock.label' | t
+      assign message = 'gamma_availability.in_stock.message' | t: count: settings.gamma_in_stock_days
     when 'backorder'
       assign shown = true
       assign icon = 'icon-gamma-backorder.svg'
@@ -52,7 +60,17 @@
       hidden
     {% endunless %}
   >
-    {%- if shown -%}
+    {%- if info -%}
+      <p class="gamma-availability__info gamma-tokens">
+        <span
+          class="svg-wrapper gamma-availability__info-icon"
+          aria-hidden="true"
+        >
+          {{- icon | inline_asset_content -}}
+        </span>
+        <span><strong>{{ label }}.</strong> {{ message }}</span>
+      </p>
+    {%- elsif shown -%}
       {%- render 'gamma-notice', icon: icon, lead: label, message: message -%}
     {%- endif -%}
   </div>
@@ -77,5 +95,30 @@
 
   .gamma-availability__notice {
     margin-block-end: var(--gap-sm);
+  }
+
+  /* Information, not a notice: the card status line's look, with a Coal icon and no panel. */
+  .gamma-availability__info {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+    color: var(--gamma-color-coal);
+    font-size: var(--font-paragraph--size);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .gamma-availability__info-icon {
+    align-self: flex-start;
+    flex: 0 0 1.1em;
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    margin-block-start: 0.15em;
+  }
+
+  .gamma-availability__info-icon svg {
+    inline-size: 100%;
+    block-size: 100%;
   }
 {% endstylesheet %}

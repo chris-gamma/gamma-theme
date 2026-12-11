@@ -94,6 +94,13 @@
       "label": "Commande spéciale",
       "message": "Cet article est commandé spécialement pour vous."
     },
+    "in_stock": {
+      "label": "En stock",
+      "message": {
+        "one": "Habituellement expédié en {{ count }} jour ouvrable.",
+        "other": "Habituellement expédié en {{ count }} jours ouvrables."
+      }
+    },
     "pickup": {
       "backorder_html": "Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b>",
       "special_order_html": "En commande spéciale : pas encore prêt pour le retrait à <b>{{ location }}</b>",

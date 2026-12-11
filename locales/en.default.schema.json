@@ -51,7 +51,9 @@
     "badges": "Show backorder and special-order badges",
     "badges_info": "Product cards check up to 250 variants. Mixed or incomplete options show a neutral badge.",
     "cart_notice": "Show backorder and special-order notice",
-    "cart_notice_info": "Explains supplier-dependent shipping in the cart summary, and how orders mixing in-stock items ship together."
+    "cart_notice_info": "Explains supplier-dependent shipping in the cart summary, and how orders mixing in-stock items ship together.",
+    "in_stock_days": "In-stock items ship within",
+    "in_stock_days_info": "Business days, shown on the product page of an item in stock."
   },
   "gamma_battery": {
     "name": "Battery system",

@@ -4,7 +4,9 @@
 
   Variant mode tokens: unavailable, quantity_limited, in_stock, special_order,
   partial_backorder, backorder, untracked, service_managed.
-  Product mode tokens (conservative card aggregate): blank, backorder, special_order, varies.
+  Product mode tokens (conservative card aggregate): blank, in_stock, backorder, special_order, varies.
+  `in_stock` needs complete variant data and every purchasable variant tracked with stock covering its
+  minimum quantity.
 
   @param {object} product - Product supplying the exact `special order` tag.
   @param {object} [variant] - Variant to resolve in variant mode.
@@ -69,6 +71,15 @@
         if all_delayed and product.variants.size == product.variants_count
           assign status = kind
         endif
+      elsif others == 0 and tracked.size > 0 and product.variants.size == product.variants_count
+        assign status = 'in_stock'
+        for tracked_variant in tracked
+          assign required = tracked_variant.quantity_rule.min | default: 1 | at_least: 1
+          if tracked_variant.inventory_quantity < required
+            assign status = ''
+            break
+          endif
+        endfor
       endif
     endif
   else
