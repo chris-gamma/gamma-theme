@@ -75,8 +75,17 @@ class GammaKeySpecifications extends Component {
       // Focus taken while the page is still loading doesn't hold, so the row is revealed once it has loaded.
       if (details instanceof HTMLDetailsElement) {
         const reveal = () => this.#reveal(details, false);
-        if (document.readyState === 'complete') reveal();
-        else window.addEventListener('load', reveal, { once: true });
+        if (document.readyState === 'complete') {
+          reveal();
+        } else {
+          // A customer who starts scrolling or typing before then keeps their place.
+          const waiting = new AbortController();
+          const options = { once: true, passive: true, signal: waiting.signal };
+          window.addEventListener('load', () => (waiting.abort(), reveal()), options);
+          for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+            window.addEventListener(type, () => waiting.abort(), options);
+          }
+        }
       }
     }
   }
