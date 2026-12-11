@@ -862,6 +862,30 @@ dialog.theme-drawer__dialog.theme-drawer__dialog--closing::backdrop {
   --font-h4--line-height: 1;
 }
 
+/*
+  The sticky add-to-cart bar's price takes the figure role, at the cart line price's size (18px on phones);
+  its button is already the primary button. One element above the section's own rules.
+*/
+sticky-add-to-cart .sticky-add-to-cart__price {
+  font-family: var(--font-heading--family);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+sticky-add-to-cart .sticky-add-to-cart__price .compare-at-price {
+  color: var(--gamma-color-ink);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-fine-size);
+  font-weight: 400;
+}
+
+@media screen and (max-width: 749px) {
+  sticky-add-to-cart .sticky-add-to-cart__price {
+    font-size: 1.125rem;
+  }
+}
+
 /* A collection card title in the h4 preset takes the group role at every width. */
 .collection-card .text-block.h4 {
   --font-h4--size: var(--gamma-type-group-size);
