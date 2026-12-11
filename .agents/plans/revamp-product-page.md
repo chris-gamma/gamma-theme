@@ -60,9 +60,9 @@ States and performance
 - [x] A11 (R13): the two recommendation headings are section headings in both languages with no count or link.
 - [x] A12 (R14): the sticky bar's price and button use the stated roles, including over the footer.
 - [x] A13 (R15): price, media, availability, pickup and promotion updates behave as before on the page and in Quick Add; Quick Add shows the key specifications on desktop and not the description or rows, and nothing breaks on phones.
-- [ ] A14 (R16): every state listed renders without overflow, clipped text or Liquid error. Met except the video state: the fixture's YouTube video renders a Liquid error from `snippets/video.liquid` on `dev` (Progress, step 7); needs Chris's exception or the separate fix.
+- [x] A14 (R16): every state listed renders without overflow, clipped text or Liquid error. Exception accepted (Chris, 2026-12-10): the fixture's YouTube video renders a Liquid error from `snippets/video.liquid`, already on `dev` (Progress, step 7); it gets its own `fix/` branch.
 - [x] A15 (R17): render median, LCP and CLS are no worse than `927b82d`. Exception accepted (Chris, 2026-12-10): phone LCP is 350–540 ms later than `927b82d`, a gap already on `dev`; against `dev` the branch is within noise or better (Progress, step 7).
-- [ ] A16 (all): revamp checks 1–10 are reported on the routes listed under Checks, in both languages. All reported except check 6 (theme editor), which needs Chris.
+- [x] A16 (all): revamp checks 1–10 are reported on the routes listed under Checks, in both languages. Check 6 (theme editor) waived by Chris on 2026-12-10.
 
 ## Out of scope
 - Cards, notices and Quick Add's own styling beyond what R15 states; the cart and footer.
@@ -137,7 +137,7 @@ Steps 1–7 done, reviewed and fixed; in review; `npm run check:all` passes on t
   - Check 10: README's "Updating Horizon" lists the buy box, gallery, sticky bar, section block position, owner lookup, Quick Add copy and allow-list (`7752811`, `13e84ee`).
   - Review fixes checked with real input (`review-fixes/`): from desktop Quick Add on variant B, "All specifications" opens `?variant=…#…` with variant B selected, the row open and its summary focused just below the header; with scripts off the link jumps to the row, which lands partly under the sticky header (16 px at 1440 px, under the 60 px header at 390 px), since Horizon's `--header-height` is set by script. With the variant request held, Gamma's advice stays and the rows card shows the loading state (CLS 0.042 while held). Quick Add's dialog shows no plate frame or extra padding. Tables match the baseline on all 26 captures of `093b0b4` (`tables-final/`).
   - `get_change_risk` for `dev..093b0b4`: complexity findings only (the accordion's `#select`, two functions in the key specifications script); every test run.
-  - Revamp check 6 (theme editor) not run: it needs Chris.
+  - Revamp check 6 (theme editor) not run; Chris waived it on 2026-12-10.
 - Preview note: `sed -i` in this checkout leaves temp files the running preview tries to upload, which turns every page into its upload-error page until it restarts.
 
 ## Review
