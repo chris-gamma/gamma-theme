@@ -69,6 +69,11 @@ class GammaKeySpecifications extends Component {
     this.#owner = this.#ownerOf(this);
     this.#owner?.addEventListener(PRODUCT_SELECT, this.#select);
     this.addEventListener('click', this.#open);
+    // Arriving at the table's hash, from Quick Add's link or a shared URL, opens the row it names.
+    if (!this.closest('dialog') && window.location.hash) {
+      const details = detailsForHash(this.closest('.shopify-section'), window.location.hash);
+      if (details instanceof HTMLDetailsElement) this.#reveal(details, false);
+    }
   }
 
   disconnectedCallback() {
@@ -91,22 +96,36 @@ class GammaKeySpecifications extends Component {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     // In Quick Add the table isn't in the dialog, so the link goes to the product page's table.
+    // The product page opens on the variant chosen in the dialog.
     if (this.closest('dialog')) {
       event.preventDefault();
-      window.location.assign(`${this.dataset.productUrl ?? ''}${link.hash}`);
+      const url = new URL(this.dataset.productUrl ?? '', window.location.href);
+      if (this.dataset.variantId) url.searchParams.set('variant', this.dataset.variantId);
+      url.hash = link.hash;
+      window.location.assign(url.href);
       return;
     }
 
     const details = detailsForHash(this.closest('.shopify-section'), link.hash);
     if (!(details instanceof HTMLDetailsElement)) return;
     event.preventDefault();
+    this.#reveal(details, true);
+  };
+
+  /**
+   * Opens a row, scrolls its summary into view and focuses it.
+   *
+   * @param {HTMLDetailsElement} details
+   * @param {boolean} smooth
+   */
+  #reveal(details, smooth) {
     details.open = true;
     // The summary carries the scroll margin that keeps it below the sticky header.
     const summary = details.querySelector('summary') ?? details;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    summary.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    summary.scrollIntoView({ block: 'start', behavior: smooth && !reduce ? 'smooth' : 'auto' });
     summary.focus({ preventScroll: true });
-  };
+  }
 
   /**
    * Eases from the old height to the new one with the availability notice's timing, so the controls
