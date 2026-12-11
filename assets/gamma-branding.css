@@ -535,8 +535,12 @@ predictive-search-component .predictive-search-results__list .predictive-search-
   opacity: 1;
 }
 
-/* Section headings sit on a thin rule, as does the product list's heading under the cart. */
+/*
+  Section headings sit on a thin rule, as do recommendations headed by their own text blocks and the
+  product list's heading under the cart.
+*/
 .gamma-section-heading,
+product-recommendations .section-resource-list__content:has(> *):not(:has(> .gamma-section-heading)),
 .shopify-section:has(.cart-page) ~ .shopify-section .section-resource-list__header:has(> *) {
   padding-block-end: var(--padding-sm, 0.75rem);
   border-block-end: var(--style-border-width, 1px) solid var(--gamma-color-rule);
