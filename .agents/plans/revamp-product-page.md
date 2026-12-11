@@ -117,7 +117,7 @@ None.
 7. Finishing: the state matrix, revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A14–A16.
 
 ## Progress
-Steps 1–7 done, reviewed and fixed; in review; `npm run check:all` passes on the final tree (Theme Check without errors and the 52 known warnings, types, 59 tests, whitespace). Branch from `dev` at `2496928`, where `npm run check:all` passed (48 tests; 52 known Theme Check warnings).
+Steps 1–7 done, reviewed and fixed; review complete, waiting for integration; `npm run check:all` passes on the final tree (Theme Check without errors and the 52 known warnings, types, 59 tests, whitespace). Branch from `dev` at `2496928`, where `npm run check:all` passed (48 tests; 52 known Theme Check warnings).
 - Fixtures on Gamma-Dev (product 15701105246444, `t38-fixture-variant-specs`, published): variants A 50 (seven entries, a repeated "Weight" label and one entry without a label; available) and B 45 (three entries; tracked with no stock, so backordered), product-level specifications, two images, an external video and a 3D model (a small GLB cube, staged upload). It's in `t33-fixture-tools-a` and `-b`, so it shows the companion campaign's two gift notices: variant B is the "two promotion notices with a backorder notice" state. Removing it from those collections restores T33's fixtures.
 - No-battery-system state: every fixture without a Brand battery system shows it (`t9-fixture-two-available`).
 - Baseline from `dev` (theme files identical to `870697d`): 136 captures with each route's information table in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-10-870697d-revamp-product-page/before/` (`jobs.json` beside it). The baseline already flags `CLIPPED` on most routes (1 at 750 px and up, 6–7 at 320 and 390 px).
@@ -150,6 +150,8 @@ Independent review against this plan on `7752811` (fresh context, read-only). Fi
 The reviewer's list of unrun checks (step 7) is answered in Progress.
 
 Re-review of `7752811..093b0b4` (fresh context): findings 1, 2, 4 and 5 addressed; 3 addressed once measured (above). New: the arrival reveal waits for `load`, so it could pull a customer who had started scrolling back to the row. Fixed in `1084f0d`: any wheel, touch, key or pointer input before `load` cancels it; arrival from Quick Add still opens and focuses the row. Accepted as is: with no rows for a variant the rows card is hidden, so Gamma's advice is the only accordion and shows the loading state itself. A recommendations block (not section) matches the same rule as on `dev`.
+
+Re-review of `1084f0d` (fresh context, read-only): no findings that block integration. Input listeners share one abort with the `load` listener, a page already loaded reveals at once, and the no-script jump is untouched. Accepted as is: dragging the scrollbar before `load` may fire no pointer event (Firefox, classic scrollbars), so the reveal can still run; cancelling on `scroll` would also catch the browser's own jump to the row. Review complete; the branch waits for integration.
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T38), store data item 9; `specs/storefront-pages.md`: G27; `decisions.md`: Q49.
