@@ -1,6 +1,6 @@
 # YouTube product videos render again (T72)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/youtube-video-tag` from current `dev`
 Verified against: `dev` at `3928271` (2026-12-11)
 Specs: `specs/products.md`: requirement 5 of the product media feature (native controls, privacy-enhanced embeds); `specs/storefront-pages.md`: G27's accepted limitation that this row fixes
@@ -46,7 +46,7 @@ None.
 2. Render the fixture on Gamma-Dev on `dev` and on the branch; check A1–A3.
 
 ## Progress
-Implemented in `339710d`; ready for integration.
+Implemented in `339710d`; integrated into `dev` as `4800ced`.
 - D1 held: Shopify's tag contains `https://www.youtube.com/embed/`, so swapping the host in the generated markup works; no hand-built iframe.
 - `npm run check:all` passed on `339710d` (Theme Check 52 warnings, the known Horizon count, no errors; 59 tests).
 - Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-11-339710d-youtube-video-tag/`.

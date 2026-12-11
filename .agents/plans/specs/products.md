@@ -133,7 +133,7 @@ Prototype: `blocks/product-system-badges.liquid` showed the localized icon besid
 
 ## G10 — Localized media and product video
 
-**Priority:** P1. **Status:** Implemented. **Dependencies:** G03; G02 for approved catalog media. **Rows:** none; built on `feature/localized-media` before the branch table.
+**Priority:** P1. **Status:** Implemented. **Dependencies:** G03; G02 for approved catalog media. **Rows:** T72; built on `feature/localized-media` before the branch table.
 
 Customers see illustrations whose embedded text is in their language, alongside shared neutral photography, and product videos they can control and see whole. Text inside an image doesn't change with the theme's language, so artwork needs its own selection rule.
 
@@ -159,7 +159,7 @@ Customers see illustrations whose embedded text is in their language, alongside 
 
 ### Verification
 
-`feature/localized-media` (based on `a64d0fb`): scratch Chromium and Firefox checks with the actual slideshow and deferred-media modules confirmed the drag exemption, containment and pausing. Open: rendered Liquid, `external_video_tag` with the privacy-enhanced URL, high-count lists, real catalog filenames, provider behaviour, mobile seeking, the theme editor and performance.
+`feature/localized-media` (based on `a64d0fb`): scratch Chromium and Firefox checks with the actual slideshow and deferred-media modules confirmed the drag exemption, containment and pausing. `fix/youtube-video-tag` (T72), integrated as `4800ced`, whose tree is the branch's final `1e49047` (`npm run check:all` passed there: no Theme Check errors, 52 known Horizon warnings, 59 tests): external YouTube product video had rendered only a Liquid error since the host change, because the swapped URL was a plain string that `external_video_tag` refuses; Shopify now builds the tag and the host is swapped in its markup. Passed on Gamma-Dev's YouTube fixture (`t38-fixture-variant-specs`) in both languages at 390 and 1440 px: no Liquid error, one `youtube-nocookie.com` player with Shopify's parameters after a real poster click, the rest of the page unchanged, and the player paused when the 3D model starts. Gallery media isn't paused on a slide change, by design. Not covered: Vimeo and uploaded product video (none on Gamma-Dev; their code is unchanged) and pausing on the zoom dialog's close. Open: high-count lists, real catalog filenames, provider behaviour, mobile seeking, the theme editor and performance.
 
 Prototype: `card-gallery.liquid` and `product-media-gallery-content.liquid` filtered preview filenames separately, `product-media.liquid` enabled controls, `custom.css` contained video and `video.liquid` changed the YouTube host for URL-based video only. The intent is kept; inconsistent underscore handling, featured insertion and pre-filter counts were redesigned across the whole media pipeline.
 
