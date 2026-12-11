@@ -72,7 +72,12 @@ class GammaKeySpecifications extends Component {
     // Arriving at the table's hash, from Quick Add's link or a shared URL, opens the row it names.
     if (!this.closest('dialog') && window.location.hash) {
       const details = detailsForHash(this.closest('.shopify-section'), window.location.hash);
-      if (details instanceof HTMLDetailsElement) this.#reveal(details, false);
+      // Focus taken while the page is still loading doesn't hold, so the row is revealed once it has loaded.
+      if (details instanceof HTMLDetailsElement) {
+        const reveal = () => this.#reveal(details, false);
+        if (document.readyState === 'complete') reveal();
+        else window.addEventListener('load', reveal, { once: true });
+      }
     }
   }
 
