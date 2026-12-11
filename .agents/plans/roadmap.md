@@ -79,6 +79,7 @@ The theme track (this repository), one row per branch: the integrated rows by th
 | T55 | `chore/launch-guards` | `AGENTS.md`'s pre-launch allowance removed and the guards it set aside restored: the Claude Code store guard, the Codex forbidden and prompt rules, the ask rules for pushes and store writes, the removal of the `--allow-mutations` pre-approval, and manual-only `integrate` and `horizon-update` skills (and `integrate` in `gamma-campaign-manager`) | None | At the soft launch | planned |
 | T42 | `feature/map-preview-ranges` | G17: one preview per layout range, cropped by CSS (the brief's map test); adopted only if Chris approves its evidence | T40 | Below the cut line; after the soft launch | planned |
 | T31 | `chore/lighthouse-budgets` | Lighthouse CI on Gamma-Dev for pushes to `dev` and the release pull request, reporting until a baseline is recorded, then enforcing minimum scores | T30; a Gamma-Dev Dev Dashboard app with `write_themes` | After T30 | planned |
+| T76 | [`chore/layout-shift-sweep`](layout-shift-sweep.md) | A maintained cold-load layout shift sweep in the performance-check skill, reporting which elements shift at each width, in place of the scripts rewritten for each check | None | Any time; tooling | ready |
 | T14 | `feature/utm-referral` | G23, or a recorded non-applicability decision | Q10 | — | not needed: G23 doesn't apply (Q10, resolved 2026-11-27), so no branch is made |
 
 ### Store and server tasks (no branch)
