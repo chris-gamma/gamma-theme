@@ -59,6 +59,8 @@ States and performance
 - D5: The drawer's 34rem comes from the drawer width custom property, not a rewritten rule.
 - D6: The page starts with a design-review mock-up because revision G didn't mock it (Building the revamp, "Approval within the build").
 - D7: The cart page follows the mock-up's direction B, approved by Chris on 2026-12-11: a Concrete page with the lines in one Paper panel and the summary plate beside them from 990 px, below them on narrower screens; on phones the line keeps its 96 px tile, with the line price under the title (`mock/page-b-*.png`).
+- D8: The drawers dock beside the page from 1294 px, so the page beside the 34rem cart drawer stays at least 750 px wide as M38 intends: the value in Gamma's two existing marked edits (`assets/theme-drawer.js`, `snippets/theme-drawer.liquid`) changes, an exception to D2's "no other Horizon file" approved by Chris on 2026-12-11.
+- D9: Accelerated checkout buttons, where the store offers them, stay under « Payer » in the drawer's pinned summary and count as part of the checkout in R2 (Chris, 2026-12-11). The pinned summary must stay usable when it's taller than the space below the header.
 
 ## Open decisions
 None.
@@ -114,7 +116,12 @@ Steps 1–6 done and in review; Chris approved the mock-up's direction B (D7). L
 - Mock-up: three directions (open list; Concrete page with the lines in a Paper panel, recommended; drawer-style stacked lines in a centred pair) and a phone question (96 px tile with the price under the title, recommended), in `mock/` and `PLAN.md`.
 
 ## Review
-No review yet.
+Independent review against this plan on `35ae1e7` (fresh context, read-only). Findings and dispositions:
+1. The pinned summary sits outside the scroller in a container that hides overflow, and Horizon's switch that unpins a summary taller than half the drawer no longer has any effect, so at very short heights (400% zoom, a 320 by 256 CSS viewport) « Payer » is cut off and unreachable. Valid; to fix (A2, D9).
+2. The docked drawer leaves the page 686–749 px wide between 1230 and 1293 px, against M38, and `README.md` presents that range as settled. Valid; fixed by D8, with the README to match.
+3. Unrun checks: the empty cart's render time, the 4× and 6× traces, Impeccable's polish and harden, and the checkout handoff (A3). The traces and Impeccable are running; the handoff is to check (reaching checkout only, no submission); the empty cart's timing gives nothing on either build with the lab script.
+4. With accelerated checkout on, the wallet buttons render in the pinned summary, untested because Gamma-Dev shows none. Settled by D9; the fix for finding 1 covers their height.
+Set aside by the reviewer, kept as noted: removing the last line on the cart page briefly shows the empty state inside the Paper panel until the next morph (to fix if cheap); the drawer still slides under reduced motion (Horizon's behaviour); `templates/cart.json`'s background colour is a template setting, as on the product page.
 
 ## References
 - `specs/design-language.md`: "Visual design language", "Building the revamp", "Completing the revamp" (T39); `specs/storefront-pages.md`: G28.
