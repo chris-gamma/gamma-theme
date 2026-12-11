@@ -1292,16 +1292,19 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
-  When Horizon unpins a summary taller than half the drawer, the lines, actions and summary scroll as one,
-  so the summary's foot and checkout stay reachable at short heights.
+  The summary stays below the lines' scroller at any height, whatever Horizon's sticky attribute says. When it
+  would leave less than 2rem for the lines, it scrolls within itself from its foot, so the total and checkout
+  stay in view and the subtotal and discount lines scroll up. The order keeps the totals above the checkout.
 */
-.theme-drawer__dialog[cart-summary-sticky='false'] .cart-drawer__inner > .cart-items-component {
-  overflow-y: auto;
+.cart-drawer__inner .cart-drawer__summary {
+  flex-direction: column-reverse;
+  flex-shrink: 0;
+  max-block-size: calc(100% - 2rem);
+  overflow: hidden auto;
 }
 
-.theme-drawer__dialog[cart-summary-sticky='false'] .cart-drawer__content {
-  flex-shrink: 0;
-  overflow: visible;
+.cart-drawer__inner .cart-drawer__summary > .cart-totals {
+  order: 1;
 }
 
 .cart-drawer__inner .cart-drawer__summary .cart-totals.cart-totals.cart-totals {
