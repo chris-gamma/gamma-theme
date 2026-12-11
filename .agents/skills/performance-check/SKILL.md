@@ -95,4 +95,5 @@ The Chrome DevTools tools (the `chrome-devtools` and `debug-optimize-lcp` skills
 ## Report
 
 Pages, runs and medians before and after, the templates or lines that account for the difference, and
-whether it meets the plan's target. Keep raw profiles in the evidence folder, not the repository.
+whether it meets the plan's target. Keep raw profiles in the evidence folder, not the repository, and
+compress them (`tar -czf`) once the summaries are written: each before/after set is 80–200 MB.

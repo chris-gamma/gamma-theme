@@ -180,9 +180,10 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
 
 - Keep evidence outside the repository in
   `/home/chris/shopify/gamma-scs-handoff/design-review/<date>-<short-commit>-<topic>/` (`before/`,
-  `after/`, and any one-off scripts). Save MCP screenshots and reports there too: pass `filename`
-  (Playwright) or `filePath` / `outputDirPath` (Chrome DevTools) so they don't land in the repository or
-  the default temporary folder.
+  `after/`, and any one-off scripts). Save MCP screenshots and reports there too. Chrome DevTools takes
+  the evidence path as `filePath` / `outputDirPath`. The Playwright server only writes inside its output
+  folder (`~/.cache/playwright-mcp`) and the session's checkout, so give `filename` a bare name and move
+  the file from the output folder into the evidence folder afterwards.
 - Report each check as passed, failed, blocked or not run, with the decisive measurement. Say what
   wasn't covered (missing test data, the theme editor, other browsers). A screenshot doesn't prove
   interaction.
