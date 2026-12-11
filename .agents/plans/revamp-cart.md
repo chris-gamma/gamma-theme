@@ -58,6 +58,7 @@ States and performance
 - D4: The 52 px stepper is reached by setting Horizon's own button-size and stepper-width properties locally on the cart's stepper, rather than overriding its inner rules one by one.
 - D5: The drawer's 34rem comes from the drawer width custom property, not a rewritten rule.
 - D6: The page starts with a design-review mock-up because revision G didn't mock it (Building the revamp, "Approval within the build").
+- D7: The cart page follows the mock-up's direction B, approved by Chris on 2026-12-11: a Concrete page with the lines in one Paper panel and the summary plate beside them from 990 px, below them on narrower screens; on phones the line keeps its 96 px tile, with the line price under the title (`mock/page-b-*.png`).
 
 ## Open decisions
 None.
@@ -95,14 +96,13 @@ None.
 6. Finishing: the state matrix, revamp checks 1–5, performance, Impeccable, the `README.md` Horizon-dependency note and the plan's row and feature updates in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and all results recorded. Serves A7–A10.
 
 ## Progress
-Step 1 done up to its stop point: the cart page mock-up waits for Chris's answer; nothing is built. Branch from `dev` at `9022d78` (the product page revamp is integrated at `bcdeae1`), where `npm run check:all` passed (59 tests; Theme Check warnings only).
+Step 1 done; Chris approved the mock-up's direction B (D7). Steps 2–6 next. Branch from `dev` at `9022d78` (the product page revamp is integrated at `bcdeae1`), where `npm run check:all` passed (59 tests; Theme Check warnings only).
 - Gamma-Dev identity checked (shop 81927143660). Preview on port 9293 (development theme 190789222636) from this checkout; 9292 untouched.
 - Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-10-9022d78-revamp-cart/` (`carts.json`, `jobs-baseline.json`, `before/` with 66 captures, `mock/`, `PLAN.md`).
 - `carts.json`: `nine`, `one`, `long` (51 published products, first variant each) and `empty`. The `t5-fixture-gift-kinds` campaign ended on 2026-12-01, so the nine-line cart takes `gamma-dev-b18-sander` from the live companion campaign (`t33-fixture-tools-a`) for its gift line; `gamma-dev-b18-recip` shows the same gift notice. `t9-fixture-two-available` is the in-stock Kit at quantity 2, so the cart counts 10.
 - Discount code `REVAMPCART10` on Gamma-Dev: 10% off the order (order class), active 2026-12-10 to 2027-03-01, created because every existing code had expired. With the nine-line cart it shows the subtotal (1 435,96 $) and discount (−143,59 $) lines above the total.
 - Baseline: no horizontal overflow. With the drawer docked at 1440 px the status row's links overlap (`cart-nine-code-drawer-fr-1440.png`); to look at in step 3 (the 960 px docked state in R8).
 - Mock-up: three directions (open list; Concrete page with the lines in a Paper panel, recommended; drawer-style stacked lines in a centred pair) and a phone question (96 px tile with the price under the title, recommended), in `mock/` and `PLAN.md`.
-- Next: on Chris's answer, record the chosen direction here and start step 2.
 
 ## Review
 No review yet.
