@@ -284,6 +284,12 @@
         assign gamma_pickup_delay = 'backorder'
       when 'special_order'
         assign gamma_pickup_delay = 'special_order'
+        # Gamma: a special order with a lead time gives its usual ready time in place of the location's;
+        # each `gamma-pickup-status` render below passes it on.
+        capture gamma_pickup_estimate
+          render 'gamma-availability-estimate', product: closest.product, form: 'pickup'
+        endcapture
+        assign gamma_pickup_estimate = gamma_pickup_estimate | strip
       else
         assign gamma_pickup_delay = ''
     endcase
@@ -330,7 +336,7 @@
         <div class="pickup-availability__column">
           <span class="svg-wrapper">
             {% if closest_available_pick_up and gamma_pickup_delay != '' %}
-              {%- render 'gamma-pickup-status', status: gamma_pickup_delay, part: 'icon' -%}
+              {%- render 'gamma-pickup-status', status: gamma_pickup_delay, part: 'icon', estimate: gamma_pickup_estimate -%}
             {% elsif closest_available_pick_up or closest_in_store %}
               {{- 'icon-available.svg' | inline_asset_content -}}
             {% else %}
@@ -343,7 +349,8 @@
             {% render 'gamma-pickup-status',
               status: gamma_pickup_delay,
               part: 'summary',
-              location: closest_available_pick_up.location.name
+              location: closest_available_pick_up.location.name,
+              estimate: gamma_pickup_estimate
             %}
           {% elsif closest_available_pick_up %}
             <p class="pickup-location__text-sm">
@@ -439,7 +446,7 @@
                   {{ 'content.in_store_available' | t }}
                 {% elsif show_pickup_availability and store_availability.pick_up_enabled %}
                   {% if store_availability.available and gamma_pickup_delay != '' %}
-                    {%- render 'gamma-pickup-status', status: gamma_pickup_delay, part: 'row' -%}
+                    {%- render 'gamma-pickup-status', status: gamma_pickup_delay, part: 'row', estimate: gamma_pickup_estimate -%}
                   {% elsif store_availability.available %}
                     {{- 'icon-available.svg' | inline_asset_content -}}
                     {% assign pickup_time = store_availability.pick_up_time | downcase %}

@@ -1,5 +1,6 @@
 {%- doc -%}
-  Renders a product-wide availability badge for product cards, or no output.
+  Renders a product-wide availability badge for product cards, or no output. In-stock products get
+  none; a special order with a lead time shows its short estimate.
 
   @param {object} product - Product rendered by the card.
   @param {object} [variant] - The variant a campaign card is limited to; the badge describes only it.
@@ -18,7 +19,13 @@
     when 'backorder'
       assign label = 'gamma_availability.backorder.badge' | t
     when 'special_order'
-      assign label = 'gamma_availability.special_order.label' | t
+      capture label
+        render 'gamma-availability-estimate', product: product, form: 'card'
+      endcapture
+      assign label = label | strip
+      if label == blank
+        assign label = 'gamma_availability.special_order.label' | t
+      endif
     when 'varies'
       assign label = 'gamma_availability.varies' | t
   endcase

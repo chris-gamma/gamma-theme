@@ -1,0 +1,76 @@
+{%- doc -%}
+  Renders a special order's usual ready time in business days, or no output. Callers render it only for
+  a variant that resolves to `special_order`. The product's lead time wins as a pair; otherwise the
+  Active Brand entry whose handle is the vendor's handle gives it. A pair needs its minimum, and a
+  maximum below the minimum makes it unusable; a blank maximum means a single number.
+
+  The Brand is found by looping over the entries (the first 50) rather than by handle, since a page may
+  list more vendors than Shopify allows metaobject handle lookups per render.
+
+  @param {object} product - Product carrying the `special order` tag.
+  @param {string} [form] - `label` (default, "Ready in 2 to 4 business days"), `card` (the short form
+    with the label as its accessible text, as HTML) or `pickup` ("Usually ready in …").
+{%- enddoc -%}
+
+{%- liquid
+  assign lead_min = product.metafields.custom.lead_time_min.value
+  assign lead_max = product.metafields.custom.lead_time_max.value
+  assign usable = false
+  if lead_min != blank
+    if lead_max == blank or lead_max >= lead_min
+      assign usable = true
+    endif
+  endif
+
+  unless usable
+    assign lead_min = blank
+    assign lead_max = blank
+    assign vendor = product.vendor | handle
+    if vendor != blank
+      for brand in metaobjects.brand.values
+        if brand.system.handle == vendor
+          assign lead_min = brand.lead_time_min.value
+          assign lead_max = brand.lead_time_max.value
+          break
+        endif
+      endfor
+    endif
+    if lead_min != blank
+      if lead_max == blank or lead_max >= lead_min
+        assign usable = true
+      endif
+    endif
+  endunless
+
+  if usable
+    assign single = false
+    if lead_max == blank or lead_max == lead_min
+      assign single = true
+    endif
+
+    if form == 'pickup'
+      if single
+        echo 'gamma_availability.estimate.pickup' | t: count: lead_min
+      else
+        echo 'gamma_availability.estimate.pickup_range' | t: min: lead_min, max: lead_max
+      endif
+    else
+      if single
+        assign label = 'gamma_availability.estimate.label' | t: count: lead_min
+      else
+        assign label = 'gamma_availability.estimate.label_range' | t: min: lead_min, max: lead_max
+      endif
+
+      if form == 'card'
+        if single
+          assign short = 'gamma_availability.estimate.short' | t: count: lead_min
+        else
+          assign short = 'gamma_availability.estimate.short_range' | t: min: lead_min, max: lead_max
+        endif
+        echo '<span aria-hidden="true">' | append: short | append: '</span><span class="visually-hidden">' | append: label | append: '</span>'
+      else
+        echo label
+      endif
+    endif
+  endif
+-%}

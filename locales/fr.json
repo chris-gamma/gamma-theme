@@ -94,6 +94,31 @@
       "label": "Commande spéciale",
       "message": "Cet article est commandé spécialement pour vous."
     },
+    "in_stock": {
+      "label": "En stock",
+      "message": {
+        "one": "Habituellement expédié en {{ count }} jour ouvrable.",
+        "other": "Habituellement expédié en {{ count }} jours ouvrables."
+      }
+    },
+    "estimate": {
+      "label": {
+        "one": "Prêt en {{ count }} jour ouvrable",
+        "other": "Prêt en {{ count }} jours ouvrables"
+      },
+      "label_range": "Prêt en {{ min }} à {{ max }} jours ouvrables",
+      "short": {
+        "one": "{{ count }} jour",
+        "other": "{{ count }} jours"
+      },
+      "short_range": "{{ min }} à {{ max }} jours",
+      "message": "Délai habituel avant l’expédition ou le retrait.",
+      "pickup": {
+        "one": "Habituellement prêt en {{ count }} jour ouvrable",
+        "other": "Habituellement prêt en {{ count }} jours ouvrables"
+      },
+      "pickup_range": "Habituellement prêt en {{ min }} à {{ max }} jours ouvrables"
+    },
     "pickup": {
       "backorder_html": "Sur commande : pas encore prêt pour le retrait à <b>{{ location }}</b>",
       "special_order_html": "En commande spéciale : pas encore prêt pour le retrait à <b>{{ location }}</b>",
@@ -103,9 +128,9 @@
     },
     "varies": "Variable",
     "cart_notice": {
-      "delay": "Le délai d’expédition des articles sur commande ou en commande spéciale dépend de la disponibilité chez le fournisseur.",
-      "ship_together_with_note": "Les articles sur commande ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, indiquez-le sous « {{ note_label }} »; des frais de livraison supplémentaires s’appliquent.",
-      "ship_together_without_note": "Les articles sur commande ou en commande spéciale dépendent de la disponibilité chez le fournisseur : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, communiquez avec nous; des frais de livraison supplémentaires s’appliquent."
+      "delay": "Le délai d’expédition des articles que nous commandons chez nos fournisseurs dépend de leur disponibilité.",
+      "ship_together_with_note": "Les articles que nous commandons chez nos fournisseurs dépendent de leur disponibilité : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, indiquez-le sous « {{ note_label }} »; des frais de livraison supplémentaires s’appliquent.",
+      "ship_together_without_note": "Les articles que nous commandons chez nos fournisseurs dépendent de leur disponibilité : nous expédierons toute votre commande une fois tous les articles reçus. Pour recevoir séparément les articles en stock, communiquez avec nous; des frais de livraison supplémentaires s’appliquent."
     }
   },
   "gamma_battery": {

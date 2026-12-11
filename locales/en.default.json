@@ -103,6 +103,31 @@
       "label": "Special order",
       "message": "This item is ordered specially for you."
     },
+    "in_stock": {
+      "label": "In stock",
+      "message": {
+        "one": "Usually ships in {{ count }} business day.",
+        "other": "Usually ships in {{ count }} business days."
+      }
+    },
+    "estimate": {
+      "label": {
+        "one": "Ready in {{ count }} business day",
+        "other": "Ready in {{ count }} business days"
+      },
+      "label_range": "Ready in {{ min }} to {{ max }} business days",
+      "short": {
+        "one": "{{ count }} day",
+        "other": "{{ count }} days"
+      },
+      "short_range": "{{ min }} to {{ max }} days",
+      "message": "Usual time before it ships or is ready for pickup.",
+      "pickup": {
+        "one": "Usually ready in {{ count }} business day",
+        "other": "Usually ready in {{ count }} business days"
+      },
+      "pickup_range": "Usually ready in {{ min }} to {{ max }} business days"
+    },
     "pickup": {
       "backorder_html": "Backordered: not yet ready for pickup at <b>{{ location }}</b>",
       "special_order_html": "Special order: not yet ready for pickup at <b>{{ location }}</b>",
@@ -112,9 +137,9 @@
     },
     "varies": "Varies",
     "cart_notice": {
-      "delay": "Shipping time for backordered and special-order items depends on supplier availability.",
-      "ship_together_with_note": "Backordered and special-order items depend on supplier availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, tell us in {{ note_label }}; extra shipping charges apply.",
-      "ship_together_without_note": "Backordered and special-order items depend on supplier availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, contact us; extra shipping charges apply."
+      "delay": "Shipping time for items we order from our suppliers depends on their availability.",
+      "ship_together_with_note": "Items we order from our suppliers depend on their availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, tell us in {{ note_label }}; extra shipping charges apply.",
+      "ship_together_without_note": "Items we order from our suppliers depend on their availability, so we’ll ship your whole order once every item arrives. To receive in-stock items separately, contact us; extra shipping charges apply."
     }
   },
   "gamma_battery": {

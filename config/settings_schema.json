@@ -1307,6 +1307,16 @@
         "label": "t:gamma_availability.badges",
         "info": "t:gamma_availability.badges_info",
         "default": false
+      },
+      {
+        "type": "range",
+        "id": "gamma_in_stock_days",
+        "label": "t:gamma_availability.in_stock_days",
+        "info": "t:gamma_availability.in_stock_days_info",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 1
       }
     ]
   },
