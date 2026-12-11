@@ -1092,6 +1092,30 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   :is(.cart-drawer__items, .cart-page__items) .cart-items__table-row .cart-items__quantity {
     margin-block-start: 12px;
   }
+
+  /*
+    The stepper and remove button take 196 px; when the tile, its gap and that don't fit (312 px), they
+    move under the tile, across the line.
+  */
+  @container cart-items (width < 312px) {
+    :is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row {
+      grid-template-areas:
+        'media details'
+        'media price'
+        'quantity quantity'
+        'error error';
+    }
+
+    :is(.cart-drawer__items, .cart-page__items) .cart-items__table > tbody > .cart-items__table-row--full-width-variants {
+      grid-template-areas:
+        'media details'
+        'media variants'
+        'media unit_price'
+        'media price'
+        'quantity quantity'
+        'error error';
+    }
+  }
 }
 
 :is(.cart-drawer__items, .cart-page__items) .cart-items__media-container.cart-items__media-container {
