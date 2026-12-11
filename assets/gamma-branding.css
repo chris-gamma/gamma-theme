@@ -898,7 +898,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   them all, each tile framed; below, the carousel in one framed tile.
 */
 .product-information .product-information__media media-gallery.media-gallery--grid :is(slideshow-component, .product-media-container) {
-  background: var(--gamma-color-paper);
+  background: var(--gamma-color-tile);
 }
 
 @media screen and (max-width: 989px) {
