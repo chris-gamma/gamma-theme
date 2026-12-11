@@ -59,7 +59,7 @@ States and performance
 - D5: The drawer's 34rem comes from the drawer width custom property, not a rewritten rule.
 - D6: The page starts with a design-review mock-up because revision G didn't mock it (Building the revamp, "Approval within the build").
 - D7: The cart page follows the mock-up's direction B, approved by Chris on 2026-12-11: a Concrete page with the lines in one Paper panel and the summary plate beside them from 990 px, below them on narrower screens; on phones the line keeps its 96 px tile, with the line price under the title (`mock/page-b-*.png`).
-- D8: The drawers dock beside the page from 1294 px, so the page beside the 34rem cart drawer stays at least 750 px wide as M38 intends: the value in Gamma's two existing marked edits (`assets/theme-drawer.js`, `snippets/theme-drawer.liquid`) changes, an exception to D2's "no other Horizon file" approved by Chris on 2026-12-11.
+- D8: The drawers dock beside the page from 1294 px, so the page beside the 34rem cart drawer stays at least 750 px wide as M38 intends: the value in Gamma's three existing marked edits (`assets/theme-drawer.js`, `snippets/theme-drawer.liquid`, and the query in `blocks/filters.liquid` that hides the filters drawer's See results, which has to agree with them) changes, an exception to D2's "no other Horizon file" approved by Chris on 2026-12-11.
 - D9: Accelerated checkout buttons, where the store offers them, stay under « Payer » in the drawer's pinned summary and count as part of the checkout in R2 (Chris, 2026-12-11). The pinned summary must stay usable when it's taller than the space below the header.
 
 ## Open decisions
