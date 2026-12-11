@@ -125,6 +125,10 @@
     "view_range": "View the range",
     "empty": "This product has no published battery system."
   },
+  "gamma_key_specs": {
+    "caption": "Key specifications",
+    "all": "All specifications"
+  },
   "gamma_information": {
     "headings": {
       "included_in_the_set": "Included in the set",
@@ -136,6 +140,7 @@
       "warranty_policy": "Warranty",
       "return_exchange_policy": "Returns & exchanges"
     },
+    "description": "Description",
     "loading": "Updating product information…",
     "restored": "Couldn’t select that option. Your previous selection has been restored.",
     "error": "Product information could not be updated.",

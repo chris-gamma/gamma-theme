@@ -1,0 +1,226 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign variant = product_resource.selected_or_first_available_variant
+  assign most = 4
+-%}
+
+{%- if product_resource != blank and variant != blank -%}
+  {%- comment -%}
+    The rows are the specification table's own, so the two never disagree. Labelled rows count in order: the
+    first four distinct labels show, and a later row with a label already shown adds its value to that label's.
+    Rows without a label are skipped. The element is always present so choosing a variant can fill or clear it.
+  {%- endcomment -%}
+  {%- capture rows -%}
+    {%- render 'gamma-specification-rows', owner: variant, product: product_resource -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign separator = '<|>'
+    assign labels = ''
+    assign label_count = 0
+    assign first_values = ''
+    assign extra_values = ''
+    assign row_parts = rows | split: '</tr>'
+    for row in row_parts
+      unless row contains '<th scope="row">'
+        continue
+      endunless
+      assign label = row | split: '<th scope="row">' | last | split: '</th>' | first | strip
+      assign value = row | split: '<td>' | last | split: '</td>' | first | strip
+      assign known = labels | split: separator
+      if known contains label
+        assign position = 0
+        for entry in known
+          if entry == label
+            assign position = forloop.index0
+            break
+          endif
+        endfor
+        assign extras = extra_values | split: separator
+        assign updated = ''
+        for index in (0..3)
+          assign extra = extras[index]
+          if index == position
+            assign extra = extra | append: '<small>' | append: value | append: '</small>'
+          endif
+          assign updated = updated | append: extra | append: separator
+        endfor
+        assign extra_values = updated
+      elsif label_count < most
+        assign labels = labels | append: label | append: separator
+        assign first_values = first_values | append: value | append: separator
+        assign label_count = label_count | plus: 1
+      endif
+    endfor
+    assign labels = labels | split: separator
+    assign first_values = first_values | split: separator
+    assign extra_values = extra_values | split: separator
+    assign heading_id = 'GammaKeySpecifications-' | append: block.id
+    assign target_id = 'gamma-technical-specifications-' | append: section.id
+  -%}
+  <gamma-key-specifications
+    class="gamma-key-specifications spacing-style"
+    data-section-id="{{ section.id }}"
+    data-block-id="{{ block.id }}"
+    data-product-id="{{ product_resource.id }}"
+    data-variant-id="{{ variant.id }}"
+    data-product-url="{{ product_resource.url }}"
+    style="{% render 'spacing-style', settings: block.settings %}"
+    {{ block.shopify_attributes }}
+  >
+    <div ref="panel" class="gamma-key-specifications__panel">
+      {%- if label_count > 0 -%}
+        <h2 class="gamma-key-specifications__caption" id="{{ heading_id }}">{{ 'gamma_key_specs.caption' | t }}</h2>
+        <table class="gamma-key-specifications__table" aria-labelledby="{{ heading_id }}">
+          <tbody>
+            {%- for label in labels -%}
+              {%- assign index = forloop.index0 -%}
+              <tr>
+                <th scope="row">{{ label }}</th>
+                <td>{{ first_values[index] }}{{ extra_values[index] }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        <a class="gamma-key-specifications__all" href="#{{ target_id }}" ref="all">
+          {{- 'gamma_key_specs.all' | t -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </gamma-key-specifications>
+  <script src="{{ 'gamma-key-specifications.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- endif -%}
+
+{% stylesheet %}
+  gamma-key-specifications {
+    display: block;
+    width: 100%;
+  }
+
+  gamma-key-specifications:not(:has(table)) {
+    display: none;
+  }
+
+  /*
+    Quick Add's desktop dialog hides everything in the details but an allow-list, with !important, so the
+    block and its contents are shown again with !important one class above that rule.
+  */
+  @media screen and (min-width: 750px) {
+    .quick-add-modal__content .product-details.product-details .gamma-key-specifications:has(table) {
+      /* stylelint-disable-next-line declaration-no-important */
+      display: block !important;
+    }
+
+    .quick-add-modal__content .product-details.product-details .gamma-key-specifications :is(div, h2, table, tbody, tr, th, td, small, a) {
+      /* stylelint-disable-next-line declaration-no-important */
+      display: revert !important;
+    }
+
+    .quick-add-modal__content .product-details.product-details .gamma-key-specifications .gamma-key-specifications__all {
+      /* stylelint-disable-next-line declaration-no-important */
+      display: inline-flex !important;
+    }
+  }
+
+  .gamma-key-specifications__caption {
+    margin: 0;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--gamma-color-coal);
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.125rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .gamma-key-specifications__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .gamma-key-specifications__table tr {
+    border-block-end: 1px solid var(--gamma-color-rule);
+  }
+
+  .gamma-key-specifications__table :is(th, td) {
+    padding-block: 9px;
+    text-align: start;
+    vertical-align: baseline;
+    overflow-wrap: anywhere;
+  }
+
+  .gamma-key-specifications__table th {
+    width: 46%;
+    padding-inline-end: 16px;
+    font-size: var(--gamma-type-label-size);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--gamma-color-ink);
+  }
+
+  .gamma-key-specifications__table td {
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.125rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--gamma-color-coal);
+  }
+
+  .gamma-key-specifications__table td small {
+    margin-inline-start: 8px;
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: var(--gamma-type-fine-size);
+    color: var(--gamma-color-ink);
+  }
+
+  .gamma-key-specifications__all {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-size: var(--gamma-type-fine-size);
+    font-weight: 700;
+    color: var(--gamma-color-coal);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_key_specs.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:gamma_key_specs.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

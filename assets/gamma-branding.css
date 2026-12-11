@@ -10,6 +10,8 @@
   --gamma-type-page-size: clamp(2.25rem, 3.8vw, 2.75rem);
   --gamma-type-section-size: clamp(1.75rem, 3.2vw, 2.5rem);
   --gamma-type-group-size: 1.375rem;
+  --gamma-type-product-title-size: clamp(2rem, 3vw, 2.5rem);
+  --gamma-type-price-size: 2.5rem;
   --gamma-type-label-size: 0.8125rem;
   --gamma-type-lede-size: 1.125rem;
   --gamma-type-reading-size: 1.0625rem;
@@ -534,11 +536,11 @@ predictive-search-component .predictive-search-results__list .predictive-search-
 }
 
 /*
-  Product recommendations keep their heading blocks and take the heading's rule beneath them, as does the
-  product list under the cart.
+  Section headings sit on a thin rule, as do recommendations headed by their own text blocks and the
+  product list's heading under the cart.
 */
 .gamma-section-heading,
-product-recommendations .section-resource-list__content:has(> *),
+product-recommendations .section-resource-list__content:has(> *):not(:has(> .gamma-section-heading)),
 .shopify-section:has(.cart-page) ~ .shopify-section .section-resource-list__header:has(> *) {
   padding-block-end: var(--padding-sm, 0.75rem);
   border-block-end: var(--style-border-width, 1px) solid var(--gamma-color-rule);
@@ -836,17 +838,69 @@ dialog.theme-drawer__dialog.theme-drawer__dialog--closing::backdrop {
 }
 
 /*
-  A price block in the group-heading role (the product page's, which Quick Add copies) follows the
-  role's phone size; Horizon's h4 preset stays 24px at every width. The product title takes the
-  section-title role's 26px the same way. The price's tax, unit-price and instalment lines keep body type.
+  The product page's buy box is a plate: the details group's frame, padding and Paper come from its
+  settings, and the top edge from here. On phones the plate takes 20 by 16px, one class above Horizon's
+  rule that drops the group's inline padding; from 750 to 989px it keeps 28px, which Horizon's spacing
+  scale would shrink to 20px.
 */
-@media screen and (max-width: 749px) {
-  product-price.text-block.h4 {
-    --font-h4--size: var(--gamma-type-group-size);
-  }
+.product-information .product-details > .group-block {
+  border-top: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+}
 
-  .product-details .text-block.h3:has(> h1) {
-    --font-h3--size: var(--gamma-type-section-size);
+/* Quick Add copies the details group with its settings; the plate's frame and padding stay on the page. */
+.quick-add-modal__content .product-details > .group-block.group-block {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .product-information.section--page-width .product-details > .group-block.group-block {
+    padding: 20px 16px;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .product-information .product-details > .group-block.group-block {
+    padding: 28px;
+  }
+}
+
+/*
+  The product title takes the page-title role and the price the figure role, at every width, on the
+  page and in Quick Add, which copies both. The price's tax, unit-price and instalment lines keep body type.
+*/
+:is(.product-details, .quick-add-modal__content) .text-block.h3:has(> h1) {
+  --font-h3--size: var(--gamma-type-product-title-size);
+  --font-h3--line-height: 1.05;
+}
+
+:is(.product-details, .quick-add-modal__content) product-price.text-block.h4 {
+  --font-h4--size: var(--gamma-type-price-size);
+  --font-h4--line-height: 1;
+}
+
+/*
+  The sticky add-to-cart bar's price takes the figure role, at the cart line price's size (18px on phones);
+  its button is already the primary button. One element above the section's own rules.
+*/
+sticky-add-to-cart .sticky-add-to-cart__price {
+  font-family: var(--font-heading--family);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+sticky-add-to-cart .sticky-add-to-cart__price .compare-at-price {
+  color: var(--gamma-color-ink);
+  font-family: var(--font-body--family);
+  font-size: var(--gamma-type-fine-size);
+  font-weight: 400;
+}
+
+@media screen and (max-width: 749px) {
+  sticky-add-to-cart .sticky-add-to-cart__price {
+    font-size: 1.125rem;
   }
 }
 
@@ -875,6 +929,39 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) :is(.tax-note, .unit-p
 
 product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-size: var(--font-paragraph--size);
+}
+
+/*
+  The product page's gallery sets its tiles on Paper: from 990px five columns with the first image across
+  them all, each tile framed; below, the carousel in one framed tile.
+*/
+.product-information .product-information__media media-gallery.media-gallery--grid :is(slideshow-component, .product-media-container) {
+  background: var(--gamma-color-tile);
+}
+
+@media screen and (max-width: 989px) {
+  .product-information .product-information__media media-gallery.media-gallery--grid slideshow-component {
+    border: 1px solid var(--gamma-color-frame);
+    border-radius: var(--gamma-radius-card);
+    overflow: clip;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .product-information .product-information__media media-gallery.media-gallery--grid .media-gallery__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .product-information .product-information__media media-gallery.media-gallery--grid .media-gallery__grid > .product-media-container {
+    grid-column: span 1;
+    border: 1px solid var(--gamma-color-frame);
+    border-radius: var(--gamma-radius-card);
+    overflow: clip;
+  }
+
+  .product-information .product-information__media media-gallery.media-gallery--grid .media-gallery__grid > .product-media-container:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /*
@@ -931,7 +1018,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 .product-details .text-block:not(.custom-typography) > h1 {
-  text-wrap: wrap;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
@@ -2064,10 +2151,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     scroll-margin-block-start: calc(var(--gamma-stuck-row) + var(--header-height, 0px));
   }
 
-  /* A control focused by the keyboard scrolls into view below the row and header. Without specificity,
-     so a section's own scroll margin wins; dialogs scroll on their own and keep none. */
+  /* A control focused by the keyboard, or an information row jumped to, scrolls into view below the row and
+     header. Without specificity, so a section's own scroll margin wins; dialogs scroll on their own and keep
+     none. */
   :where(#header-group:has(> .gamma-status-row-section + .header-section > #header-component[sticky='always']) ~ *)
-    :where(a[href], button, input, select, textarea, summary, [tabindex]):not(:where(dialog *)) {
+    :where(a[href], button, input, select, textarea, summary, [tabindex], [data-information-row]):not(:where(dialog *)) {
     scroll-margin-block-start: calc(var(--gamma-stuck-row) + var(--header-height, 0px));
   }
 

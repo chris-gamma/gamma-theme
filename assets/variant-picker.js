@@ -512,7 +512,9 @@ export default class VariantPicker extends Component {
 
   /** @param {boolean} restored */
   #showSelectionFailure(restored) {
-    if (this.closest('product-component')?.querySelector('product-information-accordion')) return;
+    // Gamma: the information rows may sit below the product grid, in the product component's own section.
+    const component = this.closest('product-component');
+    if ((component?.closest('.shopify-section') ?? component)?.querySelector('product-information-accordion')) return;
     const status = this.querySelector('[data-selection-status]');
     if (status instanceof HTMLElement) {
       status.textContent = restored ? this.dataset.selectionRestored ?? '' : this.dataset.selectionError ?? '';

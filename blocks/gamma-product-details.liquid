@@ -1,0 +1,129 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign description = product_resource.description | strip
+-%}
+{%- capture information -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- if product_resource != blank -%}
+  {%- comment -%}
+    Below the product's grid: the description on the left from 990px, its information blocks (Gamma's advice,
+    then the rows) on the right; one column below that. Without a description the information takes the width.
+  {%- endcomment -%}
+  <div
+    class="gamma-product-details{% if description == blank %} gamma-product-details--information-only{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if description != blank -%}
+      <div class="gamma-product-details__card gamma-product-details__description">
+        <h2 class="gamma-product-details__title">{{ 'gamma_information.description' | t }}</h2>
+        <div class="gamma-product-details__text rte">{{ product_resource.description }}</div>
+      </div>
+    {%- endif -%}
+    <div class="gamma-product-details__information">{{ information }}</div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .gamma-product-details {
+    display: grid;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media screen and (min-width: 990px) {
+    .gamma-product-details:not(.gamma-product-details--information-only) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .gamma-product-details__information {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .gamma-product-details__information:not(:has(product-information-accordion:not([hidden]))) {
+    display: none;
+  }
+
+  .gamma-product-details__card {
+    min-width: 0;
+    padding: 24px 28px;
+    border: 1px solid var(--gamma-color-frame);
+    border-radius: var(--gamma-radius-card);
+    background: var(--gamma-color-tile);
+  }
+
+  .gamma-product-details__title {
+    margin: 0 0 14px;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.75rem;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .gamma-product-details__text {
+    max-inline-size: var(--gamma-measure-text);
+    font-size: var(--gamma-type-reading-size);
+    line-height: var(--gamma-type-reading-leading);
+    text-wrap: pretty;
+  }
+
+  .gamma-product-details__text > :first-child {
+    margin-block-start: 0;
+  }
+
+  .gamma-product-details__text > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* The description and Gamma's advice (the frame its block sets) are plates, with the top edge. */
+  .gamma-product-details__description,
+  .gamma-product-details product-information-accordion:has([data-information-family='gamma_s_advice']) > .accordion {
+    border-top: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+  }
+
+  .gamma-product-details .gamma-information-open > .details__header {
+    margin: 0;
+    padding-block: 0 14px;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .gamma-product-details .gamma-information-open > .details-content {
+    padding: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gamma-product-details__card,
+    .gamma-product-details product-information-accordion > .accordion.accordion {
+      padding: 20px 16px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_information.details",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "product-information-accordion"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:gamma_information.details",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

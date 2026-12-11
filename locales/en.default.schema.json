@@ -63,9 +63,18 @@
     "empty_menu": "Empty cart links",
     "empty_menu_info": "Menu shown when the cart is empty, instead of the continue shopping button."
   },
+  "gamma_key_specs": {
+    "name": "Key specifications"
+  },
   "gamma_information": {
     "name": "Product information",
+    "details": "Product details",
     "row": "Product information row",
+    "presentation": "Presentation",
+    "presentations": {
+      "disclosure": "Disclosure",
+      "open": "Always open"
+    },
     "family": "Information family",
     "options": {
       "included_in_the_set": "Included in the set",
