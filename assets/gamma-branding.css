@@ -1290,6 +1290,19 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   mask-image: none;
 }
 
+/*
+  When Horizon unpins a summary taller than half the drawer, the lines, actions and summary scroll as one,
+  so the summary's foot and checkout stay reachable at short heights.
+*/
+.theme-drawer__dialog[cart-summary-sticky='false'] .cart-drawer__inner > .cart-items-component {
+  overflow-y: auto;
+}
+
+.theme-drawer__dialog[cart-summary-sticky='false'] .cart-drawer__content {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
 .cart-drawer__inner .cart-drawer__summary .cart-totals.cart-totals.cart-totals {
   gap: 12px;
   margin-block-start: 0;
