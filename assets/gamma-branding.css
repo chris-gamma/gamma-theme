@@ -1332,6 +1332,17 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-weight: 700;
 }
 
+/* Forced colours drop the button's fill and the count's square, so both keep an edge. */
+@media (forced-colors: active) {
+  .cart__ctas .cart__checkout-button.cart__checkout-button {
+    border: 2px solid ButtonText;
+  }
+
+  .cart-drawer__inner .theme-drawer__badge.theme-drawer__badge {
+    border: 1px solid CanvasText;
+  }
+}
+
 /*
   Empty cart: a quiet notice of the chosen menu's links (`snippets/cart-products.liquid`). It repeats the
   cart's heading, so the heading stays only for assistive technology.
