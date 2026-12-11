@@ -131,6 +131,7 @@
       "warranty_policy": "Garantie",
       "return_exchange_policy": "Retours et échanges"
     },
+    "description": "Description",
     "loading": "Mise à jour des renseignements sur le produit…",
     "restored": "Impossible de sélectionner cette option. Votre sélection précédente a été rétablie.",
     "error": "Impossible de mettre à jour les renseignements sur le produit.",

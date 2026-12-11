@@ -68,7 +68,13 @@
   },
   "gamma_information": {
     "name": "Product information",
+    "details": "Product details",
     "row": "Product information row",
+    "presentation": "Presentation",
+    "presentations": {
+      "disclosure": "Disclosure",
+      "open": "Always open"
+    },
     "family": "Information family",
     "options": {
       "included_in_the_set": "Included in the set",

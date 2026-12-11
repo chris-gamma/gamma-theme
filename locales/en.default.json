@@ -140,6 +140,7 @@
       "warranty_policy": "Warranty",
       "return_exchange_policy": "Returns & exchanges"
     },
+    "description": "Description",
     "loading": "Updating product information…",
     "restored": "Couldn’t select that option. Your previous selection has been restored.",
     "error": "Product information could not be updated.",

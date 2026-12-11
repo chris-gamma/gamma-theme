@@ -15,20 +15,31 @@
   {% assign content = content | strip %}
 {% endif %}
 {% if content != blank or request.design_mode %}
-  {% capture row_children %}
-    <details class="details" id="gamma-{{ family | replace: '_', '-' }}-{{ section.id }}" data-information-row="{{ block.id }}" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
-      <summary class="details__header">
-        {% render 'icon-or-image', icon: block.settings.icon, image_upload: block.settings.image_upload, width: block.settings.width, class_name: 'details__icon' %}
-        <span class="gamma-information-heading">{{ heading | escape_once }}</span>
-        <span class="svg-wrapper icon-caret icon-animated">{{ 'icon-caret.svg' | inline_asset_content }}</span>
-        <span class="svg-wrapper icon-plus">{{ 'icon-plus.svg' | inline_asset_content }}</span>
-      </summary>
+  {% assign row_id = 'gamma-' | append: family | replace: '_', '-' | append: '-' | append: section.id %}
+  {% if block.settings.presentation == 'open' %}
+    {% comment %}Always open: the heading and content without a disclosure, still a row for variant updates.{% endcomment %}
+    <div class="details gamma-information-open" id="{{ row_id }}" data-information-row="{{ block.id }}" data-information-family="{{ family }}" {{ block.shopify_attributes }}>
+      <h2 class="details__header gamma-information-heading">{{ heading | escape_once }}</h2>
       <div class="details-content">
         {% if content != blank %}{{ content }}{% else %}<p>{{ 'gamma_information.empty' | t }}</p>{% endif %}
       </div>
-    </details>
-  {% endcapture %}
-  {% render 'accordion-custom-component', children: row_children, open_by_default_on_desktop: block.settings.open_by_default, open_by_default_on_mobile: block.settings.open_by_default %}
+    </div>
+  {% else %}
+    {% capture row_children %}
+      <details class="details" id="{{ row_id }}" data-information-row="{{ block.id }}" data-information-family="{{ family }}" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+        <summary class="details__header">
+          {% render 'icon-or-image', icon: block.settings.icon, image_upload: block.settings.image_upload, width: block.settings.width, class_name: 'details__icon' %}
+          <span class="gamma-information-heading">{{ heading | escape_once }}</span>
+          <span class="svg-wrapper icon-caret icon-animated">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+          <span class="svg-wrapper icon-plus">{{ 'icon-plus.svg' | inline_asset_content }}</span>
+        </summary>
+        <div class="details-content">
+          {% if content != blank %}{{ content }}{% else %}<p>{{ 'gamma_information.empty' | t }}</p>{% endif %}
+        </div>
+      </details>
+    {% endcapture %}
+    {% render 'accordion-custom-component', children: row_children, open_by_default_on_desktop: block.settings.open_by_default, open_by_default_on_mobile: block.settings.open_by_default %}
+  {% endif %}
 {% endif %}
 
 {% schema %}
@@ -82,10 +93,27 @@
       "label": "t:settings.heading"
     },
     {
+      "type": "select",
+      "id": "presentation",
+      "label": "t:gamma_information.presentation",
+      "options": [
+        {
+          "value": "disclosure",
+          "label": "t:gamma_information.presentations.disclosure"
+        },
+        {
+          "value": "open",
+          "label": "t:gamma_information.presentations.open"
+        }
+      ],
+      "default": "disclosure"
+    },
+    {
       "type": "checkbox",
       "id": "open_by_default",
       "label": "t:settings.open_row_by_default",
-      "default": false
+      "default": false,
+      "visible_if": "{{ block.settings.presentation != 'open' }}"
     },
     {
       "type": "header",

@@ -59,7 +59,13 @@
   },
   "gamma_information": {
     "name": "Renseignements produit",
+    "details": "Détails du produit",
     "row": "Rubrique produit",
+    "presentation": "Présentation",
+    "presentations": {
+      "disclosure": "Section repliable",
+      "open": "Toujours ouvert"
+    },
     "family": "Type de renseignements",
     "options": {
       "included_in_the_set": "Articles inclus",
