@@ -1066,6 +1066,12 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   }
 }
 
+/* The drawer has one scroller: the lines and the actions group scroll together above the pinned summary. */
+.cart-drawer__content > .cart-drawer__items {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
 .cart-drawer__inner .cart-drawer__summary {
   border-start-start-radius: var(--gamma-radius-card);
   border-start-end-radius: var(--gamma-radius-card);
