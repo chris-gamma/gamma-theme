@@ -300,7 +300,13 @@
     "new_tab": "(new tab)"
   },
   "gamma_brands": {
-    "partner_list": "Partner brands"
+    "partner_list": "Partner brands",
+    "all_products": {
+      "one": "See the {{ brand }} product",
+      "other": "See all {{ count }} {{ brand }} products"
+    },
+    "by_category": "By category",
+    "battery_systems": "Battery systems"
   },
   "gamma_ad_band": {
     "advice": "Advice"
