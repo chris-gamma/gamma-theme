@@ -80,7 +80,7 @@
             "title": "Buy",
             "line": "Equipment and tools, in store and online.",
             "rental_site": false,
-            "link": "shopify://pages/brands",
+            "link": "shopify://pages/marques",
             "open_in_new_tab": false
           },
           "blocks": {}
