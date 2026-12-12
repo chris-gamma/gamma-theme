@@ -158,7 +158,7 @@
           <h2 class="gamma-brand-directory__name gamma-type-group">{{ brand_name | escape }}</h2>
         {%- endif -%}
         {%- if line != blank -%}
-          <p class="gamma-brand-directory__line">{{ line | escape }}</p>
+          <p class="gamma-brand-directory__line">{{ line | escape_once }}</p>
         {%- endif -%}
         <a class="gamma-brand-directory__all" href="{{ brand_collection.url }}">
           {{- 'gamma_brands.all_products' | t: count: product_count, brand: brand_name -}}

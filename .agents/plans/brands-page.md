@@ -127,6 +127,7 @@ Drift and calls:
 Review of `cc67cbb`, each finding checked before the fix. Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-12-cc67cbb-brands-page-fixes/`.
 - The Buy door linked `shopify://pages/brands`, Gamma-Dev's base handle; Primary's base language is French, so its base handle will be `marques`. Fixed: the door links `shopify://pages/marques`, as the About door links `a-propos`; the page's handles on Gamma-Dev are unchanged (Step 4, A6; `door-href.txt`).
 - Progress said the band's French came from the published theme's translations. Corrected: it's entered with Translate & Adapt on each store, now in store data item 14 and T68's roadmap row; A1's French band heading is recorded as unverified.
+- A brand's line went through `strip_html | strip` and then `escape`, so entities `strip_html` leaves (`&nbsp;`, `&amp;`) showed as text. Fixed with `escape_once`. On Gamma-Dev, ECHO's French description set to « Outils & pièces : test » with a no-break space before the colon renders as that text (U+00A0 kept, no visible entity); the original French description was restored and read back (`desc-escape.txt`, `desc-escape-echo-fr.png`, `desc-before.json`, `desc-restored.txt`).
 
 ## References
 - `specs/storefront-pages.md`: G26 (collections and filters), G31, G36, G40, G41; `specs/products.md`: G12 (the brand templates hide the brand filter; category collections use the default template, which shows it), G39 (filters); `specs/design-language.md`: store data items 1, 3, 4, 6 and 14; `decisions.md`: Q67, Q68, Q70, Q75, M44.
