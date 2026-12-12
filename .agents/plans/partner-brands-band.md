@@ -1,6 +1,6 @@
 # Partner brands band (T67; G41)
 
-Status: draft (the design is approved; waits for Chris's partner list and website addresses)
+Status: ready
 Repository: gamma-theme · Branch: `feature/partner-brands-band` from current `dev`, after the cart revamp (T39); the home doors (T52) and the hero ad band (T66), which share the home template, are integrated before it. Its design review comes first, in its own session, and settles the brands page's direction (T68) at the same time.
 Verified against: `dev` at `bf44305`, with the home doors (T52), the ad band (T53) and the spec filters (T56) integrated; Brand data read on Gamma-Dev and, read-only, on Primary (2026-12-07)
 Specs: `specs/storefront-pages.md`: G41 (Partner brands band), G29 (Home page, its default order); `specs/design-language.md`: store data item 13
@@ -17,8 +17,8 @@ Customers see the manufacturers Gamma works with, including brands it rents or s
 6. **Nothing to show.** With no brand left to show, the section renders nothing, heading included.
 7. **Look (D6).** The spec strip: the band is a Concrete ground. From 990 px the heading (section title role) and the optional line (15 px Ink, within 28ch) sit in a 264 px rail at the left, 40 px from the logos, aligned to the top of the cells; below 990 px they stack above the cells, 20 px apart. The logos sit in equal ruled cells, centred: five columns from 990 px, four from 750 px and two below, 96 px tall (76 px on phones) with 16 by 22 px padding (12 by 16 px on phones); the rules are Coal at 16% (the design language's rules on tints), on the cells' right and bottom and the grid's top and left, so a short last row closes cleanly. No frame, radius or shadow beyond the rules. A linked cell fills with Paper over 150 ms on hover with a fine pointer; its focus is the 2 px Coal outline drawn inside the cell (offset −4 px), since cells touch. An unlinked cell has no hover. Nothing moves on its own: no carousel, marquee or auto-scroll. Reduced motion and forced colours hold, the rules staying visible in forced colours. Reference captures: `band-c-colour-*` and `page-rows-c-colour-*` in the review's evidence (References).
 8. **Images.** Logos render with `image_tag`, widths suited to their box, lazy-loaded unless the band is among the first two sections on the page; each box reserves its space so nothing shifts as logos load.
-9. **Placement.** The home template gets one band after the editorial panels, last before the footer (D8), listing the partners Chris names in the design review (Kubota and Rhino at least), never the `g19-proof-*` entries; G29's default order then names it. The brands page's band comes with T68.
-10. **Store data (item 13, Gamma-Dev).** The Brand definition gains `website` (URL, "Website", described as the manufacturer's site that the partner band links to), and the `logo` field's description loses "reserved for future use". Brand entries `kubota` and `rhino` are created with their names and the website addresses Chris confirms. Logos are files Chris supplies; until then Gamma-Dev uses stand-ins that are plainly not real logos, marked as test content, on the partner entries and on STIHL, ECHO, Hilti, EGO, OX Tools, Big Green Egg and Napoleon, so a full band can be tested; Shindaiwa stays without one for the text fallback. The entries use the same handles Primary will use, so the template's selection can resolve on both stores. Primary's data is S10's.
+9. **Placement.** The home template gets one band after the editorial panels, last before the footer (D8), listing the ten partners in D10's order, never the `g19-proof-*` entries; G29's default order then names it. The brands page's band comes with T68.
+10. **Store data (item 13, Gamma-Dev).** The Brand definition gains `website` (URL, "Website", described as the manufacturer's site that the partner band links to), and the `logo` field's description loses "reserved for future use". Brand entries `kubota` and `rhino` are created with their names, and every partner entry gets its website from D10, with the French address as the field's French translation where the site has one. Logos are files Chris supplies; until then Gamma-Dev uses stand-ins that are plainly not real logos, marked as test content, on the partner entries and on STIHL, ECHO, Hilti, EGO, OX Tools, Big Green Egg and Napoleon, so a full band can be tested; Shindaiwa stays without one for the text fallback. The entries use the same handles Primary will use, so the template's selection can resolve on both stores. Primary's data is S10's.
 11. **Strings.** Schema labels in `locales/en.default.schema.json` and `locales/fr.schema.json`, reusing Horizon's or Gamma's keys where the meaning is the same; the list's name in `locales/en.default.json` and `locales/fr.json`; the new-tab note reuses an existing key. French follows Q18. The heading's and line's default text are template content in English with French through Translate & Adapt (M06): « Marques partenaires » / "Partner brands" and « Les fabricants dont on vend, loue ou répare l’équipement. » / "The manufacturers whose equipment we sell, rent or repair."
 12. **Performance.** With the band, the home template's Liquid render median is no worse than without it, beyond the run-to-run range, and CLS from the band is 0.
 
@@ -49,9 +49,23 @@ Customers see the manufacturers Gamma works with, including brands it rents or s
 - D7: the spec strip's rail carries an optional line of text under the heading, so each band says who it lists.
 - D8 (Q75): on the home page the band follows the editorial panels, last before the footer; the footer's 3 px Coal top line separates its Concrete ground from the band's.
 - D9 (Chris, 2026-12-11): Rhino is Rhino Tool Company (post drivers). The logos are the manufacturers' own SVG files, collected with their permission in `/home/chris/shopify/gamma-scs-handoff/brand-logos/2026-12-11/` (`SOURCES.md` gives each one's source); Kubota uses its teal wordmark, not the Canadian orange mark, which has no official vector. They replace the stand-ins in R10 on Gamma-Dev, Shindaiwa's included, so the text fallback is tested with a temporary entry instead.
+- D10 (Chris, 2026-12-11): the partners are the ten brands whose logos were collected, in this order on the home page, with their Canadian sites or the one most relevant to Canada (each checked on 2026-12-11):
+
+  | Brand | English | French |
+  | --- | --- | --- |
+  | STIHL | https://www.stihl.ca/en | https://www.stihl.ca/fr |
+  | ECHO | https://www.echo.ca/home | https://www.echo.ca/fr-ca/home |
+  | Shindaiwa | https://www.shindaiwa.ca/home | https://www.shindaiwa.ca/fr-ca/home |
+  | EGO | https://egopowerplus.com/ (egopowerplus.ca redirects there) | none |
+  | Hilti | https://www.hilti.ca/ | https://www.hilti.ca/fr |
+  | OX Tools | https://www.oxtools.ca/ | none |
+  | Big Green Egg | https://biggreenegg.ca/ | https://biggreenegg.ca/fr |
+  | Napoleon | https://www.napoleon.com/en/ca | https://www.napoleon.com/fr/ca |
+  | Kubota | https://www.kubota.ca/ | https://www.kubota.ca/fr |
+  | Rhino | https://rhinotool.com/ (no Canadian site) | none |
 
 ## Open decisions
-- **Partner data (Chris).** The partner brands beyond Kubota and Rhino, and each partner's website address. When they're recorded here, set Status to ready.
+None.
 
 ## Boundaries
 - Follow `AGENTS.md`: "Pre-launch allowance", "Store access", "Branches and commits", "Checks", "Theme rules" and "Tests and documentation". Reports state each store action.
