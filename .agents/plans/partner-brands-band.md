@@ -47,8 +47,8 @@ Customers see the manufacturers Gamma works with, including brands it rents or s
 - D5: nothing in the band moves on its own, under the design language's motion rules and WCAG 2.2.2.
 - D6 (Q75, M44; Chris, 2026-12-11): the spec strip (the review's direction C) over a calm wrapping row and framed tiles, with logos in their manufacturers' colours rather than one-colour versions. Logo files need transparent backgrounds, since they sit on Concrete and on Paper when hovered.
 - D7: the spec strip's rail carries an optional line of text under the heading, so each band says who it lists.
-- D9 (Chris, 2026-12-11): Rhino is Rhino Tool Company (post drivers). The logos are the manufacturers' own SVG files, collected with their permission in `/home/chris/shopify/gamma-scs-handoff/brand-logos/2026-12-11/` (`SOURCES.md` gives each one's source); Kubota uses its teal wordmark, not the Canadian orange mark, which has no official vector. They replace the stand-ins in R10 on Gamma-Dev, Shindaiwa's included, so the text fallback is tested with a temporary entry instead.
 - D8 (Q75): on the home page the band follows the editorial panels, last before the footer; the footer's 3 px Coal top line separates its Concrete ground from the band's.
+- D9 (Chris, 2026-12-11): Rhino is Rhino Tool Company (post drivers). The logos are the manufacturers' own SVG files, collected with their permission in `/home/chris/shopify/gamma-scs-handoff/brand-logos/2026-12-11/` (`SOURCES.md` gives each one's source); Kubota uses its teal wordmark, not the Canadian orange mark, which has no official vector. They replace the stand-ins in R10 on Gamma-Dev, Shindaiwa's included, so the text fallback is tested with a temporary entry instead.
 
 ## Open decisions
 - **Partner data (Chris).** The partner brands beyond Kubota and Rhino, and each partner's website address. When they're recorded here, set Status to ready.
