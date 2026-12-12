@@ -1,6 +1,6 @@
 # Partner brands band (T67; G41)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/partner-brands-band` from current `dev`, after the cart revamp (T39); the home doors (T52) and the hero ad band (T66), which share the home template, are integrated before it. Its design review comes first, in its own session, and settles the brands page's direction (T68) at the same time.
 Verified against: `dev` at `bf44305`, with the home doors (T52), the ad band (T53) and the spec filters (T56) integrated; Brand data read on Gamma-Dev and, read-only, on Primary (2026-12-07)
 Specs: `specs/storefront-pages.md`: G41 (Partner brands band), G29 (Home page, its default order); `specs/design-language.md`: store data item 13

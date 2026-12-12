@@ -254,7 +254,7 @@ Not built yet (T68).
 
 ## G41 — Partner brands band
 
-**Priority:** P3. **Status:** Planned (T67). **Dependencies:** G25. **Rows:** T67 ([partner-brands-band.md](../partner-brands-band.md)).
+**Priority:** P3. **Status:** Built on `feature/partner-brands-band` (T67) and integrated into `dev` on 2026-12-11 by the merge `ca2a924`. **Dependencies:** G25. **Rows:** T67 ([partner-brands-band.done.md](../partner-brands-band.done.md)).
 
 A band of the manufacturers Gamma works with, including brands it rents or services but doesn't sell online, such as Kubota and Rhino.
 
@@ -268,10 +268,10 @@ A band of the manufacturers Gamma works with, including brands it rents or servi
 
 ### Acceptance criteria
 
-- [ ] Two bands on a page and one in a section group render independently in both languages.
-- [ ] Linked logos open the manufacturer's site in a new tab and are named with the brand and the new-tab note; unlinked ones take no focus.
-- [ ] The revamp checks pass on the home page with the band.
+- [x] Two bands on a page and one in a section group render independently in both languages.
+- [x] Linked logos open the manufacturer's site in a new tab and are named with the brand and the new-tab note; unlinked ones take no focus.
+- [x] The revamp checks pass on the home page with the band.
 
 ### Verification
 
-Not built yet (T67).
+`feature/partner-brands-band` (T67), merged by `ca2a924` (tree `5d241bb`), rendered on Gamma-Dev's development theme in French and English: two bands on a page and one in the footer group rendering independently; logos linking to each language's manufacturer site in a new tab, named with the brand and the new-tab note, with text-only brands left out of the Tab order; an unnamed band's list named "Partner brands"; Draft, deleted and empty choices rendering nothing; five, four and two columns from 320 to 1920 px and at 200% zoom without overflow; rules and focus visible in forced colours. The band's Liquid render is about 4 ms, with no difference in the home page's render median, phone LCP or bytes, and its CLS is 0 in every load of the layout shift sweep. Impeccable found nothing in the band. `npm run check:all` passed on that tree with the 52 known warnings and 59 tests. Open: the theme editor check, and Primary's Brand data and logos (S10). Accepted: each cell draws its own frame instead of rules on the grid's edges, so short rows close cleanly.

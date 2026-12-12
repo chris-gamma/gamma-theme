@@ -140,7 +140,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 7. Storefront design language | [G37](storefront-pages.md#g37--ad-band) | Ad band | P3 | G19, G25 | Planned (T53) |
 | 7. Storefront design language | [G38](header-footer.md#g38--hours-table) | Hours table | P3 | G16, G25 | Planned (T40) |
 | 7. Storefront design language | [G40](storefront-pages.md#g40--brands-page) | Brands page | P3 | G12, G25, G31, G36, G39, G41 | Planned (T68) |
-| 7. Storefront design language | [G41](storefront-pages.md#g41--partner-brands-band) | Partner brands band | P3 | G25 | Planned (T67) |
+| 7. Storefront design language | [G41](storefront-pages.md#g41--partner-brands-band) | Partner brands band | P3 | G25 | Implemented (T67) |
 | 7. Storefront design language | [G42](design-language.md#g42--dark-appearance) | Dark appearance | P3 | G25, G33, G35 | Planned (T73, T74) |
 | 8. Integrated acceptance | [G24](acceptance.md#g24--complete-storefront-verification) | Complete storefront verification | Required gate | All required features | Planned |
 
