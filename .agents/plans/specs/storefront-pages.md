@@ -188,6 +188,8 @@ The home page shows at its front door the three things Gamma does, buy, rent and
 
 `feature/home-doors` (T52), merged by `c5061ce`, rendered on `6ae4aac` and `7a99c5f` in French and English: each door is one link named by its title and line (with the new-tab note for the rental site, which opens in the current language), with no heading; the product card's 3 px Coal top line and frame, turning Gamma Red with the title underlined, the arrow moving 4 px and the image zooming on hover, still under reduced motion; three columns 20 px apart at 1440 px, rows with a 120 px image at 390 px, and the image above the text at 200% zoom on a 390 px window; the phone image sized for its cover crop (720w at density 2); one to four doors and zero to three images without overflow; the monogram tile without an image. `npm run check:all` passed on `7a99c5f` with the 53 known warnings and 31 tests. Open: the Liquid render median against `927b82d`, and Impeccable, in the batch's final review.
 
+`feature/brands-page` (T68): the Buy door links to the brands page (G40), `/pages/marques` on `/` and `/en/pages/brands` on `/en`; its title and line are unchanged.
+
 ## G37 — Ad band
 
 **Priority:** P3. **Status:** Built on `feature/ad-band` (T53) and integrated into `dev` on 2026-12-07 by the merge `5521594`; the home hero hosts its ad since T66 (`bf0b89b`). **Dependencies:** G25; G19 for Brand badges. **Rows:** T53 ([ad-band.done.md](../ad-band.done.md)), T66.
@@ -229,13 +231,13 @@ Chris can place any number of distinct ads on any page, each set on its art like
 
 ## G40 — Brands page
 
-**Priority:** P3. **Status:** Planned (T68). **Dependencies:** G12, G25, G31, G36, G39 (the brand filter), G41. **Rows:** T68 ([brands-page.md](../brands-page.md)).
+**Priority:** P3. **Status:** Built on `feature/brands-page` (T68), in review. **Dependencies:** G12, G25, G31, G36, G39 (the brand filter), G41. **Rows:** T68 ([brands-page.md](../brands-page.md)).
 
 The home page's Buy door leads to a page showing what Gamma sells: each brand it sells online, with links into that brand's products, then the partner brands band.
 
 ### Requirements
 
-1. A page, « Nos marques » / "Our brands", on a `page.brands` template: Horizon's `main-page` section, a brand directory section and a partner brands band (G41). The Buy door (G36) links to it in place of the Tools & equipment collection.
+1. A page, « Nos marques » / "Our brands", on a `page.brands` template: the page's title and body on the page margin (a page header block in Horizon's `section`), a brand directory section and a partner brands band (G41). The Buy door (G36) links to it in place of the Tools & equipment collection.
 2. The directory lists the Brand entries chosen in its settings, in Chris's order. A brand shows only when its entry is active and its `collection` points to a published collection with products (Q68); otherwise it's skipped.
 3. Each brand shows its name as a heading, its logo (`logo`), its brand collection's image and description, and links (Q67): the brand collection with its product count; each category collection from the directory's category list that holds the brand's products, filtered to the brand with Search & Discovery's brand filter; and its battery systems' collections. The brand's vendor is its brand collection's single vendor; a collection with several vendors gives no category links.
 4. A filtered link shows only the brand's products in that category, with a removable brand filter. On Primary, S11's brand filter and the page's data (store data item 14) precede the release that carries the page.
@@ -250,7 +252,7 @@ The home page's Buy door leads to a page showing what Gamma sells: each brand it
 
 ### Verification
 
-Not built yet (T68).
+`feature/brands-page` (T68), rendered on `8bc715b` on Gamma-Dev in French and English: the directory shows the six selling brands in the chosen order, skipping a Draft Brand, one without a collection and one whose collection is empty, and renders nothing when none is left; every one of the 88 links per language lands on a non-empty list of that brand's products, the category links with a removable brand pill, OX Tools' vendor with a space included, and a multi-vendor collection gives no category links; the logo heading is named by the brand and the photograph and logo are hidden from assistive technology; the monogram tile, the name heading and the missing line hold; no overflow from 320 to 1920 px or at 200% zoom; the Buy door leads to the page in both languages. The page's Liquid render median is 141 and 128 ms against the Tools & equipment collection's 243 and 210 ms; CLS 0; phone LCP is the first brand's photograph, about 4 s later than the collection's text. Open: the theme editor check, and on Primary the brand filter, the page and its data before the release that carries it. [brands-page.md](../brands-page.md).
 
 ## G41 — Partner brands band
 

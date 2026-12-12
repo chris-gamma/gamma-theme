@@ -296,6 +296,7 @@
 
   .gamma-brand-directory__all:hover {
     text-decoration-line: underline;
+    text-decoration-color: currentcolor;
   }
 
   .gamma-brand-directory__arrow {
@@ -352,10 +353,9 @@
     overflow-wrap: break-word;
   }
 
+  /* Hover fades the link as Horizon's running-text links do. */
   .gamma-brand-directory__links a:hover {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
   }
 
   @media screen and (min-width: 750px) {
@@ -393,6 +393,7 @@
       padding: 0;
       border: 0;
       text-decoration-line: underline;
+      text-decoration-color: currentcolor;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.22em;
     }
