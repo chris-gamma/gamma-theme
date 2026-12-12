@@ -89,7 +89,22 @@ None.
 5. Finishing: the state matrix, rendered checks, performance, Impeccable, any `README.md` Horizon-dependency note, and G40's verification, G36's destination, store data item 6 and this plan's row in the same branch; hand Chris the theme editor check. Ends with `npm run check:all` passing on the final tree and every result recorded. Serves A7, A9.
 
 ## Progress
-Design approved in T67's review on 2026-12-11 (D8–D10, Q75). Implementation not started.
+Design approved in T67's review on 2026-12-11 (D8–D10, Q75). Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-12-d91a18e-brands-page/`.
+
+- [x] Step 1: T52, T56 and T67 integrated; `dev` at `d91a18e`. Gamma-Dev identity confirmed; the brand filter (`filter.p.vendor`) shows a removable pill on `/collections/chainsaws`; `battery_system` has storefront access. Baseline: the Buy door links `/collections/tools-equipment` and `/en/collections/tools-equipment` (`before/`); `/collections/tools-equipment` Liquid render median 493.6 ms over 5 runs (`prof/base`).
+- [x] Step 2: store data on Gamma-Dev, read back (`store-readback-step2.json`). The Brand definition has `collection` ("Collection"); STIHL, ECHO, Shindaiwa, EGO, Hilti and OX Tools point at their brand collections; the five brand collections have an English description with its French translation, marked by the collection metafield `gamma_dev.test_content`; STIHL's has the `stihl-hs82-action.jpg` photograph and the others none (the fallback); `ox-tools` created (vendor equals "OX Tools", `brand-collection` template, on the Online Store).
+- [ ] Step 3: the section, its strings and the template are built; the page « Nos marques » / "Our brands" exists on Gamma-Dev (`brands`, French handle `marques`, template `brands`) and renders in both languages. Links still to follow.
+- [ ] Step 4, Step 5.
+
+Drift and calls:
+- Gamma-Dev changed after 2026-12-07: EGO (21 products), Hilti (102) and OX Tools (59) products were imported on 2026-12-11, so EGO and Hilti now show (R3 holds; A2's "EGO and Hilti don't show" no longer matches the data) and the empty-collection skip is shown in the state matrix instead. OX Tools has real products in listed categories, so no fixture product was created.
+- T67's D9 replaced the stand-in logos with the manufacturers' files, Shindaiwa's included; Shindaiwa keeps its logo and the no-logo fallback is shown in the state matrix.
+- The store's primary language is English, so the page's default title and handle are "Our brands" and `brands`, with « Nos marques » and `marques` as the French translation; the routes are the plan's.
+- Shopify's `collection_list` setting holds at most 50 collections, and the third level of the two menus has 57. The template lists the 44 that have products, in menu order; the 13 empty ones (cleaning supplies, tarps, miscellaneous jobsite, reciprocating and oscillating blades, flooring screws, hardwood staples, brad nails, welding rods, masks, harnesses, coats, painting coveralls) are left out. If Chris wants all of them, the list needs trimming or a second setting.
+- The title and body come from a small `gamma-page-header` block (the page's title in the page title role, its content in the lede role) inside Horizon's `section` at page width, as the collection header block is; Horizon's `text` block has no role classes.
+- The logo heading holds the brand's name as visually hidden text and the logo with empty `alt`, so the heading's name is the brand's (R4) and the logo is hidden from assistive technology (A3).
+- Battery systems are matched to brands by handle; the category check reads each category's `all_vendors` once for all brands.
+- The template's band text is English on the development theme, which carries no theme-content translations; the French comes from the published theme's translations.
 
 ## Review
 No review yet.
