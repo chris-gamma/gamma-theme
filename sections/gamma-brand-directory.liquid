@@ -328,7 +328,8 @@
     margin-block-start: 8px;
   }
 
-  .gamma-brand-directory__label {
+  /* Above the shared label role's weight, whichever stylesheet loads last. */
+  .gamma-brand-directory__list .gamma-brand-directory__label {
     margin: 0 0 8px;
     color: var(--gamma-color-ink);
     font-weight: var(--font-weight-bold, 700);
