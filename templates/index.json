@@ -402,6 +402,27 @@
         "padding-block-start": 56,
         "padding-block-end": 56
       }
+    },
+    "gamma_partner_brands": {
+      "type": "gamma-partner-brands",
+      "settings": {
+        "heading": "Partner brands",
+        "line": "The manufacturers whose equipment we sell, rent or repair.",
+        "brands": [
+          "stihl",
+          "echo",
+          "shindaiwa",
+          "ego",
+          "hilti",
+          "ox-tools",
+          "big-green-egg",
+          "napoleon",
+          "kubota",
+          "rhino"
+        ],
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
     }
   },
   "order": [
@@ -409,6 +430,7 @@
     "gamma_doors",
     "gamma_promotions",
     "product_list_fa6P9H",
-    "gamma_intro"
+    "gamma_intro",
+    "gamma_partner_brands"
   ]
 }
