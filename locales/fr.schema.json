@@ -168,6 +168,16 @@
     "brands": "Marques",
     "brands_info": "Affichées dans cet ordre. Une marque sans logo affiche son nom, et une marque qui a un site Web y mène dans un nouvel onglet."
   },
+  "gamma_brand_directory": {
+    "name": "Répertoire des marques",
+    "brands_info": "Affichées dans cet ordre. Une marque s’affiche lorsqu’elle est active et que sa collection contient des produits; les autres sont ignorées.",
+    "categories": "Catégories",
+    "categories_info": "Chaque marque mène aux collections choisies ici qui contiennent ses produits, filtrées selon la marque. Choisissez des collections sans sous-collections."
+  },
+  "gamma_page_header": {
+    "name": "En-tête de page",
+    "block_info": "Affiche le titre de la page et son contenu."
+  },
   "gamma_door": {
     "name": "Porte",
     "line": "Ligne"

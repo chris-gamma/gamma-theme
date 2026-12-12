@@ -1,0 +1,134 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "section",
+      "blocks": {
+        "page_header": {
+          "type": "gamma-page-header",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "page_header"
+      ],
+      "name": "t:names.heading",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 48,
+        "padding-block-end": 40
+      }
+    },
+    "directory": {
+      "type": "gamma-brand-directory",
+      "settings": {
+        "brands": [
+          "stihl",
+          "echo",
+          "shindaiwa",
+          "ego",
+          "hilti",
+          "ox-tools"
+        ],
+        "categories": [
+          "chainsaws",
+          "hedge-trimmers",
+          "pole-pruners",
+          "multi-attachment",
+          "hand-pruning-tools",
+          "cut-off-saws",
+          "grass-trimmers",
+          "lawn-mowers",
+          "sprayers",
+          "leaf-blowers-shredders",
+          "pressure-washers",
+          "vacuums",
+          "hammers",
+          "levels",
+          "trowels-jointers",
+          "floats-straightedges",
+          "caulking-tools",
+          "generators",
+          "extensions-light-cords",
+          "barbecues",
+          "chainsaw-pruner-accessories",
+          "hedge-trimmer-accessories",
+          "grass-trimmer-accessories",
+          "cut-off-saw-accessories",
+          "pressure-washer-accessories",
+          "vacuum-accessories",
+          "batteries-chargers",
+          "cut-off-saw-blades",
+          "drill-bits-core-bits",
+          "grinder-blades-discs",
+          "arbortech-blades",
+          "epoxy-tubes",
+          "anchor-rods",
+          "wedge-anchors",
+          "drop-in-anchors",
+          "concrete-nails-shots",
+          "work-gloves",
+          "face-hearing-and-head-protection",
+          "safety-pants-chaps",
+          "pre-mixed-fuels",
+          "engine-chain-oils",
+          "cleaning-agents-lubricants",
+          "fuel-canisters",
+          "spray-foams-cleaners"
+        ],
+        "padding-block-start": 16,
+        "padding-block-end": 40
+      }
+    },
+    "partner_brands": {
+      "type": "gamma-partner-brands",
+      "settings": {
+        "heading": "Partner brands",
+        "line": "The manufacturers whose equipment we sell, rent or repair.",
+        "brands": [
+          "big-green-egg",
+          "napoleon",
+          "kubota",
+          "rhino"
+        ],
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    }
+  },
+  "order": [
+    "header",
+    "directory",
+    "partner_brands"
+  ]
+}

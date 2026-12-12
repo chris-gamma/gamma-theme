@@ -1,0 +1,57 @@
+{%- doc -%}
+  Page header: the page's title as the h1 and its content as the lede, on the page margin as a
+  collection's header is; renders nothing outside a page.
+{%- enddoc -%}
+
+{%- assign page_resource = closest.page -%}
+
+{%- if page_resource != blank -%}
+  <div class="gamma-page-header" {{ block.shopify_attributes }}>
+    <h1 class="gamma-type-page">{{ page_resource.title | escape }}</h1>
+    {%- if page_resource.content != blank -%}
+      <div class="gamma-type-lede gamma-page-header__body rte">
+        {{- page_resource.content -}}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .gamma-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md, 1rem);
+    width: 100%;
+  }
+
+  .gamma-page-header > h1 {
+    margin: 0;
+  }
+
+  .gamma-page-header__body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .gamma-page-header__body > :last-child {
+    margin-block-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:gamma_page_header.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:gamma_page_header.block_info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:gamma_page_header.name",
+      "category": "t:categories.text"
+    }
+  ]
+}
+{% endschema %}

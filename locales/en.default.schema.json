@@ -177,6 +177,16 @@
     "brands": "Brands",
     "brands_info": "Shown in this order. A brand without a logo shows its name, and one with a website links to it in a new tab."
   },
+  "gamma_brand_directory": {
+    "name": "Brand directory",
+    "brands_info": "Shown in this order. A brand shows when it’s active and its collection has products; the others are skipped.",
+    "categories": "Categories",
+    "categories_info": "Each brand links to the collections here that hold its products, filtered to the brand. Choose collections without subcollections."
+  },
+  "gamma_page_header": {
+    "name": "Page header",
+    "block_info": "Shows the page’s title and its content."
+  },
   "gamma_door": {
     "name": "Door",
     "line": "Line"
