@@ -45,6 +45,19 @@
   endfor
   assign systems = systems | split: '^^' | sort_natural
 
+  # The photograph's box: the page's content width, less its margins; from 990 px, 34% of it, at least 280 px.
+  case settings.page_width
+    when 'wide'
+      assign content_width = '2400px'
+    when 'normal'
+      assign content_width = '1920px'
+    else
+      assign content_width = '1440px'
+  endcase
+  assign photo_sizes = '(min-width: 990px) max(280px, calc(min(100vw - 80px, '
+  assign photo_sizes = photo_sizes | append: content_width | append: ') * 0.34)), '
+  assign photo_sizes = photo_sizes | append: '(min-width: 750px) calc(100vw - 80px), calc(100vw - 32px)'
+
   assign shown = 0
   assign arrow = 'icon-arrow.svg' | inline_asset_content
 -%}
@@ -127,8 +140,8 @@
             photo
             | image_url: width: 1600
             | image_tag:
-              widths: '320, 480, 640, 800, 960, 1280, 1600',
-              sizes: '(min-width: 990px) max(280px, 34vw), 100vw',
+              widths: '320, 480, 640, 800, 960, 1080, 1280, 1600',
+              sizes: photo_sizes,
               loading: photo_loading,
               alt: ''
           -}}
