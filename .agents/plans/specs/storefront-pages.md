@@ -231,7 +231,7 @@ Chris can place any number of distinct ads on any page, each set on its art like
 
 ## G40 — Brands page
 
-**Priority:** P3. **Status:** Built on `feature/brands-page` (T68), in review. **Dependencies:** G12, G25, G31, G36, G39 (the brand filter), G41. **Rows:** T68 ([brands-page.md](../brands-page.md)).
+**Priority:** P3. **Status:** Built on `feature/brands-page` (T68) and integrated into `dev` on 2026-12-12 by the merge `3e15288`. **Dependencies:** G12, G25, G31, G36, G39 (the brand filter), G41. **Rows:** T68 ([brands-page.done.md](../brands-page.done.md)).
 
 The home page's Buy door leads to a page showing what Gamma sells: each brand it sells online, with links into that brand's products, then the partner brands band.
 
@@ -252,7 +252,7 @@ The home page's Buy door leads to a page showing what Gamma sells: each brand it
 
 ### Verification
 
-`feature/brands-page` (T68), rendered on `8bc715b` on Gamma-Dev in French and English: the directory shows the six selling brands in the chosen order, skipping a Draft Brand, one without a collection and one whose collection is empty, and renders nothing when none is left; every one of the 88 links per language lands on a non-empty list of that brand's products, the category links with a removable brand pill, OX Tools' vendor with a space included, and a multi-vendor collection gives no category links; the logo heading is named by the brand and the photograph and logo are hidden from assistive technology; the monogram tile, the name heading and the missing line hold; no overflow from 320 to 1920 px or at 200% zoom; the Buy door leads to the page in both languages. The page's Liquid render median is 141 and 128 ms against the Tools & equipment collection's 243 and 210 ms; CLS 0; phone LCP is the first brand's photograph, about 3 s later than the collection's text once the photograph is sized to its box. Open: the theme editor check, and on Primary the brand filter, the page and its data before the release that carries it. [brands-page.md](../brands-page.md).
+`feature/brands-page` (T68), merged by `3e15288` (tree `514411b`; `npm run check:all` passed on it, with an independent review, a re-review of its fixes and a separate hands-on pass), rendered on `8bc715b` and its fixes on `be0abc6` on Gamma-Dev in French and English: the directory shows the six selling brands in the chosen order, skipping a Draft Brand, one without a collection and one whose collection is empty, and renders nothing when none is left; every one of the 88 links per language lands on a non-empty list of that brand's products, the category links with a removable brand pill, OX Tools' vendor with a space included, and a multi-vendor collection gives no category links; the logo heading is named by the brand and the photograph and logo are hidden from assistive technology; the monogram tile, the name heading and the missing line hold; no overflow from 320 to 1920 px or at 200% zoom; the Buy door leads to the page in both languages. The page's Liquid render median is 141 and 128 ms against the Tools & equipment collection's 243 and 210 ms; CLS 0; phone LCP is the first brand's photograph, about 3 s later than the collection's text once the photograph is sized to its box. Open: the theme editor check, and on Primary the brand filter, the page and its data before the release that carries it. [brands-page.done.md](../brands-page.done.md).
 
 ## G41 — Partner brands band
 

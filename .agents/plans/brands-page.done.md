@@ -1,6 +1,6 @@
 # Brands page behind the Buy door (T68; G40)
 
-Status: in review (design approved in T67's review; built after T67)
+Status: done (integrated into `dev` on 2026-12-12 by the merge `3e15288`)
 Repository: gamma-theme · Branch: `feature/brands-page` from current `dev`, after the partner brands band (T67) is integrated; the home doors (T52) and the typed specifications and filters (T56) are integrated before it.
 Verified against: `dev` at `bf44305`, with the home doors (T52) and the spec filters (T56) integrated; Gamma-Dev's brands, collections, battery systems and vendors read on 2026-12-07, and Primary's read-only the same day
 Specs: `specs/storefront-pages.md`: G40 (Brands page), G36 (the Buy door's destination); `specs/design-language.md`: store data items 6 and 14
