@@ -173,7 +173,6 @@
   },
   "gamma_partner_brands": {
     "name": "Partner brands",
-    "line": "Line",
     "line_info": "Shown under the heading.",
     "brands": "Brands",
     "brands_info": "Shown in this order. A brand without a logo shows its name, and one with a website links to it in a new tab."
