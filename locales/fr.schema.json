@@ -162,6 +162,13 @@
     "max_width": "Largeur maximale",
     "max_width_info": "Jusqu’à 480 px, ce qui garde les crédits d’uMap sous son bouton « ? »."
   },
+  "gamma_partner_brands": {
+    "name": "Marques partenaires",
+    "line": "Ligne",
+    "line_info": "Affichée sous le titre.",
+    "brands": "Marques",
+    "brands_info": "Affichées dans cet ordre. Une marque sans logo affiche son nom, et une marque qui a un site Web y mène dans un nouvel onglet."
+  },
   "gamma_door": {
     "name": "Porte",
     "line": "Ligne"
