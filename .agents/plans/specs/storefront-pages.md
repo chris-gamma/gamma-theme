@@ -235,11 +235,11 @@ The home page's Buy door leads to a page showing what Gamma sells: each brand it
 
 ### Requirements
 
-1. A page, « Nos marques » / "Our brands" unless T67's design review approves another title, on a `page.brands` template: Horizon's `main-page` section, a brand directory section and a partner brands band (G41). The Buy door (G36) links to it in place of the Tools & equipment collection.
+1. A page, « Nos marques » / "Our brands", on a `page.brands` template: Horizon's `main-page` section, a brand directory section and a partner brands band (G41). The Buy door (G36) links to it in place of the Tools & equipment collection.
 2. The directory lists the Brand entries chosen in its settings, in Chris's order. A brand shows only when its entry is active and its `collection` points to a published collection with products (Q68); otherwise it's skipped.
 3. Each brand shows its name as a heading, its logo (`logo`), its brand collection's image and description, and links (Q67): the brand collection with its product count; each category collection from the directory's category list that holds the brand's products, filtered to the brand with Search & Discovery's brand filter; and its battery systems' collections. The brand's vendor is its brand collection's single vendor; a collection with several vendors gives no category links.
 4. A filtered link shows only the brand's products in that category, with a removable brand filter. On Primary, S11's brand filter and the page's data (store data item 14) precede the release that carries the page.
-5. The look is the direction approved in T67's design review; manufacturer colours stay inside Brand badges, and logos follow G41's treatment.
+5. The look is T67's approved direction (Q75): one brand per row, the logo as the brand's heading, and the page's title and body on the page margin; logos keep their manufacturers' colours as in G41 (M44).
 6. Holds for brands without a logo, photograph, description, categories or battery systems, a Draft or empty brand, vendors with spaces, long French names at 320 px, 200% zoom and the theme editor. The page's Liquid render median is no higher than the Tools & equipment collection's.
 
 ### Acceptance criteria
@@ -263,7 +263,7 @@ A band of the manufacturers Gamma works with, including brands it rents or servi
 1. A `gamma-partner-brands` section usable on every template and in every section group except the header group, any number of times, each instance with its own heading and its own ordered choice of Brand entries (up to 50).
 2. Each brand shows its `logo` uncropped in a box of fixed height, or its name where there's no logo. A brand with a `website` links to it in a new tab and says so in hidden text (Q69); one without isn't a link.
 3. With no heading, the list is still named for assistive technology; with no brand to show, the band renders nothing. Nothing in it moves on its own.
-4. The look, including whether logos keep their manufacturers' colours, is the direction approved in T67's design review. The home page shows a band where that review places it.
+4. The look is T67's approved spec strip (Q75): a Concrete band with the heading and an optional line in a rail beside equal ruled cells of logos, which keep their manufacturers' colours (M44). The home page shows one band after the editorial panels, last before the footer.
 5. Holds for missing logos and websites, Draft entries, many brands, long French headings at 320 px, 200% zoom and the theme editor; CLS from the band is 0.
 
 ### Acceptance criteria
