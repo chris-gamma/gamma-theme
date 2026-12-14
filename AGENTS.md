@@ -25,10 +25,10 @@ Remove this section at the soft launch; the rules below then apply as written.
 ## Store access
 This section governs every store operation, including development and unpublished themes.
 - Confirm the store first: `shopify store execute -s gamma-dev-2318.myshopify.com -q '{ shop { id } }'` must return Gamma-Dev's shop ID. `shopify.theme.toml`'s default environment is Primary, so theme commands for Gamma-Dev use `-e dev`.
-- The one standing authorization is a rendered check: `shopify theme dev` previewing Gamma-Dev's development theme, after that identity check, with the `rendered-check` skill.
-- Everything else needs Chris's approval for that exact operation: Admin data changes, fixtures, uploads to other themes, publishing, pushes and switching the connector's store.
+- The one standing authorization is rendered checks: `shopify theme dev` previews of Gamma-Dev, after that identity check, with the `rendered-check` skill. Start previews whenever a check needs them, several at once on separate ports, each on the shared development theme or on an unpublished preview theme the skill creates for it; stop each one when its check is done, deleting any theme it created.
+- Everything else needs Chris's approval for that exact operation: Admin data changes, fixtures, uploads to other themes (preview themes aside), publishing, pushes and switching the connector's store.
 - Every Primary operation, read or write, needs explicit approval, and a Gamma-Dev approval never extends to it. Pushing `dev` and moving `live` are Primary operations.
-- Chris may be running his own `shopify theme dev` on port 9292 against the same development theme: use another port, never stop his process, and say when the development theme holds your files. Switching branches in a checkout that a running `theme dev` watches uploads those files.
+- Chris may be running his own `shopify theme dev` on port 9292 against the same development theme: use another port, never stop his process or another session's preview, and say which theme holds your files. Switching branches in a checkout that a running `theme dev` watches uploads those files.
 - The Shopify connector may be connected to either store: check `get-shop-info` first and don't switch its store unasked (switching revokes its access). For authorized Admin operations prefer the connector or Shopify CLI to browser automation.
 - `.env` holds the storefront password: load it into commands without printing it.
 - Storefronts rate-limit bursts (HTTP 429 and a verification page for 10–25 minutes): space rendered-check requests about 1.5 seconds apart and stop pollers before other storefront work.

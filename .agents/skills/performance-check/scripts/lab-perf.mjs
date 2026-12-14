@@ -25,7 +25,7 @@ const STORE = `https://${process.env.STORE || 'gamma-dev-2318.myshopify.com'}`;
 // THEME, else the development theme the preview recorded in its log (as profile.sh does).
 let THEME = process.env.THEME;
 try {
-  THEME ||= fs.readFileSync(path.join(process.env.TMPDIR || os.tmpdir(), 'gamma-preview-9293.log'), 'utf8').match(/preview_theme_id=(\d+)/)?.[1];
+  THEME ||= fs.readFileSync(path.join(process.env.TMPDIR || os.tmpdir(), `gamma-preview-${process.env.PREVIEW_PORT || 9293}.log`), 'utf8').match(/preview_theme_id=(\d+)/)?.[1];
 } catch {}
 if (!THEME) throw new Error('No theme: start the preview (rendered-check) or set THEME=<id>.');
 const PW = process.env.SHOPIFY_FLAG_STORE_PASSWORD;
