@@ -7,6 +7,7 @@
   @param {color} [gamma_background] - Gamma: the dark appearance pass's background
   @param {color} [gamma_text] - Gamma: the dark appearance pass's text colour
   @param {color} [gamma_border] - Gamma: the dark appearance pass's border colour
+  @param {boolean} [gamma_dark_pass] - Gamma: set by the snippet's own dark appearance pass
 
   @example
   {% render 'button-custom-styles', block_settings: block_settings, block_id: block.id %}
@@ -72,11 +73,11 @@
 {% endif %}
 
 {%- comment -%}
-  Gamma: in the dark appearance, a button whose background holds a palette role takes the roles' dark
-  values for its background, text and border: the snippet renders again with them, for the same hover
+  Gamma: in the dark appearance, a button whose background holds a palette role or is transparent takes the
+  roles' dark values for its background, text and border: the snippet renders again with them, for the same hover
   choices, and `gamma-dark-scope` keeps the result to the dark appearance.
 {%- endcomment -%}
-{%- if settings.gamma_dark_appearance and gamma_background == blank and block_settings.style_class == 'button-custom' -%}
+{%- if settings.gamma_dark_appearance and gamma_dark_pass == blank and block_settings.style_class == 'button-custom' -%}
   {%- liquid
     assign gamma_base_background = block_settings.custom_button_background | default: settings.palette_primary_button_background
     assign gamma_base_text = block_settings.custom_button_text | default: settings.palette_primary_button_text
@@ -85,8 +86,12 @@
       render 'gamma-dark-color', color: gamma_base_background, use: 'fill', output: 'setting'
     endcapture
   -%}
-  {%- if gamma_background_id != blank -%}
+  {%- if gamma_background_id != blank or gamma_base_background.alpha == 0 -%}
     {%- liquid
+      assign gamma_dark_background = gamma_base_background
+      if gamma_background_id != blank
+        assign gamma_dark_background = settings[gamma_background_id]
+      endif
       capture gamma_text_id
         render 'gamma-dark-color', color: gamma_base_text, use: 'fill', output: 'setting'
       endcapture
@@ -106,9 +111,10 @@
       {%- render 'button-custom-styles',
         block_settings: block_settings,
         block_id: block_id,
-        gamma_background: settings[gamma_background_id],
+        gamma_background: gamma_dark_background,
         gamma_text: gamma_dark_text,
-        gamma_border: gamma_dark_border
+        gamma_border: gamma_dark_border,
+        gamma_dark_pass: true
       -%}
     {%- endcapture -%}
     {% style %}
