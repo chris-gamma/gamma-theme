@@ -4,8 +4,9 @@
   conditions. Horizon's computed values (hover fills and their text, the opacities that depend on the
   background's brightness) are worked out again from the dark values. A palette colour without a dark
   setting keeps its value, and so does the text and border of a control whose fill keeps its value, such
-  as the primary button's white on Gamma Red. `snippets/gamma-tokens.liquid` renders it when the
-  setting is on.
+  as the primary button's white on Gamma Red. Elements with `gamma-light-only` or `gamma-dark-only`
+  show in one appearance only; hidden lazy images aren't requested. `snippets/gamma-tokens.liquid`
+  renders it when the setting is on.
 
   @example
   {% render 'gamma-dark-tokens' %}
@@ -194,15 +195,9 @@
     --gamma-color-ink-rgb: {{ settings.color_palette.ink.rgb }};
   }
 
-  {%- if settings.logo_inverse != blank %}
-    .logo-block__image-wrapper.gamma-logo-light {
-      display: none;
-    }
-
-    .logo-block__image-wrapper.gamma-logo-dark {
-      display: flex;
-    }
-  {%- endif %}
+  .gamma-light-only.gamma-light-only {
+    display: none;
+  }
 {%- endcapture -%}
 
 {% style %}
@@ -210,9 +205,6 @@
     color-scheme: light;
   }
 
-  .logo-block__image-wrapper.gamma-logo-dark {
-    display: none;
-  }
-
+  {% render 'gamma-dark-scope', css: '.gamma-dark-only.gamma-dark-only { display: none; }', light: true %}
   {% render 'gamma-dark-scope', css: dark_css %}
 {% endstyle %}

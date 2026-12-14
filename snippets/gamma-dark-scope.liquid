@@ -1,10 +1,12 @@
 {%- doc -%}
   Wraps CSS so it applies only in the dark appearance: when the root's `data-gamma-appearance` is `dark`,
-  or when it's absent and the device prefers dark. Print always uses the light appearance. Rules inside
-  are nested under the root, so `.x {}` becomes `:root… .x {}`, and bare declarations apply to the root.
-  Outputs CSS for a `{% style %}` block; `<style>` tags in the input are dropped.
+  or when it's absent and the device prefers dark. Print always uses the light appearance. With `light`,
+  it applies only in the light appearance instead. Rules inside are nested under the root, so `.x {}`
+  becomes `:root… .x {}`, and bare declarations apply to the root. Outputs CSS for a `{% style %}` block;
+  `<style>` tags in the input are dropped.
 
   @param {string} css - The rules or declarations.
+  @param {boolean} [light] - Apply in the light appearance rather than the dark one.
 
   @example
   {% style %}{% render 'gamma-dark-scope', css: dark_css %}{% endstyle %}
@@ -12,6 +14,12 @@
 
 {%- assign css = css | remove: '<style data-shopify>' | remove: '</style>' | strip -%}
 {%- if css != blank -%}
-  @media screen and (prefers-color-scheme: dark) { :root:root:not([data-gamma-appearance='light']) { {{ css }} } }
-  @media screen { :root:root[data-gamma-appearance='dark'] { {{ css }} } }
+  {%- if light -%}
+    @media print, (prefers-color-scheme: light) { :root:root:not([data-gamma-appearance='dark']) { {{ css }} } }
+    @media screen { :root:root[data-gamma-appearance='light'] { {{ css }} } }
+    @media print { :root:root { {{ css }} } }
+  {%- else -%}
+    @media screen and (prefers-color-scheme: dark) { :root:root:not([data-gamma-appearance='light']) { {{ css }} } }
+    @media screen { :root:root[data-gamma-appearance='dark'] { {{ css }} } }
+  {%- endif -%}
 {%- endif -%}

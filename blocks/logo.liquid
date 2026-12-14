@@ -74,11 +74,11 @@
   {{ block.shopify_attributes }}
 >
   {% if logo_image %}
-    <div class="logo-block__image-wrapper{% if gamma_dark_logo_image %} gamma-logo-light{% endif %}">
+    <div class="logo-block__image-wrapper{% if gamma_dark_logo_image %} gamma-light-only{% endif %}">
       {{ logo_image }}
     </div>
     {%- if gamma_dark_logo_image %}
-      <div class="logo-block__image-wrapper gamma-logo-dark">
+      <div class="logo-block__image-wrapper gamma-dark-only">
         {{ gamma_dark_logo_image }}
       </div>
     {%- endif %}

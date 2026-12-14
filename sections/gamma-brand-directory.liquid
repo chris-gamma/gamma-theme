@@ -77,6 +77,17 @@
       assign shown = shown | plus: 1
       assign row_id = section.id | append: '-' | append: shown
       assign logo = brand.logo.value
+      # In the dark appearance a brand shows its logo for dark backgrounds, or its logo on white without one.
+      assign dark_logo = nil
+      assign logo_class = 'gamma-brand-directory__logo'
+      if settings.gamma_dark_appearance and logo.aspect_ratio > 0
+        if brand.logo_dark.value.aspect_ratio > 0
+          assign dark_logo = brand.logo_dark.value
+          assign logo_class = logo_class | append: ' gamma-light-only'
+        else
+          assign logo_class = logo_class | append: ' gamma-brand-directory__logo--on-white'
+        endif
+      endif
       assign photo = brand_collection.image
       assign line = brand_collection.description | strip_html | strip
       assign product_count = brand_collection.all_products_count
@@ -164,8 +175,25 @@
                 sizes: logo_sizes,
                 loading: photo_loading,
                 alt: '',
-                class: 'gamma-brand-directory__logo'
+                class: logo_class
             -}}
+            {%- if dark_logo -%}
+              {%- liquid
+                assign desktop_width = dark_logo.aspect_ratio | times: 44 | ceil | at_most: 200
+                assign phone_width = dark_logo.aspect_ratio | times: 32 | ceil | at_most: 200
+                assign dark_sizes = '(min-width: 750px) ' | append: desktop_width | append: 'px, ' | append: phone_width | append: 'px'
+              -%}
+              {{-
+                dark_logo
+                | image_url: width: 400
+                | image_tag:
+                  widths: '100, 200, 300, 400',
+                  sizes: dark_sizes,
+                  loading: 'lazy',
+                  alt: '',
+                  class: 'gamma-brand-directory__logo gamma-dark-only'
+              -}}
+            {%- endif -%}
           </h2>
         {%- else -%}
           <h2 class="gamma-brand-directory__name gamma-type-group">{{ brand_name | escape }}</h2>
@@ -207,6 +235,11 @@
 {%- endcapture -%}
 
 {%- if shown > 0 -%}
+  {%- if rows contains 'gamma-brand-directory__logo--on-white' -%}
+    {% style %}
+      {% render 'gamma-dark-scope', css: '.gamma-brand-directory__logo--on-white { border-radius: var(--gamma-radius-card); background-color: var(--gamma-color-tile); box-shadow: 0 0 0 8px var(--gamma-color-tile); }' %}
+    {% endstyle %}
+  {%- endif -%}
   <div
     class="section section--page-width gamma-brand-directory gamma-tokens spacing-style"
     style="{% render 'spacing-style', settings: section.settings %}"
