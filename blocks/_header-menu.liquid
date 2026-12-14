@@ -302,9 +302,13 @@
     </header-menu>
 {% endcase %}
 
+{%- comment -%} Gamma: a submenu colour that holds a palette role follows the dark appearance (gamma-dark-color). {%- endcomment -%}
+{%- capture gamma_submenu_color -%}
+  {%- render 'gamma-dark-color', color: effective_submenu_color, use: 'surface' -%}
+{%- endcapture -%}
 {% style %}
   .header__underlay {
-    --color-submenu: rgb({{effective_submenu_color.rgb}});
+    --color-submenu: {% if gamma_submenu_color != blank %}{{ gamma_submenu_color }}{% else %}rgb({{effective_submenu_color.rgb}}){% endif %};
   }
 {% endstyle %}
 {% stylesheet %}
