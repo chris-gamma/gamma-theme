@@ -21,6 +21,7 @@ Customers whose device is set to dark see the whole storefront in a dark version
 10. **Cost.** No new render-blocking resource; the inverse logo is the only added request, its bytes reported, and the logo shows no flash of the other version. No template's Liquid render is slower than the branch's base beyond run-to-run noise; the CSS added is reported in bytes.
 11. **Theme editor.** The new settings save and reload; changing a light palette colour still updates the light surfaces, and the dark ones follow their own settings; the preview follows Chris's device appearance.
 12. **Shopify's own surfaces.** Checkout, customer accounts, Shopify's privacy banner, Shop Pay and the other accelerated checkout buttons, and notification emails stay as Shopify renders them.
+13. **Partner logos in dark (Q77).** The Brand definition gets a file field, key `logo_dark`, named "Logo for dark backgrounds". In the partner brands band (`sections/gamma-partner-brands.liquid`) and on the brands page (`sections/gamma-brand-directory.liquid`), in the dark appearance (R1's rule, including the checkbox), an entry with `logo_dark` shows it and an entry without shows its normal `logo` on white. The light appearance is unchanged. The switch follows R1 in CSS, with no script. Logos are never filtered or recoloured (M44). The hidden logo's file isn't requested, or its bytes are reported under R10 where it must be.
 
 ## Acceptance criteria
 - [ ] A1 (R1): with the browser emulating a dark device, each page in the Checks list renders dark, and light with a light device; with the attribute set by hand, `light` wins on a dark device and `dark` on a light one; print emulation shows the light appearance; a select, a checkbox and the scrollbar render dark. Shown by: `rendered-check` with emulated colour scheme and print media, captures and computed styles.
@@ -32,6 +33,7 @@ Customers whose device is set to dark see the whole storefront in a dark version
 - [ ] A7 (R8, R9): layout shift attributed to any element is the same in dark and light on cold loads of the home, a collection, a product page and the cart at 390, 768 and 1440 px in both languages; light captures at the eight widths match the base's. Shown by: the cold-load scripts and an image comparison against base captures.
 - [ ] A8 (R10): with the `performance-check` skill, Liquid render medians of the home, a collection, a product page and the cart are within the base's noise, with the CSS bytes added. Shown by: the performance report.
 - [ ] A9 (R11): the settings save and reload in the theme editor, and changing a light palette colour updates light surfaces only. Shown by: Chris's editor check, reported not run until he has done it.
+- [ ] A11 (R13): in dark, an entry with `logo_dark` shows it and one without shows its normal logo on white, in the band and on the brands page, in French and English at 390 and 1440 px; light captures match the base's; the network log shows which logo files load in each appearance. Shown by: captures and network reads.
 - [ ] A10: revamp checks 2–4 pass in dark (200% zoom, keyboard with visible focus, reduced motion, forced colours); `npm run check:all` passes; Impeccable's detector and `harden` run on dark snapshots, with findings fixed or recorded; any Horizon file edit carries a `Gamma:` comment and is listed in README.md.
 
 ## Out of scope
@@ -52,13 +54,15 @@ Customers whose device is set to dark see the whole storefront in a dark version
 - D9: Because Coal and Paper take one dark value as a background and another as text (the band behind the status row, text-coloured type on it), R6's mapping uses a background table and a text table: a section or block background equal to Coal takes the band, and a text colour equal to Paper takes the dark text colour (Q76).
 - D10: Found in the mock-ups and required here: primary button text stays white on Gamma Red in dark; Brand badge text keeps the colour its rule picks from the manufacturer colour; the photo tile and the Paper surface get separate tokens (`--gamma-color-tile` serves both today); the cart's tax and shipping line was barely readable in the mock and is measured under A3.
 
+- D11: Partner logos switch with the appearance (Q77, Chris, 2026-12-14): a dark logo per Brand entry where the manufacturer has one, and the normal logo on white otherwise, folded into this branch.
+
 ## Open decisions
 None.
 
 ## Boundaries
 - AGENTS.md applies, including its pre-launch allowance: "Store access", "Branches and commits", "Checks", "Theme rules" and "Tests and documentation". Reports state each store action.
 - Rendered checks run on Gamma-Dev's development theme through the `rendered-check` skill on its own port, after the identity check. Chris's own `shopify theme dev` on port 9292 is never stopped. Test colours, a cleared inverse logo and the checkbox turned on exist only in the working tree during checks and are never committed.
-- No Admin data changes are needed; none on Primary. Primary needs the inverse logo file uploaded, as on Gamma-Dev, before the release that carries T74: S10 gains that step, and the report says so, because without it Primary's header shows the normal logo on a dark ground.
+- Gamma-Dev Admin writes for R13 only (Q77): the Brand definition's `logo_dark` field and test dark logos (`t73-fixture-*` files) on one or two entries. Nothing on Primary. Primary needs the inverse logo file uploaded, as on Gamma-Dev, before the release that carries T74: S10 gains that step, and the report says so, because without it Primary's header shows the normal logo on a dark ground.
 - Evidence goes under `/home/chris/shopify/gamma-scs-handoff/design-review/<date>-<short-commit>-dark-mode-palette/`.
 
 ## Checks
@@ -74,7 +78,8 @@ None.
 3. Gamma's surfaces through the tokens and the literal-colour sweep (A4).
 4. Horizon's palette variables and the section and block colours, with the marked edits (A5).
 5. The logos and media (A6).
-6. Finish: the full dark and light sweep, cold loads, performance, revamp checks, `npm run check:all`, the checkbox left off, and G42 and Visual design language updated with the dark values and verification (A4, A7–A10).
+6. The partner logos in dark, with the Brand field and test dark logos on Gamma-Dev (A11).
+7. Finish: the full dark and light sweep, cold loads, performance, revamp checks, `npm run check:all`, the checkbox left off, and G42 and Visual design language updated with the dark values and verification (A4, A7–A10).
 
 ## Progress
 - [x] Step 1: design review on `dev` at `d652d8f`; Chris chose Graphite on 2026-12-14 (D8–D10, Q76). Mock-ups and measurements: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-14-d652d8f-dark-mode-palette/` (`PLAN.md`, `mock/full/`).
