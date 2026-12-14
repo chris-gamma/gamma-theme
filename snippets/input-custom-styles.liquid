@@ -22,13 +22,20 @@
     assign contrast_var_rgb = 'var(--palette-lightest-rgb)'
   endif
 
-  # Gamma: field colours that hold a palette role follow the dark appearance (gamma-dark-color).
+  # Gamma: field colours that hold a palette role follow the dark appearance (gamma-dark-color). Text and
+  # border keep their colours on an opaque fill that keeps its own.
   capture gamma_background_color
     render 'gamma-dark-color', color: background_color, use: 'fill'
   endcapture
-  capture gamma_border
-    render 'gamma-dark-color', color: border, use: 'text'
-  endcapture
+  assign gamma_keeps_fill = false
+  if gamma_background_color == blank and background_color != blank and background_color.alpha == 1
+    assign gamma_keeps_fill = true
+  endif
+  unless gamma_keeps_fill
+    capture gamma_border
+      render 'gamma-dark-color', color: border, use: 'text'
+    endcapture
+  endunless
   if gamma_background_color != blank
     assign background_color = gamma_background_color
   endif
@@ -51,9 +58,11 @@
     assign effective_text_color_rgb = contrast_var_rgb
   endif
 
-  capture gamma_text_color
-    render 'gamma-dark-color', color: effective_text_color, use: 'fill'
-  endcapture
+  unless gamma_keeps_fill
+    capture gamma_text_color
+      render 'gamma-dark-color', color: effective_text_color, use: 'fill'
+    endcapture
+  endunless
   if gamma_text_color != blank
     capture effective_text_color_rgb
       render 'gamma-dark-color', color: effective_text_color, use: 'fill', output: 'rgb'
