@@ -88,15 +88,18 @@
   -%}
   {%- if gamma_background_id != blank or gamma_base_background.alpha == 0 -%}
     {%- liquid
+      # On a transparent button, text and border sit on the page, so they map as text colours.
       assign gamma_dark_background = gamma_base_background
+      assign gamma_use = 'text'
       if gamma_background_id != blank
         assign gamma_dark_background = settings[gamma_background_id]
+        assign gamma_use = 'fill'
       endif
       capture gamma_text_id
-        render 'gamma-dark-color', color: gamma_base_text, use: 'fill', output: 'setting'
+        render 'gamma-dark-color', color: gamma_base_text, use: gamma_use, output: 'setting'
       endcapture
       capture gamma_border_id
-        render 'gamma-dark-color', color: gamma_base_border, use: 'fill', output: 'setting'
+        render 'gamma-dark-color', color: gamma_base_border, use: gamma_use, output: 'setting'
       endcapture
       assign gamma_dark_text = gamma_base_text
       if gamma_text_id != blank
