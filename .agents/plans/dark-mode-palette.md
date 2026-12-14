@@ -1,8 +1,8 @@
 # Dark mode palette (T73; G42)
 
-Status: draft (waits for its design review)
+Status: ready
 Repository: gamma-theme · Branch: `feature/dark-mode-palette` from current `dev`, after the brands page (T68) is integrated (Q73). Its design review comes first, in its own session, once the cart revamp (T39) is integrated so it sees the finished cart. The choice in the status row is the next branch, the dark mode toggle (T74).
-Verified against: `dev` at `9022d78` (2026-12-10)
+Verified against: `dev` at `d652d8f` (2026-12-14)
 Specs: `specs/design-language.md`: G42 (Dark appearance) requirements 1–3 and 5, Visual design language (the colour roles), G25 (Design language foundation)
 
 ## Goal
@@ -48,16 +48,12 @@ Customers whose device is set to dark see the whole storefront in a dark version
 - D5: Section and block colours follow their palette role by value through marked Horizon edits (M42): Horizon resolves them to fixed values in Liquid, so no setting, token or scoped CSS can tell a Concrete surface from a Paper one, which [Building the revamp](specs/design-language.md#building-the-revamp)'s order otherwise prefers.
 - D6: The branch lands with the dark appearance checkbox off on `dev`, and T74 turns it on, so no release can offer the dark appearance without the toggle.
 - D7: Print stays light (paper and ink), and forced colours keep their own colours.
+- D8: The dark direction is Graphite (Q76, design review of 2026-12-14, evidence `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-14-d652d8f-dark-mode-palette/`). Dark values: Paper `#1b1d20` (plates, panels, drawers and the page ground), Concrete `#121315` (a step darker than Paper: the product page's and footer's ground, the promotions band, notices), text (Coal's role) `#e9eaeb`, Ink `#a2a5ab`, Frame `#363940`, Control `#8b8f96`, and a band `#08090a` for Coal used as a surface: the status row and its panels, the ad's foot strip and the footer's closing strip, with text-coloured type on it. Product photo tiles stay white; plates' 3 px top line takes the text colour; the inverse logo; Gamma Red, `brand_accessible`, Signal Yellow and manufacturer colours unchanged.
+- D9: Because Coal and Paper take one dark value as a background and another as text (the band behind the status row, text-coloured type on it), R6's mapping uses a background table and a text table: a section or block background equal to Coal takes the band, and a text colour equal to Paper takes the dark text colour (Q76).
+- D10: Found in the mock-ups and required here: primary button text stays white on Gamma Red in dark; Brand badge text keeps the colour its rule picks from the manufacturer colour; the photo tile and the Paper surface get separate tokens (`--gamma-color-tile` serves both today); the cart's tax and shipping line was barely readable in the mock and is measured under A3.
 
 ## Open decisions
-- **The dark direction (design review, its own session).** Run the `design-review` skill with Impeccable once the cart revamp (T39) is integrated. Look at how comparable equipment and retail sites do dark; mock two or three directions in the live preview on Gamma-Dev, injected into the preview without changing the theme, on the status row (with a highlighted announcement and the hours dropdown open), the header and a mega menu panel, a product grid, the product page (Concrete ground, buy box plate, backorder, promotion and pickup notices, specification table), the cart drawer with notices, the footer and its closing strip, and the home hero, doors and ad band; measure every pair's contrast; capture in both languages at 320, 390, 768, 1024, 1440 and 1920 px; get Chris's choice. Questions for Chris inside it, with recommendations:
-  - Grounds: near-black graphite grounds with lighter raised panels standing in for Paper on Concrete, and off-white text rather than pure white on pure black. Recommended.
-  - The status row and the footer's closing strip, Coal today: they stay the darkest band, with the page ground a step lighter, so the row still opens every page. Recommended.
-  - The plate's 3 px top line, Coal today: it takes the dark appearance's text colour, so plates keep their weight. Recommended.
-  - Product photos, shot on white: they keep white tiles inside the dark plate, since a dark tile would frame a white rectangle. Recommended over a dimmed or dark tile.
-  - The logo: the inverted file already set as Horizon's inverse logo on Gamma-Dev. Recommended.
-  - Gamma Red buttons and badges and Signal Yellow keep their values. Recommended; the review measures Gamma Red on the dark ground and reports it under the exception.
-  When Chris approves, record the direction and every dark value as a decision here, in the colour table of Visual design language (a dark column) and as a decision in the log, move this item to Decisions and set Status to ready.
+None.
 
 ## Boundaries
 - AGENTS.md applies, including its pre-launch allowance: "Store access", "Branches and commits", "Checks", "Theme rules" and "Tests and documentation". Reports state each store action.
@@ -73,7 +69,7 @@ Customers whose device is set to dark see the whole storefront in a dark version
 - Theme editor check by Chris (A9).
 
 ## Steps
-1. Design review and Chris's choice (Open decisions); Status set to ready.
+1. Design review and Chris's choice (D8–D10); Status set to ready.
 2. The appearance rule, the settings and the dark role tokens, with `color-scheme`, print and the checkbox (A1–A3).
 3. Gamma's surfaces through the tokens and the literal-colour sweep (A4).
 4. Horizon's palette variables and the section and block colours, with the marked edits (A5).
@@ -81,7 +77,7 @@ Customers whose device is set to dark see the whole storefront in a dark version
 6. Finish: the full dark and light sweep, cold loads, performance, revamp checks, `npm run check:all`, the checkbox left off, and G42 and Visual design language updated with the dark values and verification (A4, A7–A10).
 
 ## Progress
-Not started.
+- [x] Step 1: design review on `dev` at `d652d8f`; Chris chose Graphite on 2026-12-14 (D8–D10, Q76). Mock-ups and measurements: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-14-d652d8f-dark-mode-palette/` (`PLAN.md`, `mock/full/`).
 
 ## Review
 Not reviewed.
