@@ -1,7 +1,7 @@
 {%- doc -%}
   Writes on `:root` the design tokens that come straight from theme settings: the palette, framed
-  corner radius and badge settings. It also writes the header logo's optical offset
-  (Theme settings > Logo and favicon) when it isn't 0. `snippets/stylesheets.liquid` renders it once
+  corner radius and badge settings, and with the dark appearance on, its tokens (`gamma-dark-tokens`).
+  It also writes the header logo's optical offset (Theme settings > Logo and favicon) when it isn't 0. `snippets/stylesheets.liquid` renders it once
   on every layout. The tokens that alias Horizon's variables, the type roles and the shared
   components are in `assets/gamma-branding.css`.
 
@@ -21,6 +21,21 @@
     --gamma-monogram: url('{{ settings.favicon | image_url: width: 256 }}');
     {%- endif %}
     --gamma-color-control: {{ settings.color_palette.control | default: '#6b6e74' }};
+    --gamma-color-surface: var(--gamma-color-tile);
+    --gamma-color-band: var(--gamma-color-coal);
+    --gamma-color-on-band: var(--gamma-color-tile);
+    --gamma-color-band-panel: var(--gamma-color-tile);
+    --gamma-color-on-signal: {{ settings.color_palette.foreground | default: '#111111' }};
+    {%- if settings.gamma_dark_appearance %}
+    --gamma-color-coal-rgb: {{ settings.color_palette.foreground.rgb }};
+    --gamma-color-surface-rgb: {{ settings.color_palette.background.rgb }};
+    --gamma-color-band-rgb: {{ settings.color_palette.foreground.rgb }};
+    --gamma-color-on-band-rgb: {{ settings.color_palette.background.rgb }};
+    --gamma-color-concrete-rgb: {{ settings.color_palette.color2.rgb }};
+    --gamma-color-ink-rgb: {{ settings.color_palette.ink.rgb }};
+    --gamma-color-frame-rgb: {{ settings.color_palette.frame.rgb }};
+    --gamma-color-control-rgb: {{ settings.color_palette.control.rgb }};
+    {%- endif %}
     --gamma-color-signal: {{ settings.color_palette.signal | default: '#f6c700' }};
     --gamma-radius-card: {{ settings.card_corner_radius }}px;
     --gamma-radius-media: 0;
@@ -34,6 +49,10 @@
     {% if settings.popover_drop_shadow %}--shadow-popover: var(--gamma-panel-shadow);{% endif %}
   }
 {% endstyle %}
+
+{%- if settings.gamma_dark_appearance -%}
+  {%- render 'gamma-dark-tokens' -%}
+{%- endif -%}
 
 {%- comment -%}
   The logo offset moves the header logo link, so its focus ring and hit area move with the artwork, by

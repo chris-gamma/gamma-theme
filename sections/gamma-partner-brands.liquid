@@ -31,6 +31,18 @@
         continue
       endif
       assign logo = brand.logo.value
+      # In the dark appearance an entry shows its logo for dark backgrounds, or its logo on white without one.
+      assign dark_logo = nil
+      assign logo_class = 'gamma-partner-brands__logo'
+      assign cell_class = ''
+      if settings.gamma_dark_appearance and logo.aspect_ratio > 0
+        if brand.logo_dark.value.aspect_ratio > 0
+          assign dark_logo = brand.logo_dark.value
+          assign logo_class = 'gamma-partner-brands__logo gamma-light-only'
+        else
+          assign cell_class = ' gamma-partner-brands__cell--on-white'
+        endif
+      endif
       assign website = brand.website.value | strip
       assign tag = 'span'
       if website != blank
@@ -39,7 +51,7 @@
     -%}
     <li>
       <{{ tag }}
-        class="gamma-partner-brands__cell"
+        class="gamma-partner-brands__cell{{ cell_class }}"
         {% if website != blank %}
           href="{{ website | escape }}" target="_blank" rel="noopener"
         {% endif %}
@@ -60,9 +72,28 @@
               sizes: logo_sizes,
               loading: loading,
               alt: brand_name,
-              class: 'gamma-partner-brands__logo',
+              class: logo_class,
               style: logo_style
           -}}
+          {%- if dark_logo -%}
+            {%- liquid
+              assign dark_style = '--gamma-logo-ratio: ' | append: dark_logo.aspect_ratio
+              assign desktop_width = dark_logo.aspect_ratio | times: 49 | ceil | at_most: 240
+              assign phone_width = dark_logo.aspect_ratio | times: 38 | ceil | at_most: 180
+              assign dark_sizes = '(min-width: 750px) ' | append: desktop_width | append: 'px, ' | append: phone_width | append: 'px'
+            -%}
+            {{-
+              dark_logo
+              | image_url: width: 480
+              | image_tag:
+                widths: '60, 120, 160, 240, 320, 480',
+                sizes: dark_sizes,
+                loading: 'lazy',
+                alt: brand_name,
+                class: 'gamma-partner-brands__logo gamma-dark-only',
+                style: dark_style
+            -}}
+          {%- endif -%}
         {%- else -%}
           <span class="gamma-partner-brands__name">{{ brand_name | escape }}</span>
         {%- endif -%}
@@ -75,6 +106,19 @@
 {%- endcapture -%}
 
 {%- if cells contains '<li>' -%}
+  {%- if cells contains 'gamma-partner-brands__cell--on-white' -%}
+    {%- comment -%} A white cell keeps the light focus ring and text colours. {%- endcomment -%}
+    {%- capture on_white_css -%}
+      .gamma-partner-brands__cell--on-white.gamma-partner-brands__cell--on-white {
+        --gamma-color-coal: {{ settings.color_palette.foreground }};
+        --gamma-color-ink: {{ settings.color_palette.ink }};
+        background-color: var(--gamma-color-tile);
+      }
+    {%- endcapture -%}
+    {% style %}
+      {% render 'gamma-dark-scope', css: on_white_css %}
+    {% endstyle %}
+  {%- endif -%}
   <div class="section-background" style="background-color: var(--gamma-color-concrete);"></div>
   <div
     class="section section--page-width gamma-partner-brands gamma-tokens spacing-style"

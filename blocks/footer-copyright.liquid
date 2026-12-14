@@ -1,4 +1,8 @@
 {% assign block_settings = block.settings %}
+{%- comment -%} Gamma: a text colour that holds a palette role follows the dark appearance. {%- endcomment -%}
+{%- capture gamma_text_color -%}
+  {%- render 'gamma-dark-color', color: block_settings.text_color, use: 'text' -%}
+{%- endcapture -%}
 <div
   class="
     footer-utilities__group-copyright
@@ -7,7 +11,7 @@
   "
   style="
     {% render 'typography-style', preset: 'custom', settings: block_settings %}
-    {% if block_settings.text_color != blank %}--color-utilities: {{ block_settings.text_color }};{% endif %}
+    {% if block_settings.text_color != blank %}--color-utilities: {{ gamma_text_color | default: block_settings.text_color }};{% endif %}
   "
   {{ block.shopify_attributes }}
 >

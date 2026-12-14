@@ -26,6 +26,7 @@
   @param {string} section_id - Unique identifier for scoping the CSS variables.
   @param {boolean} [skip_contrast] - When true, apply only the background color without any contrast overrides.
   @param {string} [preset] - One of 'content' (default) or 'ui'. Controls which token categories are emitted.
+  @param {boolean} [gamma_dark_pass] - Gamma: set by the snippet's own dark appearance pass.
 
   @example
   {% render 'contrast-override',
@@ -196,3 +197,86 @@
     {% endif %}
   {% endstyle %}
 {% endif %}
+
+{%- comment -%}
+  Gamma: in the dark appearance, a background, text or border colour that holds a palette role takes the
+  role's dark value: the snippet renders again with those values, for the same contrast and opacity
+  choices, and `gamma-dark-scope` keeps the result to the dark appearance. Text and border colours map
+  only when the background maps or lets the page show through; on an opaque colour that keeps its value
+  (Gamma Red, a merchant's own colour) they keep their light values, the page's lightest colour included.
+  Grounds under a photograph or video (skip_contrast) keep their colours.
+{%- endcomment -%}
+{%- if settings.gamma_dark_appearance and gamma_dark_pass == blank and skip_contrast == false -%}
+  {%- liquid
+    capture gamma_background_id
+      render 'gamma-dark-color', color: background_color, use: 'surface', output: 'setting'
+    endcapture
+    assign gamma_keeps_ground = false
+    if gamma_background_id == blank and background_color != blank and background_color.alpha == 1
+      assign gamma_keeps_ground = true
+    endif
+    if gamma_keeps_ground and contrast_var == 'var(--palette-lightest)'
+      # The page's lightest colour changes in dark: a kept ground keeps its light value.
+      assign gamma_lightest = '#ffffff'
+      assign gamma_lightest_brightness = -1
+      for palette_color in settings.color_palette
+        if palette_color != blank and palette_color.alpha == 1
+          assign b = palette_color | color_brightness
+          if b > gamma_lightest_brightness
+            assign gamma_lightest = palette_color
+            assign gamma_lightest_brightness = b
+          endif
+        endif
+      endfor
+      if effective_text_color == contrast_var
+        assign gamma_text_id = 'kept'
+        assign gamma_text_value = gamma_lightest
+      endif
+      if effective_border_color == contrast_var
+        assign gamma_border_id = 'kept'
+        assign gamma_border_value = gamma_lightest
+      endif
+    endif
+    unless gamma_keeps_ground
+      capture gamma_text_id
+        render 'gamma-dark-color', color: text_color, use: 'text', output: 'setting'
+      endcapture
+      capture gamma_border_id
+        render 'gamma-dark-color', color: border_color, use: 'text', output: 'setting'
+      endcapture
+    endunless
+  -%}
+  {%- if gamma_background_id != blank or gamma_text_id != blank or gamma_border_id != blank -%}
+    {%- liquid
+      assign gamma_background = background_color
+      assign gamma_text = text_color
+      assign gamma_border = border_color
+      if gamma_background_id != blank
+        assign gamma_background = settings[gamma_background_id]
+      endif
+      if gamma_text_id == 'kept'
+        assign gamma_text = gamma_text_value
+      elsif gamma_text_id != blank
+        assign gamma_text = settings[gamma_text_id]
+      endif
+      if gamma_border_id == 'kept'
+        assign gamma_border = gamma_border_value
+      elsif gamma_border_id != blank
+        assign gamma_border = settings[gamma_border_id]
+      endif
+    -%}
+    {%- capture gamma_dark_css -%}
+      {%- render 'contrast-override',
+        background_color: gamma_background,
+        text_color: gamma_text,
+        border_color: gamma_border,
+        section_id: section_id,
+        preset: preset,
+        gamma_dark_pass: true
+      -%}
+    {%- endcapture -%}
+    {% style %}
+      {% render 'gamma-dark-scope', css: gamma_dark_css %}
+    {% endstyle %}
+  {%- endif -%}
+{%- endif -%}

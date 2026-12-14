@@ -7,8 +7,14 @@
 {% liquid
 
 %}
+{%- comment -%} Gamma: a border colour that holds a palette role follows the dark appearance. {%- endcomment -%}
+{%- capture gamma_border_color -%}
+  {%- render 'gamma-dark-color', color: settings.border_color, use: 'text' -%}
+{%- endcapture -%}
 --border-width: {{ settings.border_width }}px; --border-style: {{ settings.border }}; --border-color:
-{% if settings.border_color != blank -%}
+{% if gamma_border_color != blank -%}
+  {{ gamma_border_color }}
+{%- elsif settings.border_color != blank -%}
   rgb({{ settings.border_color.rgba }})
 {%- else -%}
   rgb(var(--color-border-rgb) / {{ settings.border_opacity | divided_by: 100.0 }})

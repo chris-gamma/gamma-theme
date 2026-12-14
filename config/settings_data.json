@@ -120,7 +120,8 @@
     "gamma_hours_regular": "regular-hours",
     "gamma_store_links_menu": "le-magasin",
     "gamma_rental_note_collection": "",
-    "gamma_store_page": "contact"
+    "gamma_store_page": "contact",
+    "gamma_dark_appearance": false
   },
   "presets": {
     "Default": {

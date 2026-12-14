@@ -16,6 +16,29 @@
   assign text_rgb = block_settings.text_color.rgb | default: '255 255 255'
   assign border_color = block_settings.border_color | default: 'transparent'
 
+  # Colours that hold a palette role follow the dark appearance. Text and border keep theirs on a fill
+  # that keeps its own colour, such as a dark glass over a photograph.
+  capture dark_background_rgb
+    render 'gamma-dark-color', color: block_settings.background_color, use: 'fill', output: 'rgb'
+  endcapture
+  if dark_background_rgb != blank or background_opacity == 0
+    capture dark_text_rgb
+      render 'gamma-dark-color', color: block_settings.text_color, use: 'fill', output: 'rgb'
+    endcapture
+    capture dark_border_color
+      render 'gamma-dark-color', color: block_settings.border_color, use: 'fill'
+    endcapture
+  endif
+  if dark_background_rgb != blank
+    assign background_rgb = dark_background_rgb
+  endif
+  if dark_text_rgb != blank
+    assign text_rgb = dark_text_rgb
+  endif
+  if dark_border_color != blank
+    assign border_color = dark_border_color
+  endif
+
   assign input_id = 'GammaSearch-' | append: block.id
   assign instruction_id = 'GammaSearchInstruction-' | append: block.id
 %}

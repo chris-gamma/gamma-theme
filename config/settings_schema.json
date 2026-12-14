@@ -87,6 +87,81 @@
           "frame": "#dcdde0",
           "control": "#6b6e74"
         }
+      },
+      {
+        "type": "header",
+        "content": "t:gamma_dark.header"
+      },
+      {
+        "type": "checkbox",
+        "id": "gamma_dark_appearance",
+        "label": "t:gamma_dark.enable",
+        "info": "t:gamma_dark.enable_info",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_paper",
+        "label": "t:gamma_dark.paper",
+        "info": "t:gamma_dark.paper_info",
+        "default": "#1b1d20",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_concrete",
+        "label": "t:gamma_dark.concrete",
+        "info": "t:gamma_dark.concrete_info",
+        "default": "#121315",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_text",
+        "label": "t:gamma_dark.text",
+        "info": "t:gamma_dark.text_info",
+        "default": "#e9eaeb",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_ink",
+        "label": "t:gamma_dark.ink",
+        "info": "t:gamma_dark.ink_info",
+        "default": "#a2a5ab",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_frame",
+        "label": "t:gamma_dark.frame",
+        "info": "t:gamma_dark.frame_info",
+        "default": "#363940",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_control",
+        "label": "t:gamma_dark.control",
+        "info": "t:gamma_dark.control_info",
+        "default": "#8b8f96",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_band",
+        "label": "t:gamma_dark.band",
+        "info": "t:gamma_dark.band_info",
+        "default": "#08090a",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_photo_tile",
+        "label": "t:gamma_dark.photo_tile",
+        "info": "t:gamma_dark.photo_tile_info",
+        "default": "#d8d9db",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
       }
     ]
   },

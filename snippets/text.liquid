@@ -53,6 +53,14 @@
   endcapture
 %}
 
+{%- comment -%} Gamma: a text colour that holds a palette role follows the dark appearance. {%- endcomment -%}
+{%- capture gamma_text_color -%}
+  {%- render 'gamma-dark-color', color: block_settings.text_color, use: 'text' -%}
+{%- endcapture -%}
+{%- capture gamma_text_color_rgb -%}
+  {%- render 'gamma-dark-color', color: block_settings.text_color, use: 'text', output: 'rgb' -%}
+{%- endcapture -%}
+
 {% capture attributes %}
   class="{{ class }} spacing-style text-block text-block--{{ block.id }} {{ block_settings.type_preset }}
     {{ text_block_classes }}
@@ -62,8 +70,8 @@
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
     {% if block_settings.text_color != blank %}
-      --color: {{ block_settings.text_color }};
-      --color-rgb: {{ block_settings.text_color.rgb }};
+      --color: {{ gamma_text_color | default: block_settings.text_color }};
+      --color-rgb: {{ gamma_text_color_rgb | default: block_settings.text_color.rgb }};
     {% endif %}
 
     --width: {{ text_width }};
