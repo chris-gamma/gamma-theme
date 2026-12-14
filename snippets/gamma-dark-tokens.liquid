@@ -219,6 +219,14 @@
   }
 
   {%- comment -%}
+    A media tile keeps the page's dark ground until its artwork or photograph loads, or when it has none;
+    blended art sits on the photo tile below.
+  {%- endcomment %}
+  .gamma-media-tile:not(.gamma-promotion-card__media--empty) {
+    background-color: transparent;
+  }
+
+  {%- comment -%}
     Product photos sit on a dimmed tile and blend into it, so their white backgrounds take its colour
     rather than glaring on the dark page, and campaign art on its media tile does the same. The tile
     colour is on each image's own container, isolated, so the blend stops there. Tiles without an image
