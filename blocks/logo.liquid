@@ -21,6 +21,22 @@
         sizes: '(min-width: 750px) calc(var(--logo-width)), 100vw'
     -}}
   {% endcapture %}
+  {%- comment -%} Gamma: the dark appearance shows the inverse logo in place of the logo. {%- endcomment -%}
+  {%- if block_settings.inverse == false and settings.gamma_dark_appearance and settings.logo_inverse != blank -%}
+    {% capture gamma_dark_logo_image %}
+      {{-
+        settings.logo_inverse
+        | image_url: width: 3840
+        | image_tag:
+          width: settings.logo_inverse.width,
+          widths: '240, 352, 832, 1200, 1600, 1920, 2560, 3840',
+          height: settings.logo_inverse.height,
+          class: 'logo-block__image',
+          alt: shop.name,
+          sizes: '(min-width: 750px) calc(var(--logo-width)), 100vw'
+      -}}
+    {% endcapture %}
+  {%- endif -%}
 {%- endif -%}
 
 <div
@@ -58,9 +74,14 @@
   {{ block.shopify_attributes }}
 >
   {% if logo_image %}
-    <div class="logo-block__image-wrapper">
+    <div class="logo-block__image-wrapper{% if gamma_dark_logo_image %} gamma-logo-light{% endif %}">
       {{ logo_image }}
     </div>
+    {%- if gamma_dark_logo_image %}
+      <div class="logo-block__image-wrapper gamma-logo-dark">
+        {{ gamma_dark_logo_image }}
+      </div>
+    {%- endif %}
   {% else %}
     {% render 'jumbo-text', text: shop.name %}
   {% endif %}

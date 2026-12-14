@@ -10,6 +10,11 @@
     assign use_inverse_logo = true
   endif
 
+  # Gamma: the dark appearance shows the inverse logo through the same switch as the transparent header.
+  if use_inverse_logo == false and settings.gamma_dark_appearance and settings.logo_inverse != blank
+    assign use_inverse_logo = true
+  endif
+
   if use_inverse_logo
     if settings.logo_inverse != blank
       assign inverse_logo = settings.logo_inverse
