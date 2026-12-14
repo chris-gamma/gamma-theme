@@ -329,8 +329,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin: 0;
-    background-color: var(--gamma-color-coal);
-    color: var(--gamma-color-paper);
+    background-color: var(--gamma-color-band);
+    color: var(--gamma-color-on-band);
   }
 
   /* A value that doesn't fit beside its label moves to a line of its own, so it breaks only if it must. */
@@ -344,12 +344,12 @@
   }
 
   .gamma-ad-plate__fact + .gamma-ad-plate__fact {
-    border-block-start: 1px solid color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
+    border-block-start: 1px solid color-mix(in srgb, var(--gamma-color-on-band) 24%, transparent);
   }
 
   .gamma-ad-plate__fact dt {
     flex: 1 1 10ch;
-    color: color-mix(in srgb, var(--gamma-color-paper) 74%, transparent);
+    color: color-mix(in srgb, var(--gamma-color-on-band) 74%, transparent);
     font-size: 0.8125rem;
     line-height: 1.3;
   }
@@ -372,7 +372,7 @@
   }
 
   .gamma-ad-plate__fact a:focus-visible {
-    outline: var(--gamma-focus-width) solid var(--gamma-color-paper);
+    outline: var(--gamma-focus-width) solid var(--gamma-color-on-band);
     outline-offset: 2px;
   }
 
@@ -432,7 +432,7 @@
 
     .gamma-ad-plate__fact + .gamma-ad-plate__fact {
       border-block-start: 0;
-      border-inline-start: 1px solid color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
+      border-inline-start: 1px solid color-mix(in srgb, var(--gamma-color-on-band) 24%, transparent);
     }
 
     .gamma-ad-plate__fact dd {

@@ -580,8 +580,8 @@
   /* Steps are cumulative: step N applies every change up to N. The script sets data-step when the
      usual step for the width (from the container queries below) doesn't fit the actual text. */
   .gamma-status-row {
-    --gamma-status-rule: color-mix(in srgb, var(--gamma-color-paper) 24%, transparent);
-    --gamma-status-ink: var(--gamma-color-paper);
+    --gamma-status-rule: color-mix(in srgb, var(--gamma-color-on-band) 24%, transparent);
+    --gamma-status-ink: var(--gamma-color-on-band);
 
     display: block;
     position: relative;
@@ -589,8 +589,8 @@
        it from widening the page while the panels can still drop below the row. */
     overflow-x: clip;
     container: gamma-status / inline-size;
-    background: var(--gamma-color-coal);
-    color: var(--gamma-color-paper);
+    background: var(--gamma-color-band);
+    color: var(--gamma-color-on-band);
     font-family: var(--gamma-font-body-small--family, var(--font-body--family));
     font-size: 13px;
     line-height: 1.2;
@@ -782,7 +782,7 @@
     inset-block-start: 100%;
     visibility: hidden;
     clip-path: inset(0 0 100%);
-    background: var(--gamma-color-coal);
+    background: var(--gamma-color-band);
     transition: clip-path var(--gamma-motion-link) var(--gamma-motion-ease), visibility 0s var(--gamma-motion-link);
   }
 
@@ -823,8 +823,8 @@
     padding: 14px 16px 8px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--gamma-color-coal);
-    background: var(--gamma-color-paper);
+    border: 1px solid var(--gamma-color-band);
+    background: var(--gamma-color-band-panel);
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
     color: var(--gamma-color-coal);
     container-type: inline-size;
@@ -858,7 +858,7 @@
     flex: 0 1 auto;
     min-inline-size: 0;
     margin-inline: auto;
-    color: color-mix(in srgb, var(--gamma-color-paper) 82%, transparent);
+    color: color-mix(in srgb, var(--gamma-color-on-band) 82%, transparent);
   }
 
   .gamma-status-row__language {
@@ -921,10 +921,10 @@
   }
 
   [data-highlight] .gamma-status-row__announcement {
-    --gamma-status-ink: var(--gamma-color-coal);
+    --gamma-status-ink: var(--gamma-color-on-signal);
 
     background: var(--gamma-color-signal);
-    color: var(--gamma-color-coal);
+    color: var(--gamma-color-on-signal);
     font-weight: 700;
   }
 
