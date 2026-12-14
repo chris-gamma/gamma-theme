@@ -26,6 +26,7 @@
   @param {string} section_id - Unique identifier for scoping the CSS variables.
   @param {boolean} [skip_contrast] - When true, apply only the background color without any contrast overrides.
   @param {string} [preset] - One of 'content' (default) or 'ui'. Controls which token categories are emitted.
+  @param {boolean} [gamma_dark_pass] - Gamma: set by the snippet's own dark appearance pass.
 
   @example
   {% render 'contrast-override',
@@ -196,3 +197,52 @@
     {% endif %}
   {% endstyle %}
 {% endif %}
+
+{%- comment -%}
+  Gamma: in the dark appearance, a background, text or border colour that holds a palette role takes the
+  role's dark value: the snippet renders again with those values, for the same contrast and opacity
+  choices, and `gamma-dark-scope` keeps the result to the dark appearance. Grounds under a photograph or
+  video (skip_contrast) keep their colours.
+{%- endcomment -%}
+{%- if settings.gamma_dark_appearance and gamma_dark_pass == blank and skip_contrast == false -%}
+  {%- liquid
+    capture gamma_background_id
+      render 'gamma-dark-color', color: background_color, use: 'surface', output: 'setting'
+    endcapture
+    capture gamma_text_id
+      render 'gamma-dark-color', color: text_color, use: 'text', output: 'setting'
+    endcapture
+    capture gamma_border_id
+      render 'gamma-dark-color', color: border_color, use: 'text', output: 'setting'
+    endcapture
+  -%}
+  {%- if gamma_background_id != blank or gamma_text_id != blank or gamma_border_id != blank -%}
+    {%- liquid
+      assign gamma_background = background_color
+      assign gamma_text = text_color
+      assign gamma_border = border_color
+      if gamma_background_id != blank
+        assign gamma_background = settings[gamma_background_id]
+      endif
+      if gamma_text_id != blank
+        assign gamma_text = settings[gamma_text_id]
+      endif
+      if gamma_border_id != blank
+        assign gamma_border = settings[gamma_border_id]
+      endif
+    -%}
+    {%- capture gamma_dark_css -%}
+      {%- render 'contrast-override',
+        background_color: gamma_background,
+        text_color: gamma_text,
+        border_color: gamma_border,
+        section_id: section_id,
+        preset: preset,
+        gamma_dark_pass: true
+      -%}
+    {%- endcapture -%}
+    {% style %}
+      {% render 'gamma-dark-scope', css: gamma_dark_css %}
+    {% endstyle %}
+  {%- endif -%}
+{%- endif -%}

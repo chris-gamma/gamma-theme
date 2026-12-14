@@ -16,11 +16,15 @@
   @param {block} [block] - The block object, used for Shopify editor attributes when attributes are enabled.
 {%- enddoc -%}
 
+{%- comment -%} Gamma: a divider colour that holds a palette role follows the dark appearance. {%- endcomment -%}
+{%- capture gamma_divider_color -%}
+  {%- render 'gamma-dark-color', color: settings.divider_color, use: 'text' -%}
+{%- endcapture -%}
 <div
   class="divider divider-{{ id }} spacing-style"
   style="
     --divider-justify-content: {{ settings.alignment_horizontal | default: 'center' }};
-    {% if settings.divider_color != blank %}--color-border: {{ settings.divider_color }};{% endif %}
+    {% if settings.divider_color != blank %}--color-border: {{ gamma_divider_color | default: settings.divider_color }};{% endif %}
     {% render 'spacing-style', settings: settings %}
   "
   {% if attributes %}

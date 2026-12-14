@@ -78,6 +78,30 @@
     endif
   endif
 
+  # Gamma: header colours that hold a palette role follow the dark appearance (gamma-dark-color).
+  assign gamma_top_row_color = section.settings.background_color_top | default: settings.page_background_color
+  assign gamma_bottom_row_color = section.settings.background_color_bottom | default: settings.page_background_color
+  capture gamma_top_row
+    render 'gamma-dark-color', color: gamma_top_row_color, use: 'surface'
+  endcapture
+  capture gamma_bottom_row
+    render 'gamma-dark-color', color: gamma_bottom_row_color, use: 'surface'
+  endcapture
+  if cart_bubble_color_override
+    capture gamma_bubble_background
+      render 'gamma-dark-color', color: cart_bubble_background, use: 'fill'
+    endcapture
+    capture gamma_bubble_text
+      render 'gamma-dark-color', color: cart_bubble_text, use: 'fill'
+    endcapture
+    if gamma_bubble_background != blank
+      assign cart_bubble_background = gamma_bubble_background
+    endif
+    if gamma_bubble_text != blank
+      assign cart_bubble_text = gamma_bubble_text
+    endif
+  endif
+
   capture logo
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
@@ -368,8 +392,8 @@
     data-header-rows="single"
   {% endif %}
   style="
-    --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
-    --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
+    --color-background-top-row: {% if gamma_top_row != blank %}{{ gamma_top_row }}{% else %}rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }}){% endif %};
+    --color-background-bottom-row: {% if gamma_bottom_row != blank %}{{ gamma_bottom_row }}{% else %}rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }}){% endif %};
     {% if transparent and text_color_transparent != blank %}
       --color-transparent-text: {{ text_color_transparent }};
       --color-transparent-text-rgb: {{ text_color_transparent.rgb }};
@@ -447,6 +471,13 @@
       assign style = '--border-bottom-width: [width]px; ' | replace: '[width]', section.settings[border_bottom_setting_id]
 
       assign border_bottom_color_value = section.settings[border_bottom_color_setting_id]
+      # Gamma: a border colour that holds a palette role follows the dark appearance.
+      capture gamma_border_bottom_color
+        render 'gamma-dark-color', color: border_bottom_color_value, use: 'text'
+      endcapture
+      if gamma_border_bottom_color != blank
+        assign border_bottom_color_value = gamma_border_bottom_color
+      endif
       if border_bottom_color_value != blank
         assign style = style | append: '--border-bottom-color: [color]; ' | replace: '[color]', border_bottom_color_value
       endif
@@ -457,6 +488,13 @@
         assign style = style | append: '--border-bottom-width-mobile: [width]px; ' | replace: '[width]', section.settings.border_width
 
         assign mobile_border_color = section.settings.bottom_border_color | default: 'var(--color-border)'
+        # Gamma: as above.
+        capture gamma_mobile_border_color
+          render 'gamma-dark-color', color: section.settings.bottom_border_color, use: 'text'
+        endcapture
+        if gamma_mobile_border_color != blank
+          assign mobile_border_color = gamma_mobile_border_color
+        endif
         assign style = style | append: '--border-bottom-color-mobile: [color]; ' | replace: '[color]', mobile_border_color
       elsif bottom_row_blocks.size > 0
         assign custom_color_styles = true

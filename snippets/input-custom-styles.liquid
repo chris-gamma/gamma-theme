@@ -22,6 +22,20 @@
     assign contrast_var_rgb = 'var(--palette-lightest-rgb)'
   endif
 
+  # Gamma: field colours that hold a palette role follow the dark appearance (gamma-dark-color).
+  capture gamma_background_color
+    render 'gamma-dark-color', color: background_color, use: 'fill'
+  endcapture
+  capture gamma_border
+    render 'gamma-dark-color', color: border, use: 'text'
+  endcapture
+  if gamma_background_color != blank
+    assign background_color = gamma_background_color
+  endif
+  if gamma_border != blank
+    assign border = gamma_border
+  endif
+
   if background_color != blank
     echo '--color-input-background: [background_color];' | replace: '[background_color]', background_color
   endif
@@ -35,6 +49,16 @@
   else
     assign effective_text_color = contrast_var
     assign effective_text_color_rgb = contrast_var_rgb
+  endif
+
+  capture gamma_text_color
+    render 'gamma-dark-color', color: effective_text_color, use: 'fill'
+  endcapture
+  if gamma_text_color != blank
+    capture effective_text_color_rgb
+      render 'gamma-dark-color', color: effective_text_color, use: 'fill', output: 'rgb'
+    endcapture
+    assign effective_text_color = gamma_text_color
   endif
 
   echo ' --color-input-text: [text_color];' | replace: '[text_color]', effective_text_color
