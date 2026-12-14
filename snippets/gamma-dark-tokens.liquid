@@ -202,13 +202,14 @@
 
   {%- comment -%}
     Product photos sit on a dimmed tile and blend into it, so their white backgrounds take its colour
-    rather than glaring on the dark page. The tile colour is on each image's own container, isolated, so
-    the blend stops there. Tiles without an image stay dark; the zoomed gallery keeps full brightness.
-    Forced colours would paint the tile black and blacken the photos, so they skip the blend.
+    rather than glaring on the dark page, and campaign art on its media tile does the same. The tile
+    colour is on each image's own container, isolated, so the blend stops there. Tiles without an image
+    stay dark; the zoomed gallery and the editorial panels' photographs keep full brightness. Forced
+    colours would paint the tile black and blacken the photos, so they skip the blend.
   {%- endcomment %}
   @media (forced-colors: none) {
     :is(
-        .gamma-media-tile,
+        .gamma-media-tile:not(.gamma-editorial-panel__media),
         .predictive-search-results__card--product .resource-card__media,
         .product-information__media media-gallery :is(slideshow-component, .product-media-container),
         .cart-items__media-container,
