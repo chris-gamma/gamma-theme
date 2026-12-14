@@ -144,6 +144,10 @@
 {%- capture dark_css -%}
   color-scheme: dark;
 
+  {%- comment -%} Horizon's status icon colours are dark red and green, which barely show on a dark ground. {%- endcomment %}
+  --color-error: {{ settings.color_palette.brand }};
+  --color-success: var(--color-instock);
+
   --gamma-color-coal: {{ text }};
   --gamma-color-coal-rgb: {{ text.rgb }};
   --gamma-color-surface: {{ paper }};
