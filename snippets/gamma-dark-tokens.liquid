@@ -196,6 +196,20 @@
     --gamma-color-ink-rgb: {{ settings.color_palette.ink.rgb }};
   }
 
+  {%- comment -%}
+    A section or group over a photograph sets no text colour of its own, so its content would take the
+    page's dark text: it keeps the page's light text there instead.
+  {%- endcomment %}
+  :is(.custom-section-background, .group-block__media-wrapper):has(img, video) ~ * {
+    --color-foreground: {{ settings.page_text_color }};
+    --color-foreground-rgb: {{ settings.page_text_color.rgb }};
+    --color-border: {{ settings.page_text_color }};
+    --color-border-rgb: {{ settings.page_text_color.rgb }};
+    --color-foreground-muted: rgb({{ settings.page_text_color.rgb }} / var(--opacity-muted-text));
+    --color-foreground-subdued: rgb({{ settings.page_text_color.rgb }} / var(--opacity-subdued-text));
+    color: var(--color, var(--color-foreground));
+  }
+
   .gamma-light-only.gamma-light-only {
     display: none;
   }
