@@ -1,0 +1,17 @@
+{%- doc -%}
+  Wraps CSS so it applies only in the dark appearance: when the root's `data-gamma-appearance` is `dark`,
+  or when it's absent and the device prefers dark. Print always uses the light appearance. Rules inside
+  are nested under the root, so `.x {}` becomes `:root… .x {}`, and bare declarations apply to the root.
+  Outputs CSS for a `{% style %}` block; `<style>` tags in the input are dropped.
+
+  @param {string} css - The rules or declarations.
+
+  @example
+  {% style %}{% render 'gamma-dark-scope', css: dark_css %}{% endstyle %}
+{%- enddoc -%}
+
+{%- assign css = css | remove: '<style data-shopify>' | remove: '</style>' | strip -%}
+{%- if css != blank -%}
+  @media screen and (prefers-color-scheme: dark) { :root:root:not([data-gamma-appearance='light']) { {{ css }} } }
+  @media screen { :root:root[data-gamma-appearance='dark'] { {{ css }} } }
+{%- endif -%}

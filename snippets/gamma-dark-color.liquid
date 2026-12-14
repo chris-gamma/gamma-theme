@@ -1,0 +1,73 @@
+{%- doc -%}
+  Names the dark appearance's stand-in for a colour setting that holds a palette role, for the Horizon
+  snippets that write section and block colours. Outputs nothing when the dark appearance is off, the
+  colour is blank or translucent, or it holds no role, so the caller keeps its own value.
+
+  Coal and Paper take one dark value as a ground and another as text: as a section or block's ground
+  (`surface`), Coal is the band and Paper is Paper; as text or a line (`text`), both are the text colour;
+  as a control's fill or the text on it (`fill`), Coal is the text colour and Paper is Paper. A value
+  shared by two roles takes the first in palette order.
+
+  @param {color} color - The colour setting.
+  @param {string} use - `surface`, `text` or `fill`.
+  @param {string} [output] - `token` (the default: `var(--gamma-color-…)`, which is the light value in light),
+    `rgb` (the token's `r g b` triple) or `setting` (the ID of the dark colour setting).
+
+  @example
+  {%- capture dark_border -%}{% render 'gamma-dark-color', color: settings.border_color, use: 'text' %}{%- endcapture -%}
+{%- enddoc -%}
+
+{%- liquid
+  assign key = ''
+  if settings.gamma_dark_appearance and color != blank and color.alpha == 1
+    assign hex = color | color_to_hex
+    assign role_paper = settings.color_palette.background | color_to_hex
+    assign role_coal = settings.color_palette.foreground | color_to_hex
+    assign role_concrete = settings.color_palette.color2 | color_to_hex
+    assign role_ink = settings.color_palette.ink | color_to_hex
+    assign role_frame = settings.color_palette.frame | color_to_hex
+    assign role_control = settings.color_palette.control | color_to_hex
+
+    case hex
+      when role_paper
+        if use == 'text'
+          assign key = 'on-band'
+          assign setting_id = 'gamma_dark_text'
+        else
+          assign key = 'surface'
+          assign setting_id = 'gamma_dark_paper'
+        endif
+      when role_coal
+        if use == 'surface'
+          assign key = 'band'
+          assign setting_id = 'gamma_dark_band'
+        else
+          assign key = 'coal'
+          assign setting_id = 'gamma_dark_text'
+        endif
+      when role_concrete
+        assign key = 'concrete'
+        assign setting_id = 'gamma_dark_concrete'
+      when role_ink
+        assign key = 'ink'
+        assign setting_id = 'gamma_dark_ink'
+      when role_frame
+        assign key = 'frame'
+        assign setting_id = 'gamma_dark_frame'
+      when role_control
+        assign key = 'control'
+        assign setting_id = 'gamma_dark_control'
+    endcase
+  endif
+
+  if key != ''
+    case output
+      when 'setting'
+        echo setting_id
+      when 'rgb'
+        echo 'var(--gamma-color-' | append: key | append: '-rgb)'
+      else
+        echo 'var(--gamma-color-' | append: key | append: ')'
+    endcase
+  endif
+-%}

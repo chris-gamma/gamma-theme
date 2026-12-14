@@ -106,6 +106,25 @@
     "logo_offset": "Décalage optique du logo",
     "logo_offset_info": "Déplace le logo de l’en-tête horizontalement de cette fraction de sa largeur partout où il est centré, pour qu’un point choisi du logo, plutôt que son cadre, tombe sur l’axe central de la page, par exemple là où se rejoignent deux images de bannière côte à côte. Une valeur négative le déplace vers la gauche; 0 n’ajoute rien."
   },
+  "gamma_dark": {
+    "header": "Apparence sombre",
+    "enable": "Offrir l’apparence sombre",
+    "enable_info": "Les visiteurs dont l’appareil est réglé en mode sombre voient la boutique dans les couleurs ci-dessous. Désactivée, tout le monde voit les couleurs claires.",
+    "paper": "Papier",
+    "paper_info": "Remplace Papier : le fond de page, les cartes, les panneaux et les tiroirs.",
+    "concrete": "Béton",
+    "concrete_info": "Remplace Béton : le fond de la page produit et du pied de page, la bande des promotions et les avis.",
+    "text": "Texte",
+    "text_info": "Remplace Charbon comme texte, filets, anneaux de focus et variante sélectionnée.",
+    "ink": "Encre",
+    "ink_info": "Remplace Encre : le texte secondaire.",
+    "frame": "Cadre",
+    "frame_info": "Remplace Cadre : les cadres des cartes et des panneaux, et les filets sous les titres de section.",
+    "control": "Contrôle",
+    "control_info": "Remplace Contrôle : les contours des champs et des commandes.",
+    "band": "Bande",
+    "band_info": "Remplace Charbon comme surface : la rangée d’état et ses panneaux, le bas de la publicité et la bande de fermeture du pied de page."
+  },
   "gamma_hours": {
     "name": "Heures d’ouverture",
     "layout": "Mise en page",

@@ -1,0 +1,218 @@
+{%- doc -%}
+  Writes the dark appearance (Theme settings > Colours > Dark appearance): Gamma's role tokens and
+  Horizon's page-level palette variables with the dark colour settings, inside `gamma-dark-scope`'s
+  conditions. Horizon's computed values (hover fills and their text, the opacities that depend on the
+  background's brightness) are worked out again from the dark values. A palette colour without a dark
+  setting keeps its value, and so does the text and border of a control whose fill keeps its value, such
+  as the primary button's white on Gamma Red. `snippets/gamma-tokens.liquid` renders it when the
+  setting is on.
+
+  @example
+  {% render 'gamma-dark-tokens' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign paper = settings.gamma_dark_paper
+  assign text = settings.gamma_dark_text
+  assign band = settings.gamma_dark_band
+
+  # The contrast colours of Horizon's smart contrast: text on a dark ground takes the dark text colour,
+  # text on a light ground (a colour without a dark value) keeps the palette's darkest.
+  assign palette_darkest = '#000000'
+  assign palette_darkest_brightness = 256
+  for palette_color in settings.color_palette
+    if palette_color != blank and palette_color.alpha == 1
+      assign b = palette_color | color_brightness
+      if b < palette_darkest_brightness
+        assign palette_darkest = palette_color
+        assign palette_darkest_brightness = b
+      endif
+    endif
+  endfor
+-%}
+
+{%- capture controls -%}
+  {%- comment -%} background, text, border and hover variables of Horizon's palette controls {%- endcomment -%}
+  {%- assign groups = 'secondary-button,variant,selected-variant' | split: ',' -%}
+  {%- for group in groups -%}
+    {%- liquid
+      case group
+        when 'secondary-button'
+          assign bg = settings.palette_secondary_button_background
+          assign fg = settings.palette_secondary_button_text
+          assign border = settings.palette_secondary_button_border
+        when 'variant'
+          assign bg = settings.palette_variant_background
+          assign fg = settings.palette_variant_text
+          assign border = settings.palette_variant_border
+        when 'selected-variant'
+          assign bg = settings.palette_selected_variant_background
+          assign fg = settings.palette_selected_variant_text
+          assign border = settings.palette_selected_variant_border
+      endcase
+
+      capture bg_id
+        render 'gamma-dark-color', color: bg, use: 'fill', output: 'setting'
+      endcapture
+    -%}
+    {%- if bg_id != blank -%}
+      {%- liquid
+        assign dark_bg = settings[bg_id]
+        capture fg_id
+          render 'gamma-dark-color', color: fg, use: 'fill', output: 'setting'
+        endcapture
+        capture border_id
+          render 'gamma-dark-color', color: border, use: 'text', output: 'setting'
+        endcapture
+        assign dark_fg = fg
+        if fg_id != blank
+          assign dark_fg = settings[fg_id]
+        endif
+        assign dark_border = border
+        if border_id != blank
+          assign dark_border = settings[border_id]
+        endif
+
+        capture hover_bg
+          render 'util-palette-hover-shift', color: dark_bg
+        endcapture
+        assign hover_brightness = hover_bg | color_brightness
+        if hover_brightness > 128
+          assign hover_fg = palette_darkest
+        else
+          assign hover_fg = text
+        endif
+        if border == bg
+          assign hover_border = hover_bg
+        else
+          capture hover_border
+            render 'util-palette-hover-shift', color: dark_border
+          endcapture
+        endif
+      -%}
+      --color-{{ group }}-background: rgb({{ dark_bg.rgba }});
+      --color-{{ group }}-text: rgb({{ dark_fg.rgba }});
+      --color-{{ group }}-border: rgb({{ dark_border.rgba }});
+      {%- if group != 'secondary-button' %}
+        --color-{{ group }}-text-rgb: {{ dark_fg.rgb }};
+      {%- endif %}
+      --color-{{ group }}-hover-background: {{ hover_bg | strip }};
+      --color-{{ group }}-hover-text: {{ hover_fg }};
+      --color-{{ group }}-hover-border: {{ hover_border | strip }};
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- liquid
+    capture input_bg_id
+      render 'gamma-dark-color', color: settings.palette_input_background, use: 'fill', output: 'setting'
+    endcapture
+    capture input_text_id
+      render 'gamma-dark-color', color: settings.palette_input_text, use: 'fill', output: 'setting'
+    endcapture
+    capture input_border_id
+      render 'gamma-dark-color', color: settings.palette_input_border, use: 'text', output: 'setting'
+    endcapture
+  -%}
+  {%- if input_bg_id != blank -%}
+    --color-input-background: rgb({{ settings[input_bg_id].rgba }});
+    {%- if input_text_id != blank %}
+      --color-input-text: rgb({{ settings[input_text_id].rgba }});
+      --color-input-text-rgb: {{ settings[input_text_id].rgb }};
+    {%- endif %}
+    {%- if input_border_id != blank %}
+      --color-input-border: rgb({{ settings[input_border_id].rgba }});
+    {%- endif %}
+  {%- endif -%}
+
+  {%- liquid
+    capture popover_border_id
+      render 'gamma-dark-color', color: settings.popover_border_color, use: 'text', output: 'setting'
+    endcapture
+    capture drawer_border_id
+      render 'gamma-dark-color', color: settings.drawer_border_color, use: 'text', output: 'setting'
+    endcapture
+  -%}
+  {%- if popover_border_id != blank %}
+    --style-border-popover: {{ settings.popover_border_width }}px solid {{ settings[popover_border_id] }};
+  {%- endif %}
+  {%- if drawer_border_id != blank %}
+    --style-border-drawer: 1px solid {{ settings[drawer_border_id] }};
+  {%- endif %}
+{%- endcapture -%}
+
+{%- capture dark_css -%}
+  color-scheme: dark;
+
+  --gamma-color-coal: {{ text }};
+  --gamma-color-coal-rgb: {{ text.rgb }};
+  --gamma-color-surface: {{ paper }};
+  --gamma-color-surface-rgb: {{ paper.rgb }};
+  --gamma-color-band: {{ band }};
+  --gamma-color-band-rgb: {{ band.rgb }};
+  --gamma-color-on-band: {{ text }};
+  --gamma-color-on-band-rgb: {{ text.rgb }};
+  --gamma-color-band-panel: {{ band }};
+  --gamma-color-concrete: {{ settings.gamma_dark_concrete }};
+  --gamma-color-concrete-rgb: {{ settings.gamma_dark_concrete.rgb }};
+  --gamma-color-ink: {{ settings.gamma_dark_ink }};
+  --gamma-color-ink-rgb: {{ settings.gamma_dark_ink.rgb }};
+  --gamma-color-frame: {{ settings.gamma_dark_frame }};
+  --gamma-color-frame-rgb: {{ settings.gamma_dark_frame.rgb }};
+  --gamma-color-control: {{ settings.gamma_dark_control }};
+  --gamma-color-control-rgb: {{ settings.gamma_dark_control.rgb }};
+  --gamma-panel-shadow: 0 10px 28px rgb(0 0 0 / 42%);
+
+  --color-background: {{ paper }};
+  --color-background-rgb: {{ paper.rgb }};
+  --color-foreground: {{ text }};
+  --color-foreground-rgb: {{ text.rgb }};
+  --color-border: {{ text }};
+  --color-border-rgb: {{ text.rgb }};
+  --palette-lightest: {{ text }};
+  --palette-lightest-rgb: {{ text.rgb }};
+  --color-drawer-shadow-rgb: 0 0 0;
+  --color-popover-shadow-rgb: 0 0 0;
+  {% render 'brightness-opacities', background: paper %}
+  {{ controls }}
+  {%- if settings.logo_inverse != blank %}
+    --header-logo-display: none;
+    --header-logo-inverse-display: block;
+  {%- endif %}
+
+  {%- comment -%}
+    Text set on a section or block over a photograph or video keeps its light colours: the tokens that
+    Horizon's text, footer and field snippets take for a role colour return to their light values there.
+  {%- endcomment %}
+  :is(.custom-section-background, .group-block__media-wrapper):has(img, video) ~ *,
+  .hero,
+  .background-transparent {
+    --gamma-color-coal: {{ settings.color_palette.foreground }};
+    --gamma-color-coal-rgb: {{ settings.color_palette.foreground.rgb }};
+    --gamma-color-on-band: {{ settings.color_palette.background }};
+    --gamma-color-on-band-rgb: {{ settings.color_palette.background.rgb }};
+    --gamma-color-ink: {{ settings.color_palette.ink }};
+    --gamma-color-ink-rgb: {{ settings.color_palette.ink.rgb }};
+  }
+
+  {%- if settings.logo_inverse != blank %}
+    .logo-block__image-wrapper.gamma-logo-light {
+      display: none;
+    }
+
+    .logo-block__image-wrapper.gamma-logo-dark {
+      display: flex;
+    }
+  {%- endif %}
+{%- endcapture -%}
+
+{% style %}
+  :root:root {
+    color-scheme: light;
+  }
+
+  .logo-block__image-wrapper.gamma-logo-dark {
+    display: none;
+  }
+
+  {% render 'gamma-dark-scope', css: dark_css %}
+{% endstyle %}

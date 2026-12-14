@@ -115,6 +115,25 @@
     "logo_offset": "Logo optical offset",
     "logo_offset_info": "Moves the header logo sideways by this share of its width wherever the logo is centred, so that a chosen point of the artwork, rather than its box, sits on the page's centre line, for example where two side-by-side hero images meet. Negative values move it left; 0 adds nothing."
   },
+  "gamma_dark": {
+    "header": "Dark appearance",
+    "enable": "Show the dark appearance",
+    "enable_info": "Visitors whose device is set to dark see the storefront in the colours below. Off, everyone sees the light colours.",
+    "paper": "Paper",
+    "paper_info": "Replaces Paper: the page ground, cards, panels and drawers.",
+    "concrete": "Concrete",
+    "concrete_info": "Replaces Concrete: the product page's and footer's ground, the promotions band and notices.",
+    "text": "Text",
+    "text_info": "Replaces Coal as text, rules, focus rings and the selected variant.",
+    "ink": "Ink",
+    "ink_info": "Replaces Ink: secondary text.",
+    "frame": "Frame",
+    "frame_info": "Replaces Frame: frames of cards and panels, and section-heading rules.",
+    "control": "Control",
+    "control_info": "Replaces Control: boundaries of fields and controls.",
+    "band": "Band",
+    "band_info": "Replaces Coal as a surface: the status row and its panels, the ad's foot strip and the footer's closing strip."
+  },
   "gamma_hours": {
     "name": "Store hours",
     "layout": "Layout",
