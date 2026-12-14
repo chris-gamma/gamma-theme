@@ -107,8 +107,16 @@
 
 {%- if cells contains '<li>' -%}
   {%- if cells contains 'gamma-partner-brands__cell--on-white' -%}
+    {%- comment -%} A white cell keeps the light focus ring and text colours. {%- endcomment -%}
+    {%- capture on_white_css -%}
+      .gamma-partner-brands__cell--on-white.gamma-partner-brands__cell--on-white {
+        --gamma-color-coal: {{ settings.color_palette.foreground }};
+        --gamma-color-ink: {{ settings.color_palette.ink }};
+        background-color: var(--gamma-color-tile);
+      }
+    {%- endcapture -%}
     {% style %}
-      {% render 'gamma-dark-scope', css: '.gamma-partner-brands__cell--on-white.gamma-partner-brands__cell--on-white { background-color: var(--gamma-color-tile); }' %}
+      {% render 'gamma-dark-scope', css: on_white_css %}
     {% endstyle %}
   {%- endif -%}
   <div class="section-background" style="background-color: var(--gamma-color-concrete);"></div>
