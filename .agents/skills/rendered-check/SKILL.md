@@ -24,27 +24,37 @@ in-memory profile and Google usage statistics and CrUX lookups off. Their tools 
 with ToolSearch before the first call. If a server isn't listed, fall back to the scripts and say so in
 the report.
 
-Rules for every browser tool: open only the preview (`http://127.0.0.1:9293`, or the port the preview
-printed), never Primary or a store domain directly; never submit orders, contact or newsletter forms;
+Rules for every browser tool: open only your preview (the port it printed, `http://127.0.0.1:9293` by
+default), never Primary or a store domain directly; never submit orders, contact or newsletter forms;
 keep page loads about 1.5 s apart (section 5); close the page or browser when done. Only the preview
 handles the storefront password, so a browser tool never needs it.
 
 ## 1. Preview
 
 - `scripts/preview.sh start` confirms the store is Gamma-Dev, then runs `shopify theme dev` from this
-  checkout on port 9293. Rendered checks on Gamma-Dev's development theme are authorized without
-  asking (AGENTS.md); writing store data isn't. Tell Chris that the development theme holds your files.
+  checkout on port 9293. Start a preview whenever a check needs one and stop it when the check no longer
+  does; previews on Gamma-Dev, including their own unpublished themes, are authorized without asking
+  (AGENTS.md); writing store data isn't. Say which theme holds your files.
+- Several previews can run at once. Give each its own port with `PREVIEW_PORT=<port>` (9293–9299; pass the
+  same value to `status` and `stop`, and point the scripts at it with `BASE` or `--origin`). When the port
+  is taken, the script names a free one. Previews that share a theme overwrite each other's files, so
+  when another `theme dev` already uses the shared development theme, the script creates an unpublished
+  theme for this preview; `OWN_THEME=1` asks for one anyway. `stop` deletes a theme the script created.
 - Don't touch port 9292: it's Chris's own preview. Don't switch branches or edit theme files in the
   checkout while the preview runs, since it uploads whatever the checkout holds; tell a helper running
   captures about any edits made beside it.
 - For a before/after review, serve the baseline from a copy:
   `git archive <commit> | tar -x -C <scratch>/base`, then `PREVIEW_PATH=<scratch>/base scripts/preview.sh start`.
+  Copy no ignored files such as `.env` into it: the script reads `.env` from the checkout.
 - If it asks for an identity check, send Chris the link it prints and start again afterwards.
-- `scripts/preview.sh stop` when done. The script only signals a preview it started: it records the
-  owning worktree, served path, port and the process's pid and start time, and `status` and `stop` check
-  them against the live process. It refuses (and leaves the process alone) when another worktree or path
-  owns the preview, when the port is held by something it didn't start, such as Chris's 9292, and when a
-  recorded pid now belongs to an unrelated process. Then ask Chris rather than force it.
+- `scripts/preview.sh stop` when done, and before ending a turn that leaves no check running. The script
+  only signals a preview it started: it records the owning worktree, served path, port, the theme it
+  created and the process's pid and start time, and `status` and `stop` check them against the live
+  process. It leaves alone a preview another worktree or path owns, a port held by something it didn't
+  start, such as Chris's 9292, and a recorded pid that now belongs to an unrelated process: take another
+  port instead. A preview theme left behind by a crash is deleted by the next `start` or `stop` on that
+  port; otherwise delete it with `shopify theme delete -s gamma-dev-2318.myshopify.com --theme <id> --force`,
+  only for a theme whose name starts with `Preview <port>`.
 
 ## 2. Captures
 

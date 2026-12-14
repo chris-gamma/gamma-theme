@@ -7,7 +7,7 @@ set -euo pipefail
 STORE=gamma-dev-2318.myshopify.com
 REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 out=$1; runs=$2; shift 2
-theme=${THEME:-$(grep -o 'preview_theme_id=[0-9]*' "${TMPDIR:-/tmp}/gamma-preview-9293.log" 2>/dev/null | head -1 | cut -d= -f2 || true)}
+theme=${THEME:-$(grep -o 'preview_theme_id=[0-9]*' "${TMPDIR:-/tmp}/gamma-preview-${PREVIEW_PORT:-9293}.log" 2>/dev/null | head -1 | cut -d= -f2 || true)}
 [ -n "$theme" ] || { echo "No theme: start the preview (rendered-check) or set THEME=<id>." >&2; exit 1; }
 set -a; . "$REPO/.env"; set +a   # storefront password, never printed
 mkdir -p "$out"
