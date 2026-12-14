@@ -1,6 +1,6 @@
 # Dark mode palette (T73; G42)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/dark-mode-palette` from current `dev`, after the brands page (T68) is integrated (Q73). Its design review comes first, in its own session, once the cart revamp (T39) is integrated so it sees the finished cart. The choice in the status row is the next branch, the dark mode toggle (T74).
 Verified against: `dev` at `d652d8f` (2026-12-14)
 Specs: `specs/design-language.md`: G42 (Dark appearance) requirements 1–3 and 5, Visual design language (the colour roles), G25 (Design language foundation)

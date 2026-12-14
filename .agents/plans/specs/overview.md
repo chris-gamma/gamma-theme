@@ -141,7 +141,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 7. Storefront design language | [G38](header-footer.md#g38--hours-table) | Hours table | P3 | G16, G25 | Planned (T40) |
 | 7. Storefront design language | [G40](storefront-pages.md#g40--brands-page) | Brands page | P3 | G12, G25, G31, G36, G39, G41 | Implemented (T68) |
 | 7. Storefront design language | [G41](storefront-pages.md#g41--partner-brands-band) | Partner brands band | P3 | G25 | Implemented (T67) |
-| 7. Storefront design language | [G42](design-language.md#g42--dark-appearance) | Dark appearance | P3 | G25, G33, G35 | Planned (T73, T74) |
+| 7. Storefront design language | [G42](design-language.md#g42--dark-appearance) | Dark appearance | P3 | G25, G33, G35 | Palette integrated, off (T73); choice planned (T74) |
 | 8. Integrated acceptance | [G24](acceptance.md#g24--complete-storefront-verification) | Complete storefront verification | Required gate | All required features | Planned |
 
 Phases group related work; they need not be rigidly sequential. Once language and data contracts are settled, branding and money presentation can proceed independently. Product details, media and home search can also proceed independently when their dependencies are ready. Hours and map development can run alongside campaigns after shared content/privacy requirements are established. Coordinate changes to shared product templates, cards, cart snippets and locale files before local integration.

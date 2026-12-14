@@ -78,6 +78,6 @@ Not started.
 Not reviewed.
 
 ## References
-- T73's plan for the root attribute and the setting: [dark-mode-palette.md](dark-mode-palette.md).
+- T73's plan for the root attribute and the setting: [dark-mode-palette.done.md](dark-mode-palette.done.md).
 - The status row's collapse, first-frame fit and controls: `sections/gamma-status-row.liquid`, `assets/gamma-status-row.js` and its tests in `tests/gamma-status-row.test.mjs`; G33 requirements 6–11.
 - The phone menu's language select and store group: `snippets/header-drawer.liquid`; G35.
