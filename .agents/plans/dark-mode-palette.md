@@ -116,7 +116,7 @@ Second fix round:
 - Accepted, predates the branch's range: the Quick Add modal's gallery blends like the product gallery. The empty promotion tile measures Concrete `#121315` in dark, not white, so it needed no change.
 - Evidence: the final-tree light comparison (A7), the light mega menu (A4), README's dependencies.
 Third fix round:
-- A transparent custom button's default Paper text mapped as a fill to `#1b1d20` on dark Paper (1:1): a transparent button now maps text and border as text colours (`#e9eaeb`); opaque mapped buttons are unchanged. Not rendered: the 9293 preview was held by another session's theme copy, so this rests on `gamma-dark-color`'s mapping (Paper and Coal as text are the dark text colour).
+- A transparent custom button's default Paper text mapped as a fill to `#1b1d20` on dark Paper (1:1): a transparent button now maps text and border as text colours (`#e9eaeb`); opaque mapped buttons are unchanged. Rendered on a separate preview (its own unpublished Gamma-Dev theme, deleted after): in dark, default and Coal text on dark Paper and on the band compute `#e9eaeb` text and border (14.0 and 16.5:1); light keeps white and `#111111` (`fix3/probe-buttons.txt`).
 - Accepted, latent: a transparent custom button over a kept non-role ground maps to `#e9eaeb`, as D10 asks; the snippet can't see the section behind it, and no template uses a custom button there.
 - Accepted, latent: a kept-fill custom button's hover text, from `resolve-custom-hover`, is `var(--palette-lightest)`, `#e9eaeb` in dark; fixing it needs a dark pass for buttons whose fill doesn't map, and no current button uses a non-role fill.
 - Accepted: the input-custom-styles path for a non-role fill is code-reviewed only; no field on Gamma-Dev has one.
