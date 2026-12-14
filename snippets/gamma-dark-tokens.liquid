@@ -227,6 +227,15 @@
         mix-blend-mode: multiply;
       }
     }
+
+    {%- comment -%}
+      The gallery's zoom button fills the tile, which clips a ring drawn outside it, and the page's text
+      colour barely shows on the dimmed tile: its ring sits inside the tile in the light text colour.
+    {%- endcomment %}
+    .product-information__media .product-media-container__zoom-button:focus-visible {
+      outline-color: {{ settings.color_palette.foreground }};
+      outline-offset: calc(var(--focus-outline-width) * -2);
+    }
   }
 
   zoom-dialog {
