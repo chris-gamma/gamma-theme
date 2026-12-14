@@ -1,6 +1,6 @@
 # Dark mode palette (T73; G42)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `feature/dark-mode-palette` from current `dev`, after the brands page (T68) is integrated (Q73). Its design review comes first, in its own session, once the cart revamp (T39) is integrated so it sees the finished cart. The choice in the status row is the next branch, the dark mode toggle (T74).
 Verified against: `dev` at `d652d8f` (2026-12-14)
 Specs: `specs/design-language.md`: G42 (Dark appearance) requirements 1–3 and 5, Visual design language (the colour roles), G25 (Design language foundation)
@@ -83,6 +83,19 @@ None.
 
 ## Progress
 - [x] Step 1: design review on `dev` at `d652d8f`; Chris chose Graphite on 2026-12-14 (D8–D10, Q76). Mock-ups and measurements: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-14-d652d8f-dark-mode-palette/` (`PLAN.md`, `mock/full/`).
+- [x] Steps 2–6 built on `feature/dark-mode-palette`; evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-14-d652d8f-dark-mode-palette/build/` (paths below are relative to it). Every check ran against Gamma-Dev's development theme through the 9293 preview, with the checkbox on in the working tree only; `config/settings_data.json` ends with it off.
+- Store writes, Gamma-Dev only (shop 81927143660 confirmed): the Brand definition's `logo_dark` field ("Logo for dark backgrounds", images); files `t73-fixture-shindaiwa-dark.svg` and `t73-fixture-ox-tools-dark.svg` set on `shindaiwa` and `ox-tools`; read back READY.
+- A1 passed: on a dark device the page, checkboxes and selects are dark (Paper `#1b1d20`, text `#e9eaeb`, `color-scheme: dark`); `light` on a dark device and `dark` on a light one win; all 66 dark rule blocks sit in `@media screen`, so print stays light (the DevTools tool has no print emulation).
+- A2 passed: with the checkbox off, a dark device and `data-gamma-appearance="dark"` both leave the page white, with no appearance rules in it.
+- A3 passed (`sweep-dark/summary.txt`, `sweep-dark/rerun/`): 662 dark captures measured. Below target only: white on Gamma Red 4.25:1 (the exception); disabled filter options 4.48:1 (disabled, exempt); Horizon's gallery dot labels, white as in light; false positives where a pill's fill is a sibling (cart count, selected variant). Focus rings on the product page measure 14–17:1, except the gallery zoom buttons: ring `#e9eaeb` on the `#d8d9db` tile, 3 px outside a button that the tile clips, the same geometry as light; left for review.
+- A4 passed: no light remnant in the dark sweep; the white boxes left are by design (partner logo cells, photo tiles, the text-coloured fills of the selected variant, cart count, drawer badge and rental search switch). Literal colours left, with reasons: shadows in black; `#000000` as the start of the darkest-colour search; card arrows black with a white halo, readable on photo tiles; the map's controls, matching the map; the ad blocks' `#f5f5f6`/`#111111` setting defaults, which the dark pass maps; the hours panel's black shadow.
+- A5 passed (home and product page, test sections in the working tree only): Concrete `#121315` and Paper `#1b1d20` differ, text 15.4 and 14.0:1, borders in the text colour; an unmatched `#2a6f97` stays, its white text maps to `#e9eaeb` (4.56:1); text over an image stays white; primary stays white on Gamma Red, secondary on Paper; variants, quantity field and Control borders dark.
+- A6 passed: the header and password page show `logo-gamma-inverted.svg` in dark and the normal logo with the inverse cleared; no image filter; blends only on photo tiles; the zoom dialog stays white and unblended, its close button black by Horizon's difference blend (`tiles/devtools-zoom-dark-720.png`); Quick Add unblended.
+- A7 passed (`cls/`, `light-cmp/compare.log`): median CLS at most 0.0008 base light, 0.0004 branch light, 0.0002 branch dark, nothing moving in more than one load. Light, 426 captures: 223 identical or within tolerance, the brands page identical; the differences sampled are time and state (the status row's hours, the footer's deferred render, recently viewed, live map tiles, search results), not the build.
+- A8 (`prof/`): render medians are noisy (the base's home 573 ms against the branch's 229 ms); the dark snippets account for 5–15 ms a page. Inline dark CSS adds 61–131 KB raw, 2.6–3.2 KB compressed, per page (each mapped section repeats its contrast block); no new request beyond the inverse logo (11 KB) and the dark partner logos. On the brands page at 1440 px the hidden normal logos of entries with a dark logo also load (eager rows).
+- A9 not run: Chris's editor check.
+- A10: forced colours found the photo tiles' blend turning photos black on the forced black tile; the tiles now skip the blend there. Reduced motion: the dark CSS adds no motion. 200% zoom in the dark sweep (`header-zoom200`). `npm run check:all` passes. Impeccable's detector and `harden` not run.
+- A11 passed (`a11/`): in dark, Shindaiwa and OX show their dark logos and the other brands their logos on white, in the band and on the brands page, French and English, 390 and 1440 px; in light no dark logo loads; the band doesn't load hidden normal logos.
 
 ## Review
 Not reviewed.
