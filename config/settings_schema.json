@@ -154,6 +154,14 @@
         "info": "t:gamma_dark.band_info",
         "default": "#08090a",
         "visible_if": "{{ settings.gamma_dark_appearance }}"
+      },
+      {
+        "type": "color",
+        "id": "gamma_dark_photo_tile",
+        "label": "t:gamma_dark.photo_tile",
+        "info": "t:gamma_dark.photo_tile_info",
+        "default": "#d8d9db",
+        "visible_if": "{{ settings.gamma_dark_appearance }}"
       }
     ]
   },

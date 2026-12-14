@@ -162,6 +162,7 @@
   --gamma-color-control: {{ settings.gamma_dark_control }};
   --gamma-color-control-rgb: {{ settings.gamma_dark_control.rgb }};
   --gamma-panel-shadow: 0 10px 28px rgb(0 0 0 / 42%);
+  --gamma-color-photo-tile: {{ settings.gamma_dark_photo_tile }};
 
   --color-background: {{ paper }};
   --color-background-rgb: {{ paper.rgb }};
@@ -197,6 +198,48 @@
 
   .gamma-light-only.gamma-light-only {
     display: none;
+  }
+
+  {%- comment -%}
+    Product photos sit on a dimmed tile and blend into it, so their white backgrounds take its colour
+    rather than glaring on the dark page. The tile colour is on each image's own container, isolated, so
+    the blend stops there. Tiles without an image stay dark; the zoomed gallery keeps full brightness.
+  {%- endcomment %}
+  :is(
+      .gamma-media-tile,
+      .predictive-search-results__card--product .resource-card__media,
+      .product-information__media media-gallery :is(slideshow-component, .product-media-container),
+      .cart-items__media-container,
+      product-card .card-gallery
+    ):has(img):not(zoom-dialog *) {
+    background-color: var(--gamma-color-photo-tile);
+    isolation: isolate;
+
+    & :has(> img):not(zoom-dialog *) {
+      background-color: var(--gamma-color-photo-tile);
+      isolation: isolate;
+    }
+
+    & img:not(zoom-dialog *) {
+      mix-blend-mode: multiply;
+    }
+  }
+
+  zoom-dialog {
+    color-scheme: light;
+    --color-background: {{ settings.color_palette.background }};
+    --color-background-rgb: {{ settings.color_palette.background.rgb }};
+    --color-foreground: {{ settings.color_palette.foreground }};
+    --color-foreground-rgb: {{ settings.color_palette.foreground.rgb }};
+    --color-border: {{ settings.color_palette.foreground }};
+    --color-border-rgb: {{ settings.color_palette.foreground.rgb }};
+    --gamma-color-coal: {{ settings.color_palette.foreground }};
+    --gamma-color-coal-rgb: {{ settings.color_palette.foreground.rgb }};
+    --gamma-color-ink: {{ settings.color_palette.ink }};
+    --gamma-color-ink-rgb: {{ settings.color_palette.ink.rgb }};
+    --gamma-color-frame: {{ settings.color_palette.frame }};
+    --gamma-color-frame-rgb: {{ settings.color_palette.frame.rgb }};
+    color: var(--color-foreground);
   }
 {%- endcapture -%}
 

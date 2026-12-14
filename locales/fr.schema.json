@@ -123,7 +123,9 @@
     "control": "Contrôle",
     "control_info": "Remplace Contrôle : les contours des champs et des commandes.",
     "band": "Bande",
-    "band_info": "Remplace Charbon comme surface : la rangée d’état et ses panneaux, le bas de la publicité et la bande de fermeture du pied de page."
+    "band_info": "Remplace Charbon comme surface : la rangée d’état et ses panneaux, le bas de la publicité et la bande de fermeture du pied de page.",
+    "photo_tile": "Tuile photo",
+    "photo_tile_info": "Derrière les photos de produits sur les cartes, la page produit, le panier et la recherche. Les photos s’y fondent, leur fond blanc prend donc cette couleur."
   },
   "gamma_hours": {
     "name": "Heures d’ouverture",

@@ -132,7 +132,9 @@
     "control": "Control",
     "control_info": "Replaces Control: boundaries of fields and controls.",
     "band": "Band",
-    "band_info": "Replaces Coal as a surface: the status row and its panels, the ad's foot strip and the footer's closing strip."
+    "band_info": "Replaces Coal as a surface: the status row and its panels, the ad's foot strip and the footer's closing strip.",
+    "photo_tile": "Photo tile",
+    "photo_tile_info": "Behind product photos on cards, the product page, the cart and search. Photos blend into it, so their white backgrounds take this colour."
   },
   "gamma_hours": {
     "name": "Store hours",
