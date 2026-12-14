@@ -23,7 +23,7 @@
   endif
 
   # Gamma: field colours that hold a palette role follow the dark appearance (gamma-dark-color). Text and
-  # border keep their colours on an opaque fill that keeps its own.
+  # border keep their light colours on an opaque fill that keeps its own.
   capture gamma_background_color
     render 'gamma-dark-color', color: background_color, use: 'fill'
   endcapture
@@ -63,6 +63,22 @@
       render 'gamma-dark-color', color: effective_text_color, use: 'fill'
     endcapture
   endunless
+  if gamma_keeps_fill and settings.gamma_dark_appearance and effective_text_color == 'var(--palette-lightest)'
+    # The page's lightest colour changes in dark: a kept fill keeps its light value.
+    assign gamma_lightest = '#ffffff'
+    assign gamma_lightest_brightness = -1
+    for palette_color in settings.color_palette
+      if palette_color != blank and palette_color.alpha == 1
+        assign b = palette_color | color_brightness
+        if b > gamma_lightest_brightness
+          assign gamma_lightest = palette_color
+          assign gamma_lightest_brightness = b
+        endif
+      endif
+    endfor
+    assign effective_text_color = gamma_lightest
+    assign effective_text_color_rgb = gamma_lightest.rgb
+  endif
   if gamma_text_color != blank
     capture effective_text_color_rgb
       render 'gamma-dark-color', color: effective_text_color, use: 'fill', output: 'rgb'
