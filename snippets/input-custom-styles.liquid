@@ -64,7 +64,7 @@
     endcapture
   endunless
   if gamma_keeps_fill and settings.gamma_dark_appearance and effective_text_color == 'var(--palette-lightest)'
-    # The page's lightest colour changes in dark: a kept fill keeps its light value.
+    # Gamma: the page's lightest colour changes in dark, so a kept fill keeps its light value.
     assign gamma_lightest = '#ffffff'
     assign gamma_lightest_brightness = -1
     for palette_color in settings.color_palette
