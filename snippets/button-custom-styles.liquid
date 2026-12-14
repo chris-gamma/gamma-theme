@@ -27,6 +27,7 @@
 {% endif %}
 
 {% if block_settings.style_class == 'button-custom' %}
+  {%- comment -%} Gamma: the dark appearance pass's colours come first. {%- endcomment -%}
   {%- assign effective_background_color = gamma_background
     | default: block_settings.custom_button_background
     | default: settings.palette_primary_button_background
