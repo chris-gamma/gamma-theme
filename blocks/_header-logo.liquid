@@ -10,9 +10,12 @@
     assign use_inverse_logo = true
   endif
 
-  # Gamma: the dark appearance shows the inverse logo through the same switch as the transparent header.
+  # Gamma: the dark appearance shows the inverse logo. Where the header wouldn't use it, the two logos
+  # switch with the appearance only (gamma-light-only, gamma-dark-only), so the light header is unchanged.
+  assign gamma_dark_inverse = false
   if use_inverse_logo == false and settings.gamma_dark_appearance and settings.logo_inverse != blank
     assign use_inverse_logo = true
+    assign gamma_dark_inverse = true
   endif
 
   if use_inverse_logo
@@ -55,7 +58,9 @@
   %}
 
   <span
-    {% if use_inverse_logo %}
+    {% if gamma_dark_inverse %}
+      class="gamma-light-only"
+    {% elsif use_inverse_logo %}
       class="header-logo__solid-header-image-container"
     {% endif %}
     data-testid="header-logo"
@@ -72,7 +77,7 @@
 
   {% if use_inverse_logo %}
     <span
-      class="header-logo__transparent-header-image-container"
+      class="{% if gamma_dark_inverse %}gamma-dark-only{% else %}header-logo__transparent-header-image-container{% endif %}"
       data-testid="header-logo-inverse"
     >
       {% render 'image',
