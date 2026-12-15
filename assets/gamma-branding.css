@@ -1782,10 +1782,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 /*
   Filters and sort are labelled controls: Paper, a Control boundary and bold 17px text, on the desktop bar
-  and in the filter drawer. The phone bar keeps Horizon's text opener and grid density toggle.
+  and in the filter drawer. On phones, the button that opens the drawer is framed the same way.
 */
 .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
-.facets--drawer .sorting-filter__container {
+.facets--drawer .sorting-filter__container,
+.facets-toggle .facets-toggle__button {
   gap: var(--gap-xs, 0.5rem);
   align-items: center;
   padding-inline: 16px;
@@ -1802,13 +1803,27 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary:hover,
 .facets--horizontal details[open] > .facets__summary,
-.facets--drawer .sorting-filter__container:hover {
+.facets--drawer .sorting-filter__container:hover,
+.facets-toggle .facets-toggle__button:hover {
   border-color: var(--gamma-color-coal);
   background-color: var(--gamma-color-concrete);
 }
 
 .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary .icon-caret {
   --icon-opacity: 1;
+}
+
+/* The phone bar is as tall as its framed button, which starts on the page margin. */
+.facets-toggle:not(.facets-toggle--no-filters) {
+  block-size: var(--gamma-buy-control-height);
+}
+
+.facets-toggle .facets-toggle__wrapper {
+  margin-inline-start: 0;
+}
+
+.facets-toggle .facets-toggle__button {
+  min-block-size: var(--gamma-buy-control-height);
 }
 
 /* The bar's More button opens the drawer, so it is framed like a filter but has no caret. */
@@ -1875,7 +1890,8 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 @media (forced-colors: active) {
   .facets:is(.facets--horizontal, .facets--vertical, .facets--drawer) .facets__summary,
   .facets--horizontal .facets__overflow-list::part(more-button),
-  .facets--drawer .sorting-filter__container {
+  .facets--drawer .sorting-filter__container,
+  .facets-toggle .facets-toggle__button {
     border-color: ButtonText;
   }
 }

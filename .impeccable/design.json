@@ -247,7 +247,7 @@
     {
       "name": "Filter Control",
       "kind": "chip",
-      "description": "Opens a filter or the sort list above a product grid.",
+      "description": "Opens a filter or the sort list above a product grid. On phones, the button that opens the filter drawer is framed the same way.",
       "html": "<button class=\"ds-filter\">Marque</button>",
       "css": ".ds-filter { min-height: var(--gamma-buy-control-height); padding: 0 16px; border: 1px solid var(--gamma-color-control); border-radius: var(--gamma-radius-card); background: var(--gamma-color-surface); color: var(--gamma-color-coal); font-family: var(--font-body--family); font-size: 1.0625rem; font-weight: 700; cursor: pointer; transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control); } .ds-filter:hover { border-color: var(--gamma-color-coal); background: var(--gamma-color-concrete); } .ds-filter:focus-visible { outline: var(--gamma-focus-width) solid var(--gamma-color-coal); outline-offset: var(--gamma-focus-offset); }"
     },
