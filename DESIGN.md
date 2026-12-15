@@ -299,7 +299,7 @@ Square-set and plain, with only their colours changing on hover.
 
 ### Chips
 
-- **Filters and sort:** Paper, a 1px Control border and bold 17px text, 52px tall. Open or hovered, the border turns Coal and the fill Concrete. On phones, the bar above the grid keeps Horizon's plain text button, which opens these controls in a drawer.
+- **Filters and sort:** Paper, a 1px Control border and bold 17px text, 52px tall. Open or hovered, the border turns Coal and the fill Concrete. On phones, one button framed the same way, with a filter icon and the count of active filters, opens these controls in a drawer. The two grid-size icons beside it stay small and have 44px tap areas.
 - **Variant buttons:** Paper with a 1px Control border. The selected one is filled with Coal and its text is Paper.
 
 ### Cards / Containers
