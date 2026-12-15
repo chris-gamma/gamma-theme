@@ -51,14 +51,17 @@ Done, measured on Gamma-Dev on the tree of the branch's last commit, against `de
 - A2: the tap areas are 44 × 45 and 45 × 45 hit pixels, side by side; the tiles stay 28 × 29 px with the same colours; taps 1 px inside each edge switch the grid.
 - The icons share the 8 px between them, and each area takes the rest of its width on its outer side, so neither icon moves and the right area ends 1 px from the screen's edge.
 - A3: tap, Enter and Space open the drawer, Escape closes it with focus on the button; the ring is 2 px at 3 px, whole.
-- A4: light, dark and forced colours at 390 px, the five other collection templates, and 200% zoom (195, 320 and 384 px wide) without sideways scrolling; at 768 and 1440 px the collection page has 0 changed pixels in both languages.
+- A4: light, dark and forced colours at 390 px, the five other collection templates, and 200% zoom (195, 320 and 384 px wide) without sideways scrolling. Below 300 px the button drops its icon and takes 8 px of padding: from 195 to 320 px, with and without a filter count, the bar stays on one row with the right icon in place, the whole button keeps its taps, and both tap areas are 44 px, except the left one at 195 px in French with a count (39 px). At 768 and 1440 px the collection page is unchanged in both languages; the only pixels that differ are the store hours in the status row, which follow the clock.
 - A5: read back. README's "Updating Horizon" names the new selectors.
 - A6: `npm run check:all` passes: 0 errors, 52 warnings, 63 tests.
 - With filtering turned off in the block, the bar holds only the sort list and the grid-size icons and keeps its 44 px (by its rule, not rendered: no template does this).
 - Evidence: `build/phone-filter-bar/` in the folder under References.
 
 ## Review
-Not started.
+Independent, read-only, with the findings checked in the browser.
+- Fixed: at 200% zoom on a 390 px phone the grid-size icons wrapped, left the right margin and took taps from the button's edge.
+- Not changed: the bar's fixed height includes the block's padding, as Horizon's does, so very uneven top and bottom padding set in the editor would push the button out of the bar. Every template uses even padding.
+- At 160 px, half the narrowest supported width, the icons shrink beside a filter count; the button still keeps its taps.
 
 ## References
 - `assets/gamma-branding.css` (filters and sort block); `blocks/filters.liquid` (`.facets-toggle`, `.facets-toggle__button`); `snippets/grid-density-controls.liquid`.

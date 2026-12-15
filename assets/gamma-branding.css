@@ -1843,6 +1843,26 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   inset-inline-start: calc(var(--gap-xs) / -2);
 }
 
+/*
+  At high zoom the bar stays on one row: the button gives up its icon and some padding, and keeps its own
+  taps where a tap area reaches it.
+*/
+.facets-toggle .column-options {
+  flex-wrap: nowrap;
+}
+
+@media screen and (max-width: 299px) {
+  .facets-toggle .facets-toggle__button {
+    position: relative;
+    z-index: 1;
+    padding-inline: 8px;
+  }
+
+  .facets-toggle .facets-toggle__button > .svg-wrapper {
+    display: none;
+  }
+}
+
 /* The bar's More button opens the drawer, so it is framed like a filter but has no caret. */
 .facets--horizontal .facets__overflow-list::part(more-button) {
   box-sizing: border-box;
