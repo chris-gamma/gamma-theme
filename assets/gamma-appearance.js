@@ -39,7 +39,10 @@ export function readChoice(storage) {
   }
 }
 
-/** @param {Choice} choice */
+/**
+ * @param {Choice} choice
+ * @returns {boolean} Whether the choice was stored.
+ */
 function storeChoice(choice) {
   try {
     if (choice === 'system') {
@@ -47,7 +50,10 @@ function storeChoice(choice) {
     } else {
       localStorage.setItem(STORAGE_KEY, choice);
     }
-  } catch {}
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** @returns {Choice} The choice the page shows. */
@@ -86,17 +92,21 @@ function applyChoice(choice) {
   document.dispatchEvent(new CustomEvent(CHANGE, { detail: { choice } }));
 }
 
+/** A choice storage refused, which holds for this page instead of the stored one. */
+let unstored = false;
+
 /**
  * Applies and stores the visitor's choice.
  * @param {Choice} choice
  */
 function choose(choice) {
-  storeChoice(choice);
+  unstored = !storeChoice(choice);
   applyChoice(choice);
 }
 
 /** Takes up the stored choice, which another page may have changed. */
 function sync() {
+  if (unstored) return;
   const stored = readChoice();
   if (stored) applyChoice(stored);
 }

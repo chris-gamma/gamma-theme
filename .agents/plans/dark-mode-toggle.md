@@ -92,7 +92,12 @@ Calls on details the plan left open:
 - The module's script tag sits above the row: inside it, the row's `> *` rule laid it out as a 1 px cell.
 
 ## Review
-Not reviewed.
+Independent review of `d2c8233..0aea4eb` and a separate hands-on pass on its own preview (`independent/`): A2, A3, A4, A5 and A9's keyboard order passed again with real input in both languages; no defects. Findings:
+- Fixed: when storage refuses a write but still reads (a full quota, some private modes), showing the page again (another tab, Back) read the old stored value and reverted the choice, against R5. A refused choice now holds for the page (`fix1/NOTES.md`: with writes throwing, Dark survives `visibilitychange` and `pageshow`; with normal storage another tab's change is still taken up). `npm run check:all` passes after the fix.
+- Accepted, as on `dev`: with the toggle, step 0 fits from 1009 px at Gamma-Dev's hours while the container query holds step 1 to 1020 px, so a load at 1010–1019 px starts one step tighter and the first-frame fit corrects it before first paint (`a1/threshold-*.log`; `dev` does the same between about 965 and 999 px). A7 found no row shift.
+- Accepted, plan-mandated (R6): the menu choice hides by the viewport and the toggle shows by the row's container, so a window of about 750–765 px with classic scrollbars shows neither, as the store group already does.
+- Open for Chris: the README note on the drawer's complexity is its own commit after the drawer change, where AGENTS.md puts README updates in the change's commit; folding it in rewrites the unpushed branch.
+- Not settled by reading: whether a screen reader reads both the live region and the button's new name (no screen reader available).
 
 ## References
 - T73's plan for the root attribute and the setting: [dark-mode-palette.done.md](dark-mode-palette.done.md).
