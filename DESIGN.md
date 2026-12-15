@@ -233,7 +233,7 @@ Black, white and neutral greys, with one working red and one rare yellow. Each n
 
 - **Display** (`display`): the home hero's title, 40px on phones. An ad's model code uses the same face in three larger steps at line height 0.88.
 - **Campaign title** (`campaign-title`): the title of a campaign page, 36px on phones.
-- **Page title** (`page-title`): collection and business page titles. Search, the cart, the collections list, the blog, its articles and the 404 page keep Horizon's own title sizes.
+- **Page title** (`page-title`): collection, search, collection list and business page titles. The cart, the blog, its articles and the 404 page keep Horizon's own title sizes.
 - **Product title** (`product-title`): the product's name in the buy box.
 - **Section title** (`section-title`): the heading of a section within a page.
 - **Group** (`group`): footer and menu headings, promotion card titles and the phone menu's top level.
