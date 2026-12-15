@@ -6,8 +6,10 @@ description: Merge a finished branch into dev the way this repository does it - 
 # Integrate a branch into `dev`
 
 For a branch Chris names, or one whose plan says "automatically" (or has no Integrate line while AGENTS.md
-has its pre-launch allowance) and whose checks and review have passed. AGENTS.md ("Branches and commits")
-holds the rules; this is the sequence. Stop and report at the first step that fails.
+has its pre-launch allowance) and whose checks and review have passed. Such a plan also needs every
+acceptance criterion met or excepted by Chris: one that needs his own review stays open until he has done it.
+AGENTS.md ("Branches and commits") holds the rules; this is the sequence. Stop and report at the first step
+that fails.
 
 ## 1. Ready to merge
 
