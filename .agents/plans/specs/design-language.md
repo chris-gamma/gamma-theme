@@ -31,7 +31,7 @@ The shape language comes from the logo's rectangular frame: square corners, thin
   | Role | Face | Sizes and placements |
   | --- | --- | --- |
   | Display | Oswald 500, line height 1 | Home hero `clamp(2.75rem, 5vw, 4.5rem)` (44–72 px) within 15ch, 40 px on phones; the ad's model code in three steps, S `clamp(2.75rem, 4.4vw, 3.75rem)`, M `clamp(3.5rem, 5.8vw, 4.75rem)`, L `clamp(4.25rem, 7.4vw, 6rem)`, and `clamp(3rem, 14vw, 4rem)` on phones, at line height 0.88 and −0.01em; campaign titles keep 56/36 px |
-  | Page title | Oswald 500, 1.05 | Collection, search and business pages `clamp(2.25rem, 3.8vw, 2.75rem)` (36–44 px); the product title `clamp(2rem, 3vw, 2.5rem)` (32–40 px) in the buy box |
+  | Page title | Oswald 500, 1.05 | Collection, search, collection list and business pages `clamp(2.25rem, 3.8vw, 2.75rem)` (36–44 px); the product title `clamp(2rem, 3vw, 2.5rem)` (32–40 px) in the buy box |
   | Section title | Oswald 500, 1.05 | `clamp(1.75rem, 3.2vw, 2.5rem)` (28–40 px): section headings; the product description's title at 28 px |
   | Group | Oswald 500, 1.15 | 22 px: mega-menu column headings (20 px in a panel narrower than 1180 px), the footer's menu headings and hours caption, phone-menu top-level items, promotion card titles; 26 px door titles (22 on phones); 24 px Gamma's advice; 20 px information rows, the phone menu's submenu title and the rental note's title; 18 px the key specifications' caption; 30 px the cart drawer's title |
   | Figure | Oswald 500, tabular | Product price 40 px; card price 24 px (22 on phones); cart line price 22 px; cart total 30 px; key-specification values 18 px |

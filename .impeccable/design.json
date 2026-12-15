@@ -101,7 +101,7 @@
       },
       "page-title": {
         "displayName": "Page title",
-        "purpose": "collection and business page titles. Search, the cart, the collections list, the blog, its articles and the 404 page keep Horizon's own title sizes."
+        "purpose": "collection, search, collection list and business page titles. The cart, the blog, its articles and the 404 page keep Horizon's own title sizes."
       },
       "product-title": {
         "displayName": "Product title",

@@ -137,6 +137,12 @@ p {
   text-transform: var(--font-h2--case);
 }
 
+/* The titles of the search page and of the page that lists all collections take the page-title role. */
+main:is([data-template^='search'], [data-template^='list-collections']) .text-block:is(.h1, .h2, .h3) > h1 {
+  font-size: var(--gamma-type-page-size);
+  line-height: 1.05;
+}
+
 .gamma-type-section {
   font-family: var(--font-h3--family);
   font-style: var(--font-h3--style);
