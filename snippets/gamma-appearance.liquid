@@ -1,0 +1,74 @@
+{%- doc -%}
+  The visitor's appearance choice (System, Light or Dark), for layouts with the dark appearance on.
+  'head' applies the stored choice before first paint by setting the root's `data-gamma-appearance`;
+  'row' is the status row's toggle cell, which moves through the choices (the section loads the module).
+  The toggle needs scripts (`assets/gamma-appearance.js`) and isn't shown without them.
+
+  @param {string} placement - 'head' or 'row'.
+
+  @example
+  {% render 'gamma-appearance', placement: 'head' %}
+{%- enddoc -%}
+
+{%- assign choices = 'system,light,dark' | split: ',' -%}
+
+{%- case placement -%}
+  {%- when 'head' -%}
+    <script>
+      // The same check as readChoice in gamma-appearance.js: only Light or Dark is applied.
+      try {
+        const choice = localStorage.getItem('gamma-appearance:choice');
+        if (choice === 'light' || choice === 'dark') document.documentElement.dataset.gammaAppearance = choice;
+      } catch {}
+    </script>
+
+  {%- when 'row' -%}
+    <gamma-appearance-toggle class="gamma-status-row__cell gamma-status-row__appearance gamma-appearance">
+      <button type="button" class="gamma-status-row__control" ref="button">
+        {%- for choice in choices -%}
+          <span class="svg-wrapper gamma-status-row__icon gamma-appearance__mark" data-choice="{{ choice }}" aria-hidden="true">
+            {%- case choice -%}
+              {%- when 'light' -%}
+                {{- 'icon-gamma-sun.svg' | inline_asset_content -}}
+              {%- when 'dark' -%}
+                {{- 'icon-gamma-moon.svg' | inline_asset_content -}}
+              {%- else -%}
+                {{- 'icon-gamma-half-circle.svg' | inline_asset_content -}}
+            {%- endcase -%}
+          </span>
+        {%- endfor -%}
+        {%- for choice in choices -%}
+          {%- assign name_key = 'gamma_appearance.name_' | append: choice -%}
+          <span class="visually-hidden gamma-appearance__name" data-choice="{{ choice }}">{{ name_key | t }}</span>
+        {%- endfor -%}
+      </button>
+      <span class="visually-hidden" role="status" ref="status"></span>
+    </gamma-appearance-toggle>
+
+{%- endcase -%}
+
+{% stylesheet %}
+  /* A switch of appearance shows at once: no fade runs while the new colours paint. */
+  :root[data-gamma-appearance-switching] *,
+  :root[data-gamma-appearance-switching] *::before,
+  :root[data-gamma-appearance-switching] *::after {
+    transition: none !important;
+  }
+
+  /* The toggle shows the current choice's icon and name: the root's attribute, or System without one. */
+  .gamma-appearance :is(.gamma-appearance__mark, .gamma-appearance__name) {
+    display: none;
+  }
+
+  :root:not([data-gamma-appearance='light'], [data-gamma-appearance='dark']) .gamma-appearance [data-choice='system'],
+  :root[data-gamma-appearance='light'] .gamma-appearance [data-choice='light'],
+  :root[data-gamma-appearance='dark'] .gamma-appearance [data-choice='dark'] {
+    display: block;
+  }
+
+  @media (scripting: none) {
+    .gamma-appearance {
+      display: none;
+    }
+  }
+{% endstylesheet %}

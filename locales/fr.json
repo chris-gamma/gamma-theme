@@ -246,6 +246,11 @@
     "catalogue": "Catalogue de location",
     "hours": "Heures et adresse"
   },
+  "gamma_appearance": {
+    "name_system": "Mode d’affichage : système",
+    "name_light": "Mode d’affichage : clair",
+    "name_dark": "Mode d’affichage : sombre"
+  },
   "gamma_status": {
     "label": "État du magasin",
     "closed_today": "Fermé aujourd’hui",

@@ -1,6 +1,7 @@
 {%- doc -%}
   Writes on `:root` the design tokens that come straight from theme settings: the palette, framed
-  corner radius and badge settings, and with the dark appearance on, its tokens (`gamma-dark-tokens`).
+  corner radius and badge settings, and with the dark appearance on, its tokens (`gamma-dark-tokens`)
+  and the script that applies the visitor's stored choice before first paint (`gamma-appearance`).
   It also writes the header logo's optical offset (Theme settings > Logo and favicon) when it isn't 0. `snippets/stylesheets.liquid` renders it once
   on every layout. The tokens that alias Horizon's variables, the type roles and the shared
   components are in `assets/gamma-branding.css`.
@@ -52,6 +53,7 @@
 
 {%- if settings.gamma_dark_appearance -%}
   {%- render 'gamma-dark-tokens' -%}
+  {%- render 'gamma-appearance', placement: 'head' -%}
 {%- endif -%}
 
 {%- comment -%}

@@ -313,6 +313,9 @@
 -%}
 
 <script src="{{ 'gamma-status-row.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- if settings.gamma_dark_appearance %}
+  <script src="{{ 'gamma-appearance.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- endif %}
 
 <gamma-status-row
   class="gamma-status-row gamma-tokens"
@@ -516,6 +519,10 @@
       </div>
     {%- endif -%}
 
+    {%- if settings.gamma_dark_appearance -%}
+      {%- render 'gamma-appearance', placement: 'row' -%}
+    {%- endif -%}
+
     {%- if other_language -%}
       <div class="gamma-status-row__cell gamma-status-row__language">
         {%- form 'localization', id: 'GammaStatusRowLocalization', class: 'gamma-status-row__language-form' -%}
@@ -638,12 +645,12 @@
   }
 
   /* The flexible space takes its rule on the near side, after the last fact, so the space never
-     reads as part of the cell before it. */
-  .gamma-status-row__inner > :is(.gamma-status-row__announcement, .gamma-status-row__language) {
+     reads as part of the cell before it; the appearance toggle, when shown, follows the space. */
+  .gamma-status-row__inner > :is(.gamma-status-row__announcement, .gamma-status-row__appearance, .gamma-status-row__language) {
     border-inline-start: 0;
   }
 
-  .gamma-status-row__inner > :not(.gamma-status-row__announcement):has(+ :is(.gamma-status-row__announcement, .gamma-status-row__language)) {
+  .gamma-status-row__inner > :not(.gamma-status-row__announcement):has(+ :is(.gamma-status-row__announcement, .gamma-status-row__appearance, .gamma-status-row__language)) {
     border-inline-end: 1px solid var(--gamma-status-rule);
   }
 
@@ -865,8 +872,27 @@
     margin-inline-start: auto;
   }
 
-  .gamma-status-row__announcement + .gamma-status-row__language {
+  .gamma-status-row__announcement ~ .gamma-status-row__language {
     margin-inline-start: 0;
+  }
+
+  /* The appearance toggle, one icon at a constant width, shows from 750 px with scripts only. */
+  .gamma-status-row__inner > .gamma-status-row__appearance {
+    display: none;
+  }
+
+  @media (scripting: enabled) {
+    @container gamma-status (width >= 750px) {
+      .gamma-status-row__inner > .gamma-status-row__appearance {
+        display: flex;
+        margin-inline-start: auto;
+      }
+
+      .gamma-status-row__announcement + .gamma-status-row__appearance,
+      .gamma-status-row__appearance ~ .gamma-status-row__language {
+        margin-inline-start: 0;
+      }
+    }
   }
 
   .gamma-status-row__language-form {
@@ -1043,6 +1069,23 @@
 
     .gamma-status-row:not([data-step]) .gamma-status-row__store-toggle {
       display: flex;
+    }
+  }
+
+  /* The appearance toggle keeps step 1 to 1020 px. */
+  @media (scripting: enabled) {
+    @container gamma-status (1000px <= width < 1020px) {
+      .gamma-status-row:not([data-step]) .gamma-status-row__inner:has(> .gamma-status-row__appearance) {
+        --gamma-status-step: 1;
+      }
+
+      .gamma-status-row:not([data-step]) .gamma-status-row__inner:has(> .gamma-status-row__appearance) .gamma-status-row__store-links {
+        display: none;
+      }
+
+      .gamma-status-row:not([data-step]) .gamma-status-row__inner:has(> .gamma-status-row__appearance) .gamma-status-row__store-toggle {
+        display: flex;
+      }
     }
   }
 

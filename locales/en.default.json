@@ -255,6 +255,11 @@
     "catalogue": "Rental catalogue",
     "hours": "Hours and address"
   },
+  "gamma_appearance": {
+    "name_system": "Appearance: system",
+    "name_light": "Appearance: light",
+    "name_dark": "Appearance: dark"
+  },
   "gamma_status": {
     "label": "Store status",
     "closed_today": "Closed today",
