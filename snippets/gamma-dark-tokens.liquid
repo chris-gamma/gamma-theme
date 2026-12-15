@@ -230,8 +230,9 @@
     Product photos sit on a dimmed tile and blend into it, so their white backgrounds take its colour
     rather than glaring on the dark page, and campaign art on its media tile does the same. The tile
     colour is on each image's own container, isolated, so the blend stops there. Tiles without an image
-    stay dark; the zoomed gallery and the editorial panels' photographs keep full brightness. Forced
-    colours would paint the tile black and blacken the photos, so they skip the blend.
+    stay dark; the zoomed gallery and the editorial panels' photographs keep full brightness. A video's
+    or 3D model's play button covers its photo, so it stays clear. Forced colours would paint the tile
+    black and blacken the photos, so they skip the blend.
   {%- endcomment %}
   @media (forced-colors: none) {
     :is(
@@ -244,7 +245,7 @@
       background-color: var(--gamma-color-photo-tile);
       isolation: isolate;
 
-      & :has(> img):not(zoom-dialog *) {
+      & :has(> img):not(zoom-dialog *, deferred-media *, product-model *) {
         background-color: var(--gamma-color-photo-tile);
         isolation: isolate;
       }
