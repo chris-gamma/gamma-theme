@@ -939,10 +939,15 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 
 /*
   The product page's gallery sets its tiles on Paper: from 990px five columns with the first image across
-  them all, each tile framed; below, the carousel in one framed tile.
+  them all, each tile framed; below, the carousel in one framed tile. An image narrower or shorter than
+  its tile shows the tile around it, not the page colour Horizon puts behind contained images.
 */
 .product-information .product-information__media media-gallery.media-gallery--grid :is(slideshow-component, .product-media-container) {
   background: var(--gamma-color-tile);
+}
+
+.product-information .product-information__media media-gallery.media-gallery--grid .product-media-container img {
+  background-color: transparent;
 }
 
 @media screen and (max-width: 989px) {
