@@ -14,11 +14,13 @@
 // (names starting `zz-`, or `barrier: true`) run alone, after everything before them.
 // Phones (< 750 px) emulate touch. Telemetry and checkout-prefetch requests are blocked (BLOCK_DEFAULT).
 // Job: { name, fr, en?, langs?, widths?, h?, maxh?, mode?, sel?, index?, pad?, wait?, pre?, info?,
-//        vclip?, text?, block?: [url patterns], hideHeader?, zoom?, typeText?, typeTextEn?, typeWait?, barrier? }
+//        vclip?, text?, block?: [url patterns], hideHeader?, zoom?, media?, typeText?, typeTextEn?, typeWait?, barrier? }
+//   media: 'dark', 'print' or 'forced' (forced colours), emulated before the page loads.
 //   wait: ms of extra fixed wait after the scroll pass, for content the page can't signal (a live map iframe).
 //   pre runs in the page with `sleep(ms)`, `frames(n)` and `quiet(ms?)` (resolves when the network is quiet
 //   and animations have finished) in scope; prefer `quiet()` to a fixed sleep.
-// Writes <outdir>/<name>-<lang>-<width>[-z200].png and <outdir>/info-<time>.json.
+// Writes <outdir>/<name>-<lang>-<width>[-z200][-<media>].png and <outdir>/info-<time>.json. Exits 1 when a capture
+// failed; a page that answers 401 is a failure, not a screenshot.
 import { launch, sleep, trackNetwork, settle, BLOCK_DEFAULT } from './cdp.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -82,6 +84,13 @@ const gate = async () => {
   if (at > Date.now()) await sleep(at - Date.now());
 };
 
+const MEDIA = {
+  dark: { features: [{ name: 'prefers-color-scheme', value: 'dark' }] },
+  print: { media: 'print' },
+  forced: { features: [{ name: 'forced-colors', value: 'active' }] },
+};
+for (const j of jobs) if (j.media && !MEDIA[j.media]) throw new Error(`${j.name}: media must be one of ${Object.keys(MEDIA).join(', ')}`);
+
 // Page-side helpers for `pre` and the capture script; `quiet()` asks the host to run settle().
 const HELPERS = `
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -94,7 +103,7 @@ async function capture(t, attempt = 0) {
   const url = lang === 'en' ? j.en || '/en' + j.fr : j.fr;
   const phone = w < 750;
   const h = j.h || (phone ? 844 : 900);
-  const tag = j.zoom ? `-z${j.zoom * 100}` : '';
+  const tag = (j.zoom ? `-z${j.zoom * 100}` : '') + (j.media ? `-${j.media}` : '');
   const f = `${j.name}-${lang}-${w}${tag}.png`;
   // Background windows: like the old single tab, never focused, so a dialog's first control shows no focus ring.
   const tab = await b.newTab({ background: true });
@@ -113,12 +122,17 @@ async function capture(t, attempt = 0) {
     });
     await tab.send('Emulation.setTouchEmulationEnabled', { enabled: phone, maxTouchPoints: phone ? 5 : 0 });
     await tab.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: phone });
+    if (j.media) await tab.send('Emulation.setEmulatedMedia', MEDIA[j.media]);
     await gate();
     stage.wait = performance.now() - t0;
     await tab.nav(BASE + url, 0);
     stage.load = performance.now() - t0;
     if (rateLimited) return null;
     if (net.status === 429) { rateLimited = true; console.log(f, 'HTTP 429: the storefront is rate-limiting; stopping.'); return null; }
+    if (net.status === 401) {
+      console.log(f, 'HTTP 401: the preview session is renewing or has expired; not captured.');
+      return { f, error: 'HTTP 401', status: 401 };
+    }
     if (net.status === 502 && attempt === 0) { await tab.close(); return capture(t, 1); }
     let settled = await settle(tab, net);
     if (j.zoom) {
@@ -235,6 +249,8 @@ for (const [i, t] of tasks.entries()) {
 }
 await Promise.all(running);
 fs.writeFileSync(`${outdir}/info-${Date.now()}.json`, JSON.stringify(log.filter(Boolean), null, 1));
-console.log(`${log.filter(Boolean).length}/${tasks.length} captures in ${Math.round((Date.now() - started) / 1000)} s`);
+const done = log.filter((r) => r && !r.error).length;
+console.log(`${done}/${tasks.length} captures in ${Math.round((Date.now() - started) / 1000)} s`);
+if (done < tasks.length) process.exitCode = 1;
 await b.close();
 fs.rmSync(profile, { recursive: true, force: true });
