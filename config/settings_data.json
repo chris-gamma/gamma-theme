@@ -121,7 +121,7 @@
     "gamma_store_links_menu": "le-magasin",
     "gamma_rental_note_collection": "",
     "gamma_store_page": "contact",
-    "gamma_dark_appearance": false
+    "gamma_dark_appearance": true
   },
   "presets": {
     "Default": {
