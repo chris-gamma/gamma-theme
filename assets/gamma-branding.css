@@ -976,6 +976,15 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 /*
+  The gallery's zoom and play buttons fill their tile, which clips an outline drawn outside it. Theirs sits
+  inside, with a line of the page colour against it so it shows on any picture.
+*/
+.product-information__media :is(.product-media-container__zoom-button, .deferred-media__poster-button):focus-visible {
+  outline-offset: calc(var(--focus-outline-width) * -1);
+  box-shadow: inset 0 0 0 calc(var(--focus-outline-width) * 2) var(--color-background);
+}
+
+/*
   Between 750 and 989px the product page's grid gallery is a column of about 300px, so it shows
   Horizon's phone carousel and its phone controls (`desktop:hidden`) in place of the grid, as Horizon
   does below 750px. Its slides' image sizes follow in `snippets/product-media-gallery-content.liquid`.
