@@ -777,7 +777,8 @@
     display: none;
   }
 
-  /* A panel opens under the row from its button, one at a time, across the header below. */
+  /* A panel opens under the row from its button, one at a time, across the header below. Open, its
+     clip leaves room for the shared panel shadow, which reaches 38px below it. */
   .gamma-status-row-section:has(.gamma-status-row [aria-expanded='true']) {
     position: relative;
     z-index: calc(var(--layer-menu-drawer) + 1);
@@ -795,7 +796,7 @@
 
   [aria-expanded='true'] + .gamma-status-row__panel {
     visibility: visible;
-    clip-path: inset(0 -32px -32px);
+    clip-path: inset(0 -32px -38px);
     transition-delay: 0s;
   }
 
@@ -832,7 +833,7 @@
     overscroll-behavior: contain;
     border: 1px solid var(--gamma-color-band);
     background: var(--gamma-color-band-panel);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    box-shadow: var(--gamma-panel-shadow);
     color: var(--gamma-color-coal);
     container-type: inline-size;
     text-align: start;
@@ -1138,7 +1139,7 @@
 
     .gamma-status-row__hours-details[open] > .gamma-status-row__panel {
       visibility: visible;
-      clip-path: inset(0 -32px -32px);
+      clip-path: inset(0 -32px -38px);
       transition-delay: 0s;
     }
 
@@ -1150,7 +1151,7 @@
     .gamma-status-row__store-toggle:is(:hover, :focus) + .gamma-status-row__panel,
     .gamma-status-row__store-list:is(:hover, :focus-within) {
       visibility: visible;
-      clip-path: inset(0 -32px -32px);
+      clip-path: inset(0 -32px -38px);
       transition-delay: 0s;
     }
 

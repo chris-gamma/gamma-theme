@@ -160,22 +160,12 @@
       {
         "name": "panel",
         "value": "0 10px 28px rgb(17 17 17 / 14%)",
-        "purpose": "Popovers and menus that open over the page."
+        "purpose": "Dialogs, popovers and menus that open over the page, such as Quick Add, search, the sort menu and the store hours under the status row."
       },
       {
         "name": "panel-dark",
         "value": "0 10px 28px rgb(0 0 0 / 42%)",
         "purpose": "The same shadow in the dark appearance."
-      },
-      {
-        "name": "quick-add-dialog",
-        "value": "0 5px 30px rgb(0 0 0 / 15%)",
-        "purpose": "The dialog that opens from a card to choose a variant."
-      },
-      {
-        "name": "status-panel",
-        "value": "0 8px 24px rgb(0 0 0 / 0.18)",
-        "purpose": "The store hours panel under the status row."
       }
     ],
     "motion": [
