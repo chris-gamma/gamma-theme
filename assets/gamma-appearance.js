@@ -163,6 +163,49 @@ class GammaAppearanceToggle extends Component {
   };
 }
 
+/**
+ * The phone menu's radio group, which sets the choice directly. The radios carry
+ * `data-skip-node-update`, so a re-render of the header keeps the one checked.
+ */
+class GammaAppearanceMenu extends Component {
+  connectedCallback() {
+    super.connectedCallback();
+    listen();
+    this.addEventListener('change', this.#onChange);
+    document.addEventListener(CHANGE, this.#update);
+    this.#update();
+  }
+
+  updatedCallback() {
+    super.updatedCallback();
+    this.#update();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.removeEventListener('change', this.#onChange);
+    document.removeEventListener(CHANGE, this.#update);
+  }
+
+  /** @param {Event} event */
+  #onChange = (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.checked) return;
+    if (input.value === 'system' || input.value === 'light' || input.value === 'dark') choose(input.value);
+  };
+
+  #update = () => {
+    const choice = currentChoice();
+    for (const input of this.querySelectorAll('input[type="radio"]')) {
+      if (input instanceof HTMLInputElement) input.checked = input.value === choice;
+    }
+  };
+}
+
 if (!customElements.get('gamma-appearance-toggle')) {
   customElements.define('gamma-appearance-toggle', GammaAppearanceToggle);
+}
+
+if (!customElements.get('gamma-appearance-menu')) {
+  customElements.define('gamma-appearance-menu', GammaAppearanceMenu);
 }

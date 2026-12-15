@@ -72,7 +72,17 @@ None.
 4. Finish: no-script and checkbox-off checks, the checkbox turned on, revamp checks, `npm run check:all`, the editor check, and G42, G33 and G35 updated with the behaviour and verification (A6, A8, A9).
 
 ## Progress
-Not started.
+Evidence: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-14-d2c8233-dark-mode-toggle/` (`NOTES.md`; paths below are relative to it). Checks run on Gamma-Dev through a preview on port 9294 with its own unpublished theme, against a `dev` (`d2c8233`) preview on 9295, with the checkbox on in the working tree until step 4.
+- [x] Step 1: `assets/gamma-appearance.js` exports `nextChoice` and `readChoice`, tested in `tests/gamma-appearance.test.mjs` (failed before the module existed). The head script is `snippets/gamma-appearance.liquid` (placement `head`), rendered by `snippets/gamma-tokens.liquid` with the dark tokens, so it reaches the theme and password layouts and `templates/gift_card.liquid` (there is no gift card layout) through `snippets/stylesheets.liquid` with no Horizon edit.
+- [x] Step 2: the toggle cell in `sections/gamma-status-row.liquid`. A2 and A3 passed (`a2a3.log`). A1 passed (`a1/`): one 40 px line, nothing clipped, toggle 44 px between the announcement and the language control, at most one step above `dev` (short and long announcements at 750–768 px, a long one at 1280 px).
+- [x] Step 3: the menu choice through the drawer's existing marked render. A5 passed (`a5.log`).
+- [ ] Step 4: no-script and checkbox-off checks, the checkbox on, revamp checks, `npm run check:all`, specs.
+
+Calls on details the plan left open:
+- Step ranges: with the toggle, every step-0 threshold moves 46 px (`a1/threshold-*.log`); Gamma-Dev's hours are 7 h to 17 h and the widest French status, « Ouvre mercredi à 7 h », now fits from 1009 px. Step 1 now lasts to 1020 px when the toggle is in the row with scripts on (1000 px otherwise, as before). At the A1 widths the measured step equals the container query's in both languages; between 1000 and 1019 px a short status is corrected before first paint, as on `dev` today. If Primary's hours close at 17 h 30, French rows at 1018–1030 px are corrected the same way.
+- The switch turns transitions off on every element until the new colours have painted (two frames), rather than listing the faded properties.
+- The live region announces the same text as the new name (« Mode d’affichage : sombre »). The French strings use the typographic apostrophe, as the rest of `fr.json` does.
+- The menu choice sits between the store group and the language select, through the existing marked render; the radios carry Horizon's `data-skip-node-update`, because opening the drawer re-renders the header and morph otherwise cleared the checked option.
 
 ## Review
 Not reviewed.

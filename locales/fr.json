@@ -247,6 +247,10 @@
     "hours": "Heures et adresse"
   },
   "gamma_appearance": {
+    "label": "Mode d’affichage",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre",
     "name_system": "Mode d’affichage : système",
     "name_light": "Mode d’affichage : clair",
     "name_dark": "Mode d’affichage : sombre"

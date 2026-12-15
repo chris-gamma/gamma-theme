@@ -256,6 +256,10 @@
     "hours": "Hours and address"
   },
   "gamma_appearance": {
+    "label": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
     "name_system": "Appearance: system",
     "name_light": "Appearance: light",
     "name_dark": "Appearance: dark"
