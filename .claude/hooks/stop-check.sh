@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stop hook: when the code changed since the last check, run the theme's checks on the
 # pinned Node and hand any failure back to Claude. Each state is checked once;
-# changes to Markdown and docs/ alone don't trigger a run.
+# changes to Markdown and docs/ alone, committed or not, don't trigger a run.
 set -uo pipefail
 input=$(cat)
 [ "$(jq -r '.stop_hook_active // false' <<<"$input")" = true ] && exit 0
@@ -13,8 +13,10 @@ untracked=$(git ls-files --others --exclude-standard)
 key=$( { echo "$head"; git diff HEAD; [ -n "$untracked" ] && xargs -d '\n' sha1sum <<<"$untracked"; } | sha1sum | cut -c1-40)
 last_key=$(sed -n 1p "$state" 2>/dev/null); last_head=$(sed -n 2p "$state" 2>/dev/null)
 [ "$key" = "$last_key" ] && exit 0
-code=$( { git diff --name-only HEAD; echo "$untracked"; } | grep -vE '(^$|\.md$|^docs/)' || true)
-if [ "$head" = "$last_head" ] && [ -z "$code" ]; then
+code() { grep -vE '(^$|\.md$|^docs/)' || true; }
+dirty=$( { git diff --no-renames --name-only HEAD; echo "$untracked"; } | code)
+since=$( { git diff --no-renames --name-only "${last_head:-none}" HEAD 2>/dev/null || echo unknown; } | code)
+if [ -z "$dirty$since" ]; then
   printf '%s\n%s\n' "$key" "$head" > "$state"; exit 0
 fi
 nvm_bin="$HOME/.local/share/nvm/v$(tr -d '[:space:]v' < .nvmrc 2>/dev/null)/bin"
@@ -30,6 +32,8 @@ fi
 if ! out=$(npm run --silent check:js 2>&1); then report+=$'JavaScript types (npm run check:js):\n'"$(tail -n 20 <<<"$out")"$'\n\n'; fi
 if ! out=$(npm test --silent 2>&1); then report+=$'Unit tests (npm test):\n'"$(tail -n 30 <<<"$out")"$'\n\n'; fi
 if ! out=$( { git diff --check && git diff --cached --check; } 2>&1); then report+=$'Whitespace (git diff --check):\n'"$(head -n 20 <<<"$out")"$'\n'; fi
+# Record the commit only when it passed as committed, so one that failed, or passed with uncommitted fixes, is checked again.
+[ -z "$report$dirty" ] || head=$last_head
 printf '%s\n%s\n' "$key" "$head" > "$state"
 [ -z "$report" ] && exit 0
 jq -n --arg r "The repository checks failed on the current changes. Fix them, or say why they can't pass:"$'\n\n'"$report" '{decision: "block", reason: $r}'
