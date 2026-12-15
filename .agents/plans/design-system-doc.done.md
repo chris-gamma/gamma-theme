@@ -1,6 +1,6 @@
 # Design system document (T46)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `chore/design-system-doc` from current `dev`. It starts after the business pages revamp (T54, `feature/revamp-business-pages`) is integrated, the last of the revamp's branches, and after the dark mode toggle (T74) (Q73); Chris chose on 2026-12-04 to write the document (Q50).
 Verified against: `dev` at `07a730d` (when written)
 Specs: none

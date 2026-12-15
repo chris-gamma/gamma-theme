@@ -106,7 +106,7 @@ Results on the final tree, from throwaway scripts comparing `git show 7224d77:do
 - A3: 39 features, 220 criteria, 16 checked, and every status line, as on the base.
 - A4: open questions 8 of 8 and settled questions 51 of 51 in base order, identical but for Q26 below; material decisions 38 of 38 with M01–M38 in table order and dates unchanged, 36 identical once links are normalised, M01 and M29 below. The log opens with the numbering rule.
 - A5: all 167 relative links in AGENTS.md, README.md, PRODUCT.md, `.agents/` and `docs/` resolve, anchors included. `git grep -n 'development-plan'` matches only the done plans `integrate-plan-state`, `plan-agent-setup`, `plan-slim-decisions`, `plan-slim-features` and `plans-roadmap`, this plan, and line 7 ("Evidence base") of each SCS proposal.
-- A6: the overview links the eleven other spec files, the roadmap and the decisions log; the roadmap's intro links the specs and the decisions log; each Specs line in the plans still to come names the file holding its features (`design-system-doc.md` has none).
+- A6: the overview links the eleven other spec files, the roadmap and the decisions log; the roadmap's intro links the specs and the decisions log; each Specs line in the plans still to come names the file holding its features (`design-system-doc.done.md` has none).
 - A7: the 203 IDs referenced in the repository's Markdown at the base are all still referenced, and the 186 in the development plan are all in the new files.
 - A8: `npm run check:all` passed (Theme Check no errors, 53 warnings as on `dev`; types; 31 tests; whitespace); `git diff --check dev...HEAD` is clean; every commit shows `G`.
 
@@ -127,7 +127,7 @@ Calls made without the plan:
 - AGENTS.md's "Tests and documentation" keeps "and the agent files" beside `.agents/plans/`; only the old path went.
 - The `integrate` skill's step 5 puts the verification note in the feature's spec file, with its status there and in the overview's feature index, as "Progress tracking" asks.
 - The References lines of the plans still to come group their citations by file (`specs/…`, `decisions.md`, the roadmap) instead of "Development plan:". `spec-filters.md` step 5's "T56's row in the development plan" names the roadmap, where T58 moved rows.
-- `design-system-doc.md` has no Specs line, but its goal and requirement 3 named the development plan's "Visual design language" as PRODUCT.md's authority; both now name `specs/design-language.md`, as PRODUCT.md does.
+- `design-system-doc.done.md` has no Specs line, but its goal and requirement 3 named the development plan's "Visual design language" as PRODUCT.md's authority; both now name `specs/design-language.md`, as PRODUCT.md does.
 
 ## Review
 Independent read-only review of `86c8888`:
