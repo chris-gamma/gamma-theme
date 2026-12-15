@@ -116,8 +116,8 @@ reason. The branch stays (AGENTS.md); only the worktree's ignored files, such as
 
 Use step 4's evidence: reused if the tree matched, rerun if it didn't. Step 5 changes only the plan. Then
 ask Chris to approve the push, naming both refs. A push to `dev`
-updates the unpublished `gamma-theme/dev` themes on Primary and Gamma-Dev, not the published themes,
-which follow `live` (AGENTS.md, "Project"). With approval:
+updates `gamma-theme/dev` on both stores: unpublished on Primary, whose published theme follows `live`,
+and published on Gamma-Dev, so its storefront changes (AGENTS.md, "Project"). With approval:
 
 ```sh
 git push origin dev <branch>
