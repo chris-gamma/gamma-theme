@@ -1,6 +1,6 @@
 # The phone filter bar: a framed filter button and larger tap areas (T77)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/phone-filter-bar` from current `dev`
 Verified against: `dev` at `6c0197d` (2026-12-15)
 Specs: `specs/design-language.md`: Actions and controls; `specs/storefront-pages.md`: G26, requirement 3

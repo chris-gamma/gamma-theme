@@ -1,6 +1,6 @@
 # Quick Add and the hours panel on the shared panel shadow (T79)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/shared-panel-shadow` from current `dev`
 Verified against: `dev` at `6c0197d` (2026-12-15)
 Specs: `specs/design-language.md`: Shape and surfaces; G42, the dark appearance (shadows)

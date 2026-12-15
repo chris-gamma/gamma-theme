@@ -1,6 +1,6 @@
 # The shadow rules match the built theme (T80)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `docs/shadow-rules` from `dev` with T79 integrated
 Verified against: `dev` at `6c0197d` (2026-12-15)
 Specs: `specs/design-language.md`: Shape and surfaces

@@ -1,6 +1,6 @@
 # Search and collection list titles in the page-title size (T78)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `fix/listing-page-titles` from current `dev`
 Verified against: `dev` at `6c0197d` (2026-12-15)
 Specs: `specs/design-language.md`: type roles, Page title; `specs/storefront-pages.md`: G26
