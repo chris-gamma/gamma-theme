@@ -8,7 +8,7 @@ Shared by Claude Code (through CLAUDE.md), Codex and Copilot. Working preference
 - Stores:
   - Primary (production): `location-gamma.myshopify.com`, permanent domain `d2e135-ff.myshopify.com`, shop ID 74939334829. Password-protected until launch.
   - Gamma-Dev (development): `gamma-dev-2318.myshopify.com`, shop ID 81927143660.
-- Themes and branches: both stores publish `gamma-theme/live`, which follows the `live` branch through Shopify's GitHub integration; each also has an unpublished `gamma-theme/dev` that follows `dev`. A push to `dev` updates Primary's unpublished theme; a release (moving `live`) changes both published themes; a theme editor save on either store becomes a Shopify commit on `live` that the next release must review. Use an unpublished theme for editor experiments.
+- Themes and branches: each store has a `gamma-theme/live` theme that follows the `live` branch and a `gamma-theme/dev` theme that follows `dev`, through Shopify's GitHub integration. Primary publishes `gamma-theme/live`; Gamma-Dev publishes `gamma-theme/dev`. A push to `dev` updates Primary's unpublished theme and changes Gamma-Dev's storefront; a release (moving `live`) changes Primary's storefront. A theme editor save on one of these themes becomes a Shopify commit on the branch it follows; one on `live` must be reviewed by the next release. Use a theme connected to no branch for editor experiments.
 
 ## Pre-launch allowance (until the February 2027 soft launch)
 Remove this section at the soft launch; the rules below then apply as written.
