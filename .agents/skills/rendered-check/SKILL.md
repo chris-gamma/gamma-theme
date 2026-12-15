@@ -1,6 +1,6 @@
 ---
 name: rendered-check
-description: Render theme changes on the Gamma-Dev store with `shopify theme dev` and check them in headless Chromium - before/after captures in French and English at 320, 390, 768 and 1440 px, interaction checks with real input (Playwright MCP), accessibility, computed-style and network checks (Chrome DevTools MCP), and recipes for Gamma-Dev test data. Use for any visual or interactive change before it is integrated.
+description: Render theme changes on Gamma-Dev with `shopify theme dev` and check them in a headless browser - before/after captures in French and English at four widths, interaction with real input, accessibility, computed styles, network requests, and Gamma-Dev test data. Use for any visual or interactive change before it is integrated.
 ---
 
 # Rendered checks on Gamma-Dev
@@ -73,7 +73,8 @@ Write a job file and run `node scripts/shoot.mjs jobs.json <evidence>/after`:
   best at). Before calling the change done, run the full acceptance matrix below; iteration captures
   don't count toward it.
 - Acceptance: every changed surface in French (`/`) and English (`/en`) at 320, 390, 768 and
-  1440 px, plus 200% zoom (`"zoom": 2`, widths 1440 and 768) for layout changes. Cover the empty,
+  1440 px, plus 200% zoom (`"zoom": 2`, widths 1440 and 768) for layout changes. `"media"` set to `"dark"`,
+  `"print"` or `"forced"` captures a page in that mode when the change can reach it. Cover the empty,
   error and long-French-text states the change can reach.
 - The log flags horizontal overflow and, with `vclip`, text clipped by an ancestor. Known Horizon
   cases: the two-line title clamp in the search dialog, the 1 px filter checkbox overhang and the
@@ -143,6 +144,8 @@ file. Pitfalls that cost time before:
   `prefersReducedMotion: 'reduce'`, or in a script
   `send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })`.
 - Measure state over time (colour or transform after 0, 60 and 300 ms) rather than trusting one sample.
+- Preview pages are never restored from the back/forward cache, so Back reloads them: test that behaviour on the
+  published theme.
 - Checkout can't be reached through the preview: it leaves the proxy for the password-protected store.
 - Quick Add and cart checks add items to a fresh headless cart only; never submit orders, contact or
   newsletter forms. Each `launch()` starts with a new profile, removed on close, so a cart lasts for
@@ -180,8 +183,8 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
 
 - Keep page loads about 1.5 s apart. Bursts earn HTTP 429 and a verification page for 10–25 minutes.
 - The preview proxy sometimes answers 502 under load; retry that page once on its own before calling it
-  a failure. A 401 for about a minute means the preview session is renewing; a captured 401 means
-  re-shoot that page.
+  a failure. A 401 for about a minute means the preview session is renewing: `shoot.mjs` fails those
+  captures (and exits 1), so re-shoot them.
 - The preview's theme-dev session expires after about an hour of running (401 on every request). Restart
   the preview and re-shoot what it served after that; for a long sweep, run it in chunks.
 - Run one heavy job at a time (a sweep, an interaction run, a Theme Check).
@@ -190,10 +193,10 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
 
 - Keep evidence outside the repository in
   `/home/chris/shopify/gamma-scs-handoff/design-review/<date>-<short-commit>-<topic>/` (`before/`,
-  `after/`, and any one-off scripts). Save MCP screenshots and reports there too. Chrome DevTools takes
-  the evidence path as `filePath` / `outputDirPath`. The Playwright server only writes inside its output
-  folder (`~/.cache/playwright-mcp`) and the session's checkout, so give `filename` a bare name and move
-  the file from the output folder into the evidence folder afterwards.
+  `after/`, and any one-off scripts). Save MCP screenshots and reports there too. Chrome DevTools
+  (`filePath`, `outputDirPath`) only writes inside the session's workspace: save to its scratchpad or the
+  checkout. Playwright only writes inside its output folder (`~/.cache/playwright-mcp`) and the checkout:
+  give `filename` a bare name. Move the file into the evidence folder afterwards.
 - Report each check as passed, failed, blocked or not run, with the decisive measurement. Say what
   wasn't covered (missing test data, the theme editor, other browsers). A screenshot doesn't prove
   interaction.
