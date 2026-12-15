@@ -14,13 +14,14 @@
 // (names starting `zz-`, or `barrier: true`) run alone, after everything before them.
 // Phones (< 750 px) emulate touch. Telemetry and checkout-prefetch requests are blocked (BLOCK_DEFAULT).
 // Job: { name, fr, en?, langs?, widths?, h?, maxh?, mode?, sel?, index?, pad?, wait?, pre?, info?,
-//        vclip?, text?, block?: [url patterns], hideHeader?, zoom?, media?, typeText?, typeTextEn?, typeWait?, barrier? }
+//        vclip?, text?, block?: [url patterns], hideHeader?, zoom?, media?, status?, typeText?, typeTextEn?, typeWait?, barrier? }
+//   status: the HTTP status the page should answer with, for a deliberate error page (404).
 //   media: 'dark', 'print' or 'forced' (forced colours), emulated before the page loads.
 //   wait: ms of extra fixed wait after the scroll pass, for content the page can't signal (a live map iframe).
 //   pre runs in the page with `sleep(ms)`, `frames(n)` and `quiet(ms?)` (resolves when the network is quiet
 //   and animations have finished) in scope; prefer `quiet()` to a fixed sleep.
 // Writes <outdir>/<name>-<lang>-<width>[-z200][-<media>].png and <outdir>/info-<time>.json. Exits 1 when a capture
-// failed; a page that answers 401 is a failure, not a screenshot.
+// failed; a page that answers with an error the job doesn't expect is a failure, not a screenshot.
 import { launch, sleep, trackNetwork, settle, BLOCK_DEFAULT } from './cdp.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -134,6 +135,11 @@ async function capture(t, attempt = 0) {
       return { f, error: 'HTTP 401', status: 401 };
     }
     if (net.status === 502 && attempt === 0) { await tab.close(); return capture(t, 1); }
+    if (j.status ? net.status !== j.status : !net.status || net.status >= 400) {
+      const got = net.status ? `HTTP ${net.status}` : 'No answer';
+      console.log(f, `${got}${j.status ? ` instead of ${j.status}` : ''}: not captured.`);
+      return { f, error: got, status: net.status };
+    }
     let settled = await settle(tab, net);
     if (j.zoom) {
       // 200% zoom: a CSS-pixel viewport half as wide, rendered at twice the density.

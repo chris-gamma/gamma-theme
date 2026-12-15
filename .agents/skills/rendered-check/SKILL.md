@@ -75,7 +75,8 @@ Write a job file and run `node scripts/shoot.mjs jobs.json <evidence>/after`:
 - Acceptance: every changed surface in French (`/`) and English (`/en`) at 320, 390, 768 and
   1440 px, plus 200% zoom (`"zoom": 2`, widths 1440 and 768) for layout changes. `"media"` set to `"dark"`,
   `"print"` or `"forced"` captures a page in that mode when the change can reach it. Cover the empty,
-  error and long-French-text states the change can reach.
+  error and long-French-text states the change can reach; a page that should answer with an error needs it
+  in `"status"` (`404`).
 - The log flags horizontal overflow and, with `vclip`, text clipped by an ancestor. Known Horizon
   cases: the two-line title clamp in the search dialog, the 1 px filter checkbox overhang and the
   closed sort menu (`sorting-filter__options-inner`).
@@ -182,9 +183,9 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
 ## 5. Pacing and failures
 
 - Keep page loads about 1.5 s apart. Bursts earn HTTP 429 and a verification page for 10–25 minutes.
-- The preview proxy sometimes answers 502 under load; retry that page once on its own before calling it
-  a failure. A 401 for about a minute means the preview session is renewing: `shoot.mjs` fails those
-  captures (and exits 1), so re-shoot them.
+- The preview proxy sometimes answers 502 under load; `shoot.mjs` retries it once. Any error
+  answer a job doesn't expect fails its capture (and exits 1): re-shoot it on its own before calling it a
+  defect. A 401 for about a minute means the preview session is renewing.
 - The preview's theme-dev session expires after about an hour of running (401 on every request). Restart
   the preview and re-shoot what it served after that; for a long sweep, run it in chunks.
 - Run one heavy job at a time (a sweep, an interaction run, a Theme Check).
