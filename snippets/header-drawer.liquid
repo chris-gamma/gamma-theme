@@ -646,8 +646,11 @@
           {% endif %}
         </ul>
       </nav>
-      {%- # Gamma: the store-links group at the drawer's foot; the drawer has no slot for extra content. -%}
+      {%- # Gamma: the store-links group and the appearance choice at the drawer's foot; the drawer has no slot for extra content. -%}
       {%- render 'gamma-store-links', placement: 'drawer' -%}
+      {%- if settings.gamma_dark_appearance -%}
+        {%- render 'gamma-appearance', placement: 'drawer' -%}
+      {%- endif -%}
       <div
         class="menu-drawer__utility-links menu-drawer__animated-element"
         style="--menu-drawer-animation-index: {{ linklist.links.size }};"

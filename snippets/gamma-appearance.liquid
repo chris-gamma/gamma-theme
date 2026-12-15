@@ -1,0 +1,174 @@
+{%- doc -%}
+  The visitor's appearance choice (System, Light or Dark), for layouts with the dark appearance on.
+  'head' applies the stored choice before first paint by setting the root's `data-gamma-appearance`;
+  'row' is the status row's toggle cell, which moves through the choices (the section loads the module);
+  'drawer' is the phone menu's radio group. Both controls need scripts (`assets/gamma-appearance.js`) and
+  aren't shown without them.
+
+  @param {string} placement - 'head', 'row' or 'drawer'.
+
+  @example
+  {% render 'gamma-appearance', placement: 'head' %}
+{%- enddoc -%}
+
+{%- assign choices = 'system,light,dark' | split: ',' -%}
+
+{%- case placement -%}
+  {%- when 'head' -%}
+    <script>
+      // The same check as readChoice in gamma-appearance.js: only Light or Dark is applied.
+      try {
+        const choice = localStorage.getItem('gamma-appearance:choice');
+        if (choice === 'light' || choice === 'dark') document.documentElement.dataset.gammaAppearance = choice;
+      } catch {}
+    </script>
+
+  {%- when 'row' -%}
+    <gamma-appearance-toggle class="gamma-status-row__cell gamma-status-row__appearance gamma-appearance">
+      <button type="button" class="gamma-status-row__control" ref="button">
+        {%- for choice in choices -%}
+          <span class="svg-wrapper gamma-status-row__icon gamma-appearance__mark" data-choice="{{ choice }}" aria-hidden="true">
+            {%- case choice -%}
+              {%- when 'light' -%}
+                {{- 'icon-gamma-sun.svg' | inline_asset_content -}}
+              {%- when 'dark' -%}
+                {{- 'icon-gamma-moon.svg' | inline_asset_content -}}
+              {%- else -%}
+                {{- 'icon-gamma-half-circle.svg' | inline_asset_content -}}
+            {%- endcase -%}
+          </span>
+        {%- endfor -%}
+        {%- for choice in choices -%}
+          {%- assign name_key = 'gamma_appearance.name_' | append: choice -%}
+          <span class="visually-hidden gamma-appearance__name" data-choice="{{ choice }}">{{ name_key | t }}</span>
+        {%- endfor -%}
+      </button>
+      <span class="visually-hidden" role="status" ref="status"></span>
+    </gamma-appearance-toggle>
+
+  {%- when 'drawer' -%}
+    <script src="{{ 'gamma-appearance.js' | asset_url }}" type="module" fetchpriority="low"></script>
+    <gamma-appearance-menu class="gamma-appearance gamma-appearance--drawer gamma-tokens">
+      <fieldset class="gamma-appearance__group">
+        <legend class="gamma-appearance__legend">{{ 'gamma_appearance.label' | t }}</legend>
+        <div class="gamma-appearance__options">
+          {%- for choice in choices -%}
+            {%- assign label_key = 'gamma_appearance.' | append: choice -%}
+            <label class="gamma-appearance__option">
+              <input
+                class="gamma-appearance__input"
+                type="radio"
+                name="GammaAppearance"
+                value="{{ choice }}"
+                data-skip-node-update
+              >
+              {{- label_key | t -}}
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    </gamma-appearance-menu>
+{%- endcase -%}
+
+{% stylesheet %}
+  /* A switch of appearance shows at once: no fade runs while the new colours paint. */
+  :root[data-gamma-appearance-switching] *,
+  :root[data-gamma-appearance-switching] *::before,
+  :root[data-gamma-appearance-switching] *::after {
+    transition: none !important;
+  }
+
+  /* The toggle shows the current choice's icon and name: the root's attribute, or System without one. */
+  .gamma-appearance :is(.gamma-appearance__mark, .gamma-appearance__name) {
+    display: none;
+  }
+
+  :root:not([data-gamma-appearance='light'], [data-gamma-appearance='dark']) .gamma-appearance [data-choice='system'],
+  :root[data-gamma-appearance='light'] .gamma-appearance [data-choice='light'],
+  :root[data-gamma-appearance='dark'] .gamma-appearance [data-choice='dark'] {
+    display: block;
+  }
+
+  /* The phone menu's choice: three 44 px options framed like the language select, the current one in
+     Coal, on the drawer's 16 px margin. From 750 px the status row has the toggle instead. */
+  .gamma-appearance--drawer {
+    display: block;
+    margin: 24px 16px 0;
+  }
+
+  .gamma-appearance__group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .gamma-appearance__legend {
+    margin-block-end: 8px;
+    padding: 0;
+    color: var(--gamma-color-coal);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .gamma-appearance__options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--gamma-color-control);
+    border-radius: 2px;
+  }
+
+  .gamma-appearance__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding-inline: 8px;
+    color: var(--gamma-color-coal);
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .gamma-appearance__option + .gamma-appearance__option {
+    border-inline-start: 1px solid var(--gamma-color-control);
+  }
+
+  .gamma-appearance__option:has(:checked) {
+    background: var(--gamma-color-coal);
+    color: var(--gamma-color-surface);
+  }
+
+  .gamma-appearance__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .gamma-appearance__option:has(:focus-visible) {
+    outline: var(--gamma-focus-width, 2px) solid var(--gamma-color-coal);
+    outline-offset: 2px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .gamma-appearance--drawer {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .gamma-appearance {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .gamma-appearance__option:has(:checked) {
+      forced-color-adjust: none;
+      background: SelectedItem;
+      color: SelectedItemText;
+    }
+  }
+{% endstylesheet %}
