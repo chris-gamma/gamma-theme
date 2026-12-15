@@ -1733,6 +1733,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   background: var(--gamma-color-concrete);
 }
 
+/* The Quick Add dialog casts the shared panel shadow; the doubled class outranks Horizon's own rule. */
+.quick-add-modal.quick-add-modal {
+  box-shadow: var(--gamma-panel-shadow);
+}
+
 :is(theme-drawer, .quick-add-modal) :is(.theme-drawer__close-button, .quick-add-modal__close) {
   display: inline-grid;
   place-items: center;

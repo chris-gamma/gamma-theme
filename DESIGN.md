@@ -269,9 +269,7 @@ Flat. Depth comes from Paper on Concrete, 1px frames and the plate's top line. O
 
 ### Shadow Vocabulary
 
-- **Panel** (`box-shadow: 0 10px 28px rgb(17 17 17 / 14%)`, or `0 10px 28px rgb(0 0 0 / 42%)` in dark): popovers and menus that open over the page.
-- **Quick Add dialog** (`box-shadow: 0 5px 30px rgb(0 0 0 / 15%)`): the dialog that opens from a card to choose a variant.
-- **Status panel** (`box-shadow: 0 8px 24px rgb(0 0 0 / 0.18)`): the store hours panel that opens from the status row.
+- **Panel** (`box-shadow: 0 10px 28px rgb(17 17 17 / 14%)`, or `0 10px 28px rgb(0 0 0 / 42%)` in dark): dialogs, popovers and menus that open over the page, such as Quick Add, search, the sort menu and the store hours under the status row.
 
 ### Named Rules
 
