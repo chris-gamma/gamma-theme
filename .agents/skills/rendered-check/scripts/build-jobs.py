@@ -77,7 +77,7 @@ jobs = [
   {"name": "page-generic", "fr": "/pages/a-propos", "maxh": 3500},
   {"name": "blog", "fr": "/blogs/nouvelles", "maxh": 2500},
   {"name": "article", "fr": "/blogs/nouvelles/lancement-nouveau-site-web", "maxh": 3000},
-  {"name": "404", "fr": "/pages/zz-introuvable", "maxh": 1800},
+  {"name": "404", "fr": "/pages/zz-introuvable", "status": 404, "maxh": 1800},
   {"name": "password", "fr": "/password", "widths": [390, 1440], "maxh": 1800},
   {"name": "footer", "fr": "/pages/a-propos", "mode": "el", "sel": "footer", "maxh": 3000},
   # Header states.
