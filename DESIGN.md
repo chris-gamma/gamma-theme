@@ -265,11 +265,11 @@ Primary buttons span the width on phones, and the home page's doors become rows 
 
 ## Elevation & Depth
 
-Flat. Depth comes from Paper on Concrete, 1px frames and the plate's top line. Only things that open over the page cast a shadow, and drawers and the search dialog also dim the page behind them.
+Flat. Depth comes from Paper on Concrete, 1px frames and the plate's top line. Only dialogs, popovers and menus that open over the page cast a shadow. Drawers have a 1px Coal line at their edge instead, and the cart drawer's pinned summary a 1px Frame line, with the cart's lines fading out above it. Dialogs, and drawers that overlay the page, also dim it.
 
 ### Shadow Vocabulary
 
-- **Panel** (`box-shadow: 0 10px 28px rgb(17 17 17 / 14%)`, or `0 10px 28px rgb(0 0 0 / 42%)` in dark): dialogs, popovers and menus that open over the page, such as Quick Add, search, the sort menu and the store hours under the status row.
+- **Panel** (`box-shadow: 0 10px 28px rgb(17 17 17 / 14%)`, or `0 10px 28px rgb(0 0 0 / 42%)` in dark): dialogs, popovers and menus that open over the page, such as Quick Add, search, the mega menu, the sort menu and the store hours under the status row.
 
 ### Named Rules
 

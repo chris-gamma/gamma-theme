@@ -160,7 +160,7 @@
       {
         "name": "panel",
         "value": "0 10px 28px rgb(17 17 17 / 14%)",
-        "purpose": "Dialogs, popovers and menus that open over the page, such as Quick Add, search, the sort menu and the store hours under the status row."
+        "purpose": "Dialogs, popovers and menus that open over the page, such as Quick Add, search, the mega menu, the sort menu and the store hours under the status row. Drawers cast none: they have a 1px Coal line at their edge."
       },
       {
         "name": "panel-dark",
