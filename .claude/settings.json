@@ -3,14 +3,19 @@
     "deny": [
       "mcp__024bf15d-babc-4696-b071-9eaa946dbf9c",
       "mcp__30dcb780-79fe-43b9-ac16-da961038db48",
+      "mcp__329bb670-9b77-4c8b-8463-d016b72194d7",
       "mcp__4d7aa1be-8087-4f52-aca1-d0b1e923ef28",
+      "mcp__Desktop_Commander",
       "mcp__c5b8d323-bb12-4fa9-a293-8c2abf5bf6a0",
       "mcp__cd34dd81-f0ca-4ae1-862c-6f88226b1cff",
       "mcp__claude_ai_CKAN",
+      "mcp__claude_ai_Cloudflare_Developer_Platform",
       "mcp__claude_ai_Gmail",
       "mcp__claude_ai_Microsoft_365",
       "mcp__claude_ai_Neon",
-      "mcp__claude_ai_Todoist"
+      "mcp__claude_ai_Todoist",
+      "mcp__computer-use",
+      "mcp__pdf-viewer"
     ]
   },
   "hooks": {

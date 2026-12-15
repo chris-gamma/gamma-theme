@@ -1,12 +1,13 @@
 ---
 name: integrate
-description: Merge a finished branch into dev the way this repository does it - checks, signed commits, plain commit messages, a no-ff merge commit, the development plan update, removing the branch's worktree, then a push only with Chris's approval. Use when Chris asks to integrate, merge or land a branch.
+description: Merge a finished branch into dev the way this repository does it - checks, signed commits, plain commit messages, a no-ff merge commit, the development plan update, removing the branch's worktree, then the push. Use when Chris asks to integrate, merge or land a branch, or when a reviewed branch's plan says to integrate automatically.
 ---
 
 # Integrate a branch into `dev`
 
-Only when Chris asks, and for the branch he names. AGENTS.md ("Branches and commits") holds the rules;
-this is the sequence. Stop and report at the first step that fails.
+For a branch Chris names, or one whose plan says "automatically" (or has no Integrate line while AGENTS.md
+has its pre-launch allowance) and whose checks and review have passed. AGENTS.md ("Branches and commits")
+holds the rules; this is the sequence. Stop and report at the first step that fails.
 
 ## 1. Ready to merge
 
@@ -114,10 +115,11 @@ reason. The branch stays (AGENTS.md); only the worktree's ignored files, such as
 
 ## 7. Push
 
-Use step 4's evidence: reused if the tree matched, rerun if it didn't. Step 5 changes only the plan. Then
-ask Chris to approve the push, naming both refs. A push to `dev`
+Use step 4's evidence: reused if the tree matched, rerun if it didn't. Step 5 changes only the plan. While
+AGENTS.md has its pre-launch allowance, or the plan says "automatically", push without asking and report it;
+otherwise ask Chris to approve the push, naming both refs. A push to `dev`
 updates `gamma-theme/dev` on both stores: unpublished on Primary, whose published theme follows `live`,
-and published on Gamma-Dev, so its storefront changes (AGENTS.md, "Project"). With approval:
+and published on Gamma-Dev, so its storefront changes (AGENTS.md, "Project").
 
 ```sh
 git push origin dev <branch>

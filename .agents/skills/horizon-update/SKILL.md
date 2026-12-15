@@ -5,8 +5,8 @@ description: Update the theme to a new stable Shopify Horizon release - verify a
 
 # Horizon update
 
-`README.md` ("Updating Horizon") and AGENTS.md ("Validation and integration") hold the rules. This is the
-sequence. The update is a `chore/horizon-<version>` branch; `main` mirrors the last pristine Horizon
+`README.md` ("Updating Horizon") holds the background; this is the sequence, with the vendor-file and
+locale rules. The update is a `chore/horizon-<version>` branch; `main` mirrors the last pristine Horizon
 release and the `vendor/horizon-v<version>` tags mark each one.
 
 Two requests use it differently. "Evaluate" or "assess" a release is read-only: do step 1's verification and
@@ -54,7 +54,8 @@ git merge --no-ff vendor/horizon-v<version> -m "Merge Horizon <version>"
 - Resolve conflicts keeping both Horizon's change and the Gamma change; every Gamma change inside a
   Horizon file is marked `Gamma:`. Don't fix upstream bugs or restyle while merging.
 - Vendor files: Horizon's `README.md`, `LICENSE.md` and `release-notes.md` replace `README-horizon.md`,
-  `LICENSE-horizon.md` and `release-notes-horizon.md`; Gamma's `README.md` and `LICENSE.md` stay.
+  `LICENSE-horizon.md` and `release-notes-horizon.md`, with no duplicates left; Gamma's `README.md` and
+  `LICENSE.md` stay.
 - Locales: keep only `en.default.json`, `fr.json`, `en.default.schema.json` and `fr.schema.json`. Delete
   any other locale file the merge brings back, then check that new storefront and schema keys exist in
   both French and English (add French translations where Horizon added keys). For `fr.json` and
@@ -65,6 +66,7 @@ git merge --no-ff vendor/horizon-v<version> -m "Merge Horizon <version>"
   `node .agents/skills/horizon-update/scripts/locale-compare.mjs <previous-tag>:locales/fr.json
   locales/fr.json --en locales/en.default.json` lists the added, removed and changed keys with their
   text, and flags interpolation names, HTML and plural forms that differ from English, and French spacing.
+  Validate the retained JSON and the theme's references to its keys.
 
 ## 3. Check the Gamma changes
 
@@ -96,7 +98,7 @@ git grep -n 'Gamma:' -- sections blocks snippets assets layout templates config
 
 - Update the README's version and known-warnings notes and the changelog in the merge's follow-up commit
   ("Update docs for Horizon <version>").
-- Record the update in the specs, then integrate with the `integrate` skill when Chris asks.
+- Record the update in the specs, then integrate with the `integrate` skill.
 - Moving `main` to the new release, and pushing `main` or the vendor tag, are separate authorizations
   that a request to apply the update doesn't include. When Chris gives them, check that `main` is an
   ancestor of the release commit and move it only by fast-forward (`git merge --ff-only

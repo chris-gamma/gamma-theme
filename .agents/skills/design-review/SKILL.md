@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Plan a visual change to the storefront before building it - inspect what renders today, critique and measure it, mock up two or three directions in the live preview without touching the theme, and get Chris's decision with a recommendation. Use for new designs, redesigns of shared components (product card, header, footer, cart, notices, badges) and any change to the visual design language.
+description: Plan a visual change to the storefront before building it - inspect and critique what renders today, mock up two or three directions in the live preview without touching the theme, and get Chris's decision with a recommendation. Use for new designs, redesigns of shared components (product card, header, footer, cart, notices, badges) and changes to the visual design language.
 ---
 
 # Design review
@@ -124,4 +124,4 @@ Don't implement a new direction before he approves it.
   detector once on the result. For a shared or consequential change, a second `critique` against the
   baseline's is the independent review.
 - Record the approved decisions in the feature's spec (its design decisions) and the decisions log
-  (`.agents/plans/decisions.md`), then integrate with the `integrate` skill when Chris asks.
+  (`.agents/plans/decisions.md`), then integrate with the `integrate` skill.
