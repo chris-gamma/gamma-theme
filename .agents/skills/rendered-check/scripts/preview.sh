@@ -112,7 +112,8 @@ case "${1:-}" in
       fi
     fi
     if [ -z "$THEME" ] && [ -n "${OWN_THEME:-}" ]; then
-      name="Preview $PORT $(basename "$REPO") $(date +%Y%m%d-%H%M%S)"
+      # Shopify refuses theme names over 50 characters, so a long worktree name is cut to 20.
+      name="Preview $PORT $(basename "$REPO" | cut -c1-20) $(date +%Y%m%d-%H%M%S)"
       echo "Creating unpublished theme '$name' from $ROOT"
       if ! shopify theme push -s "$STORE" --path "$ROOT" --unpublished --theme "$name" --json > "$RUN.push.json" 2>&1; then
         echo "Theme push failed; see $RUN.push.json" >&2; exit 1
