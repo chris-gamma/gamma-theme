@@ -20,13 +20,14 @@ Design tools, all user-level skills (if one isn't listed, carry on without it an
 
 ## Using Impeccable here
 
-- There is no `PRODUCT.md` or `DESIGN.md`, and creating either is a new document that needs Chris's
-  approval. Don't run `init`, `document`, `extract` or `shape`: they write those files and `.impeccable/`
-  into the repository. The brief is the feature's section of the plan, the visual design language, the
-  AGENTS.md brand rules and `assets/gamma-branding.css`; treat it as pinned, which Impeccable honours over
-  its own taste. Its scoped commands (`critique`, `audit`, `polish`, `harden`, `adapt`, `layout`,
-  `typeset`, `colorize`, `bolder`, `quieter`, `distill`) work on existing code without them and only
-  suggest `init`; ignore the suggestion unless Chris wants those files.
+- `PRODUCT.md` and `DESIGN.md` exist and are its context: the customers and the product, and the visual system as
+  built (its sidecar is `.impeccable/design.json`). The brief is the feature's section of the plan, the visual design
+  language, the AGENTS.md brand rules and `assets/gamma-branding.css`; treat it as pinned, which Impeccable honours
+  over its own taste. The visual design language and the brand rules win where either file disagrees.
+- Don't run `init`, `shape` or `extract`: they write product, design or brief files into the repository. Run `document`
+  only to refresh `DESIGN.md` and its sidecar after a change to the visual design language, taking every value from the
+  theme. Its scoped commands (`critique`, `audit`, `polish`, `harden`, `adapt`, `layout`, `typeset`, `colorize`,
+  `bolder`, `quieter`, `distill`) work on existing code.
 - Don't persist its output: skip `critique-storage`, `audit-storage write` and `critique-storage close`,
   and don't run `live`, `hooks on` or `pin`. Keep each report in the evidence folder instead.
 - Its findings are advice. Gamma Red's contrast exception, the Brand badges, Horizon's structure (equal
