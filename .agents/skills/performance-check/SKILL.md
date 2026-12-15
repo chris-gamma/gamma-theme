@@ -1,6 +1,6 @@
 ---
 name: performance-check
-description: Measure the storefront cost of a theme change on Gamma-Dev - Liquid render profiles per page and per template file, cart render time for test carts, image bytes and requested widths, and which elements shift while a page loads - comparing a baseline with the branch. Use for changes to Liquid loops and lookups, the product page, cart, campaign pages, images or anything that renders on every page.
+description: Measure what a theme change costs on Gamma-Dev against a baseline - Liquid render time per page and file, cart render time, image bytes and widths, and layout shifts while loading. Use for changes to Liquid loops and lookups, the product page, cart, campaign pages, images or anything that renders on every page.
 ---
 
 # Performance check
