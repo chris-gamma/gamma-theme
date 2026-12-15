@@ -4,6 +4,7 @@
 /^\.agents\/.*$/
 /^\.claude\/.*$/
 /^\.codex\/.*$/
+/^\.impeccable\/.*$/
 /^node_modules\/.*$/
 /^\.shopify\/.*$/
 /^\.repowise\/.*$/

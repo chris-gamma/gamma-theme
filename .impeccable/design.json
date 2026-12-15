@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T17:48:44Z",
+  "title": "Design System: Location Gamma",
+  "extensions": {
+    "colorMeta": {
+      "gamma-red": {
+        "role": "primary",
+        "displayName": "Gamma Red",
+        "canonical": "#ee2622"
+      },
+      "gamma-red-hover": {
+        "role": "primary",
+        "displayName": "Gamma Red, hover",
+        "canonical": "#f03d3a"
+      },
+      "signal-yellow": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#f6c700"
+      },
+      "coal": {
+        "role": "neutral",
+        "displayName": "Coal",
+        "canonical": "#111111"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "concrete": {
+        "role": "neutral",
+        "displayName": "Concrete",
+        "canonical": "#f5f5f6"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#55575c"
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame",
+        "canonical": "#dcdde0"
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "canonical": "#6b6e74"
+      },
+      "coal-dark": {
+        "role": "neutral",
+        "displayName": "Coal, dark",
+        "canonical": "#e9eaeb"
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper, dark",
+        "canonical": "#1b1d20"
+      },
+      "concrete-dark": {
+        "role": "neutral",
+        "displayName": "Concrete, dark",
+        "canonical": "#121315"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink, dark",
+        "canonical": "#a2a5ab"
+      },
+      "frame-dark": {
+        "role": "neutral",
+        "displayName": "Frame, dark",
+        "canonical": "#363940"
+      },
+      "control-dark": {
+        "role": "neutral",
+        "displayName": "Control, dark",
+        "canonical": "#8b8f96"
+      },
+      "band-dark": {
+        "role": "neutral",
+        "displayName": "Band, dark",
+        "canonical": "#08090a"
+      },
+      "photo-tile-dark": {
+        "role": "neutral",
+        "displayName": "Photo tile, dark",
+        "canonical": "#d8d9db"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "the home hero's title, 40px on phones. An ad's model code uses the same face in three larger steps at line height 0.88."
+      },
+      "campaign-title": {
+        "displayName": "Campaign title",
+        "purpose": "the title of a campaign page, 36px on phones."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "collection and business page titles. Search, the cart, the collections list, the blog, its articles and the 404 page keep Horizon's own title sizes."
+      },
+      "product-title": {
+        "displayName": "Product title",
+        "purpose": "the product's name in the buy box."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "the heading of a section within a page."
+      },
+      "group": {
+        "displayName": "Group",
+        "purpose": "footer and menu headings, promotion card titles and the phone menu's top level."
+      },
+      "door-title": {
+        "displayName": "Door title",
+        "purpose": "the titles of the home page's doors, 22px on phones."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "the product page's price, and the price on a card, 22px on phones. The cart total is 30px."
+      },
+      "card-price": {
+        "displayName": "Card price",
+        "purpose": "the product page's price, and the price on a card, 22px on phones. The cart total is 30px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "an introduction under a page title, at most 66ch wide."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "longer text such as product descriptions and business pages, at most 64ch wide."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "everything else. Product card titles are 17px at line height 1.4 (16px on phones)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "a product card's status line, a door's line and a promotion card's summary. The first two are 14px on phones. Line height is 1.5 for doors and promotions."
+      },
+      "fine-print": {
+        "displayName": "Fine print",
+        "purpose": "terms and conditions, in Ink, visible under their heading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "specification labels, small captions and badges."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "every button. The cart's checkout button is 19px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 10px 28px rgb(17 17 17 / 14%)",
+        "purpose": "Popovers and menus that open over the page."
+      },
+      {
+        "name": "panel-dark",
+        "value": "0 10px 28px rgb(0 0 0 / 42%)",
+        "purpose": "The same shadow in the dark appearance."
+      },
+      {
+        "name": "quick-add-dialog",
+        "value": "0 5px 30px rgb(0 0 0 / 15%)",
+        "purpose": "The dialog that opens from a card to choose a variant."
+      },
+      {
+        "name": "status-panel",
+        "value": "0 8px 24px rgb(0 0 0 / 0.18)",
+        "purpose": "The store hours panel under the status row."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "125ms",
+        "purpose": "Colour changes on controls."
+      },
+      {
+        "name": "frame",
+        "value": "150ms",
+        "purpose": "A card's frame on hover."
+      },
+      {
+        "name": "link",
+        "value": "160ms",
+        "purpose": "Arrows and the photo zoom."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Easing for movement."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "750px"
+      },
+      {
+        "name": "desktop",
+        "value": "990px"
+      },
+      {
+        "name": "rail",
+        "value": "1200px"
+      },
+      {
+        "name": "footer",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a view.",
+      "html": "<button class=\"ds-button\">Ajouter au panier</button>",
+      "css": ".ds-button { min-height: var(--gamma-control-height); padding: 16px 24px; border: 0; border-radius: var(--gamma-radius-card); font-family: var(--font-accent--family); font-size: var(--gamma-type-button-size); font-weight: 700; line-height: 1.5; cursor: pointer; background: var(--color-primary-button-background); color: var(--color-primary-button-text); } .ds-button:hover { background: var(--color-primary-button-hover-background); color: var(--color-primary-button-hover-text); } .ds-button:focus-visible { outline: var(--gamma-focus-width) solid var(--gamma-color-coal); outline-offset: var(--gamma-focus-offset); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "An action beside the primary one.",
+      "html": "<button class=\"ds-button-secondary\">Voir les heures</button>",
+      "css": ".ds-button-secondary { min-height: var(--gamma-control-height); padding: 16px 24px; border: 0; border-radius: var(--gamma-radius-card); font-family: var(--font-accent--family); font-size: var(--gamma-type-button-size); font-weight: 700; line-height: 1.5; cursor: pointer; background: var(--color-secondary-button-background); color: var(--color-secondary-button-text); box-shadow: inset 0 0 0 1px var(--color-secondary-button-border); } .ds-button-secondary:hover { background: var(--color-secondary-button-hover-background); color: var(--color-secondary-button-hover-text); box-shadow: inset 0 0 0 1px var(--color-secondary-button-hover-border); } .ds-button-secondary:focus-visible { outline: var(--gamma-focus-width) solid var(--gamma-color-coal); outline-offset: var(--gamma-focus-offset); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A form field with its label above.",
+      "html": "<label class=\"ds-field\">Courriel <input class=\"ds-field-input\" type=\"email\" placeholder=\"nom@exemple.ca\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.5rem; color: var(--gamma-color-coal); font-family: var(--font-body--family); font-size: 1rem; } .ds-field-input { min-height: var(--gamma-control-height); padding: 0 16px; border: 1px solid var(--gamma-color-control); border-radius: var(--gamma-radius-card); background: var(--gamma-color-surface); color: var(--gamma-color-coal); font: inherit; caret-color: var(--gamma-color-accent); } .ds-field-input::placeholder { color: var(--gamma-color-ink); opacity: 1; } .ds-field-input:hover { border-color: var(--gamma-color-coal); } .ds-field-input:focus-visible { box-shadow: inset 0 0 0 1px var(--gamma-color-coal); outline: var(--gamma-focus-width) solid var(--gamma-color-coal); outline-offset: var(--gamma-focus-offset); }"
+    },
+    {
+      "name": "Filter Control",
+      "kind": "chip",
+      "description": "Opens a filter or the sort list above a product grid.",
+      "html": "<button class=\"ds-filter\">Marque</button>",
+      "css": ".ds-filter { min-height: var(--gamma-buy-control-height); padding: 0 16px; border: 1px solid var(--gamma-color-control); border-radius: var(--gamma-radius-card); background: var(--gamma-color-surface); color: var(--gamma-color-coal); font-family: var(--font-body--family); font-size: 1.0625rem; font-weight: 700; cursor: pointer; transition: background-color var(--gamma-motion-control), border-color var(--gamma-motion-control); } .ds-filter:hover { border-color: var(--gamma-color-coal); background: var(--gamma-color-concrete); } .ds-filter:focus-visible { outline: var(--gamma-focus-width) solid var(--gamma-color-coal); outline-offset: var(--gamma-focus-offset); }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "The plate every product is shown on.",
+      "html": "<a class=\"ds-product-card\" href=\"#\"><span class=\"ds-product-card-tile\">Photo</span><span class=\"ds-product-card-title\">Scie d’élagage à batterie</span><span class=\"ds-product-card-price\">249,99 $</span><span class=\"ds-product-card-status\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\"/></svg>En stock</span></a>",
+      "css": ".ds-product-card { display: grid; gap: 8px; max-width: 280px; padding: var(--gamma-card-padding); border: 1px solid var(--gamma-color-frame); border-top: var(--gamma-plate-edge) solid var(--gamma-color-coal); border-radius: var(--gamma-radius-card); background: var(--gamma-color-surface); color: var(--gamma-color-coal); font-family: var(--font-body--family); text-decoration: none; transition: border-color var(--gamma-motion-frame); } .ds-product-card-tile { display: grid; place-items: center; aspect-ratio: 1; background: var(--gamma-color-concrete); color: var(--gamma-color-ink); } .ds-product-card-title { font-size: 1.0625rem; line-height: 1.4; } .ds-product-card-price { font-family: var(--font-heading--family); font-size: 1.5rem; font-weight: 500; line-height: 1.15; font-variant-numeric: tabular-nums; } .ds-product-card-status { display: flex; align-items: center; gap: 5px; font-size: 0.9375rem; line-height: 1.4; } .ds-product-card:hover { border-color: var(--gamma-color-accent); } .ds-product-card:focus-visible { outline: var(--gamma-focus-width) solid var(--gamma-color-coal); outline-offset: var(--gamma-card-focus-offset); }"
+    },
+    {
+      "name": "Sale Badge",
+      "kind": "chip",
+      "refersTo": "badge-sale",
+      "description": "Marks a reduced price on a product photo.",
+      "html": "<span class=\"ds-badge-sale\">Solde</span>",
+      "css": ".ds-badge-sale { display: inline-block; padding: 4px 10px; border-radius: var(--gamma-radius-badge); background: var(--gamma-color-accent); color: var(--color-primary-button-text); font-family: var(--gamma-badge-font-family); font-size: var(--gamma-badge-font-size); font-weight: 700; line-height: 1.5; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Information that affects a purchase.",
+      "html": "<div class=\"ds-notice\"><span class=\"ds-notice-icon\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"M10 9v5M10 6v.5\"/></svg></span><p class=\"ds-notice-text\"><strong>Sur commande.</strong> Nous commandons cet article chez notre fournisseur.</p></div>",
+      "css": ".ds-notice { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.8rem; border-radius: var(--gamma-radius-card); background: var(--gamma-color-concrete); color: var(--gamma-color-coal); font-family: var(--font-body--family); font-size: 1rem; line-height: 1.5; } .ds-notice-icon { flex: none; color: var(--gamma-color-accent); } .ds-notice-text { margin: 0; }"
+    },
+    {
+      "name": "Status Row",
+      "kind": "nav",
+      "refersTo": "status-row",
+      "description": "The line of store facts at the top of every page.",
+      "html": "<nav class=\"ds-status-row\"><a class=\"ds-status-row-link\" href=\"#\">Ouvert jusqu’à 17 h</a><a class=\"ds-status-row-link\" href=\"#\">Itinéraire</a></nav>",
+      "css": ".ds-status-row { display: flex; height: 40px; background: var(--gamma-color-band); font-family: var(--font-body--family); font-size: 14px; line-height: 1.2; } .ds-status-row-link { display: flex; align-items: center; padding: 0 14px; color: var(--gamma-color-on-band); text-decoration: none; transition: background-color var(--gamma-motion-frame); } .ds-status-row-link + .ds-status-row-link { border-left: 1px solid color-mix(in srgb, var(--gamma-color-on-band) 24%, transparent); } .ds-status-row-link:hover { background: color-mix(in srgb, var(--gamma-color-on-band) 9%, transparent); } .ds-status-row-link:focus-visible { outline: var(--gamma-focus-width) solid var(--gamma-color-on-band); outline-offset: -4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Spec Sheet",
+    "overview": "A page reads like a well-set equipment specification sheet: a label, a title, the facts, then the equipment. The shapes come from the logo's rectangular frame, so corners are nearly square, structure comes from thin frames and rules, and a thick dark line runs along the top of anything a customer can buy or take up. Oswald sets titles and figures; Inter sets everything that is read.\n\nThe system is plain, dense enough to compare products, and calm. Red marks the one action that matters, yellow marks rare news, and the rest is black, white and greys. Real equipment carries the pages, and products are always shown whole. The same layout, type and components appear in a light and a dark appearance; only the colours change.\n\nThis file describes the theme as it is built, for design tools and anyone adding a screen. \"Visual design language\" in `.agents/plans/specs/design-language.md` and the brand rules in `AGENTS.md` win wherever this file disagrees with them. The values come from `assets/gamma-branding.css`, `snippets/gamma-tokens.liquid`, `snippets/gamma-dark-tokens.liquid` and the theme settings; change them there, then refresh this file.",
+    "keyCharacteristics": [
+      "Near-square 2px corners, thin frames, and no shadows on cards.",
+      "A 3px dark top line on every plate, from product cards to the buy box and the cart summary.",
+      "Oswald 500 for titles and prices, Inter for reading, sentence case throughout.",
+      "One red primary button per view.",
+      "French first: every layout holds the longer French text."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Button Rule",
+        "body": "A view has at most one primary button. The footer's newsletter button is the only one that can share a screen with another.",
+        "section": "colors"
+      },
+      {
+        "name": "The Frame Is Not a Boundary Rule",
+        "body": "Frame never marks the edge of something to click or type in; Control does, because it has the contrast for it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role, Not the Hex Rule",
+        "body": "Use a colour by its role token, so it changes with the appearance. Shared components on a coloured surface carry the `gamma-tokens` class.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Sets the Size Rule",
+        "body": "A type role changes how a heading looks, never its level in the page's outline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Useful Label Rule",
+        "body": "A label appears only when it adds a fact the heading doesn't give: a count, a date, a category or a model code. No decorative line above every heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Figures Rule",
+        "body": "Prices, the counts beside headings, specification values and hours use tabular figures so they line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Card Rule",
+        "body": "A card never casts a shadow or lifts. Its hover state is its frame changing colour.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep primary Gamma Red (`gamma-red`) as it is. It is an accepted exception to contrast targets, except in fine print under 10 CSS pixels. Record any shortfall accurately.",
+      "Do colour a Brand badge with the manufacturer's colour from its Brand entry, with white text unless black's contrast is at least three times white's: black on light colours, and never white below 2.6:1. This second exception covers badge text of 10 CSS pixels and larger, and nothing else on manufacturer colours. Record each Brand's measured ratio.",
+      "Do use the native theme colour settings for primary buttons, with Horizon's computed hover colours.",
+      "Do show products and campaign artwork whole, never cropped. Photographs in the hero, doors, editorial panels and ads fill their frame around the image's focal point.",
+      "Do give every state an icon or words as well as a colour.",
+      "Do check each layout with its French text, at phone width and in both appearances."
+    ],
+    "donts": [
+      "Don't swap in a darker red only to gain contrast. The palette's accessible red is reserved for button hover and pressed states, and today's buttons use Horizon's computed hover instead.",
+      "Don't use Signal Yellow for stock, notices or badges.",
+      "Don't put the 3px top line on editorial panels, collection cards or new panels that are none of the plates listed under Shapes.",
+      "Don't set text in uppercase, or use pill shapes, gradients, glass or blur.",
+      "Don't recolour or filter a manufacturer's logo.",
+      "Don't hide prices, availability or fine print behind hover or collapsed text.",
+      "Don't hardcode a colour, size or radius that has a token."
+    ]
+  }
+}
