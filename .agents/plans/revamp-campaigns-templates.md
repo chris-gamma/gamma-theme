@@ -66,10 +66,13 @@ Evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-de31
 - A6: `keyboard-*.json`: back link, then the hero's actions, then the offer, with a visible outline, identical to `dev` in both languages at 1440, 1024, 768 and 390; at most one red primary in view (none on phones). The live campaign has one offer, so no overview.
 - A7: zoom 200% and dark captures in `after/` (dark plate Paper `#1b1d20`, Frame `#363940`, top edge `#e9eaeb`); layout shift medians 0 to 0.0002 on both builds (`cls-before`, `cls-after`).
 - Clock override (check-only, never committed): in the preview copies only, `'now' | date: '%s'` in the promotion sections and snippets replaced by a fixed epoch, before and after alike: `1797076800` (2026-12-12 12:00 UTC) for `clock/sched`, `1830297600` (2028-01-01) for `clock/future`, `1795694400` (2026-11-20 12:00 UTC) for `lists2-*`.
-- Hero image `sizes` now says 50vw from 990 px, since the art takes half the plate.
+- Hero image `sizes` now says 50vw from 990 px, since the art takes half the plate. The feature card's artwork says 50vw from 750 px: the card takes a `featured` parameter (home band), and the index, which picks its feature after rendering, swaps the attribute. Checked in a throwaway preview copy with every card forced featured: 655 px drawn, the 900 px file loaded; ordinary cards keep 25vw.
 
 ## Review
-Not reviewed.
+- Independent review of `c73c1ed`: one valid finding, fixed. The feature card's image `sizes` still described a quarter-width card, so at 1440 px its half-row artwork would load a 450 px file and look soft.
+- Not acted on: a possible gap around the feature art at 768 px with long copy. Measured with a long French title and a full three-line summary: the body is 224 px against 213 px of art, about 5 px each side, which follows the approved centred body.
+- No findings on the hero plate at each breakpoint, the ruled lists' reach (offer details only; ordered lists keep their numbers), dark tokens or the unchanged surfaces. The reviewer agreed the home band feature and the empty index are supported by the code.
+- The fix self-reviewed (13 lines) and checked in the preview copy as in Progress. Detector run on the holiday campaign at 390 and 1280 px: only approved exceptions (Brand badge white on STIHL orange 2.8:1, Gamma Red 4.3:1) and the theme's font choice.
 
 ## References
 - Design review: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-673a513-campaigns-templates/` (`PLAN.md` sections 3, 4 and 8; mock CSS in `mock/gen2.py`, a reference, not an authority; approved option a in `mock/sheets2/hero2-*`, `offer2-*`, `index2-*`).

@@ -46,14 +46,16 @@
       for entry in sorted limit: shown
         assign fields = entry | split: key_separator
         assign promotion = metaobjects.promotion[fields[3]]
-        capture card
-          render 'gamma-promotion-card', promotion: promotion, state: fields[4], heading_level: 'h3'
-        endcapture
         assign item_class = 'gamma-promotion-home__item'
+        assign featured = false
         # A single campaign with artwork takes the index's feature card.
         if shown == 1 and fields[2] == '1'
           assign item_class = item_class | append: ' gamma-promotion-feature'
+          assign featured = true
         endif
+        capture card
+          render 'gamma-promotion-card', promotion: promotion, state: fields[4], heading_level: 'h3', featured: featured
+        endcapture
         echo '<li class="' | append: item_class | append: '" data-gamma-hide-at="' | append: fields[1] | append: '">'
         echo card
         echo '</li>'

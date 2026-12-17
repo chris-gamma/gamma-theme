@@ -148,7 +148,8 @@
             {%- for item in sorted limit: 50 offset: offset -%}
               {%- assign card = item | split: key_separator | last -%}
               {%- if offset == 0 and forloop.first and group_class contains '--feature' -%}
-                {%- assign card = card | replace_first: 'class="gamma-promotion-index__item', 'class="gamma-promotion-index__item gamma-promotion-feature' -%}
+                {%- comment -%} The card was rendered before it was known to be the feature, so it also takes the feature's image sizes from gamma-promotion-card. {%- endcomment -%}
+                {%- assign card = card | replace_first: 'class="gamma-promotion-index__item', 'class="gamma-promotion-index__item gamma-promotion-feature' | replace_first: 'sizes="(min-width: 1200px) 25vw, (min-width: 990px) 33vw, 50vw"', 'sizes="(min-width: 750px) 50vw, 100vw"' -%}
               {%- endif -%}
               {{- card -}}
             {%- endfor -%}
