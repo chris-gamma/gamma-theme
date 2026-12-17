@@ -1,6 +1,6 @@
 # Blog, article and 404 pages on the revamp (T81)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/revamp-blog-article-404` from current `dev`
 Verified against: `dev` at `673a513` (2026-12-17)
 Specs: `specs/design-language.md` (type roles, Building the revamp), `specs/storefront-pages.md` (G26 page titles)

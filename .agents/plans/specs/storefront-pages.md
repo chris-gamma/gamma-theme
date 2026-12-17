@@ -38,6 +38,8 @@ Most shopping happens on collection and search pages. Their headers, filters and
 
 `fix/listing-page-titles` (T78), merged by `dca29df`: the search page's and the collection list's titles compute as a collection's at 320, 390, 768 and 1440 px in both languages (44/46.2 px at 1440, 36/37.8 below); every other page title is unchanged. `npm run check:all` passed on both merged trees.
 
+`feature/revamp-blog-article-404` (T81), merged by `39ec361` (Q80, Q84): the blog, article and not-found titles take the page-title role; blog posts are ruled rows (title, Ink date, excerpt clamped to three lines, then the read-more link, which a marked change to Horizon's blog card moves out of the excerpt), the article and its comments sit left-aligned at the page margin in the reading role, and the not-found page stays centred with a lower opening section. Rendered on Gamma-Dev before and after in both languages at eight widths, 200% zoom and dark appearance, with a keyboard pass and layout shift no worse than `dev`; a post image and the comment form's errors through a check-only override in a preview copy. `npm run check:all` passed on the merged tree (52 known warnings, 63 tests).
+
 ## G27 — Product page
 
 **Priority:** P3. **Status:** Implemented; revamp integrated (T38). **Dependencies:** G07, G08, G09, G10, G20, G25. **Rows:** T9, T25, T26, T28, T38, T72.
