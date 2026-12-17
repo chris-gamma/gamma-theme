@@ -37,7 +37,7 @@ Design tools, all user-level skills (if one isn't listed, carry on without it an
   against the helper limit and use it where it pays: a new design, a shared component, the final review of
   a consequential visual change. Use `audit` and the detector alone for routine checks.
 - No design hook is installed, so run the detector yourself, once on finished UI, not while choosing a
-  direction: `impeccable detect --json <file>` for Liquid and HTML sources, and for rendered pages the
+  direction: `npx impeccable detect --json <file>` for Liquid and HTML sources, and for rendered pages the
   `--cdp` scan in `rendered-check` (section 4). Its own URL scan times out on this storefront.
 
 Pick lenses by what the change touches; they inform the options and the review, and aren't a checklist:
