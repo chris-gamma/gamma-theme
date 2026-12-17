@@ -42,7 +42,7 @@ handles the storefront password, so a browser tool never needs it.
   does; previews on Gamma-Dev, including their own unpublished themes, are authorized without asking
   (AGENTS.md); writing store data isn't. Say which theme holds your files.
 - Several previews can run at once. Give each its own port with `PREVIEW_PORT=<port>` (9293–9299; pass the
-  same value to `status` and `stop`, and point the scripts at it with `BASE` or `--origin`). When the port
+  same value to `status` and `stop`, and point the scripts at it with the `BASE` environment variable, for example `BASE=http://127.0.0.1:<port>`; the scripts take no `--origin`). When the port
   is taken, the script names a free one. Previews that share a theme overwrite each other's files, so
   when another `theme dev` already uses the shared development theme, the script creates an unpublished
   theme for this preview; `OWN_THEME=1` asks for one anyway. `stop` deletes a theme the script created.
