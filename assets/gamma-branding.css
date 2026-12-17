@@ -137,8 +137,16 @@ p {
   text-transform: var(--font-h2--case);
 }
 
-/* The titles of the search page and of the page that lists all collections take the page-title role. */
-main:is([data-template^='search'], [data-template^='list-collections']) .text-block:is(.h1, .h2, .h3) > h1 {
+/* The titles of the search, collection list, blog, article and not-found pages take the page-title role. */
+main:is(
+    [data-template^='search'],
+    [data-template^='list-collections'],
+    [data-template^='blog'],
+    [data-template^='article'],
+    [data-template^='404']
+  )
+  .text-block:is(.h1, .h2, .h3)
+  > h1 {
   font-size: var(--gamma-type-page-size);
   line-height: 1.05;
 }
@@ -2756,3 +2764,4 @@ html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-s
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
