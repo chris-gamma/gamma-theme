@@ -137,7 +137,7 @@ p {
   text-transform: var(--font-h2--case);
 }
 
-/* The titles of the search, collection list, blog, article and not-found pages take the page-title role. */
+/* The titles of the search, collection list, blog, article, not-found and password pages take the page-title role. */
 main:is(
     [data-template^='search'],
     [data-template^='list-collections'],
@@ -146,7 +146,8 @@ main:is(
     [data-template^='404']
   )
   .text-block:is(.h1, .h2, .h3)
-  > h1 {
+  > h1,
+.password-main-content .text-block:is(.h1, .h2, .h3) > h1 {
   font-size: var(--gamma-type-page-size);
   line-height: 1.05;
 }
@@ -2215,13 +2216,13 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   text-underline-offset: 3px;
 }
 
-/* Newsletter: a 48 px Paper field with the primary button joined to its end. */
-.shopify-section-group-footer-group .email-signup__input-group--integrated {
+/* Newsletter, in the footer and on the password page: a 48 px Paper field with the primary button joined to its end. */
+:is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated {
   min-block-size: 48px;
 }
 
 /* The field keeps its height when the button wraps under it (below 300 px). */
-.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
+:is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__input {
   inline-size: 0;
   min-block-size: 46px;
   padding-block: 0;
@@ -2229,7 +2230,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-size: 1rem;
 }
 
-.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+:is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__button {
   margin: 0;
   padding-inline: 20px;
   border-radius: 0;
@@ -2237,7 +2238,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 @media (forced-colors: active) {
-  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__button {
     border: 1px solid ButtonText;
   }
 }
@@ -2466,15 +2467,15 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     min-inline-size: 0;
   }
 
-  .shopify-section-group-footer-group .email-signup__input-group--integrated {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated {
     flex-wrap: wrap;
   }
 
-  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__input {
     flex-basis: 100%;
   }
 
-  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__button {
     flex: 1 1 0;
   }
 }
@@ -2936,4 +2937,95 @@ main[data-template^='404'] .section-content-wrapper > .text-block.rte {
   color: var(--gamma-color-ink);
   font-size: var(--gamma-type-lede-size);
   line-height: var(--gamma-type-lede-leading);
+}
+
+/* Password page: the sentence and Shopify's footer line and links in Ink at 14 px. */
+.password-main-content .rte p {
+  color: var(--gamma-color-ink);
+}
+
+.password-footer :is(.password-footer__powered-by, .password-footer__admin-link, .password-footer__admin-link a) {
+  color: var(--gamma-color-ink);
+  font-size: 0.875rem;
+}
+
+.password-footer .password-footer__button {
+  font-size: 0.875rem;
+}
+
+.password-footer .password-footer__button:not(:hover) {
+  color: var(--gamma-color-ink);
+}
+
+/*
+  Gift card: one plate holds the card image, the balance as a figure, the instructions, the code in a
+  framed field and the QR code; the 52 px buttons follow it, wide enough for the French copy label on
+  one line. The Apple Wallet badge keeps Horizon's width.
+*/
+body.gift-card {
+  --buttons-max-width: min(22rem, 100%);
+}
+
+.gift-card .gamma-gift-card__plate {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  margin: 32px auto 40px;
+  padding: 24px 16px;
+  border: 1px solid var(--gamma-color-frame);
+  border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+  border-radius: var(--gamma-radius-card);
+  background-color: var(--gamma-color-paper);
+}
+
+@media screen and (min-width: 750px) {
+  .gift-card .gamma-gift-card__plate {
+    padding: 32px 40px;
+  }
+}
+
+.gift-card .gamma-gift-card__plate .gift-card__image-wrapper {
+  margin-block-start: 0;
+  border: 0;
+}
+
+.gift-card .gamma-gift-card__plate .gift-card__qr-code {
+  margin-block-end: 0;
+}
+
+.gift-card .gift-card__price h2 {
+  font-family: var(--font-heading--family);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gift-card .gift-card__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: var(--margin-sm);
+  margin-inline: auto;
+  padding-inline: 16px;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  background-color: var(--gamma-color-paper);
+  color: var(--gamma-color-coal);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.gift-card .gift-card__buttons .button {
+  min-block-size: 52px;
+  padding-block: 0;
+  border-radius: var(--gamma-radius-card);
+}
+
+.gift-card .gift-card__buttons > a:not(.button) {
+  inline-size: min(16rem, 100%);
 }
