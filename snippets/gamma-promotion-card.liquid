@@ -7,12 +7,17 @@
   @param {object} promotion - The `promotion` entry.
   @param {string} state - The campaign's gamma-promotion-state output.
   @param {string} heading_level - Heading tag for the title, such as `h3`.
+  @param {boolean} [featured] - Whether the card is the full-row feature, whose artwork takes half the row.
 {%- enddoc -%}
 
 {%- liquid
   assign parts = state | split: '|'
   assign status = parts[0]
   assign artwork = promotion.image.value
+  assign image_sizes = '(min-width: 1200px) 25vw, (min-width: 990px) 33vw, 50vw'
+  if featured
+    assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+  endif
   capture date_line
     if status == 'live'
       render 'gamma-promotion-dates', end: parts[2], mode: 'last'
@@ -34,7 +39,7 @@
         | image_url: width: 900
         | image_tag:
           widths: '300, 450, 600, 900',
-          sizes: '(min-width: 1200px) 25vw, (min-width: 990px) 33vw, 50vw',
+          sizes: image_sizes,
           loading: 'lazy',
           alt: ''
       }}
@@ -175,18 +180,34 @@
     height: 100%;
   }
 
-  /* A list item marked `gamma-promotion-feature` shows its card with the artwork beside the text. */
+  /*
+    A list item marked `gamma-promotion-feature` takes the grid's whole row: the artwork on the left half,
+    the text centred beside it in the section and lede roles.
+  */
   @media screen and (min-width: 750px) {
     .gamma-promotion-feature > .gamma-promotion-card {
       flex-direction: row;
+      align-items: center;
+      gap: 24px;
 
       .gamma-promotion-card__media {
-        flex: 0 0 calc(50% - 4px);
-        align-self: flex-start;
+        flex: 0 0 calc(50% - 12px);
       }
 
       .gamma-promotion-card__body {
         justify-content: center;
+        padding-inline-end: 16px;
+      }
+
+      .gamma-promotion-card__title {
+        font-size: var(--gamma-type-section-size);
+        line-height: 1.05;
+      }
+
+      .gamma-promotion-card__summary {
+        max-inline-size: var(--gamma-measure-lede);
+        font-size: var(--gamma-type-lede-size);
+        line-height: var(--gamma-type-lede-leading);
       }
 
       .gamma-promotion-card__footer {

@@ -711,15 +711,18 @@
     outline: none;
   }
 
+  /* The hero is a promotion plate, the same object as its card on the index. */
   .gamma-promotion__hero {
     --gamma-badge-inset: 12px;
 
     display: grid;
-    gap: var(--gamma-space-inner);
+    gap: 24px;
     align-items: center;
-    padding: var(--gamma-space-inner);
+    padding: 24px;
+    border: 1px solid var(--gamma-color-frame);
+    border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
     border-radius: var(--gamma-radius-card);
-    background: var(--gamma-color-panel);
+    background: var(--gamma-color-paper);
   }
 
   .gamma-promotion__hero .gamma-promotion__rte {
@@ -732,19 +735,36 @@
     order: -1;
   }
 
+  /* On phones the artwork runs to the plate's edges at its top, with the text inset below it. */
+  @media screen and (max-width: 749px) {
+    .gamma-promotion__hero {
+      padding: 20px 16px;
+    }
+
+    .gamma-promotion__hero--media {
+      gap: 20px;
+      padding: 0 0 20px;
+    }
+
+    .gamma-promotion__hero--media .gamma-promotion__hero-text {
+      padding-inline: 16px;
+    }
+  }
+
   @media screen and (min-width: 750px) {
     .gamma-promotion__hero {
       --gamma-badge-inset: 16px;
     }
-
-    .gamma-promotion__hero-text {
-      padding: var(--gamma-space-inner);
-    }
   }
 
   @media screen and (min-width: 990px) {
+    .gamma-promotion__hero {
+      gap: 48px;
+      padding: 40px;
+    }
+
     .gamma-promotion__hero--media {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
     .gamma-promotion__hero-media {
@@ -763,6 +783,13 @@
 
   .gamma-promotion__eyebrow {
     margin: 0;
+  }
+
+  /* The eyebrow takes the brand line's role, as on the product page. */
+  .gamma-promotion__hero .gamma-promotion__eyebrow {
+    color: var(--gamma-color-ink);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold, 700);
   }
 
   .gamma-promotion__title,
@@ -786,6 +813,10 @@
     align-items: center;
     gap: var(--gap-sm, 0.75rem) var(--gap-md, 1rem);
     margin: 0;
+  }
+
+  .gamma-promotion__hero .gamma-promotion__actions {
+    margin-block-start: calc(24px - var(--gap-sm, 0.75rem));
   }
 
   /* The hero's button to the offers is the page's one red button; phones go straight to the overview. */
@@ -1007,6 +1038,27 @@
     gap: var(--gap-sm, 0.75rem);
     min-width: 0;
     max-width: 48rem;
+  }
+
+  /* Lists in an offer's text read as ruled rows, like a spec sheet; ordered lists keep their numbers. */
+  .gamma-promotion__offer-text .rte :is(ul, ol) {
+    max-inline-size: var(--gamma-measure-text);
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--gamma-color-coal);
+    list-style: none;
+  }
+
+  .gamma-promotion__offer-text .rte ol {
+    padding-inline-start: 1.5em;
+    list-style: decimal;
+  }
+
+  .gamma-promotion__offer-text .rte li {
+    margin: 0;
+    padding-block: 10px;
+    border-block-end: 1px solid var(--gamma-color-frame);
+    font-variant-numeric: tabular-nums;
   }
 
   .gamma-promotion__offer-title,
