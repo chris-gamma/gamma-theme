@@ -115,6 +115,9 @@
               assign image_sizes = '100vw'
           endcase
 
+          # Gamma: every post is a full-width row whose image takes at most 36% of it and 400px, beside the text from 750px.
+          assign image_sizes = '(min-width: 750px) min(36vw, 400px), calc(100vw - 32px)'
+
           assign image_loading = 'lazy'
           assign image_fetch_priority = 'auto'
           if article.image

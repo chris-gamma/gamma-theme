@@ -137,8 +137,16 @@ p {
   text-transform: var(--font-h2--case);
 }
 
-/* The titles of the search page and of the page that lists all collections take the page-title role. */
-main:is([data-template^='search'], [data-template^='list-collections']) .text-block:is(.h1, .h2, .h3) > h1 {
+/* The titles of the search, collection list, blog, article and not-found pages take the page-title role. */
+main:is(
+    [data-template^='search'],
+    [data-template^='list-collections'],
+    [data-template^='blog'],
+    [data-template^='article'],
+    [data-template^='404']
+  )
+  .text-block:is(.h1, .h2, .h3)
+  > h1 {
   font-size: var(--gamma-type-page-size);
   line-height: 1.05;
 }
@@ -2755,4 +2763,177 @@ html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-s
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/*
+  Blog: posts are rows under a Coal rule, separated by Frame rules, with no frame or fill. The excerpt stops after
+  three lines and the read-more link follows it. A post's image sits on the left at 3:2 from 750 px.
+*/
+.blog-posts .blog-posts-container {
+  row-gap: 0;
+  border-block-start: 1px solid var(--gamma-color-coal);
+}
+
+.blog-posts .blog-post-item,
+.blog-posts .blog-post-item:has(.blog-post-card__image-container) {
+  grid-column: 1 / -1;
+  padding: 24px 0;
+  border: 0;
+  border-block-end: 1px solid var(--gamma-color-frame);
+  background-color: transparent;
+}
+
+.blog-posts .blog-post-card {
+  gap: 16px;
+}
+
+.blog-posts .blog-post-card__content {
+  padding-block-start: 0;
+}
+
+.blog-posts .blog-post-card__title-link .text-block {
+  --font-h4--size: 1.625rem;
+  --font-h4--line-height: 1.15;
+
+  text-wrap: balance;
+}
+
+.blog-posts .blog-post-card .blog-post-details {
+  color: var(--gamma-color-ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-posts .blog-post-card__content .blog-post-card__content-text {
+  display: -webkit-box;
+  max-inline-size: var(--gamma-measure-text);
+  overflow: hidden;
+  font-size: var(--gamma-type-reading-size);
+  line-height: var(--gamma-type-reading-leading);
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.blog-posts .blog-post-card__content .blog-post-card__read-more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-block-start: 12px;
+  padding-block-start: 0;
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.blog-posts .blog-post-card__content .blog-post-card__read-more:hover {
+  color: var(--color-foreground);
+  text-decoration: underline;
+}
+
+.blog-post-card__read-more-arrow {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+
+.blog-post-card__read-more-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .blog-post-card__read-more-arrow {
+    transition: transform var(--gamma-motion-link) var(--gamma-motion-ease);
+  }
+
+  .blog-post-card__read-more:hover .blog-post-card__read-more-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.blog-posts .blog-post-card .blog-post-card__image {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+@media screen and (min-width: 750px) {
+  .blog-posts .blog-post-card:has(.blog-post-card__image-container) {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .blog-posts .blog-post-card > .blog-post-card__image-container {
+    flex: 0 0 min(36%, 400px);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .blog-posts .blog-post-card__title-link .text-block {
+    --font-h4--size: var(--gamma-type-group-size);
+  }
+}
+
+/*
+  Article: the title, date, body and comments share the page margin. The body is reading text within the text
+  measure; comment headings take the group role over a Coal rule.
+*/
+main[data-template^='article'] .blog-post-details {
+  color: var(--gamma-color-ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+main[data-template^='article'] .blog-post-content {
+  max-inline-size: var(--gamma-measure-text);
+  margin-inline: 0;
+  font-size: var(--gamma-type-reading-size);
+  line-height: var(--gamma-type-reading-leading);
+}
+
+main[data-template^='article'] .blog-post-comments-container {
+  max-inline-size: var(--gamma-measure-text);
+  margin-block-start: 24px;
+  margin-inline: 0;
+}
+
+main[data-template^='article'] .blog-post-comments-container .blog-post-comments__form-container {
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+main[data-template^='article'] .blog-post-comments-container h2 {
+  margin-block: 0 20px;
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--gamma-color-coal);
+  font-family: var(--font-h4--family);
+  font-style: var(--font-h4--style);
+  font-weight: var(--font-h4--weight);
+  font-size: var(--gamma-type-group-size);
+  line-height: 1.15;
+  letter-spacing: var(--font-h4--letter-spacing);
+  text-transform: var(--font-h4--case);
+  text-wrap: balance;
+}
+
+main[data-template^='article'] .blog-post-comments__form-input:not(textarea) {
+  block-size: var(--gamma-control-height);
+  padding-block: 0;
+  padding-inline: 12px;
+}
+
+main[data-template^='article'] .blog-post-comments__form-input--textarea {
+  padding: 10px 12px;
+}
+
+main[data-template^='article'] .blog-post-comments__form-moderated {
+  color: var(--gamma-color-ink);
+  font-size: var(--gamma-type-fine-size);
+}
+
+/* The not-found page's sentence is a lede in Ink, under its centred title. */
+main[data-template^='404'] .section-content-wrapper > .text-block.rte {
+  color: var(--gamma-color-ink);
+  font-size: var(--gamma-type-lede-size);
+  line-height: var(--gamma-type-lede-leading);
 }

@@ -55,7 +55,14 @@
       article: article
     %}
 
-    {% content_for 'block', id: 'content', type: '_blog-post-description', article: article, show_read_more: true %}
+    {% # Gamma: the read-more link follows the excerpt instead of ending it, so clamping the excerpt never hides it. %}
+    {% content_for 'block', id: 'content', type: '_blog-post-description', article: article, show_read_more: false %}
+    <a class="blog-post-card__read-more" href="{{ article.url }}">
+      {{- 'content.read_more' | t -}}
+      <span class="svg-wrapper blog-post-card__read-more-arrow" aria-hidden="true">
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+      </span>
+    </a>
   </div>
 </div>
 
