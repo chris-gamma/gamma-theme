@@ -2795,7 +2795,6 @@ html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-s
   --font-h4--size: 1.625rem;
   --font-h4--line-height: 1.15;
 
-  padding-block-end: 6px;
   text-wrap: balance;
 }
 
@@ -2809,7 +2808,6 @@ html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-s
   display: -webkit-box;
   max-inline-size: var(--gamma-measure-text);
   overflow: hidden;
-  padding-block-start: 12px;
   font-size: var(--gamma-type-reading-size);
   line-height: var(--gamma-type-reading-leading);
   text-wrap: pretty;
