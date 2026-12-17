@@ -153,6 +153,8 @@ Review on `4e6c37f`: « Sur commande » rendered on cards, cart lines, the produ
 
 `feature/availability-estimates` (T75, `10bcdf7`): status lines show "In stock" and the short estimate on collection, search and recommendation cards from 320 to 1440 px in both languages, prices still aligned and the full label in the accessibility tree; the image badge shows the estimate and no in-stock badge. Verification in [G08](products.md#g08--availability-and-fulfillment-information).
 
+`feature/revamp-password-gift-card` (T82), merged by `2597e3b` (Q85): the password page takes the page-title role and the footer newsletter's joined 48 px field; the gift card keeps its card image, balance (Figure), instructions, 44 px code field and QR code in one plate, with its 52 px buttons outside it. Rendered before and after in both languages at eight widths, 200% zoom, dark and print; keyboard pass on the password dialog; the gift card checked on a stand-in page and by Chris in the theme editor's gift card preview, since no test card can be issued or opened from the CLI. `npm run check:all` passed on the merged tree (52 known warnings, 63 tests).
+
 ## G42 — Dark appearance
 
 **Priority:** P3. **Status:** Integrated into `dev`: the palette (T73) and the choice (T74), which switches the dark appearance on. **Dependencies:** G25, G33, G35. **Rows:** T73 ([dark-mode-palette.done.md](../dark-mode-palette.done.md)), T74 ([dark-mode-toggle.done.md](../dark-mode-toggle.done.md)).

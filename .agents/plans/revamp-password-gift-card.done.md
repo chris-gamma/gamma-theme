@@ -1,6 +1,6 @@
 # Password and gift card pages on the revamp (T82)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/revamp-password-gift-card` from current `dev`
 Verified against: `dev` at `673a513` (2026-12-17)
 Specs: `specs/design-language.md` (type roles, controls, Building the revamp)
@@ -15,10 +15,10 @@ The password page and the gift card page use the revamp's type roles, colours an
 - R3 Behaviour unchanged: password entry, signup, copy, print and wallet actions behave as on `dev`; every string unchanged.
 
 ## Acceptance criteria
-- [ ] A1 Password (R1, R3): `/password` on the preview, French and English at the eight revamp widths, matches the approved mock (`mock/sheets2/password2-*`, option b); the signup field measures 48 px with the joined button; the password disclosure opens and its field takes focus by keyboard. No signup or password is submitted. Shown by: captures and a keyboard pass.
-- [ ] A2 Gift card (R2, R3): Shopify's theme editor preview of the gift card template (sample data) on an unpublished Gamma-Dev theme, reviewed by Chris, and a stand-in page rendering the template's markup at 390, 768 and 1440 px in both languages, render as R2 says; copy code works and print preview shows the card. Shown by: Chris's editor check, captures and an interaction pass.
-- [ ] A3 Text unchanged (R3): page text matches `dev` (`compare.mjs` with `"text": true`).
-- [ ] A4 Revamp checks: 200% zoom, dark appearance on with no light remnant, no overflow. Shown by: rendered-check.
+- [x] A1 Password (R1, R3): `/password` on the preview, French and English at the eight revamp widths, matches the approved mock (`mock/sheets2/password2-*`, option b); the signup field measures 48 px with the joined button; the password disclosure opens and its field takes focus by keyboard. No signup or password is submitted. Shown by: captures and a keyboard pass.
+- [x] A2 Gift card (R2, R3): Shopify's theme editor preview of the gift card template (sample data) on an unpublished Gamma-Dev theme, reviewed by Chris, and a stand-in page rendering the template's markup at 390, 768 and 1440 px in both languages, render as R2 says; copy code works and print preview shows the card. Shown by: Chris's editor check, captures and an interaction pass.
+- [x] A3 Text unchanged (R3): page text matches `dev` (`compare.mjs` with `"text": true`).
+- [x] A4 Revamp checks: 200% zoom, dark appearance on with no light remnant, no overflow. Shown by: rendered-check.
 
 ## Out of scope
 - The password page's content and the storefront password itself; gift card issuing, balances and notification emails; Shopify's gift card checkout.
@@ -56,7 +56,9 @@ Done; in review. Checks on the branch's final tree (see the final commit); evide
 - Detector on `/password` (390, 1280): Gamma Red button contrast (approved exception), Horizon's spring easing on `body` (upstream), and at 390 the footer's admin line flush to the viewport edge, which `dev` shows too (Horizon's `.password-footer` has no inline padding).
 
 ## Review
-Not reviewed.
+- Independent review of `cc2de5a`: no correctness findings. Not acted on: the password footer's text takes the Ink token rather than the section's colour scheme, so a dark footer background set later in the editor would leave it hard to read; today the footer has no background setting.
+- A2: Chris checked the real template in the theme editor's gift card preview on an unpublished Gamma-Dev theme (since deleted) and asked for one plate (D3), which was built, checked on the stand-in at 390 px in French and 1440 px in English, and approved by Chris in the editor (2026-12-17). The one-plate change is self-reviewed.
+- Found in the editor check and left for its own row: the expiry line prints the month in English on the French page (Horizon's `date: '%B %e, %Y'`).
 
 ## References
 - Design review: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-673a513-campaigns-templates/` (`PLAN.md` sections 4 (D7, D8) and 8; approved option b in `mock/sheets2/password2-*`).
