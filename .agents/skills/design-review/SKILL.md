@@ -36,9 +36,9 @@ Design tools, all user-level skills (if one isn't listed, carry on without it an
 - `critique` starts two isolated helpers (a design review and a detector and browser pass); count them
   against the helper limit and use it where it pays: a new design, a shared component, the final review of
   a consequential visual change. Use `audit` and the detector alone for routine checks.
-- No design hook is installed, so run the detector yourself: `impeccable detect --json <file or preview
-  URL>` (add `--viewport 390x844` for phone width). It reads Liquid and HTML sources and rendered
-  pages. Run it once on finished UI, not while choosing a direction.
+- No design hook is installed, so run the detector yourself, once on finished UI, not while choosing a
+  direction: `impeccable detect --json <file>` for Liquid and HTML sources, and for rendered pages the
+  `--cdp` scan in `rendered-check` (section 4). Its own URL scan times out on this storefront.
 
 Pick lenses by what the change touches; they inform the options and the review, and aren't a checklist:
 

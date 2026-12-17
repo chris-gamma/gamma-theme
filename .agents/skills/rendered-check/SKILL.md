@@ -166,9 +166,15 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
   doesn't replace the keyboard pass or a visual review; treat a 100 as no automatic failures found.
   Contrast failures on primary Gamma Red (above fine print) and on Brand badges are approved exceptions in
   AGENTS.md; list them as such, and report any other contrast failure.
-- Design anti-patterns: `impeccable detect --json http://127.0.0.1:9293/<path> --viewport 390x844` (and
-  the default 1280x800) scans a rendered page, which sees what the Liquid sources don't. Run it once on
-  finished UI; the `design-review` skill covers how to read its findings.
+- Design anti-patterns: `impeccable detect` scans a rendered page, which sees what the Liquid sources
+  don't. Given the preview URL it times out, because storefront pages never stop loading (the footer map,
+  Shop Pay), so open the page yourself and scan that tab:
+  `~/.local/share/mcp-servers/chromium-headless-shell --remote-debugging-port=9334 --user-data-dir=<scratch>
+  --window-size=390,844 http://127.0.0.1:9293/<path> &`, then after it loads
+  `impeccable detect --json --cdp 9334 --target 127.0.0.1:9293/<path>`. Repeat at 1280,800. `--viewport`
+  doesn't apply to a `--cdp` scan, and full Chromium won't go below 500 px wide, hence the headless shell.
+  Stop it and delete the profile afterwards. Run it once on finished UI; the `design-review` skill covers
+  how to read its findings.
 - Computed style: `get_css_styles` for a selected element's matched rules, cascade and custom properties,
   which is how to see why a Gamma rule loses to a Horizon one.
 - Environment: `emulate` for reduced motion, forced colors, contrast preference, colour scheme, CPU and
