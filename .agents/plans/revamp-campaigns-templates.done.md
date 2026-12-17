@@ -1,6 +1,6 @@
 # Campaign pages on the revamp (T41)
 
-Status: in review
+Status: done
 Repository: gamma-theme · Branch: `feature/revamp-campaigns-templates` from current `dev`
 Verified against: `dev` at `673a513` (2026-12-17)
 Specs: `specs/promotions.md` (G19, requirement 24 "Revamp"), `specs/design-language.md` (Building the revamp)
@@ -20,8 +20,8 @@ Customers reading a campaign see it built from the same plate, rules and type ro
 - [x] A1 Hero plate (R1, R2): on the live STIHL AS holiday campaign and a campaign without artwork, French and English at 320, 390, 750, 768, 1024, 1280, 1440 and 1920 px, the hero matches the approved mock (`mock/sheets2/hero2-*`, option a) with no overflow or clipped text; computed styles show the plate's border, top edge and radius, the 40/48 px spacing from 990 px and the eyebrow at 14 px bold Ink. Shown by: rendered-check captures and an `info` read.
 - [x] A2 Art whole (R2): at every width the hero artwork's rendered box has the artwork's own ratio (between 4:3 and 16:9) and the feature artwork's is 1.5 (±0.01), and `object-fit` isn't `cover`. Shown by: `info` read.
 - [x] A3 Price list rows (R3): the holiday price list renders as ruled rows with tabular figures in both languages; a campaign whose fine print or terms contain a list shows it unchanged. Shown by: captures and a computed-style read.
-- [ ] A4 Feature row (R4): on the index at 768, 1024 and 1440 px the scheduled fixture (the featured card) spans the row with no blank area under its art; at 390 px it stacks; the home promotions band shows the same treatment. Shown by: captures of the index and the home page.
-- [ ] A5 States and gates (R5): ended, scheduled and paused campaigns, the empty index and the callout on `/collections/t33-fixture-tools-a` render as on `dev` apart from the hero, and the page text and labels match `dev` (`compare.mjs` with `"text": true`). Shown by: before/after captures.
+- [x] A4 Feature row (R4): on the index at 768, 1024 and 1440 px the scheduled fixture (the featured card) spans the row with no blank area under its art; at 390 px it stacks; the home promotions band shows the same treatment. Shown by: captures of the index and the home page.
+- [x] A5 States and gates (R5): ended, scheduled and paused campaigns, the empty index and the callout on `/collections/t33-fixture-tools-a` render as on `dev` apart from the hero, and the page text and labels match `dev` (`compare.mjs` with `"text": true`). Shown by: before/after captures.
 - [x] A6 One red primary (R1): the red "Voir les offres" stays the only red primary in view at each width; keyboard Tab reaches the back link, the hero's actions and the offer overview in order with visible focus. Shown by: a keyboard pass.
 - [x] A7 Revamp checks: the eight widths in both languages, 200% zoom at 1440 and 768, dark appearance on (G42) with no light remnant in the hero plate, and layout shift no worse than `dev`. Shown by: rendered-check and the performance-check layout shift sweep.
 
@@ -56,7 +56,7 @@ AGENTS.md (Store access, Branches and commits, Theme rules, pre-launch allowance
 5. Run the checks and the after captures, compare, and record results here (A5, A7).
 
 ## Progress
-Done: hero plate, ruled offer lists and full-row feature card on the index and home band. Remaining: review.
+Done: hero plate, ruled offer lists and full-row feature card on the index and home band; reviewed, fixed and integrated as `91efbcb`.
 
 Evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-de31f6d-campaign-pages-build/` (baseline from a `git archive` of `de31f6d`; before and after each on a fresh unpublished preview theme, so theme-content translations match).
 - A1, A2: `after/` and `summary-info.txt`. Plate 1 px Frame, 3 px Coal top edge, 2 px radius, Paper; 40 px padding and 48 px gap from 990 px; eyebrow 14 px 700 Ink; actions 24 px below the text; art first and edge to edge below 750 px. Hero art 1.778 (the artwork's shape), feature art 1.5, `contain`. No new overflow; clipped-text flags identical to the baseline (42 in both).
@@ -69,6 +69,7 @@ Evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-de31
 - Hero image `sizes` now says 50vw from 990 px, since the art takes half the plate. The feature card's artwork says 50vw from 750 px: the card takes a `featured` parameter (home band), and the index, which picks its feature after rendering, swaps the attribute. Checked in a throwaway preview copy with every card forced featured: 655 px drawn, the 900 px file loaded; ordinary cards keep 25vw.
 
 ## Review
+- Chris accepted the home band's feature card (A4) and the empty index (A5) as verified by code, since Gamma-Dev's data can't reach them (2026-12-17).
 - Independent review of `c73c1ed`: one valid finding, fixed. The feature card's image `sizes` still described a quarter-width card, so at 1440 px its half-row artwork would load a 450 px file and look soft.
 - Not acted on: a possible gap around the feature art at 768 px with long copy. Measured with a long French title and a full three-line summary: the body is 224 px against 213 px of art, about 5 px each side, which follows the approved centred body.
 - No findings on the hero plate at each breakpoint, the ruled lists' reach (offer details only; ordered lists keep their numbers), dark tokens or the unchanged surfaces. The reviewer agreed the home band feature and the empty index are supported by the code.
