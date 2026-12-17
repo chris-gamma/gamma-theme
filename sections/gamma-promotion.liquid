@@ -1040,6 +1040,27 @@
     max-width: 48rem;
   }
 
+  /* Lists in an offer's text read as ruled rows, like a spec sheet; ordered lists keep their numbers. */
+  .gamma-promotion__offer-text .rte :is(ul, ol) {
+    max-inline-size: var(--gamma-measure-text);
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--gamma-color-coal);
+    list-style: none;
+  }
+
+  .gamma-promotion__offer-text .rte ol {
+    padding-inline-start: 1.5em;
+    list-style: decimal;
+  }
+
+  .gamma-promotion__offer-text .rte li {
+    margin: 0;
+    padding-block: 10px;
+    border-block-end: 1px solid var(--gamma-color-frame);
+    font-variant-numeric: tabular-nums;
+  }
+
   .gamma-promotion__offer-title,
   .gamma-promotion__group-heading,
   .gamma-promotion__terms-heading {
