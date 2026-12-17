@@ -11,12 +11,12 @@ The password page and the gift card page use the revamp's type roles, colours an
 
 ## Requirements
 - R1 Password page: the layout stays centred as now; the heading takes the page-title role, the sentence Ink; the signup is the footer newsletter's joined control: one 48 px field with a 1 px Control border and the 2 px radius, the button joined at its end with square inner corners, 16 px bold; Shopify's footer line and links in Ink 14 px. Q85.
-- R2 Gift card page: the card image in a plate (Paper, 1 px Frame, 3 px Coal top edge, 2 px radius), the balance as a Figure (Oswald, tabular), the code in a 44 px field with a 1 px Control border, buttons 52 px with the 2 px radius and at most one red primary; the QR code and Apple Wallet badge unchanged. Edits inside `templates/gift_card.liquid` are `Gamma:`-marked and listed in README's "Updating Horizon". Q85.
+- R2 Gift card page: one plate (Paper, 1 px Frame, 3 px Coal top edge, 2 px radius) holds the card image, the balance as a Figure (Oswald, tabular), the expiry and instructions, the code in a 44 px field with a 1 px Control border, and the QR code; the buttons follow outside it, 52 px with the 2 px radius and at most one red primary; the QR code and Apple Wallet badge otherwise unchanged. Edits inside `templates/gift_card.liquid` are `Gamma:`-marked and listed in README's "Updating Horizon". Q85, D3.
 - R3 Behaviour unchanged: password entry, signup, copy, print and wallet actions behave as on `dev`; every string unchanged.
 
 ## Acceptance criteria
 - [ ] A1 Password (R1, R3): `/password` on the preview, French and English at the eight revamp widths, matches the approved mock (`mock/sheets2/password2-*`, option b); the signup field measures 48 px with the joined button; the password disclosure opens and its field takes focus by keyboard. No signup or password is submitted. Shown by: captures and a keyboard pass.
-- [ ] A2 Gift card (R2, R3): on a Gamma-Dev test gift card (no customer, no order) at 390, 768 and 1440 px in both languages, the page renders as R2 says; copy code works and print preview shows the card. Shown by: captures and an interaction pass.
+- [ ] A2 Gift card (R2, R3): Shopify's theme editor preview of the gift card template (sample data) on an unpublished Gamma-Dev theme, reviewed by Chris, and a stand-in page rendering the template's markup at 390, 768 and 1440 px in both languages, render as R2 says; copy code works and print preview shows the card. Shown by: Chris's editor check, captures and an interaction pass.
 - [ ] A3 Text unchanged (R3): page text matches `dev` (`compare.mjs` with `"text": true`).
 - [ ] A4 Revamp checks: 200% zoom, dark appearance on with no light remnant, no overflow. Shown by: rendered-check.
 
@@ -26,6 +26,7 @@ The password page and the gift card page use the revamp's type roles, colours an
 ## Decisions
 - D1 Tokens only, no plate on the password page: Q85 (option b), because the page is replaced at the soft launch.
 - D2 Gift card test data: issuing one Gamma-Dev gift card with no customer and no order is allowed under AGENTS.md's pre-launch allowance; disable it after the check and record its last four characters here, never the full code.
+- D3 One plate (Chris, 2026-12-17, after the editor preview): the balance, instructions and codes move into the card image's plate; the buttons stay outside. A test gift card couldn't be used: the CLI's Gamma-Dev login has no gift card permissions, the Admin API gives no page address for a card, and the page is reached through the gift card email, which a card without a customer doesn't send. The editor preview replaces it (Chris, 2026-12-17).
 
 ## Open decisions
 None.

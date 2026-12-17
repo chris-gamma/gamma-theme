@@ -130,6 +130,8 @@
     </header>
 
     <main class="gift-card__main">
+      {% # Gamma: the card, balance, instructions and codes share one plate; the buttons follow it. %}
+      <div class="gamma-gift-card__plate">
       <div class="gift-card__image-wrapper">
         {%- if settings.logo != blank -%}
           {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
@@ -174,6 +176,7 @@
         height="72"
         alt="{{ 'gift_cards.issued.qr_image_alt' | t }}"
       ></qr-code-image>
+      </div>
       <div class="gift-card__buttons buttons-container">
         {%- if gift_card.pass_url -%}
           <a

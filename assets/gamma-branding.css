@@ -2958,19 +2958,40 @@ main[data-template^='404'] .section-content-wrapper > .text-block.rte {
 }
 
 /*
-  Gift card: the card image in a plate, the balance as a figure, the code in a framed field and
-  52 px buttons, wide enough for the French copy label on one line. The Apple Wallet badge keeps
-  Horizon's width.
+  Gift card: one plate holds the card image, the balance as a figure, the instructions, the code in a
+  framed field and the QR code; the 52 px buttons follow it, wide enough for the French copy label on
+  one line. The Apple Wallet badge keeps Horizon's width.
 */
 body.gift-card {
   --buttons-max-width: min(22rem, 100%);
 }
 
-.gift-card .gift-card__image-wrapper:not(:has(.gift-card__image-generic)) {
+.gift-card .gamma-gift-card__plate {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  margin: 32px auto 40px;
+  padding: 24px 16px;
   border: 1px solid var(--gamma-color-frame);
   border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
   border-radius: var(--gamma-radius-card);
   background-color: var(--gamma-color-paper);
+}
+
+@media screen and (min-width: 750px) {
+  .gift-card .gamma-gift-card__plate {
+    padding: 32px 40px;
+  }
+}
+
+.gift-card .gamma-gift-card__plate .gift-card__image-wrapper {
+  margin-block-start: 0;
+  border: 0;
+}
+
+.gift-card .gamma-gift-card__plate .gift-card__qr-code {
+  margin-block-end: 0;
 }
 
 .gift-card .gift-card__price h2 {
