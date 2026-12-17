@@ -67,6 +67,19 @@ const VCLIP = `(d) => {
 }`;
 
 
+// `content-visibility: auto` skips rendering content far from the viewport (Horizon's footer on a long
+// page), which drops it from innerText and leaves it blank beyond the viewport. Render it like
+// `visible`, keeping the layout, style and paint containment that `auto` implies, so nothing else moves.
+const UNSKIP = `(d) => {
+  for (const e of d.querySelectorAll('*')) {
+    const s = getComputedStyle(e);
+    if (s.contentVisibility !== 'auto') continue;
+    const c = { none: [], content: ['layout', 'paint', 'style'], strict: ['size', 'layout', 'paint', 'style'] }[s.contain] || s.contain.split(' ');
+    e.style.setProperty('contain', [...new Set([...c, 'layout', 'paint', 'style'])].join(' '), 'important');
+    e.style.setProperty('content-visibility', 'visible', 'important');
+  }
+}`;
+
 const BASE = process.env.BASE || 'http://127.0.0.1:9293';
 const GAP = Number(process.env.GAP || 1500);
 const TABS = Math.max(1, Number(process.env.TABS || 4));
@@ -169,6 +182,7 @@ async function capture(t, attempt = 0) {
         if (scroller.scrollHeight <= before + 4) break;
       }
       ${j.wait ? `await sleep(${Number(j.wait)});` : ''}
+      (${UNSKIP})(document); await frames(2);
       const out = { title: document.title, overflow: document.documentElement.scrollWidth > innerWidth, contentH: Math.max(scroller.scrollHeight, document.body.scrollHeight) };
       ${j.mode === 'el' ? `
         const els = [...document.querySelectorAll(${JSON.stringify(j.sel || 'main')})].filter((e) => e.getBoundingClientRect().width > 0);
