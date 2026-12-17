@@ -2876,3 +2876,60 @@ html #header-group:has(> .header-section > header-component[sticky]) ~ * .cart-s
   }
 }
 
+/*
+  Article: the title, date, body and comments share the page margin. The body is reading text within the text
+  measure; comment headings take the group role over a Coal rule.
+*/
+main[data-template^='article'] .blog-post-details {
+  color: var(--gamma-color-ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+main[data-template^='article'] .blog-post-content {
+  max-inline-size: var(--gamma-measure-text);
+  margin-inline: 0;
+  font-size: var(--gamma-type-reading-size);
+  line-height: var(--gamma-type-reading-leading);
+}
+
+main[data-template^='article'] .blog-post-comments-container {
+  max-inline-size: var(--gamma-measure-text);
+  margin-block-start: 24px;
+  margin-inline: 0;
+}
+
+main[data-template^='article'] .blog-post-comments-container .blog-post-comments__form-container {
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+main[data-template^='article'] .blog-post-comments-container h2 {
+  margin-block: 0 20px;
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--gamma-color-coal);
+  font-family: var(--font-h4--family);
+  font-style: var(--font-h4--style);
+  font-weight: var(--font-h4--weight);
+  font-size: var(--gamma-type-group-size);
+  line-height: 1.15;
+  letter-spacing: var(--font-h4--letter-spacing);
+  text-transform: var(--font-h4--case);
+  text-wrap: balance;
+}
+
+main[data-template^='article'] .blog-post-comments__form-input:not(textarea) {
+  block-size: var(--gamma-control-height);
+  padding-block: 0;
+  padding-inline: 12px;
+}
+
+main[data-template^='article'] .blog-post-comments__form-input--textarea {
+  padding: 10px 12px;
+}
+
+main[data-template^='article'] .blog-post-comments__form-moderated {
+  color: var(--gamma-color-ink);
+  font-size: var(--gamma-type-fine-size);
+}
+
