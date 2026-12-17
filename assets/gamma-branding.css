@@ -137,7 +137,7 @@ p {
   text-transform: var(--font-h2--case);
 }
 
-/* The titles of the search, collection list, blog, article and not-found pages take the page-title role. */
+/* The titles of the search, collection list, blog, article, not-found and password pages take the page-title role. */
 main:is(
     [data-template^='search'],
     [data-template^='list-collections'],
@@ -146,7 +146,8 @@ main:is(
     [data-template^='404']
   )
   .text-block:is(.h1, .h2, .h3)
-  > h1 {
+  > h1,
+.password-main-content .text-block:is(.h1, .h2, .h3) > h1 {
   font-size: var(--gamma-type-page-size);
   line-height: 1.05;
 }
@@ -2215,13 +2216,13 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   text-underline-offset: 3px;
 }
 
-/* Newsletter: a 48 px Paper field with the primary button joined to its end. */
-.shopify-section-group-footer-group .email-signup__input-group--integrated {
+/* Newsletter, in the footer and on the password page: a 48 px Paper field with the primary button joined to its end. */
+:is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated {
   min-block-size: 48px;
 }
 
 /* The field keeps its height when the button wraps under it (below 300 px). */
-.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
+:is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__input {
   inline-size: 0;
   min-block-size: 46px;
   padding-block: 0;
@@ -2229,7 +2230,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
   font-size: 1rem;
 }
 
-.shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+:is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__button {
   margin: 0;
   padding-inline: 20px;
   border-radius: 0;
@@ -2237,7 +2238,7 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
 }
 
 @media (forced-colors: active) {
-  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__button {
     border: 1px solid ButtonText;
   }
 }
@@ -2466,15 +2467,15 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > .installments {
     min-inline-size: 0;
   }
 
-  .shopify-section-group-footer-group .email-signup__input-group--integrated {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated {
     flex-wrap: wrap;
   }
 
-  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__input {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__input {
     flex-basis: 100%;
   }
 
-  .shopify-section-group-footer-group .email-signup__input-group--integrated .email-signup__button {
+  :is(.shopify-section-group-footer-group, .password-main-content) .email-signup__input-group--integrated .email-signup__button {
     flex: 1 1 0;
   }
 }
@@ -2936,4 +2937,22 @@ main[data-template^='404'] .section-content-wrapper > .text-block.rte {
   color: var(--gamma-color-ink);
   font-size: var(--gamma-type-lede-size);
   line-height: var(--gamma-type-lede-leading);
+}
+
+/* Password page: the sentence and Shopify's footer line and links in Ink at 14 px. */
+.password-main-content .rte p {
+  color: var(--gamma-color-ink);
+}
+
+.password-footer :is(.password-footer__powered-by, .password-footer__admin-link, .password-footer__admin-link a) {
+  color: var(--gamma-color-ink);
+  font-size: 0.875rem;
+}
+
+.password-footer .password-footer__button {
+  font-size: 0.875rem;
+}
+
+.password-footer .password-footer__button:not(:hover) {
+  color: var(--gamma-color-ink);
 }
