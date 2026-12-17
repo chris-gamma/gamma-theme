@@ -63,7 +63,9 @@ Done: all five steps on `79f7400`'s base. Evidence: `/home/chris/shopify/gamma-s
 Remaining: review (`/review-plan`), Chris's theme editor check.
 
 ## Review
-Not reviewed.
+- Independent review of `6c8f654`, two valid findings, both fixed. The post title's 6 px and the excerpt's 12 px came from CSS that overrode the template's padding settings, leaving the editor's settings without effect: they are now the template's values (`templates/blog.json`), and render as before (6 px, 12 px). Horizon's blog section still passed the old card grid's image `sizes`, so the first, eager image would load about twice the pixels it shows at 1440 px: a marked change gives every row `(min-width: 750px) min(36vw, 400px), calc(100vw - 32px)`, listed in README.
+- Not acted on: the card's background colour and image height settings are overridden by the rows' rules, which the plan requires (no fill, 3:2); neither is set in the template.
+- No findings on selector scope (the home page's featured blog uses other classes), breakpoints, the `Gamma:` comment, the moved read-more's focus and link, dark tokens, the comment form or the 404 template.
 
 ## References
 - Design review: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-673a513-campaigns-templates/` (`PLAN.md` sections 3, 4 and 8; mock CSS in `mock/gen2.py` and `spec2-fix.json`, references only; approved option a in `mock/sheets2/blog2-*`, `article2-*`, `4042-*`).
