@@ -24,6 +24,12 @@ in-memory profile and Google usage statistics and CrUX lookups off. Their tools 
 with ToolSearch before the first call. If a server isn't listed, fall back to the scripts and say so in
 the report.
 
+A session and its helpers share one MCP browser of each kind: Playwright runs as one server for every
+session, giving each session its own isolated context, and Chrome DevTools starts one server per session.
+So a helper that navigates takes over the tab the session is using. Only one agent per session drives
+them, the main session unless it hands them to one helper; other helpers checking at the same time use
+the scripts, which launch their own browser for each run.
+
 Rules for every browser tool: open only your preview (the port it printed, `http://127.0.0.1:9293` by
 default), never Primary or a store domain directly; never submit orders, contact or newsletter forms;
 keep page loads about 1.5 s apart (section 5); close the page or browser when done. Only the preview
