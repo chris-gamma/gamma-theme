@@ -2956,3 +2956,55 @@ main[data-template^='404'] .section-content-wrapper > .text-block.rte {
 .password-footer .password-footer__button:not(:hover) {
   color: var(--gamma-color-ink);
 }
+
+/*
+  Gift card: the card image in a plate, the balance as a figure, the code in a framed field and
+  52 px buttons, wide enough for the French copy label on one line. The Apple Wallet badge keeps
+  Horizon's width.
+*/
+body.gift-card {
+  --buttons-max-width: min(22rem, 100%);
+}
+
+.gift-card .gift-card__image-wrapper:not(:has(.gift-card__image-generic)) {
+  border: 1px solid var(--gamma-color-frame);
+  border-block-start: var(--gamma-plate-edge) solid var(--gamma-color-coal);
+  border-radius: var(--gamma-radius-card);
+  background-color: var(--gamma-color-paper);
+}
+
+.gift-card .gift-card__price h2 {
+  font-family: var(--font-heading--family);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gift-card .gift-card__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: var(--margin-sm);
+  margin-inline: auto;
+  padding-inline: 16px;
+  border: 1px solid var(--gamma-color-control);
+  border-radius: var(--gamma-radius-card);
+  background-color: var(--gamma-color-paper);
+  color: var(--gamma-color-coal);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.gift-card .gift-card__buttons .button {
+  min-block-size: 52px;
+  padding-block: 0;
+  border-radius: var(--gamma-radius-card);
+}
+
+.gift-card .gift-card__buttons > a:not(.button) {
+  inline-size: min(16rem, 100%);
+}

@@ -1,6 +1,6 @@
 # Password and gift card pages on the revamp (T82)
 
-Status: ready
+Status: in review
 Repository: gamma-theme · Branch: `feature/revamp-password-gift-card` from current `dev`
 Verified against: `dev` at `673a513` (2026-12-17)
 Specs: `specs/design-language.md` (type roles, controls, Building the revamp)
@@ -45,7 +45,14 @@ AGENTS.md. Gamma-Dev only; no Primary operation. Never print the storefront pass
 4. Checks, after captures, compare; disable the test gift card; record results here (A3, A4).
 
 ## Progress
-Not started.
+Done; in review. Checks on the branch's final tree (see the final commit); evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-17-231d87e-password-gift-card/` (`before/`, `after/`, `compare.json`, `keyboard/`, `detect/`).
+- Drift since `673a513`: T41 and T81 don't touch these templates; T81's page-title rule is keyed on `data-template`, which the password layout's `main` lacks, so the password title joins that rule through `.password-main-content`.
+- Password (R1): title 36 px at 320–390 and 44 px at 1440 (page-title role, Oswald 500); sentence Ink `#55575c`; signup group 48 px, 1 px Control, 2 px radius, button joined (0 px gap, square corners, 16 px bold, Gamma Red); footer line and links Ink 14 px. The footer newsletter's rules now take `.password-main-content` too, so `templates/password.json` is unchanged.
+- Mock versus written requirement: the mock's title rule missed (`.section-password .h3` doesn't reach the `h1`), so `mock/shots2/password2-b-*` show the title at today's 32 px; built to R1 and Q85's page-title role (44 px at 1440). Reverting is one selector.
+- Gift card (R2): plate on the logo's wrapper (Paper, 1 px Frame, 3 px Coal top, 2 px radius); Horizon's generic card artwork keeps its own shape, no plate. Balance Oswald 500 tabular at Horizon's 48 px; code in a 44 px field, 1 px Control, 2 px radius, 18 px tabular; buttons 52 px, 2 px radius, one red primary (copy), the shop link secondary. Button column widened to 22rem so « Copier le code de la carte‑cadeau » fits one line from 390 px; the Apple Wallet badge kept at Horizon's 256 px. No edit inside `templates/gift_card.liquid`; README lists the selectors.
+- Test gift card (D2): not issued. The CLI login on Gamma-Dev has no `read_gift_cards` or `write_gift_cards` scope (`ACCESS_DENIED`), and no connector was available. The gift card was rendered instead through a throwaway, never-committed `templates/page.zz-gift.liquid` in the preview copies (`gift_card.liquid` with literal balance, code, QR identifier and wallet URL; `/pages/contact?view=zz-gift`). A2 on a real card stays open.
+- A1/A3/A4: 42 captures before and after (password at the eight widths, gift card at 320, 390, 768, 1440; both languages; 200% zoom; dark; print): no overflow or clipping, no text change in the 24 text captures, no light remnant in dark. Keyboard: Tab reaches the field (ring around the joined field), Subscribe, the Shopify link and « Accéder avec le mot de passe »; Enter opens the dialog with focus in the password field, Escape closes it; nothing submitted (only analytics POSTs). Copy code shows the success message and puts the code on the clipboard in both languages; print preview shows the card.
+- Detector on `/password` (390, 1280): Gamma Red button contrast (approved exception), Horizon's spring easing on `body` (upstream), and at 390 the footer's admin line flush to the viewport edge, which `dev` shows too (Horizon's `.password-footer` has no inline padding).
 
 ## Review
 Not reviewed.
