@@ -2933,3 +2933,9 @@ main[data-template^='article'] .blog-post-comments__form-moderated {
   font-size: var(--gamma-type-fine-size);
 }
 
+/* The not-found page's sentence is a lede in Ink, under its centred title. */
+main[data-template^='404'] .section-content-wrapper > .text-block.rte {
+  color: var(--gamma-color-ink);
+  font-size: var(--gamma-type-lede-size);
+  line-height: var(--gamma-type-lede-leading);
+}
