@@ -2,7 +2,7 @@
 
 Gamma-Dev is `gamma-dev-2318.myshopify.com` (shop ID 81927143660). Confirm the shop ID before any
 operation. Writes (products, collections, metaobjects, settings) need Chris's approval for the exact
-change; name new records `<feature>-fixture-*` and leave them in place for later checks.
+change once AGENTS.md's pre-launch allowance is gone, and are reported until then; name new records `<feature>-fixture-*` and leave them in place for later checks.
 
 ## What exists
 
@@ -10,7 +10,8 @@ Re-check before relying on it; other sessions change this store.
 
 - Campaigns: `g19-proof-*`, `g19v-*` (`g19v-weekend-rentals` has the only campaign rental groups),
   `s2-fixture-*` (states), `t5-fixture-*` (gift and offer kinds), `t5-worst-c1..8` (Draft, for worst-case
-  timing), `t33-fixture-preview` (paused, starts 2026-12-07; for the theme editor preview, with public,
+  timing), `t33-fixture-preview` (paused; its start, 2026-12-07, has passed, so set a later one to test a preview
+  ahead of the start; for the theme editor preview, with public,
   later-starting, unverified, stale-verified and Draft offers `t33-fixture-offer-*`), `t33-fixture-companion` (live; two gift offers whose groups
   share the companion collection `t33-fixture-companion`; tools in `t33-fixture-tools-a` and `-b`). Campaign pages are `/pages/promotions/<handle>`.
 - Product cards: `t8-fixture-swatches` (three colour swatches), `t8-fixture-localized-media`

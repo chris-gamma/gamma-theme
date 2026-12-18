@@ -40,7 +40,7 @@ handles the storefront password, so a browser tool never needs it.
 - `scripts/preview.sh start` confirms the store is Gamma-Dev, then runs `shopify theme dev` from this
   checkout on port 9293. Start a preview whenever a check needs one and stop it when the check no longer
   does; previews on Gamma-Dev, including their own unpublished themes, are authorized without asking
-  (AGENTS.md); writing store data isn't. Say which theme holds your files.
+  (AGENTS.md); writing store data is only while its pre-launch allowance lasts. Say which theme holds your files.
 - Several previews can run at once. Give each its own port with `PREVIEW_PORT=<port>` (9293–9299; pass the
   same value to `status` and `stop`, and point the scripts at it with the `BASE` environment variable, for example `BASE=http://127.0.0.1:<port>`; the scripts take no `--origin`). When the port
   is taken, the script names a free one. Previews that share a theme overwrite each other's files, so
@@ -213,11 +213,12 @@ use `wcag-accessibility` and the scripts. Use it for what a screenshot can't sho
 - Report each check as passed, failed, blocked or not run, with the decisive measurement. Say what
   wasn't covered (missing test data, the theme editor, other browsers). A screenshot doesn't prove
   interaction.
-- Firefox: Playwright's Firefox works through the cached `playwright` package
+- Firefox: use the `playwright-firefox` MCP server. Without it, Playwright's Firefox works through the cached `playwright` package
   (`ls ~/.npm/_npx/*/node_modules/playwright`); install its matching browser with that package's
   `cli.js install firefox` if it complains.
 
 ## Test data
 
-`fixtures.md` has the Gamma-Dev data that already exists and recipes for adding more. Every store write
-needs Chris's approval for that exact change.
+`fixtures.md` has the Gamma-Dev data that already exists and recipes for adding more. While
+AGENTS.md's pre-launch allowance is in force, make the store writes a check needs and report them; once it's
+gone, each needs Chris's approval for that exact change.

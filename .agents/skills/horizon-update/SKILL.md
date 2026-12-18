@@ -6,13 +6,14 @@ description: Update the theme to a new stable Shopify Horizon release - verify a
 # Horizon update
 
 `README.md` ("Updating Horizon") holds the background; this is the sequence, with the vendor-file and
-locale rules. The update is a `chore/horizon-<version>` branch; `main` mirrors the last pristine Horizon
-release and the `vendor/horizon-v<version>` tags mark each one.
+locale rules. The update is a `chore/horizon-<version>` branch; the `vendor/horizon-v<version>` tags mark
+each pristine Horizon release. `main` holds Gamma's releases, and a push to it releases to the live theme, so
+never move it to a Horizon commit.
 
 Two requests use it differently. "Evaluate" or "assess" a release is read-only: do step 1's verification and
 step 3's reading, then stop at the report. "Apply" or "update to" a release also runs steps 2 to 4. Tagging
-and merging need that explicit request to apply; moving `main` or publishing a ref is authorized separately
-(step 4).
+and merging need that explicit request to apply; pushing the vendor tag is authorized
+separately (step 4).
 
 ## 1. Pick and verify the release
 
@@ -99,7 +100,6 @@ git grep -n 'Gamma:' -- sections blocks snippets assets layout templates config
 - Update the README's version and known-warnings notes and the changelog in the merge's follow-up commit
   ("Update docs for Horizon <version>").
 - Record the update in the specs, then integrate with the `integrate` skill.
-- Moving `main` to the new release, and pushing `main` or the vendor tag, are separate authorizations
-  that a request to apply the update doesn't include. When Chris gives them, check that `main` is an
-  ancestor of the release commit and move it only by fast-forward (`git merge --ff-only
-  'vendor/horizon-v<version>^{commit}'` on `main`); stop and ask if it isn't.
+- Pushing the vendor tag needs Chris's separate approval: neither a request to apply the update nor
+  AGENTS.md's pre-launch allowance covers it.
+- The update reaches `main` and the live theme only through a release (the `release` skill).
