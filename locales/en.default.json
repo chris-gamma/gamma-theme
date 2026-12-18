@@ -341,13 +341,15 @@
       "missing_image": "Select a static map image. Without one, the map shows only once a customer turns on the interactive map."
     }
   },
+  "gamma_date": {
+    "first_day": "1"
+  },
   "gamma_promotion": {
     "dates": {
       "from_through": "From {{ start }} to {{ end }} inclusive",
       "through": "Until {{ end }} inclusive",
       "from": "Starting {{ start }}",
-      "on": "On {{ date }} only",
-      "first_day": "1"
+      "on": "On {{ date }} only"
     },
     "ended": "This promotion has ended.",
     "unavailable_heading": "This promotion isn’t available",

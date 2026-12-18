@@ -332,13 +332,15 @@
       "missing_image": "Sélectionnez une image de carte statique. Sans image, la carte ne s’affiche que lorsqu’un client active la carte interactive."
     }
   },
+  "gamma_date": {
+    "first_day": "1er"
+  },
   "gamma_promotion": {
     "dates": {
       "from_through": "Du {{ start }} au {{ end }} inclusivement",
       "through": "Jusqu’au {{ end }} inclusivement",
       "from": "À compter du {{ start }}",
-      "on": "Le {{ date }} seulement",
-      "first_day": "1er"
+      "on": "Le {{ date }} seulement"
     },
     "ended": "Cette promotion est terminée.",
     "unavailable_heading": "Cette promotion n’est pas offerte",
