@@ -36,8 +36,7 @@
                   <span class="blog-post-comment__author-name">{{- comment.author -}}</span>
                   <span>{{- 'blogs.article.comment_author_separator' | t -}}</span>
                   <span class="blog-post-comment__date">
-                    {%- # Gamma: French dates on the 1st read "1er". -%}
-                    {%- render 'gamma-date', date: comment.created_at, time_tag: true -%}
+                    {{- comment.created_at | time_tag: format: 'date' -}}
                   </span>
                 </div>
               </div>
