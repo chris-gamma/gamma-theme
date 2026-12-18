@@ -28,8 +28,7 @@
     "
   >
     {%- if block_settings.show_date -%}
-      {% # Gamma: French dates on the 1st read "1er". %}
-      <span>{%- render 'gamma-date', date: display_date, time_tag: true -%}</span>
+      <span>{{- display_date | time_tag: format: 'date' -}}</span>
     {%- endif -%}
 
     {%- if block_settings.show_date and block_settings.show_author -%}

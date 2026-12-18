@@ -14,17 +14,11 @@
   assign end_text = ''
 
   if start != blank
-    assign start = start | plus: 0
-    capture start_text
-      render 'gamma-date', date: start
-    endcapture
+    assign start_text = start | plus: 0 | date: format: 'date'
   endif
 
   if end != blank
-    assign end = end | plus: 0 | minus: 1
-    capture end_text
-      render 'gamma-date', date: end
-    endcapture
+    assign end_text = end | plus: 0 | minus: 1 | date: format: 'date'
   endif
 
   case mode
