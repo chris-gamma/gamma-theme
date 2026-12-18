@@ -1,6 +1,6 @@
 # Rentals menu from the rental site's categories (S12)
 
-Status: in review
+Status: done
 Repository: none. Store task on Gamma-Dev (`gamma-dev-2318.myshopify.com`): the Rentals item of the English main menu `main-menu` and the French `main-menu-fr`. Primary gets the same change in S10 with the revamp release. The record of the change (this plan's Progress, item 1 of [Store data and content for the revamp](specs/design-language.md#store-data-and-content-for-the-revamp), the roadmap row) is committed on `dev` as "Update development plan".
 Verified against: the rental site's REST API on 2026-12-07 (`/wp-json/wp/v2/collections`, the `gamma_product_cat` taxonomy: 48 English and 49 French terms); Gamma-Dev's Rentals panel as Chris saw it on 2026-12-07 (S09 in the feedback)
 Specs: `specs/design-language.md`: Store data and content for the revamp, item 1 (Main menu, the Rentals row); `specs/header-footer.md`: G30 requirement 12 (the rental panel's balancing once real groups exist)
@@ -11,7 +11,7 @@ Customers who open Rentals see the rental catalogue's real categories, and every
 ## Requirements
 1. **Structure (Q66).** The Rentals item holds the rental site's categories in two parts, in this order: first the six categories that have subcategories, each a group whose heading links to its category page and whose children are its subcategories; then the 22 categories without subcategories as single links. Within each part, and within each group, items are alphabetical in the menu's own language.
 2. **Labels.** The labels are the approved list below, not the site's own names. « Sablage au jet » is left out (Chris, 2026-12-07).
-3. **Links.** English items link to `https://www.locationgamma.com/gamma_product_cat/<English slug>/`, French items to `https://www.locationgamma.com/fr/gamma_product_cat/<French slug>/`. Each URL loads that category's page in that language. These addresses start with the rental site addresses in Theme settings, so the theme's new-tab rule and icons (T48, G30 requirement 9) apply without a code change.
+3. **Links.** English items link to `https://www.locationgamma.com/gamma_product_cat/<English slug>/?show=all`, French items to `https://www.locationgamma.com/fr/gamma_product_cat/<French slug>/?show=all`. Each URL loads that category's page in that language with all its products: without `?show=all` the rental site lists 12 and pages the rest. These addresses start with the rental site addresses in Theme settings, so the theme's new-tab rule and icons (T48, G30 requirement 9) apply without a code change.
 4. **The rest of the menu is unchanged**: the Rentals item's own label and link, the other five items, and the store-links menu.
 5. **Record before change.** The current Rentals subtree of both menus is read and saved (titles, URLs, order) before anything is changed, so it can be restored.
 
@@ -90,6 +90,7 @@ Evidence (the saved menus, read-backs and URL run) goes in `/home/chris/shopify/
 - D1: Mirror the site's two levels (Q66) rather than keep themed groups, so every heading has a real page; the theme already stacks consecutive childless categories as one short group (G30 requirement 12).
 - D2: Groups first, then single categories, each alphabetical in its own language, as Chris approved the list (2026-12-07). The French and English menus are separate (G03), so each can sort by its own labels.
 - D3: Labels are written for the menu in natural Quebec French and Canadian English, approved by Chris on 2026-12-07 with his changes (« Plateformes élévatrices », "Motorized carriers", no « Sablage au jet »).
+- D4: Category links end in `?show=all`, as the links before this change did, so customers see the whole category at once (Chris, 2026-12-18).
 
 ## Open decisions
 None.
@@ -123,10 +124,15 @@ Done on Gamma-Dev (shop 81927143660), 2026-12-07. Evidence in `/home/chris/shopi
   | 1280×800 | 881 px (top 144) | 849 px (top 144) |
   | 1440×900 | 881 px (top 144) | 849 px (top 144) |
 
+- Checked again on 2026-12-18 on `dev` at `a88970f`, after `?show=all` was added to the 96 category links (D4): both menus match the table and are otherwise identical, IDs included, to the read-back before that change; the store-links menu and the other five items are the same as in the copy saved on 2026-12-07; all 96 URLs return 200 with the right category; the panel (1024, 1280 and 1440 px) and the phone menu with touch (390 and 1024 px) show all 48 category links in both languages, in a new tab with the hidden new-tab text. Evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-18-a88970f-rental-menu/`.
 - A5: item 1 of the store data in `specs/design-language.md` now points at this plan's table.
 
 ## Review
-No review yet.
+Independent read-only review on 2026-12-18, against the saved evidence and a new read-back:
+- The new links had dropped the `?show=all` the old category links carried, so a category opened on 12 products (Concrete has 51). Fixed on Chris's decision (D4).
+- The store-links menu hadn't been compared. Read back: unchanged.
+- "Motorized carriers" opens a page the rental site titles "Earth Moving" (« Terrassement » in French). Not a defect: both pages list only motorized carriers.
+- The roadmap row still said ready. Corrected.
 
 ## References
 - Chris's feedback C08 and screenshot S09: `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-07-ea7c16b-feedback/gamma-theme-commentary-20261206.md`.
