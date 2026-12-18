@@ -113,7 +113,7 @@ The Chrome DevTools tools (the `chrome-devtools` and `debug-optimize-lcp` skills
   priority, and compare before and after under the same throttling (`emulate`).
 - `list_network_requests` confirms what `image-bytes.mjs` reports for one page: the requested widths,
   formats and the order resources load in.
-- Impeccable's `optimize` command is a source of front-end loading ideas (images, fonts, rendering). Treat
+- The `performance-and-web-vitals` skill is a source of front-end loading ideas (images, fonts, rendering). Treat
   it as a lens, not a measurement; a change counts only when a number before and after shows it.
 
 ## Report

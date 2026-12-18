@@ -52,8 +52,8 @@ git diff dev...<branch> -- .agents ':!.agents/plans' | grep -nE '^\+.*\b([GTQ][0
 - `npm run check:all` passes, with only the known Horizon warnings (`README.md` shows how to find them).
 - Storefront changes have rendered evidence (the `rendered-check` skill), and shared, user-facing or
   hard-to-reverse changes have had an independent review. Report anything not run.
-- A visual change also carries the results of the `design-review` skill's finishing steps (`polish`,
-  `harden` and the detector run, or the second `critique` for a shared component), with approved
+- A visual change also carries the results of the `design-review` skill's finishing steps
+  (`finish.md` with its detector run and `harden.md`, or the second critique for a shared component), with approved
   exceptions named, or says they weren't run. Accessibility claims rest on the Chrome DevTools checks in
   `rendered-check`, not only on Theme Check.
 - For an independent review of the diff, the `review-change` skill and `repowise:change-review` fit; a

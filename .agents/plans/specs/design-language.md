@@ -87,7 +87,7 @@ These rules apply to every revamp row.
   6. In the theme editor, each new setting and block saves and reloads, sections can be added, removed and reordered, and the preview doesn't break. This needs Chris's sign-in and is reported as not run until he has checked it.
   7. With the `performance-check` skill, against the `927b82d` baseline: Liquid render medians for the affected templates, and Chrome DevTools traces at 4× and 6× CPU throttling on the home page, a collection, a product page and the cart (LCP, CLS, INP and long tasks). No template is slower beyond run-to-run noise, and the status row and header add no layout shift.
   8. `npm run check:all` reports only the known Horizon warnings (`README.md` shows how to find them for the installed Shopify CLI), with type checking, unit tests and whitespace passing.
-  9. Impeccable's `polish`, `harden` and detector run once on the result, on saved snapshots because the live preview never goes network-idle; findings are fixed or recorded with a reason.
+  9. The `finish.md` and `harden.md` checks of the `design-and-proof` skill, and the design detector, run once on the result, on saved snapshots because the live preview never goes network-idle; findings are fixed or recorded with a reason.
   10. Before-and-after evidence is kept in the design-review folder, and `README.md` lists the branch's Horizon dependencies.
 
 ## Completing the revamp
