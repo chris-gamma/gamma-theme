@@ -12,33 +12,29 @@ review; new designs and departures do.
 
 Design tools, all user-level skills (if one isn't listed, carry on without it and say so):
 
-- `impeccable`: design critique, technical audit and refinement commands, and a mechanical detector for
-  design anti-patterns. How to use it here is in the next section.
+- `design-and-proof`: its references cover the critique, the technical audit, refining one quality, wording, motion,
+  hardening, the last pass and the design detector. How to use them here is in the next section.
 - The design-principle skills, as lenses by surface (table below).
-- `rendered-check` for captures and interaction; `design-and-proof` for substantial visual work where
-  real viewing size, crops or localization could change the decision.
+- `rendered-check` for captures and interaction.
 
-## Using Impeccable here
+## Using design-and-proof here
 
-- `PRODUCT.md` and `DESIGN.md` exist and are its context: the customers and the product, and the visual system as
-  built (its sidecar is `.impeccable/design.json`). The brief is the feature's section of the plan, the visual design
-  language, the AGENTS.md brand rules and `assets/gamma-branding.css`; treat it as pinned, which Impeccable honours
-  over its own taste. The visual design language and the brand rules win where either file disagrees.
-- Don't run `init`, `shape` or `extract`: they write product, design or brief files into the repository. Run `document`
-  only to refresh `DESIGN.md` and its sidecar after a change to the visual design language, taking every value from the
-  theme. Its scoped commands (`critique`, `audit`, `polish`, `harden`, `adapt`, `layout`, `typeset`, `colorize`,
-  `bolder`, `quieter`, `distill`) work on existing code.
-- Don't persist its output: skip `critique-storage`, `audit-storage write` and `critique-storage close`,
-  and don't run `live`, `hooks on` or `pin`. Keep each report in the evidence folder instead.
-- Its findings are advice. Gamma Red's contrast exception, the Brand badges, Horizon's structure (equal
-  product cards, for one) and the plan's decisions win over its generic rules and detector hits. Note the
-  deviation and why in the review plan; don't "fix" an approved choice.
-- `critique` starts two isolated helpers (a design review and a detector and browser pass); count them
-  against the helper limit and use it where it pays: a new design, a shared component, the final review of
-  a consequential visual change. Use `audit` and the detector alone for routine checks.
-- No design hook is installed, so run the detector yourself, once on finished UI, not while choosing a
-  direction: `npx impeccable detect --json <file>` for Liquid and HTML sources, and for rendered pages the
-  `--cdp` scan in `rendered-check` (section 4). Its own URL scan times out on this storefront.
+- Its context is the feature's section of the plan, the visual design language, the AGENTS.md brand rules and
+  `assets/gamma-branding.css`, with `PRODUCT.md` (the customers and the product) and `DESIGN.md` (the visual system as
+  built; its sidecar is `.impeccable/design.json`). The visual design language and the brand rules win where
+  `PRODUCT.md` or `DESIGN.md` disagrees.
+- `DESIGN.md` and its sidecar are refreshed only after a change to the visual design language, with every value taken
+  from the theme (the skill's `design-system.md`).
+- Findings are advice. Gamma Red's contrast exception, the Brand badges, Horizon's structure (equal product cards, for
+  one) and the plan's decisions win over the references' general rules and the detector's hits. Note the deviation and
+  why in the review plan; don't "fix" an approved choice.
+- The `design-critic` agent gives an independent view. Use it where it pays, and count it against the helper limit: a
+  new design, a shared component, the final review of a consequential visual change. The audit and the detector are
+  enough for routine checks.
+- Run the detector once on finished UI, not while choosing a direction. The skill's `detector.md` names the command:
+  Liquid and HTML sources are scanned as files, and rendered pages with the `--cdp` scan in `rendered-check`
+  (section 4). Its own URL scan times out on this storefront.
+- Reports go in the evidence folder, not the repository.
 
 Pick lenses by what the change touches; they inform the options and the review, and aren't a checklist:
 
@@ -70,8 +66,8 @@ Pick lenses by what the change touches; they inform the options and the review, 
 - Measure what the decision depends on with `info` functions: sizes, ratios, type sizes and weights,
   spacing, colours, how many lines titles take, how rows align. Note real-content edge cases: long
   French text, missing images, sale and availability badges together, empty states.
-- Run `impeccable critique` on the surface (the source file and the preview URL) and, for technical
-  quality, `audit`. Sort what they report into real problems, approved exceptions and noise, and keep that
+- Critique the surface as `critique.md` describes, from the source file and the preview, and audit its technical
+  quality with `audit.md`. Sort the findings into real problems, approved exceptions and noise, and keep that
   sort in the evidence folder; the real problems feed the options.
 - Product images on Gamma-Dev are mostly identical illustrations; judge image treatments on real photo
   shapes (the rental catalogue's images, or test products built from them).
@@ -80,10 +76,9 @@ Pick lenses by what the change touches; they inform the options and the review, 
 
 - Two or three genuinely different directions, each with its tradeoffs (brand fit, legibility, how it
   survives the edge cases, cost in Horizon overrides, performance). One is recommended.
-- Get the directions from different lenses rather than three tweaks of one idea: read the relevant
-  Impeccable reference (`layout`, `typeset`, `colorize`, `bolder`, `quieter`, `distill`, under the skill's
-  `reference/` folder) and the principle skills from the table above, then express each direction as CSS or
-  JS for a mock-up.
+- Get the directions from different lenses rather than three tweaks of one idea: read `new-design.md`, the
+  row of `refine.md` that fits (layout, type, colour, bolder, quieter, simpler, more character) and the
+  principle skills from the table above, then express each direction as CSS or JS for a mock-up.
 - Mock them up on real pages with `scripts/mock.mjs`: each variant injects CSS or JS into the live page,
   so the theme doesn't change. Cover both languages and at least 1440 and 390 px, the edge cases, and
   hover or focus where it matters (`hover` in the variant).
@@ -115,14 +110,14 @@ Don't implement a new direction before he approves it.
 ## 5. After approval
 
 - Build it on the feature branch in small commits; keep Horizon's markup and settings where possible and
-  mark changes inside Horizon files with `Gamma:`. Read Impeccable's `reference/craft-floor.md` before the
-  first UI edit: its checks (contrast, spacing, type, states, browser surfaces) and its refusals apply
-  unless the approved direction or a brand rule says otherwise.
+  mark changes inside Horizon files with `Gamma:`. Read `finish.md` before the first
+  UI edit: its checks (contrast, spacing, type, states, what the browser draws) and its habits to question
+  apply unless the approved direction or a brand rule says otherwise.
 - Capture `<evidence>/after/` with the same jobs as the baseline and compare. Check interaction (hover,
   focus, keyboard, reduced motion) with real input, and contrast against the brand rules. Use the
   Chrome DevTools checks in `rendered-check` for the accessibility tree, focus order and tap targets.
-- Finish with `impeccable polish`, and `harden` for long French text, empty and error states; run the
-  detector once on the result. For a shared or consequential change, a second `critique` against the
-  baseline's is the independent review.
+- Finish with `finish.md`, which includes running the detector once on the result, and `harden.md` for long
+  French text, empty and error states. For a shared or consequential change, a second critique by the
+  `design-critic` agent, compared with the baseline's, is the independent review.
 - Record the approved decisions in the feature's spec (its design decisions) and the decisions log
   (`.agents/plans/decisions.md`), then integrate with the `integrate` skill.
