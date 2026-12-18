@@ -65,7 +65,7 @@ Each feature must support keyboard use, visible focus, semantic structure, acces
 
 Feature appearance requirements define the intended placement, content hierarchy and visual treatment. Use native editor controls for supported layout choices and let merchants reorder configurable blocks. Exact dimensions, spacing and breakpoints remain design choices where no value is established; validate them with real content in both languages rather than treating an illustrative size as a fixed requirement.
 
-Check representative widths of 320, 375, 768 and 1440 pixels, 200% text/zoom scenarios and reflow where relevant. These are verification cases, not a prescribed breakpoint system. Include touch interactions and available Safari, Chromium and Firefox coverage for affected behavior.
+Check representative widths of 320, 390, 768 and 1440 pixels, 200% text/zoom scenarios and reflow where relevant. These are verification cases, not a prescribed breakpoint system. Include touch interactions and available Safari, Chromium and Firefox coverage for affected behavior.
 
 Measure affected pages against the native theme using comparable data and conditions. Keep initial content useful, load enhancements only where needed, and bound third-party requests. Agree measurable performance budgets from representative fixtures before accepting expensive scans or integrations; do not invent a catalog-size limit or performance guarantee without evidence.
 
@@ -75,7 +75,7 @@ Use supported Shopify app integrations and native services where appropriate. Ex
 
 Store operations, pushes, integration into `dev` and releases follow `AGENTS.md`: "Store access" and "Branches and commits", with its pre-launch allowance until the soft launch. Before any store operation, verify the store identity, theme ID and actual role; names such as `dev` are not identity or safety evidence.
 
-The SCS campaign administration app (G22) is, with the WordPress rental catalogue, one of Gamma's two self-operated services. It runs on the existing VPS that hosts the WordPress rental catalogue, isolated from WordPress, and must never be a runtime dependency of the storefront, cart or checkout: published campaigns, notices, prices and discounts are Shopify data. Its deployment and server configuration on the VPS need Chris's approval, which the pre-launch allowance doesn't cover; its store installation and scopes are store operations like any other.
+The SCS campaign administration app (G22) is, with the WordPress rental catalogue, one of Gamma's two self-operated services. Its host is chosen and run as its own repository's plans and `AGENTS.md` say (`gamma-campaign-manager`, D-A106), apart from WordPress, and it must never be a runtime dependency of the storefront, cart or checkout: published campaigns, notices, prices and discounts are Shopify data. Approvals for deploying and configuring it are in that `AGENTS.md`; its store installation and scopes are store operations like any other.
 
 ## Implementation approach
 
@@ -114,7 +114,7 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 3. Products and purchasing | [G10](products.md#g10--localized-media-and-product-video) | Localized media and product video | P1 | G03; G02 for content | Implemented |
 | 3. Products and purchasing | [G11](products.md#g11--cart-experience) | Cart experience | P1 | G04, G06, G08 | Implemented |
 | 3. Products and purchasing | [G12](products.md#g12--collection-layouts-and-filters) | Collection layouts and filters | P1 | G03, G04, G06, G08, G09, G10 | Implemented |
-| 3. Products and purchasing | [G39](products.md#g39--typed-specifications-and-filters) | Typed specifications and filters | P1 | G02, G07, G09, G12 | Planned (T56) |
+| 3. Products and purchasing | [G39](products.md#g39--typed-specifications-and-filters) | Typed specifications and filters | P1 | G02, G07, G09, G12 | Implemented (T56) |
 | 4. Search and rental discovery | [G13](search-rental.md#g13--home-search-entry) | Home search entry | P1 | G03, G06 | Implemented |
 | 4. Search and rental discovery | [G14](search-rental.md#g14--rental-search-integration) | Rental search integration | P1 | G02, G05, G13 | Implemented |
 | 5. Business content and location | [G15](business-content.md#g15--home-footer-and-information-pages) | Home, footer and information pages | P2 | G02, G03, G04, G07, G09, G10, G13 | Implemented |
@@ -130,15 +130,15 @@ Priorities are P0 for shared prerequisites, P1 for purchasing/browsing/discovery
 | 7. Storefront design language | [G26](storefront-pages.md#g26--collections-search-and-the-collection-list) | Collections, search and the collection list | P3 | G12, G14, G25 | Implemented; revamp integrated (T36) |
 | 7. Storefront design language | [G27](storefront-pages.md#g27--product-page) | Product page | P3 | G07, G08, G09, G10, G20, G25 | Implemented; revamp integrated (T38) |
 | 7. Storefront design language | [G28](storefront-pages.md#g28--cart) | Cart | P3 | G11, G20, G25 | Implemented; revamp integrated (T39) |
-| 7. Storefront design language | [G29](storefront-pages.md#g29--home-page) | Home page | P3 | G13, G15, G19, G25, G36, G37 | Implemented; revamp planned (T37) |
-| 7. Storefront design language | [G30](header-footer.md#g30--header-mega-menu-and-footer) | Header, mega menu and footer | P3 | G03, G04, G05, G13, G15, G16, G17, G25, G33–G35, G38 | Implemented; header revamp integrated (T35), its fixes T43, T44, T47–T49 and T57; footer revamp planned (T40) |
-| 7. Storefront design language | [G31](storefront-pages.md#g31--business-information-pages) | Business-information pages | P3 | G15, G16, G17, G25, G38 | Implemented; revamp planned (T54) |
-| 7. Storefront design language | [G33](header-footer.md#g33--store-status-row) | Store status row | P3 | G03, G16, G25 | Planned (T35) |
-| 7. Storefront design language | [G34](header-footer.md#g34--store-links-menu) | Store-links menu | P3 | G03 | Planned (T35) |
-| 7. Storefront design language | [G35](header-footer.md#g35--phone-menu) | Phone menu | P3 | G03, G25, G34 | Planned (T35) |
-| 7. Storefront design language | [G36](storefront-pages.md#g36--home-doors) | Home doors | P3 | G15, G25 | Planned (T52) |
-| 7. Storefront design language | [G37](storefront-pages.md#g37--ad-band) | Ad band | P3 | G19, G25 | Planned (T53) |
-| 7. Storefront design language | [G38](header-footer.md#g38--hours-table) | Hours table | P3 | G16, G25 | Planned (T40) |
+| 7. Storefront design language | [G29](storefront-pages.md#g29--home-page) | Home page | P3 | G13, G15, G19, G25, G36, G37 | Implemented; revamp integrated (T37) |
+| 7. Storefront design language | [G30](header-footer.md#g30--header-mega-menu-and-footer) | Header, mega menu and footer | P3 | G03, G04, G05, G13, G15, G16, G17, G25, G33–G35, G38 | Implemented; header revamp integrated (T35), its fixes T43, T44, T47–T49 and T57; footer revamp integrated (T40) |
+| 7. Storefront design language | [G31](storefront-pages.md#g31--business-information-pages) | Business-information pages | P3 | G15, G16, G17, G25, G38 | Implemented; revamp integrated (T54) |
+| 7. Storefront design language | [G33](header-footer.md#g33--store-status-row) | Store status row | P3 | G03, G16, G25 | Implemented (T35) |
+| 7. Storefront design language | [G34](header-footer.md#g34--store-links-menu) | Store-links menu | P3 | G03 | Implemented (T35) |
+| 7. Storefront design language | [G35](header-footer.md#g35--phone-menu) | Phone menu | P3 | G03, G25, G34 | Implemented (T35) |
+| 7. Storefront design language | [G36](storefront-pages.md#g36--home-doors) | Home doors | P3 | G15, G25 | Implemented (T52) |
+| 7. Storefront design language | [G37](storefront-pages.md#g37--ad-band) | Ad band | P3 | G19, G25 | Implemented (T53) |
+| 7. Storefront design language | [G38](header-footer.md#g38--hours-table) | Hours table | P3 | G16, G25 | Implemented (T40) |
 | 7. Storefront design language | [G40](storefront-pages.md#g40--brands-page) | Brands page | P3 | G12, G25, G31, G36, G39, G41 | Implemented (T68) |
 | 7. Storefront design language | [G41](storefront-pages.md#g41--partner-brands-band) | Partner brands band | P3 | G25 | Implemented (T67) |
 | 7. Storefront design language | [G42](design-language.md#g42--dark-appearance) | Dark appearance | P3 | G25, G33, G35 | Integrated, on (T73, T74) |

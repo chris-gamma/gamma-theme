@@ -1,6 +1,6 @@
 # Location Gamma theme roadmap
 
-Location Gamma's Shopify storefront, a customized Horizon theme in French and English, for a soft launch in February 2027 and a grand opening in April 2027. The storefront's features, the campaign pages and the revamp's foundation, header and collections are integrated into `dev`; the rest of the revamp, the final storefront acceptance and the launch guards remain. Features and their acceptance criteria are in the [specs](specs/overview.md), and questions and decisions in the [decisions log](decisions.md).
+Location Gamma's Shopify storefront, a customized Horizon theme in French and English, for a soft launch in February 2027 and a grand opening in April 2027. The storefront's features, the campaign pages and the revamp are integrated into `dev`; the final storefront acceptance and the launch guards remain. Features and their acceptance criteria are in the [specs](specs/overview.md), and questions and decisions in the [decisions log](decisions.md).
 
 ## Order of work
 The theme track (this repository), one row per branch: the integrated rows by the date they were integrated, then the rest one branch at a time, in the order they'll be made. Status is planned (no plan yet), draft, ready, in review, done (with the merge commit) or not needed, followed by the row's own notes; Launch keeps each row's placement and dates. Scope is one line; the plan holds the rest.
