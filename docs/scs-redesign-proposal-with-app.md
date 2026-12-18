@@ -1,12 +1,12 @@
 # Sales Campaign System — selected architecture (custom app)
 
-Location Gamma · revised 2026-11-28 · the app's planning has moved to the app repository, `gamma-campaign-manager`: its `docs/plan.md` and the specifications beside it are now the source for everything the app does (architecture, data store, scheduling, financial orchestration, admin screens, hosting and operations), and for the full definition specification (`docs/data-contract.md` and `app/contract/g18.ts`). This document keeps the system summary and the storefront side: requirements and manufacturer evidence, the theme contract the G18 snippets implement, gift qualification and wording, lifecycle presentation, theme integration, and the theme's proofs and risks. On Gamma-Dev, `brand`, the four SCS definitions and test campaigns exist (set up in Admin on 2026-11-09). Storefront presentation follows the visual design language defined in the [development plan](../.agents/plans/specs/design-language.md#visual-design-language); section 12 summarises what it means for the SCS.
+Location Gamma · revised 2026-11-28 · the app's planning has moved to the app repository, `gamma-campaign-manager`: its roadmap, plans and specifications in `.agents/plans/` are now the source for everything the app does (architecture, data store, scheduling, financial orchestration, admin screens, hosting and operations), and for the full definition specification (`.agents/plans/specs/data-contract.md` and `app/contract/g18.ts`). This document keeps the system summary and the storefront side: requirements and manufacturer evidence, the theme contract the G18 snippets implement, gift qualification and wording, lifecycle presentation, theme integration, and the theme's proofs and risks. On Gamma-Dev, `brand`, the four SCS definitions and test campaigns exist (set up in Admin on 2026-11-09). Storefront presentation follows the visual design language defined in the [development plan](../.agents/plans/specs/design-language.md#visual-design-language); section 12 summarises what it means for the SCS.
 
 This document describes the selected architecture for the Sales Campaign System (SCS): a purpose-built custom Shopify app, self-hosted on the VPS that already serves the WordPress rental catalogue, administering campaign content and Shopify-native financial promotions for a Liquid storefront that never depends on the app at runtime. It incorporates the decisions approved on 2026-11-08 (section 2) and supersedes this document's earlier recommendations, which assumed managed hosting, PostgreSQL, automatic free-gift cart insertion and a phased no-app launch. The companion [no-app proposal](scs-redesign-proposal-no-app.md) remains as a read-only comparison and emergency fallback reference; it is not the selected design.
 
 **Evidence base.** Repository and Git history (`AGENTS.md`, `README.md`, `docs/development-plan.md`, the current theme's cart, availability, product, collection and localization code), the prototype theme and `sales-campaign-manager` app, the `location-gamma-audit` reports, the supplied STIHL and ECHO dealer documents, read-only Admin GraphQL queries against `location-gamma.myshopify.com`, public HTTP and REST requests to the rental site, Shopify Dev MCP and help.shopify.com, Prisma documentation, Quebec Office de la protection du consommateur (OPC) guidance and Canadian manufacturer sources. Nothing was changed in the repository, Shopify, WordPress, the VPS or Git.
 
-**The app repository.** It is checked out beside this one (`/home/chris/shopify/gamma-campaign-manager`) and has no remote yet, so this document names its files instead of linking them. Where the two disagree about the app, the app's plan wins; a change to the data contract is a coordinated release recorded in both repositories.
+**The app repository.** It is checked out beside this one (`/home/chris/shopify/gamma-campaign-manager`) and this document names its files instead of linking them. Where the two disagree about the app, the app's plan wins; a change to the data contract is a coordinated release recorded in both repositories.
 
 **Labels.** **Verified**: confirmed against a cited source, the store or a public response. **Inference**: reasoned from verified facts. **Recommendation**: a design choice. **Unverified**: needs the named proof of concept (POC), server check or business/legal confirmation.
 
@@ -28,12 +28,12 @@ This document describes the selected architecture for the Sales Campaign System 
 | Decision | Consequence in this design |
 | --- | --- |
 | **A. Build the app** for Location Gamma only (not App Store) | Custom app; part of the launch implementation. A manual Shopify Admin fallback exists only for emergencies or a genuine launch blocker |
-| **B. Self-host on the existing VPS** | One systemd service and nginx server block, with a local SQLite database (2026-11-28; MariaDB was preferred until then), subject to the server checklist in the app repository's `docs/operations.md` |
+| **B. Self-host on the existing VPS** | One systemd service and nginx server block, with a local SQLite database (2026-11-28; MariaDB was preferred until then), subject to the host requirements in the app repository's `.agents/plans/specs/architecture.md` (Hosting) |
 | **C. Dealer-fulfilled free gifts** | No cart insertion, no Buy X Get Y (BXGY) for gifts, no reward lines, no client reconciliation, no artificial pricing |
 | **D. Gift backorder notices** | Line-specific notices in both languages; no promised dates, separate shipping or immediate availability |
 | **E. Strict app scope** | Table below; enforced also by the app's access scopes (no order, customer or fulfillment scopes) |
 
-The app's scope, what it manages and what it never does, is in the app repository's `docs/plan.md` (Scope). In short, it administers campaign content, translations, scheduling and Shopify-native prices and discounts, and never touches carts, orders, fulfilment, customers, inventory or checkout. A dealer-fulfilled gift is a first-class promotional offer in the SCS; its fulfilment is a merchant operation outside the app (section 9).
+The app's scope, what it manages and what it never does, is in the app repository's `.agents/plans/specs/overview.md` (Scope). In short, it administers campaign content, translations, scheduling and Shopify-native prices and discounts, and never touches carts, orders, fulfilment, customers, inventory or checkout. A dealer-fulfilled gift is a first-class promotional offer in the SCS; its fulfilment is a merchant operation outside the app (section 9).
 
 Shopify plan: **Grow**; Plus is not an option.
 
@@ -85,7 +85,7 @@ Ordered multi-offer pages; tiered rewards by model group; multiple gifts from on
 
 ## 4. Platform capabilities and Grow limits
 
-The capabilities the app relies on (Admin API discounts and the automatic-discount budget, scheduled price changes, price lists, bundles, embedded-app authentication and tokens, metafields on discounts, webhooks, the API support window, Prisma and SQLite) are in the app repository's `docs/architecture.md` (Platform facts). These are the ones that shape the storefront:
+The capabilities the app relies on (Admin API discounts and the automatic-discount budget, scheduled price changes, price lists, bundles, embedded-app authentication and tokens, metafields on discounts, webhooks, the API support window, Prisma and SQLite) are in the app repository's `.agents/plans/specs/architecture.md` (Platform facts). These are the ones that shape the storefront:
 
 | Capability | Classification | Evidence and consequence |
 | --- | --- | --- |
@@ -124,7 +124,7 @@ The capabilities the app relies on (Admin API discounts and the automatic-discou
   WordPress rental pages: link destinations only
 ```
 
-Who writes and reads each piece of data, and the app's components, are in the app repository's `docs/architecture.md` (Overview). For the theme: campaign content, eligibility collections and their `promotion.promotions` back-links, `enforcement_verified_at`, translations and rental cards are Shopify data written by the app (or by staff in the emergency fallback). The theme reads them and never calls the app.
+Who writes and reads each piece of data, and the app's components, are in the app repository's `.agents/plans/specs/architecture.md` (Overview). For the theme: campaign content, eligibility collections and their `promotion.promotions` back-links, `enforcement_verified_at`, translations and rental cards are Shopify data written by the app (or by staff in the emergency fallback). The theme reads them and never calls the app.
 
 **Failure isolation (verified design property).** Published campaigns, notices, prices and discounts are Shopify data; the storefront and checkout keep working if the app, its database or the whole VPS is down. Only editing, scheduled price changes and drift detection pause, and they catch up on restart.
 
@@ -132,7 +132,7 @@ Who writes and reads each piece of data, and the app's components, are in the ap
 
 ## 6. Data model and theme contract
 
-Pinned for G18 on 2026-11-08 (`feature/scs-data-contract`) and implemented by the theme's G18 snippets. Since 2026-11-28 the definition specification lives in the app repository: `docs/data-contract.md` and its machine-readable form, `app/contract/g18.ts`, give every key, type, bound, default, stored choice and enforcement rule of the four SCS definitions, the shared `brand` definition, the collection metafields and the app-owned metafields. This section keeps the rules the theme applies to them. **Provisional** marks behaviour that a Gamma-Dev proof (section 19) can still change; such a change is a coordinated theme and app release.
+Pinned for G18 on 2026-11-08 (`feature/scs-data-contract`) and implemented by the theme's G18 snippets. Since 2026-11-28 the definition specification lives in the app repository: `.agents/plans/specs/data-contract.md` and its machine-readable form, `app/contract/g18.ts`, give every key, type, bound, default, stored choice and enforcement rule of the four SCS definitions, the shared `brand` definition, the collection metafields and the app-owned metafields. This section keeps the rules the theme applies to them. **Provisional** marks behaviour that a Gamma-Dev proof (section 19) can still change; such a change is a coordinated theme and app release.
 
 ### Principles
 
@@ -149,7 +149,7 @@ Pinned for G18 on 2026-11-08 (`feature/scs-data-contract`) and implemented by th
 
 ### Definitions
 
-The app repository's `docs/data-contract.md` specifies `promotion`, `promotion_offer`, `promotion_group` and `rental_item`, the shared `brand` definition, the collection metafields `promotion.promotions` (max 5, the lookup's back-link) and `seo.hidden` (on app-built eligibility collections, which stay published to the Online Store), and the app-owned `$app:scs` metafields. Limits the theme depends on: 12 offers per campaign, 8 groups per offer, 12 group references across a campaign's offers (app-validated; the lookups suppress a campaign above it), 50 variants per group, 3 rewards and 24 rental items per group.
+The app repository's `.agents/plans/specs/data-contract.md` specifies `promotion`, `promotion_offer`, `promotion_group` and `rental_item`, the shared `brand` definition, the collection metafields `promotion.promotions` (max 5, the lookup's back-link) and `seo.hidden` (on app-built eligibility collections, which stay published to the Online Store), and the app-owned `$app:scs` metafields. Limits the theme depends on: 12 offers per campaign, 8 groups per offer, 12 group references across a campaign's offers (app-validated; the lookups suppress a campaign above it), 50 variants per group, 3 rewards and 24 rental items per group.
 
 **Why reward product references are optional.** A referenced variant gives an image, a link, an automatically translated product title and an exact SKU for staff. But a gift can be a promotion-only item (Wood-Pro kit packs, harnesses) that isn't sold online, or a sold-out battery. The theme therefore always displays `reward_label`, adds the image and link only when the referenced product is published, and **never** makes the gift notice depend on the reward's purchasability or stock. Gift supply is expressed only through `gift_supply`.
 
@@ -291,13 +291,13 @@ G11 already tells customers that a cart with delayed items ships together once e
 
 ## 9. Staff gift workflow (outside the app)
 
-The app has no order scopes, and cart notices, line properties and cart attributes can't prove entitlement; the order's actual line items, quantities and timestamp can. Staff therefore identify, record and fulfil gifts on orders with native Shopify tools: the app's read-only gift reference, the optional Flow `gift-review` tag (adopted if P-FLOW passes), order tags and timeline notes, order editing within its limits, and saved order views. The procedure is in the app repository's `docs/operations.md` (Staff gift procedure). The storefront's part is the wording in section 8; G21 in the development plan holds the acceptance criteria.
+The app has no order scopes, and cart notices, line properties and cart attributes can't prove entitlement; the order's actual line items, quantities and timestamp can. Staff therefore identify, record and fulfil gifts on orders with native Shopify tools: the app's read-only gift reference, the optional Flow `gift-review` tag (adopted if P-FLOW passes), order tags and timeline notes, order editing within its limits, and saved order views. The procedure was last written at `0c94b04` in the app repository (`docs/operations.md`) and hasn't been kept there since 2026-11-30 (Q86 in the [decisions log](../.agents/plans/decisions.md)). The storefront's part is the wording in section 8; G21 in the development plan holds the acceptance criteria.
 
 ---
 
 ## 10. Shopify-native financial promotions
 
-The app configures, creates, verifies, schedules and reconciles the financial resources. Its rules are in the app repository's `docs/domain-rules.md` (Financial classes, Price plans, MAP rules, Boundary touches) and `docs/architecture.md` (Scheduler, Reconcile). The storefront relies on these:
+The app configures, creates, verifies, schedules and reconciles the financial resources. Its rules are in the app repository's `.agents/plans/specs/domain-rules.md` (Financial classes, Price plans, MAP rules, Boundary touches) and `.agents/plans/specs/architecture.md` (Scheduler, Reconcile). The storefront relies on these:
 
 - **Verification gate.** The app clears `enforcement_verified_at` before it changes any enforcement input (targets, value, dates, codes, prices) and writes it again only after a successful read-back at or after the offer's effective start, so the theme never shows a claim verified against old inputs.
 - **Order.** The benefit exists before it's claimed, and the claim is hidden before the benefit is removed. Activation: enforcement, read-back, then the claim. Pause or early end: the claim is hidden, the app waits the claim margin, then removes enforcement and restores prices.
@@ -323,7 +323,7 @@ Per-order discount caps aren't used: basic discounts have no per-order cap in Ad
 - **Dates:** inclusive start, exclusive end, absolute instants, authored in the store time zone (America/New_York); the displayed end is `ends_at` minus one second ("through November 20").
 - **Claim margin:** financial claims hide 1,800 seconds before the offer's effective end (`CLAIM_MARGIN_SECONDS`, a contract constant since 2026-11-28, changed only by a coordinated release); a financial offer without a finite effective end is held; gift notices end at the effective end. The G18 offer snippet reports the instant as `hide_at`.
 - **Cached pages:** time-limited elements carry `data-gamma-hide-at` with that instant; a small script hides them then. G19 and G20 each implement this for their own surfaces. Shopify's next render is authoritative.
-- **App scheduling and recovery:** the app's scheduler, persisted plans, reconcile and Health are in the app repository's `docs/architecture.md`. While the app is down, the storefront keeps rendering from Shopify data, and the app catches up when it returns.
+- **App scheduling and recovery:** the app's scheduler, persisted plans, reconcile and Health are in the app repository's `.agents/plans/specs/architecture.md`. While the app is down, the storefront keeps rendering from Shopify data, and the app catches up when it returns.
 - **Enumeration:** the index loops `metaobjects.promotion.values` within `paginate … by 250` and reads campaign-level fields only (section 6, Lookup budget); archival keeps published counts far lower; Health warns at 200.
 
 ---
@@ -371,7 +371,7 @@ G07 variant updates; G08 notice styling and order of messages; G09 block positio
 
 ## 13. Admin experience
 
-The app's screens, journeys and content guidance are in the app repository's `docs/admin-experience.md`. The guidance that shapes storefront content: artwork in 16:9 or 3:2 for each language, with a named top-left keep-clear zone for the sponsor badge; offer labels short enough for a chip and titles led by the benefit; a preview of the index card and hero in both languages; and publication blocked when a rental item lacks a valid rental-catalogue address in either language or the campaign's Brand isn't Active. A Brand's colour appears in the app only as a reference swatch. Preview uses Plan B (Active + `paused`, the full page rendered only in theme design mode); the theme's design-mode rendering is a G19 change still to be agreed and built (the app plan's Q-A05).
+The app's screens, journeys and content guidance are in the app repository's `.agents/plans/specs/admin-experience.md`. The guidance that shapes storefront content: artwork in 16:9 or 3:2 for each language, with a named top-left keep-clear zone for the sponsor badge; offer labels short enough for a chip and titles led by the benefit; a preview of the index card and hero in both languages; and publication blocked when a rental item lacks a valid rental-catalogue address in either language or the campaign's Brand isn't Active. A Brand's colour appears in the app only as a reference swatch. Preview uses Plan B (Active + `paused`, the full page rendered only in theme design mode); the theme's design-mode rendering is a G19 change still to be agreed and built (the app plan's Q-A05).
 
 ---
 
@@ -379,7 +379,7 @@ The app's screens, journeys and content guidance are in the app repository's `do
 
 Product-free campaigns are promotions with no groups or with rental groups. Weekend and holiday rates are *Rental discount or rate* offers with instructions; the business examples (weekend Saturday to Monday 9:00 AM as one day; holiday 1.5 or 2 days) need confirmation before publication. Nothing calculates rates.
 
-The optional **catalogue picker** (WordPress search, English–French pairing by staff, image import; P-RENT) is planned in the app repository's `docs/plan.md`. Rendering never calls WordPress. The rental boundary is one app module and one theme snippet.
+The optional **catalogue picker** (WordPress search, English–French pairing by staff, image import; P-RENT) is planned in the app repository's `.agents/plans/catalogue-picker.md`. Rendering never calls WordPress. The rental boundary is one app module and one theme snippet.
 
 Rental cards on campaign pages follow the rental-search card and never show rental prices or rates; campaigns state promotional terms, not quoted rates. Because the theme links only to addresses under the current language's rental site, every rental item needs an English and a French address, or its card is omitted in the language that lacks one.
 
@@ -387,7 +387,7 @@ Rental cards on campaign pages follow the rental-search card and never show rent
 
 ## 15. Hosting
 
-The app runs on the existing VPS (54.39.243.199, which serves the WordPress rental site through nginx) as one systemd service behind its own nginx server block, with SQLite in the service's state directory, hourly verified snapshots copied off the server, and a heartbeat to Shopify Flow that alerts staff when the app stops. The server checklist, installation, deploys, backups, monitoring, security, maintenance and recovery are in the app repository's `docs/operations.md` and `docs/architecture.md`. Nothing on the storefront depends on the VPS.
+The app runs on the existing VPS (54.39.243.199, which serves the WordPress rental site through nginx) as one systemd service behind its own nginx server block, with SQLite in the service's state directory, hourly verified snapshots copied off the server, and a heartbeat to Shopify Flow that alerts staff when the app stops. The host requirements, installation, deploys, backups, monitoring, security and recovery are in the app repository's `.agents/plans/specs/operations.md` and `.agents/plans/specs/architecture.md`. Nothing on the storefront depends on the VPS.
 
 ---
 
@@ -409,7 +409,7 @@ The app runs on the existing VPS (54.39.243.199, which serves the WordPress rent
 
 ## 18. Roadmap (high-level workstreams)
 
-The theme branches that implement these workstreams and their order are in the [roadmap](../.agents/plans/roadmap.md): the SCS proofs ran as session S1, and the theme workstreams are T1–T6, with T16 for end-to-end validation. The app's branches (A1–A9), sessions and acceptance criteria are in the app repository's `docs/plan.md`.
+The theme branches that implement these workstreams and their order are in the [roadmap](../.agents/plans/roadmap.md): the SCS proofs ran as session S1, and the theme workstreams are T1–T6, with T16 for end-to-end validation. The app's branches, tasks and acceptance criteria are in the app repository's roadmap (`.agents/plans/roadmap.md`) and the plans beside it.
 
 | Workstream | Scope | Depends on | Acceptance | Size | Launch |
 | --- | --- | --- | --- | --- | --- |
@@ -419,13 +419,13 @@ The theme branches that implement these workstreams and their order are in the [
 | Theme: campaign visual refinement | Stage 0 fixtures on Gamma-Dev, then five stages following the approved design language: foundations and the six rendering defects; cards and grids; artwork and badges; offer anatomy and navigation; states and callout | Campaign pages; Stage 0 on Gamma-Dev (French rental addresses, collection back-links, a three-offer campaign with 16:9 artwork containing text, a button and a source link, an ended campaign with an open claim deadline, a scheduled and a paused campaign, a French title for the GTA 40 set) | Development plan G19 stage checks in both languages at 320, 390, 768 and 1440 px | M | Essential |
 | Theme: product and cart notices | Product block and notice limit, cart-line gift notices and gift counting, aggregate lookup budget, native refresh, expiry guard (using G18's lookup) | G18; campaign pages and refinement stages 1 and 4 (notice shell, wording); P-B | Scenarios A–I, M | M | Essential |
 | App | Foundation, hosting, editor, publishing, financial orchestration, reconcile and Health, gift operations and the optional catalogue picker | The app's plan | The app's plan, including the journeys and scenarios J and K | L | Essential (catalogue picker desirable) |
-| Operations | Gift procedure, saved views, optional Flow, legal wording review, MAP reviewer, staff training, emergency manual procedure (the app repository's `docs/operations.md`) | — | Walkthrough on gamma-dev orders | S | Essential |
+| Operations | Gift procedure, saved views, optional Flow, legal wording review, MAP reviewer, staff training, emergency manual procedure (where both procedures are kept is Q86) | — | Walkthrough on gamma-dev orders | S | Essential |
 
 Extending the visual design language to the rest of the storefront (G25–G31 in the development plan) is outside these SCS workstreams.
 
 **Removed from the earlier design:** the cart-rewards theme workstream (automatic insertion and removal, `_gamma_offer` line properties, reward-line rendering, buy-now suppression, checkout-button disabling), BXGY orchestration and conflict rules for gifts, Storefront cart probes, the free-item POCs, the `auto_add` field and all gift-related jobs. Bundles remain only as an optional kit-price structure.
 
-**Emergency fallback.** If the app can't be ready for the soft launch, the theme and data model launch unchanged: staff create metaobjects, collections, back-links and discounts in Admin and set `enforcement_verified_at` after the checkout-summary check (the app repository's `docs/operations.md` documents those procedures, with the companion no-app proposal as background). Gift notices and the staff gift workflow are identical. This is a contingency, not the plan.
+**Emergency fallback.** If the app can't be ready for the soft launch, the theme and data model launch unchanged: staff create metaobjects, collections, back-links and discounts in Admin and set `enforcement_verified_at` after the checkout-summary check (the procedures were last written at `0c94b04` in the app repository (`docs/operations.md`) and haven't been kept there since 2026-11-30 (Q86), with the companion no-app proposal as background). Gift notices and the staff gift workflow are identical. This is a contingency, not the plan.
 
 ---
 
@@ -464,7 +464,7 @@ Extending the visual design language to the rest of the storefront (G25–G31 in
 | P-TR Translations | `file_reference`, `url`, `link` translations via API and Translate & Adapt; whether choice fields are offered for translation | Explicit French fields; the app never translates choices |
 | P-PRE Preview | Theme editor previews Draft metaobjects; the public response (status and body) for a Draft entry's URL | Plan B preview (public-safe content only, since Active entries are publicly readable) |
 
-These four ran on Gamma-Dev on 2026-11-10 (session S1), with the results recorded under G18 and G19 in the development plan: P-B and P-TR passed, P-D led to the boundary touches and the expiry guard, and P-PRE failed, so preview uses Plan B. The app's proofs (price lists, order editing, Flow, rental images, the server checklist and its own platform proofs) are in the app repository's `docs/plan.md`.
+These four ran on Gamma-Dev on 2026-11-10 (session S1), with the results recorded under G18 and G19 in the development plan: P-B and P-TR passed, P-D led to the boundary touches and the expiry guard, and P-PRE failed, so preview uses Plan B. The app's proofs (price lists, Flow, rental images, the server checklist and its own platform proofs) are in the app repository's `.agents/plans/specs/overview.md` (Proofs).
 
 ---
 
@@ -472,7 +472,7 @@ These four ran on Gamma-Dev on 2026-11-10 (session S1), with the results recorde
 
 | Item | Action |
 | --- | --- |
-| `sales_campaigns` / `promo_offers` (one expired, unverified entry each on Primary; Gamma-Dev held two campaigns and three offers on 2026-11-08, and neither definition existed there on 2026-11-09) | Not migrated. On Gamma-Dev the app's setup verifies and adopts the four SCS definitions created there in Admin on 2026-11-09; on Primary the cutover frees the `promotions` URL handle and setup creates them, after confirming the published theme. Old definitions are deleted once the new theme is live. The cutover steps are in the app repository's `docs/operations.md` (Primary cutover) |
+| `sales_campaigns` / `promo_offers` (one expired, unverified entry each on Primary; Gamma-Dev held two campaigns and three offers on 2026-11-08, and neither definition existed there on 2026-11-09) | Not migrated. On Gamma-Dev the app's setup verifies and adopts the four SCS definitions created there in Admin on 2026-11-09; on Primary the cutover frees the `promotions` URL handle and setup creates them, after confirming the published theme. Old definitions are deleted once the new theme is live. The cutover steps are in the app repository's `.agents/plans/specs/operations.md` (Primary cutover) |
 | Sponsor choices (`location_gamma` … `other_manufacturer`) | Replaced by the `brand` reference before any `promotion` entry exists, so nothing is migrated. Each sponsor needs an Active Brand entry on the store; `other_manufacturer` has no equivalent and becomes the actual manufacturer's Brand. The index section's per-sponsor colour settings and the theme's sponsor names were removed |
 | `sales-campaign-manager` | Retired; confirm it isn't installed with write access on Primary; ideas only |
 | `promotions` page | Reassigned to `page.promotions` |
@@ -493,7 +493,7 @@ These four ran on Gamma-Dev on 2026-11-10 (session S1), with the results recorde
 | 3 | Gift wording or limited-quantity claims breach Quebec rules | Guaranteed-gift default, stated quantities only, legal review |
 | 4 | Manufacturer policy uncertainty (online eligibility, pre-approval, cart pricing) | Business confirmation before publishing |
 
-The app's own risks (hosting, a price boundary during an outage, manual Admin edits, dependency and API horizons) are ranked in the app repository's `docs/plan.md`.
+The app's own risks (hosting, a price boundary during an outage, manual Admin edits, dependency and API horizons) are ranked in the app repository's `.agents/plans/specs/overview.md` (Risks).
 
 **Can the system falsely advertise?** Financial claims appear only after Shopify read-back and disappear when reconciliation finds broken intent; residual windows are manual edits before the next reconcile (at most 10 minutes) and cache staleness within the claim margin. Gift notices state qualification only when the cart proves it; they promise a gift Gamma has committed to supply, with a truthful delay statement. Checkout shows the true total before payment.
 
