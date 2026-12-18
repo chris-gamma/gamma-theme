@@ -1,6 +1,6 @@
 # Dates in the storefront's language (T83)
 
-Status: ready
+Status: done
 Repository: gamma-theme · Branch: `fix/localized-dates` from current `dev`
 Verified against: `dev` at `657b4e6` (2026-12-18); formats read on Gamma-Dev in both languages
 Specs: `specs/shared-presentation.md`, G32 (Quebec French wording); `specs/promotions.md`, G19 requirement 16 (the 1st as « 1er »)
@@ -22,11 +22,11 @@ Every date a customer reads in French is natural French: « 31 décembre 2027 »
 - R4 Nothing else changes: English dates, French dates on other days, promotion and leaf-blower chart dates, the time zone, the editor's placeholder post date and a gift card without an expiry read as on `dev`.
 
 ## Acceptance criteria
-- [ ] A1 Gift card (R1, R2, R4): with expiries of 2027-12-31 and 2027-01-01 and with none, the page reads « Expire le 31 décembre 2027 », « Expire le 1er janvier 2027 » and no line in French, and "Expires December 31, 2027", "Expires January 1, 2027" and no line in English. Shown by: the stand-in page T82 used (the template with literal card values, in a preview copy only), since no gift card page can be opened on Gamma-Dev.
-- [ ] A2 Blog (R2, R4): a post and a comment dated the 1st read « 1er … » in French and "… 1, …" in English, inside `<time>` with `dev`'s `datetime`; the 11th, 21st and 31st and the placeholder are unchanged. Shown by: the blog, its article and literal dates in a preview copy.
-- [ ] A3 Promotions (R3, R4): every mode of the promotion dates (from and through, through, from, one day, last, first, blank), on the 1st and other days, reads the same as `dev` in both languages, as do a campaign page, the promotions index and the leaf-blower chart. Shown by: text comparison with `dev`.
-- [ ] A4 No pattern that prints a day or month name is left in a theme file. Shown by: a search for `%A`, `%a`, `%B`, `%b` and `%h` in date filters, leaving only values the code compares.
-- [ ] A5 `npm run check:all` passes with no new Theme Check warning against `dev`.
+- [x] A1 Gift card (R1, R2, R4): with expiries of 2027-12-31 and 2027-01-01 and with none, the page reads « Expire le 31 décembre 2027 », « Expire le 1er janvier 2027 » and no line in French, and "Expires December 31, 2027", "Expires January 1, 2027" and no line in English. Shown by: the stand-in page T82 used (the template with literal card values, in a preview copy only), since no gift card page can be opened on Gamma-Dev.
+- [x] A2 Blog (R2, R4): a post and a comment dated the 1st read « 1er … » in French and "… 1, …" in English, inside `<time>` with `dev`'s `datetime`; the 11th, 21st and 31st and the placeholder are unchanged. Shown by: the blog, its article and literal dates in a preview copy.
+- [x] A3 Promotions (R3, R4): every mode of the promotion dates (from and through, through, from, one day, last, first, blank), on the 1st and other days, reads the same as `dev` in both languages, as do a campaign page, the promotions index and the leaf-blower chart. Shown by: text comparison with `dev`.
+- [x] A4 No pattern that prints a day or month name is left in a theme file. Shown by: a search for `%A`, `%a`, `%B`, `%b` and `%h` in date filters, leaving only values the code compares.
+- [x] A5 `npm run check:all` passes with no new Theme Check warning against `dev`.
 
 ## Out of scope
 - Dates typed into content, Shopify's emails and checkout, the footer's year, and the gift card form's date field (the browser writes it).
@@ -53,7 +53,12 @@ AGENTS.md. Gamma-Dev previews only; no store data changes.
 3. Checks (A4, A5).
 
 ## Progress
-Not started.
+Done; integrated by `960738b`, whose tree is the one checked at `2ff2f7c`. Evidence in `/home/chris/shopify/gamma-scs-handoff/design-review/2026-12-18-2ff2f7c-localized-dates/` (`text-before.txt`, `text-after.txt`, `after/`).
+- A1: the stand-in page reads as specified for both expiries and for none, in both languages. A real gift card page wasn't opened, as in T82; `gift_card.expires_on` goes through the same filter as before, with another format.
+- A2: post and comment dates of 2027-01-01 and 2027-08-01 read « 1er … » with `dev`'s `datetime`; 11 February, 21 August and 31 December are unchanged; the placeholder prints "Date" in both languages as on `dev`. Comments were stand-ins, since the test article has none.
+- A3: eight periods in every mode, a campaign page, the promotions index and the leaf-blower chart read the same as `dev` in both languages.
+- A4: only `%A` is left, twice, compared as a weekday key.
+- A5: `npm run check:all`'s steps pass; Theme Check 52 warnings, the same as `dev`; 63 tests.
 
 ## Review
-Not started.
+Independent review of `2ff2f7c`: no correctness findings, no unmet criterion.
